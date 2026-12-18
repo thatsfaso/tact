@@ -79,6 +79,7 @@
       title: (lang === 'it' ? 'etichette' : 'labels') + (opts.topic ? ' ' + opts.topic : ''),
       source: { kind: (opts.source && opts.source.kind) || 'idea', text: (opts.source && opts.source.text) || items.join(', ') },
       review: { status: 'pending' },
+      print: { orientation: 'standing' },
       pages: items.map(function (t, i) { return label(t, lang, grade, i + 1); })
     };
     return { ok: true, doc: doc };

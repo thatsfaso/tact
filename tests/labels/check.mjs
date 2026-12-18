@@ -10,7 +10,8 @@
 //     checks pass (braille 3 mm from print, everything 3 mm inside the edge and
 //     2 mm from a slot, slots 3 mm inside the edge and off the cut corner);
 //   - the braille is the translation of the words, all of it printed;
-//   - STL: one label and every plate are closed solids on a 150 x 150 bed;
+//   - STL: one label and every plate, the labels standing up, are closed solids
+//     on a 150 x 150 bed;
 //   - swell-paper PDF: well formed, labels packed on A4, a dashed cutting line
 //     around each label and each slot, one dot drawn per braille dot;
 //   - BRF: one line per label (or more for a long text), the words in braille ASCII.
@@ -59,14 +60,15 @@ for (const [lang, grade, items] of SETS) {
     if (g.dots.length !== ink) fail(`${label} "${items[i]}": ${g.dots.length} dots printed for ${ink}`);
     if (g.dots.some(dt => dt[0] < S.text_x - 0.01)) fail(`${label} "${items[i]}": braille starts left of ${S.text_x} mm`);
     if (el.text !== items[i] || p.elements[0].text !== items[i]) fail(`${label} "${items[i]}": print or braille is not the word`);
-    const one = checkSTL(DOC.toSTL(d, i), { bed: [w, h], maxZ: S.thickness + 0.85 });
+    const one = checkSTL(DOC.toSTL(d, i), { bed: [w, S.thickness + 0.85], maxZ: h });
     one.problems.forEach(pr => fail(`${label} "${items[i]}" STL: ${pr}`));
   });
 
   const plan = DOC.platePlan(d);
   plan.plates.forEach((pl, k) => {
     plates++;
-    checkSTL(DOC.toSTLPlate(d, pl), { bed: plan.bed, maxZ: S.thickness + 0.85 }).problems.forEach(pr => fail(`${label} plate ${k + 1}: ${pr}`));
+    if (!plan.standing || pl.length > 8) fail(`${label} plate ${k + 1}: ${pl.length} labels, standing: ${plan.standing}`);
+    checkSTL(DOC.toSTLPlate(d, pl), { bed: plan.bed, maxZ: Math.max(...pl.map(i => d.pages[i].size_mm[1])) }).problems.forEach(pr => fail(`${label} plate ${k + 1}: ${pr}`));
   });
   if (plan.plates.flat().length !== d.pages.length) fail(`${label}: plates hold ${plan.plates.flat().length} of ${d.pages.length} labels`);
 

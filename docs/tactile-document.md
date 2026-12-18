@@ -1,16 +1,16 @@
 # Tactile document format
 
-**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the tests are `tests/suite/check.mjs` (stories), `tests/memory/check.mjs` and `tests/labels/check.mjs`.
+**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the tests are `tests/suite/check.mjs` (stories), `tests/memory/check.mjs`, `tests/labels/check.mjs` and `tests/cards/check.mjs`.
 
 Every tactile thing Tact makes is described the same way: a story, a memory game, a set of cards, a sheet of labels. A module fills in a document; the core lays it out and exports it. A new module only writes the document and gets every output for free:
 
 | Output | Function | What it is |
 |---|---|---|
 | STL | `TACT.doc.toSTL(doc, page, reliefs)` | one plate per page, for a home FDM printer |
-| STL, several cards | `TACT.doc.toSTLPlate(doc, pages, reliefs, { bed_mm })` | cards side by side on one bed (`platePlan` says which) |
+| STL, several cards | `TACT.doc.toSTLPlate(doc, pages, reliefs, { bed_mm })` | cards or labels on one bed (`platePlan` says which) |
 | Swell-paper PDF | `TACT.doc.toSwellPDF(doc, reliefs)` | as many pages as fit on each A4 sheet, for microcapsule paper and a fuser |
 | BRF | `TACT.doc.toBRF(doc)` | the braille text, 40-cell lines, for an embosser or Duxbury |
-| Preview | `TACT.doc.toSVG(doc, page, reliefs)` | the page seen from above, for the interface |
+| Preview | `TACT.doc.toSVG(doc, page, reliefs)` | the page seen from the front, for the interface; `{ face: 'back' }` for the other side of a card |
 
 `TACT.doc.check(doc, reliefs)` lists what a program can find wrong before printing:
 - braille that does not fit its lines;
@@ -42,11 +42,13 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, `memory`, `labels`, and later `cards`, `exhibit`, `art`, `tutorial` |
+| `module` | `story`, `memory`, `labels`, `cards`, and later `exhibit`, `art`, `tutorial` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |
 | `source` | where the content came from: `kind` (idea, video, pdf, photo, voice) and `text`; later a time or page reference, for checking the result against the source |
+| `print` | optional, `{ "orientation": "standing" }`: see Standing up, below |
+| `series` | collectible cards: `id` and `total`, how many cards the series has |
 | `review` | human review: `pending`, `approved`, `corrected`. Nothing is ready to print before a person approves it |
 
 ## Page
@@ -65,6 +67,8 @@ Optional:
 - `thickness_mm`: the plate (default 0.5, the story page in the app).
 - `cut_corner_mm`: the top-right corner cut straight, which tells which way is up when cards are shuffled (memory cards and labels: 7 mm on a 2 mm plate).
 - `holes`: openings through the plate, so far `{ "type": "slot", "x_mm", "y_mm", "w_mm", "h_mm" }`, a rounded slot centred on x, y (the elastic slots of a label). Raised parts keep 2 mm from a hole, a hole 3 mm from the edge.
+
+- `back`: `{ "elements": [ ... ] }`, the other face of a collectible card. Its coordinates are those of someone looking at the back: origin at its bottom left, so the cut corner is at the top left. The plate, the corner and the holes are shared.
 
 Pages of one document may have different sizes (labels are as long as their word); plates and A4 sheets are then filled row by row.
 
@@ -85,7 +89,7 @@ Drawn in order.
 - `x_mm`, `y_mm`: bottom left of the first cell of the first line.
 - `line_widths`: cells per line, top to bottom; the element has as many lines as entries. Text is word-wrapped exactly as on a story page; text that does not fit is reported (`renderPage(...).overflow`) and not printed.
 - `text` is translated with the document's language and grade; `cells` (dot numbers per cell) is printed as given.
-- `role`: `body` text goes into the BRF; other roles (`page_number`, `label`) do not.
+- `role`: `body` text goes into the BRF; `page_number` and `number` never do. Games, cards and labels put every other braille element on its own line.
 - `paragraph`: `start` opens a paragraph in the BRF (cell 3); `continue` joins the previous one, as a story does across its pages, so a capital or number that spans a page break is translated as in one text.
 
 **Shape**, a picture from the library:
@@ -95,7 +99,7 @@ Drawn in order.
   "x_mm": 103.2, "y_mm": 104, "w_mm": 36.8, "h_mm": 36, "height_mm": 1 }
 ```
 
-The SVG is turned into raised blocks by the same code that prints a story picture (`reliefFromSvg`, 0.4 mm per pixel), which needs a browser canvas: `await TACT.doc.resolveReliefs(doc)` returns them, keyed `"page:element"`, and is passed to the exporters.
+The SVG is turned into raised blocks by the same code that prints a story picture (`reliefFromSvg`, 0.4 mm per pixel), which needs a browser canvas, drawn at the size of the element without stretching it. `await TACT.doc.resolveReliefs(doc)` returns the blocks, keyed `"page:element"` (`"page:back:element"` on a back), to pass to the exporters.
 
 **Print**, capitals for sighted players, raised strokes of a single-stroke sans (`core/lettering.js`), lower than the braille dots:
 
@@ -111,9 +115,13 @@ The SVG is turned into raised blocks by the same code that prints a story pictur
 { "type": "relief_blocks", "blocks": [x0, y0, x1, y1, ...], "height_mm": 1 }
 ```
 
+## Standing up
+
+Memory cards, labels and collectible cards are laid out on the print bed standing on their bottom edge, the position in which the story page is printed: the dots come out rounder, and a card can be raised on both faces. `platePlan` fills the bed (150 × 150 mm unless told otherwise) in rows 10 mm apart, at most 8 pieces a plate, because one that comes loose can spoil the others. The pieces are 2 mm thick and up to 100 mm high, so they need a brim, which is set in the slicer. `{ orientation: 'flat' }` lays them down instead; a card with a raised back always stands. The story page keeps its file as it was, lying flat, to be turned in the slicer. None of these plates has been printed yet.
+
 ## Swell-paper PDF
 
-Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins with 10 mm between them (one story page, six memory cards), 20 mm from the top. Cards have a dashed cutting line. Braille dots are black circles of 1.5 mm, the size used on swell paper, at the same spacing as the print; pictures are their raised blocks, filled black. The card outline (a cutting guide) and the footer are light grey, which swells much less than black, but by how much depends on the paper and the fuser: check one sheet before printing a batch. It has not yet been printed on swell paper or read by a blind reader.
+Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins with 10 mm between them (one story page, six memory cards, four collectible cards), 20 mm from the top. Collectible cards take two sheets, the fronts and the backs, with each back placed behind its front, so the two can be glued back to back and cut. Cards have a dashed cutting line. Braille dots are black circles of 1.5 mm, the size used on swell paper, at the same spacing as the print; pictures are their raised blocks, filled black. The card outline (a cutting guide) and the footer are light grey, which swells much less than black, but by how much depends on the paper and the fuser: check one sheet before printing a batch. It has not yet been printed on swell paper or read by a blind reader.
 
 ## From a story
 
@@ -126,6 +134,14 @@ Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins 
 ## Labels
 
 `TACT.labels.fromRequest(TACT.request.read(sentence))` or `TACT.labels.build({ items, topic, language })`. One label per word or phrase, as in `assets/mockups/labels.svg`: 26 mm high, 50 to 150 mm long as the text needs, 2 mm plate, cut corner, a slot for an elastic band at each end, the text in raised capitals above and in braille below, from 11 mm. A text longer than 21 cells wraps onto more braille lines and the label grows 10 mm a line; accented capitals, which are taller, make the print slightly smaller. With a topic and no words nothing is made: the interface asks, and for spices, kitchen and bathroom it can offer a list to confirm.
+
+## Collectible cards
+
+`TACT.cards.fromRequest(TACT.request.read(sentence))` or `TACT.cards.build({ topic, count, language })`. The topic picks a series (forest, farm, sea, insects, garden, sky, animals), or the cards named in it ("carte della volpe e del gufo"). A topic with no series is refused with the list, so the interface can ask. Each card is the one in `assets/mockups/collectible.svg`, 70 × 100 mm on a 2 mm plate:
+- front: a picture up to 54 × 56 mm, the name in raised capitals and in braille at the bottom left, up to 10 cells a line and two lines;
+- back: three facts in up to 7 lines of 9 cells, the number in print at the bottom left and in braille at the bottom right.
+
+The facts of the series are in `core/cards.js`, in Italian and English. They are elementary, but nobody has reviewed them yet. `build({ cards: [{ name, shape, facts }] })` makes cards from anyone's own words; facts that do not fit are reported by `check`, not cut silently. `tests/cards/check.mjs` builds every series in both languages through every output.
 
 ## Braille dots
 

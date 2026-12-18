@@ -6,8 +6,8 @@ name: Braille
 # picture choice (tests/pictures) and that the core still prints every story
 # of the evaluation exactly as recorded, in every output (tests/suite), that a
 # sentence is read as the module it asks for (tests/request), that every memory
-# game and every label prints, swells and embosses as designed (tests/memory,
-# tests/labels), and that the interface keeps the design rules (tests/design,
+# game, label and collectible card prints, swells and embosses as designed
+# (tests/memory, tests/labels, tests/cards), and that the interface keeps the design rules (tests/design,
 # docs/design-rules.md).
 on:
   push:
@@ -30,4 +30,5 @@ jobs:
       - run: node tests/request/check.mjs
       - run: node tests/memory/check.mjs
       - run: node tests/labels/check.mjs
+      - run: node tests/cards/check.mjs
       - run: node tests/design/check.mjs

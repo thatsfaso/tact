@@ -8,6 +8,7 @@
 //   - the volume is positive (faces turned out, not in).
 
 export function checkSTL(buf, { bed, maxZ }) {
+  if ((bed && !bed.every(Number.isFinite)) || (maxZ !== undefined && !Number.isFinite(maxZ))) throw new Error('checkSTL: the limits are not numbers');
   const problems = [], dv = new DataView(buf), n = dv.getUint32(80, true);
   if (buf.byteLength !== 84 + n * 50) return { triangles: n, volume: 0, problems: [`size ${buf.byteLength} for ${n} triangles`] };
   const edges = new Map(), f = (v) => (Math.abs(v) < 5e-5 ? 0 : v).toFixed(4), key = (x, y, z) => `${f(x)},${f(y)},${f(z)}`;

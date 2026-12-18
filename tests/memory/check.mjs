@@ -10,8 +10,8 @@
 //     everything 3 mm inside the edge and off the cut corner, nothing runs
 //     over); the braille is the translation of the word, and a word longer
 //     than a line is split with a braille hyphen;
-//   - STL: each plate is a valid binary STL, its cards inside a 150 x 150 bed,
-//     nothing higher than the plate, dots and picture, every part a closed solid;
+//   - STL: each plate is a valid binary STL, eight cards standing up inside a
+//     150 x 150 bed, nothing higher than a card, every part a closed solid;
 //   - swell-paper PDF: well formed, six cards to an A4 sheet, one dashed
 //     cutting line and one braille dot drawn per card dot;
 //   - BRF: one line per card, the whole word in braille ASCII.
@@ -24,7 +24,7 @@ import { loadCore, ROOT } from '../load-core.mjs';
 import { checkSTL as stlCheck } from '../stl.mjs';
 
 const window = loadCore(['braille', 'print', 'lettering', 'tactdoc', 'pictures', 'request', 'memory']);
-const { TACT, TACT_LAYOUT: L } = window;
+const { TACT } = window;
 const { doc: DOC, memory: MEM } = TACT;
 const SHAPE_PATHS = window.core.SHAPE_PATHS;
 
@@ -95,14 +95,17 @@ for (const th of MEM.THEMES) {
 
       // STL plates
       const plan = DOC.platePlan(d);
-      if (plan.cols !== 2 || plan.rows !== 2) fail(`${label}: ${plan.cols} x ${plan.rows} cards a plate`);
+      if (!plan.standing || plan.plates.some((pl, k) => pl.length !== Math.min(8, d.pages.length - 8 * k))) fail(`${label}: not eight standing cards a plate`);
       const fake = {};   // a picture as raised blocks, without a browser
       d.pages.forEach((p, pi) => { const e = p.elements[0]; fake[pi + ':0'] = [e.x_mm + 4, e.y_mm + 4, e.x_mm + e.w_mm - 4, e.y_mm + e.h_mm - 4]; });
       plan.plates.forEach((pl, k) => {
         plates++;
-        checkSTL(DOC.toSTLPlate(d, pl, fake), plan.bed, MEM.CARD.thickness + L.ILL_ABOVE, `${label} plate ${k + 1}`);
+        checkSTL(DOC.toSTLPlate(d, pl, fake), plan.bed, MEM.CARD.size, `${label} plate ${k + 1}`);
       });
-      if (pairs) checkSTL(DOC.toSTL(d, 0, fake), [70, 70], MEM.CARD.thickness + L.ILL_ABOVE, `${label} one card`);
+      if (pairs) {
+        checkSTL(DOC.toSTL(d, 0, fake), [70, MEM.CARD.thickness + TACT.mesh.ILL_ABOVE], MEM.CARD.size, `${label} one card`);
+        checkSTL(DOC.toSTL(d, 0, fake, { orientation: 'flat' }), [70, 70], MEM.CARD.thickness + TACT.mesh.ILL_ABOVE, `${label} one card lying flat`);
+      }
 
       // swell paper
       const sh = DOC.swellSheets(d);

@@ -129,6 +129,7 @@
       title: 'memory ' + th.name[li],
       source: { kind: (opts.source && opts.source.kind) || 'idea', text: (opts.source && opts.source.text) || opts.topic || '' },
       review: { status: 'pending' },
+      print: { orientation: 'standing' },
       game: { theme: th.id, pairs: n },
       pages: []
     };

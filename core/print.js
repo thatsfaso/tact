@@ -303,13 +303,21 @@
   // cb receives { blocks: [x0,y0,x1,y1, ...] in page mm (y up), mask: data URL }
   // where mask is the same bitmap, so the on-screen preview shows exactly what
   // the fingers will meet rather than the smoother vector drawing.
+  //
+  // zone { x, y, w, h } in mm: where the picture goes, for a card of another
+  // size; the story's corner when left out. Drawn at its own size, so the steps
+  // stay 0.4 mm on a large picture too. With a zone there is no mask.
   function svgSize(svgText){
     var vb=/viewBox\s*=\s*"([^"]+)"/.exec(svgText);
     if(vb){ var n=vb[1].trim().split(/[\s,]+/).map(Number); if(n[2]>0&&n[3]>0) return [n[2],n[3]]; }
     return [200,200];
   }
-  function reliefFromSvg(svgText,cb){
-    var pw=Math.round(ILL_W/ILL_PIX),ph=Math.round(ILL_H/ILL_PIX);
+  function reliefFromSvg(svgText,cb,zone){
+    var pw=Math.round(ILL_W/ILL_PIX),ph=Math.round(ILL_H/ILL_PIX),ox=ILL_X,oy=ILL_Y;
+    if(zone){
+      pw=Math.floor(zone.w/ILL_PIX+1e-6); ph=Math.floor(zone.h/ILL_PIX+1e-6);
+      ox=zone.x+(zone.w-pw*ILL_PIX)/2; oy=zone.y+(zone.h-ph*ILL_PIX)/2;
+    }
     var canvas=document.createElement('canvas');
     canvas.width=pw;canvas.height=ph;
     var ctx=canvas.getContext('2d');
@@ -347,6 +355,7 @@
         var i=p*4, lum=d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114;
         on[p]=(d[i+3]>32&&lum<160)?1:0;
       }
+      if(zone){ cb({ blocks: mergeBlocks(on,pw,ph,ox,oy), mask: null }); return; }
       // Mask for the preview: the same drawing and threshold at about 0.07 mm
       // instead of 0.4 mm. At 0.4 mm a phone's dense screen magnified the
       // bitmap about three times and showed every step, which the print does
@@ -363,7 +372,7 @@
         hp[j]=hp[j+1]=hp[j+2]=0; hp[j+3]=(l<160)?255:0;
       }
       hctx.putImageData(hd,0,0);
-      cb({ blocks: mergeBlocks(on,pw,ph), mask: hi.toDataURL('image/png') });
+      cb({ blocks: mergeBlocks(on,pw,ph,ox,oy), mask: hi.toDataURL('image/png') });
     };
     img.onerror=function(){ URL.revokeObjectURL(blobUrl); cb({ blocks: [], mask: null }); };
     img.src=blobUrl;
@@ -371,7 +380,7 @@
   // Runs of ink along each row become one block; identical runs in consecutive
   // rows are stacked into one taller block. A 37 mm picture is a few hundred
   // blocks instead of thousands of single-pixel pillars.
-  function mergeBlocks(on,pw,ph){
+  function mergeBlocks(on,pw,ph,ox,oy){
     var blocks=[], open={};               // "x0,x1" -> [x0,x1,topRow,bottomRow]
     for(var py=0;py<=ph;py++){
       var runs={};
@@ -385,8 +394,8 @@
       for(var k in open){
         if(runs[k]){ open[k][3]=py; delete runs[k]; }
         else { var o=open[k]; delete open[k];
-          blocks.push(ILL_X+o[0]*ILL_PIX, ILL_Y+(ph-1-o[3])*ILL_PIX,
-                      ILL_X+o[1]*ILL_PIX, ILL_Y+(ph-o[2])*ILL_PIX); }
+          blocks.push(ox+o[0]*ILL_PIX, oy+(ph-1-o[3])*ILL_PIX,
+                      ox+o[1]*ILL_PIX, oy+(ph-o[2])*ILL_PIX); }
       }
       for(var r in runs){ open[r]=[runs[r][0],runs[r][1],py,py]; }
     }
@@ -482,7 +491,7 @@
     PAGE_W: PAGE_W, PAGE_H: PAGE_H, BASE_H: BASE_H, CORNER_R: CORNER_R,
     TZ_X: TZ_X, CELL_W: CELL_W, LINE_H: LINE_H, LINE_Y0: LINE_Y0,
     LINE_WIDTHS: LINE_WIDTHS, LINE_WIDTHS_FULL: LINE_WIDTHS_FULL, PARA_INDENT: PARA_INDENT,
-    DOFF: DOFF, DOT_R: DOT_R, pageNumberPlacement: pageNumberPlacement,
+    DOFF: DOFF, DOT_R: DOT_R, DOT_TOTAL_H: DOT_TOTAL_H, pageNumberPlacement: pageNumberPlacement,
     ILL_X: ILL_X, ILL_Y: ILL_Y, ILL_W: ILL_W, ILL_H: ILL_H, ILL_PIX: ILL_PIX
   };
 })();
