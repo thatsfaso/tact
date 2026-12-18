@@ -4,7 +4,7 @@
 
 This document defines the physical page dimensions, coordinate system, layout zones, and pagination rules for all TACT output.
 
-**Implementation note (v4.0):** TACT is browser-first. The layout is defined once, in millimetres, in `index.html` as `window.TACT_LAYOUT` (the single source of truth). Both the on-screen preview (a true-to-scale SVG) and the STL generator read from it, so the preview is an exact mirror of the printed page. The numbers below document that object.
+**Implementation note (v4.0):** TACT is browser-first. The layout is defined once, in millimetres, in `core/print.js` as `window.TACT_LAYOUT` (the single source of truth). Both the on-screen preview (a true-to-scale SVG) and the STL generator read from it, so the preview is an exact mirror of the printed page. The numbers below document that object.
 
 ---
 
@@ -176,13 +176,13 @@ Position:  right-aligned, last cell is cell 21 (x 130 to 136)
 Text:      line 13 holds at most 16 cells of story text
 ```
 
-Pages 1 to 9 use 2 cells (cells 20 and 21), which leaves 3 blank cells between the text and the number, the separation braille formatting asks for. Pages 10 to 99 use 3 cells and leave 2. The number signs and digits are the same in UEB and in Italian braille. The geometry lives in `pageNumberPlacement` in `index.html`, used by both the STL and the preview.
+Pages 1 to 9 use 2 cells (cells 20 and 21), which leaves 3 blank cells between the text and the number, the separation braille formatting asks for. Pages 10 to 99 use 3 cells and leave 2. The number signs and digits are the same in UEB and in Italian braille. The geometry lives in `pageNumberPlacement` in `core/print.js`, used by both the STL and the preview.
 
 ---
 
 ## Multi-Page Pagination
 
-The story text is paginated **greedily** (`paginateStory` in `index.html`): each
+The story text is paginated **greedily** (`paginateStory` in `core/pages.js`): each
 page is filled to its profile's capacity (9 rows illustrated, 13 rows text-only)
 before the next begins. Each resulting page produces exactly one physical page
 (one STL file).

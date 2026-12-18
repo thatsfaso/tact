@@ -1,9 +1,10 @@
 name: Braille
 
-# Every change to the page is held to liblouis, the reference braille
-# translator: tests/braille/check.mjs runs the translator as it ships in
-# index.html and compares every cell with the expected output. The same job
-# checks the picture choice (tests/pictures).
+# Every change is held to liblouis, the reference braille translator:
+# tests/braille/check.mjs runs the translator as it ships in core/braille.js
+# and compares every cell with the expected output. The same job checks the
+# picture choice (tests/pictures) and that the core still prints every story
+# of the evaluation exactly as before, in every output (tests/suite).
 on:
   push:
   pull_request:
@@ -21,3 +22,4 @@ jobs:
           node-version: '22'
       - run: node tests/braille/check.mjs
       - run: node tests/pictures/check.mjs
+      - run: node tests/suite/check.mjs

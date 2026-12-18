@@ -1,4 +1,4 @@
-// Picture choice test: the shape picker, as it ships in index.html, on the
+// Picture choice test: the shape picker, as it ships in core/pictures.js, on the
 // reader's idea alone and on whole stories, plus two checks on the word
 // tables: no word belongs to two shapes, and every shape named has a drawing.
 //
@@ -7,32 +7,10 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import vm from 'node:vm';
+import { loadCore, ROOT } from '../load-core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../..');
-const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-
-// Cut a top-level declaration out of the page, from its first line to the
-// closing line that ends it.
-function cut(startText, endText) {
-  const a = html.indexOf(startText);
-  const b = html.indexOf(endText, a);
-  if (a < 0 || b < 0) throw new Error('not found in index.html: ' + startText);
-  return html.slice(a, b + endText.length);
-}
-const source = [
-  cut('const SHAPE_PATHS = {', '\n};'),
-  cut('const SHAPE_KEYWORDS = {', '\n};'),
-  cut('const WEAK_SHAPES = ', ';'),
-  cut('const SHAPE_REFINES = ', ';'),
-  cut('const wordsOf = ', ';'),
-  cut('function pickShapeFromText(', '\n}'),
-  'this.out = { SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText };',
-].join('\n');
-const context = vm.createContext({});
-vm.runInContext(source, context);
-const { SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText } = context.out;
+const { SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText } = loadCore(['pictures']).core;
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log('FAIL ' + msg); };

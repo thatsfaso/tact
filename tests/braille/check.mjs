@@ -1,4 +1,4 @@
-// Braille regression test: Tact's own translator, as it ships in index.html,
+// Braille regression test: Tact's own translator, as it ships in core/braille.js,
 // against what liblouis makes of the same texts (expected.json, written by
 // make-expected.py). Every cell of every text must match.
 //
@@ -11,47 +11,11 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import vm from 'node:vm';
+import { loadCore } from '../load-core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '../..');
-
-// The translator is the window.TACT block of index.html, a plain script.
-const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const start = html.indexOf('window.TACT = (function () {');
-const end = html.indexOf('\n})();', start);
-if (start < 0 || end < 0) throw new Error('window.TACT block not found in index.html');
-const source = html.slice(start, end + '\n})();'.length);
-
-// Just enough of a browser for that block and for liblouis to load. The
-// context is its own `window`, as in a page, so the globals liblouis.js
-// declares (createLiblouis) are where the page looks for them.
-const context = vm.createContext({
-  console, setTimeout, clearTimeout, URL, TextDecoder, TextEncoder, WebAssembly, Response,
-  navigator: {}, location: { search: '' }, performance,
-  localStorage: { getItem: () => null, setItem() {} },
-  fetch: async (url) => {
-    const file = path.join(ROOT, String(url).replace(/^\.?\//, ''));
-    return new Response(readFileSync(file), { headers: { 'Content-Type': 'application/wasm' } });
-  },
-  document: {
-    head: {
-      appendChild(el) {   // a <script> tag: run the file it points to
-        try {
-          vm.runInContext(readFileSync(path.join(ROOT, el.src), 'utf8'), context);
-          el.onload && el.onload();
-        } catch (e) {
-          console.error(e);
-          el.onerror && el.onerror(e);
-        }
-      },
-    },
-    createElement: () => ({}),
-  },
-});
-context.window = context.self = context;
-vm.runInContext(source, context);
-const TACT = context.TACT;
+// The translator is core/braille.js, the file the page loads.
+const TACT = loadCore(['braille']).TACT;
 
 const cases = JSON.parse(readFileSync(path.join(HERE, 'cases.json'), 'utf8'));
 const expected = JSON.parse(readFileSync(path.join(HERE, 'expected.json'), 'utf8'));

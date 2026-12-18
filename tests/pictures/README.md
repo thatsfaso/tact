@@ -1,6 +1,6 @@
 # Picture choice test
 
-Checks how Tact picks the tactile picture for a story, using the picker as it ships in `index.html`. It runs on GitHub at every push, in the same job as the braille test, and locally with:
+Checks how Tact picks the tactile picture for a story, using the picker as it ships in `core/pictures.js`. It runs on GitHub at every push, in the same job as the braille test, and locally with:
 
 ```bash
 node tests/pictures/check.mjs

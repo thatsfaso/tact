@@ -1,0 +1,890 @@
+{
+ "about": "What the app printed before its core moved out of index.html into core/ (index.html of commit 2ed8f93): SHA-256 (first 16 hex digits) of every page STL, without a picture and with the test picture of tests/suite/check.mjs, and of every story BRF. One entry per story of tests/pictures/cases.json, in the same order; mode is the braille it was made in (it1, en1, en2).",
+ "stories": [
+  {
+   "idea": "una balena che canta alle stelle",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "e883492772379670",
+     "stl_picture": "7c103f45dbfbd691"
+    },
+    {
+     "stl": "126e535523a9eb8c",
+     "stl_picture": "d6691e2c8f2e1097"
+    }
+   ],
+   "brf": "7fe7ecbae74f074b"
+  },
+  {
+   "idea": "a whale who sings to the stars",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "4847b7a0703c5100",
+     "stl_picture": "88b85216e1eb4670"
+    },
+    {
+     "stl": "08b4304fa39a0720",
+     "stl_picture": "ae7cdd88ae8f9f7a"
+    }
+   ],
+   "brf": "a284f07189e132e3"
+  },
+  {
+   "idea": "a whale who sings to the stars",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "a8114090f689bea5",
+     "stl_picture": "5455667384a4993a"
+    },
+    {
+     "stl": "a16d3abf591254b3",
+     "stl_picture": "8f3719cba0e66c79"
+    }
+   ],
+   "brf": "be67cf62d8ec16c5"
+  },
+  {
+   "idea": "un drago che ha paura del buio",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "fc3d8240e91f443b",
+     "stl_picture": "9b63d0dde1bcc102"
+    },
+    {
+     "stl": "d9a7ce401602a479",
+     "stl_picture": "f56eb60fd31bdd89"
+    }
+   ],
+   "brf": "dc6d6d071a11db8d"
+  },
+  {
+   "idea": "a dragon afraid of the dark",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "f3abe6ddc86a2d3f",
+     "stl_picture": "5c9f9b642a0b81a8"
+    },
+    {
+     "stl": "1bcd70993ec87aa5",
+     "stl_picture": "c3317c253e296779"
+    }
+   ],
+   "brf": "4ab8933eaf770536"
+  },
+  {
+   "idea": "a dragon afraid of the dark",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "a38757b62ecb9539",
+     "stl_picture": "1c4a4f5d8ed819ef"
+    },
+    {
+     "stl": "eb3fe3f3e919f4da",
+     "stl_picture": "705a299da2673ebc"
+    }
+   ],
+   "brf": "57a332a2fdb89a00"
+  },
+  {
+   "idea": "due amici e una barchetta di carta",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "6a2242866b026ed0",
+     "stl_picture": "a2b27a08e855d795"
+    },
+    {
+     "stl": "b067c0d1190e076f",
+     "stl_picture": "1a9706ddf92ec07b"
+    }
+   ],
+   "brf": "4d8e4389397ee884"
+  },
+  {
+   "idea": "two friends and a paper boat",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "4cfbba41b41daa5a",
+     "stl_picture": "d47b8cda450ffa5b"
+    },
+    {
+     "stl": "12e9c52aff591c0b"
+    }
+   ],
+   "brf": "75ab9a1c6dde32a0"
+  },
+  {
+   "idea": "two friends and a paper boat",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "42adf8762e1f8f1c",
+     "stl_picture": "0a5f1850eabbe2c5"
+    },
+    {
+     "stl": "e7414ab9a600c314",
+     "stl_picture": "7725754aeb126470"
+    }
+   ],
+   "brf": "8e074faad0d464f4"
+  },
+  {
+   "idea": "una volpe che trova un castello nascosto",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "7997ffbb82433ee7",
+     "stl_picture": "449a17f665be0e94"
+    },
+    {
+     "stl": "2237e83e752d150e",
+     "stl_picture": "40d3f1086a0bb722"
+    }
+   ],
+   "brf": "e0565889d6d69975"
+  },
+  {
+   "idea": "a fox who finds a hidden castle",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "034a6fcaafae670d",
+     "stl_picture": "5ba379527bca14a3"
+    },
+    {
+     "stl": "8066429940c098ac",
+     "stl_picture": "f3fce3ec25dd39b0"
+    }
+   ],
+   "brf": "fdd42546b3145fa9"
+  },
+  {
+   "idea": "a fox who finds a hidden castle",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "0542576355bb0562",
+     "stl_picture": "610ce13d2e0e07a7"
+    },
+    {
+     "stl": "65fbdecfc1c6e31a",
+     "stl_picture": "43e35a4cdec9a31a"
+    }
+   ],
+   "brf": "f5dcfaf1be31d0b6"
+  },
+  {
+   "idea": "un gatto pirata che naviga verso la luna",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "a59c9d2005f4f078",
+     "stl_picture": "224816ba7e08847e"
+    },
+    {
+     "stl": "9b99ee9ffc8cb12d",
+     "stl_picture": "4f92cb16b14e058c"
+    }
+   ],
+   "brf": "1002d1f9333a55af"
+  },
+  {
+   "idea": "a pirate cat sailing to the moon",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "ec2d8ccf390d48e2",
+     "stl_picture": "b78181d5412fe522"
+    },
+    {
+     "stl": "c0f40d8146c3bfd5"
+    }
+   ],
+   "brf": "9c8cf0e0e0706968"
+  },
+  {
+   "idea": "a pirate cat sailing to the moon",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "9e9d869be8d70224",
+     "stl_picture": "a9e5ffb82c8f1114"
+    },
+    {
+     "stl": "5aa7575f78e4f230",
+     "stl_picture": "407c9a8ce1e8ff90"
+    }
+   ],
+   "brf": "e2d302e62237342f"
+  },
+  {
+   "idea": "un riccio che vuole un abbraccio",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "8b47bbfb633ddc91",
+     "stl_picture": "79e15e28e3e7a178"
+    },
+    {
+     "stl": "01a211ca3eeef427",
+     "stl_picture": "6beeef0eee315a43"
+    }
+   ],
+   "brf": "f0564d9b41e272ee"
+  },
+  {
+   "idea": "a hedgehog who wants a hug",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "f485bfee483ddb27",
+     "stl_picture": "9b298b79398f0b0d"
+    },
+    {
+     "stl": "199d7b357666d1cd"
+    }
+   ],
+   "brf": "b57788f2734ab09e"
+  },
+  {
+   "idea": "a hedgehog who wants a hug",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "025a412ac6639edf",
+     "stl_picture": "615d0c5598392740"
+    },
+    {
+     "stl": "81576ef4b4c6428b",
+     "stl_picture": "2f5996e25da871e0"
+    }
+   ],
+   "brf": "84c6fbe4e021306d"
+  },
+  {
+   "idea": "un piccolo robot perso nella neve",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "2b7dbae166e07f0a",
+     "stl_picture": "9230170ab632d402"
+    },
+    {
+     "stl": "74ff428097577999"
+    }
+   ],
+   "brf": "91f1fb9cf47a7d34"
+  },
+  {
+   "idea": "a little robot lost in the snow",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "dc65def671aaed42",
+     "stl_picture": "2bc2a91a95ec1d04"
+    },
+    {
+     "stl": "09c2f556a93afb46",
+     "stl_picture": "5d6ce31bd4d4a403"
+    }
+   ],
+   "brf": "39aab90a71217e02"
+  },
+  {
+   "idea": "a little robot lost in the snow",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "36cff984974b2aaf",
+     "stl_picture": "1df8e572bc0bda27"
+    },
+    {
+     "stl": "e9d9091056c1e18c",
+     "stl_picture": "c42511e4826a8120"
+    }
+   ],
+   "brf": "5c1e1be4abf06028"
+  },
+  {
+   "idea": "una tartaruga che sfida un coniglio",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "505f39a54d77e5c2",
+     "stl_picture": "ef7853ce0dfa5db7"
+    },
+    {
+     "stl": "2cfb8ddc7f89c247",
+     "stl_picture": "ca915e5c80cd898f"
+    }
+   ],
+   "brf": "66c91cf113f3aab3"
+  },
+  {
+   "idea": "a turtle who races a rabbit",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "2bfd1dec61393170",
+     "stl_picture": "dbb44d9d3d59daed"
+    },
+    {
+     "stl": "37a79b1095d51158",
+     "stl_picture": "dc73b7c429c5e7c5"
+    }
+   ],
+   "brf": "5f48d8402e52cbd3"
+  },
+  {
+   "idea": "a turtle who races a rabbit",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "7b7be6f5ed26cfea",
+     "stl_picture": "63d8a38e53f206d2"
+    },
+    {
+     "stl": "993f556708fcde81",
+     "stl_picture": "30a900c8758f9eb4"
+    }
+   ],
+   "brf": "60a64ca36f58768f"
+  },
+  {
+   "idea": "un gufo che non riesce a dormire di notte",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "a7b5a437133a6bc6",
+     "stl_picture": "647ca4d1a8c12193"
+    },
+    {
+     "stl": "001f6dc96ba54ebc",
+     "stl_picture": "4d71438cd597cfe2"
+    }
+   ],
+   "brf": "b6ea7fd47f6ba99f"
+  },
+  {
+   "idea": "an owl who cannot sleep at night",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "739becd99d9db936",
+     "stl_picture": "131666e3959a0514"
+    },
+    {
+     "stl": "3d6f400be0886361",
+     "stl_picture": "58336ce7e56c657b"
+    }
+   ],
+   "brf": "ffb2423d03c4102d"
+  },
+  {
+   "idea": "an owl who cannot sleep at night",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "608c79f6feef8e5b",
+     "stl_picture": "04a41a42df00c0e2"
+    },
+    {
+     "stl": "d29d9c553b8f208a",
+     "stl_picture": "2a971f2cfcdededc"
+    }
+   ],
+   "brf": "9f138dc20ee65fe8"
+  },
+  {
+   "idea": "un pinguino che sogna di volare",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "08cf5e550ed3fea0",
+     "stl_picture": "ae3ae1cdbdb1ea31"
+    },
+    {
+     "stl": "37418524185bb441",
+     "stl_picture": "4d7cc5b13770201b"
+    }
+   ],
+   "brf": "43c7563c554748e6"
+  },
+  {
+   "idea": "a penguin who dreams of flying",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "5ce89cfde9121159",
+     "stl_picture": "71cfe0d196c22fdf"
+    },
+    {
+     "stl": "4a318af77b065d52"
+    }
+   ],
+   "brf": "7528554232e728f2"
+  },
+  {
+   "idea": "a penguin who dreams of flying",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "6ec76cc5018505c8",
+     "stl_picture": "83c87eb8c7c15cfb"
+    },
+    {
+     "stl": "3553dabfacff1ef3",
+     "stl_picture": "852455735d1b0e0a"
+    }
+   ],
+   "brf": "e79eb3f0930a954c"
+  },
+  {
+   "idea": "un aquilone che scappa in una giornata di vento",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "bd8f143e62e2ab02",
+     "stl_picture": "d05e154c48912a74"
+    },
+    {
+     "stl": "9ed2696e9b997907",
+     "stl_picture": "f0e2b5e6b91c8181"
+    }
+   ],
+   "brf": "284f08c3d89761dd"
+  },
+  {
+   "idea": "a kite that escapes on a windy day",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "b95c3d856eea9ae5",
+     "stl_picture": "433490b6694bc0cb"
+    },
+    {
+     "stl": "7b166203db31dcb5",
+     "stl_picture": "75c6ad1b91537df4"
+    }
+   ],
+   "brf": "f7ec26d55fa1e884"
+  },
+  {
+   "idea": "a kite that escapes on a windy day",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "70b1b941250b2f53",
+     "stl_picture": "3d712603924e2575"
+    },
+    {
+     "stl": "cfab7d78713795a5",
+     "stl_picture": "05075706253e7eb7"
+    }
+   ],
+   "brf": "e6df1901125631d6"
+  },
+  {
+   "idea": "un faro che guida una nave perduta",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "8e703d67c60b7429",
+     "stl_picture": "bac7c05acd31d8c9"
+    },
+    {
+     "stl": "72f27e59e8f8e269",
+     "stl_picture": "3d4ea8608a5e470b"
+    }
+   ],
+   "brf": "aadf5f5b1eefb78f"
+  },
+  {
+   "idea": "a lighthouse that guides a lost ship",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "f4a7d723757de4bc",
+     "stl_picture": "c56c125b976f6160"
+    },
+    {
+     "stl": "77ea0306a0adb49c",
+     "stl_picture": "229f93db7bfcbd7b"
+    }
+   ],
+   "brf": "6d16671d2cea487b"
+  },
+  {
+   "idea": "a lighthouse that guides a lost ship",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "223c7bb1cb61371b",
+     "stl_picture": "a102703d40f56385"
+    },
+    {
+     "stl": "93b7be10e4d6df8c",
+     "stl_picture": "b1228872b7f56992"
+    }
+   ],
+   "brf": "7127f8b812984618"
+  },
+  {
+   "idea": "un'ape che diventa amica di un fiore",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "bb4aecd46f0c855d",
+     "stl_picture": "388a1b7eed3e3ae3"
+    },
+    {
+     "stl": "02f88b023630cfe1"
+    }
+   ],
+   "brf": "c1b9b993b77f0761"
+  },
+  {
+   "idea": "a bee who makes friends with a flower",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "c84a89b812df62cb",
+     "stl_picture": "4c9700e9e6f9f4b9"
+    },
+    {
+     "stl": "e7127e0c51f63ae8",
+     "stl_picture": "2135653f1b2dd169"
+    }
+   ],
+   "brf": "6c0bb60d6a655c02"
+  },
+  {
+   "idea": "a bee who makes friends with a flower",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "3eba04fea85e0b94",
+     "stl_picture": "4848d78b02400224"
+    },
+    {
+     "stl": "9cef153548d25079",
+     "stl_picture": "1dd5a861ce54ad01"
+    }
+   ],
+   "brf": "e2bb8cc66b347ad5"
+  },
+  {
+   "idea": "una lumaca che vuole andare veloce",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "f7de28c74f728f79",
+     "stl_picture": "0a8f4eede7e873e4"
+    },
+    {
+     "stl": "af70d8408ebe61fa"
+    }
+   ],
+   "brf": "ad9ccd3008a249a7"
+  },
+  {
+   "idea": "a snail who wants to go fast",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "a94abeafbb213149",
+     "stl_picture": "d7e8f23d12d7e653"
+    },
+    {
+     "stl": "f8c43d2fbeab6ff0",
+     "stl_picture": "2c7f5ddc5120994f"
+    }
+   ],
+   "brf": "5b9e660f3ca7d579"
+  },
+  {
+   "idea": "a snail who wants to go fast",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "6d9101590b5d71eb",
+     "stl_picture": "6576c912afda8c51"
+    },
+    {
+     "stl": "64cdfe2c8ede4bf2",
+     "stl_picture": "19129c8cf1c95a9c"
+    }
+   ],
+   "brf": "51ca2276e6ded226"
+  },
+  {
+   "idea": "un orsacchiotto dimenticato al parco",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "9b180e6c80b0fe5f",
+     "stl_picture": "e77bcbfbf5de070c"
+    },
+    {
+     "stl": "6b469baa42d88675",
+     "stl_picture": "7ca579ac63bacc37"
+    }
+   ],
+   "brf": "b99c27f2df5b319e"
+  },
+  {
+   "idea": "a teddy bear left in the park",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "c965bff903c8e09d",
+     "stl_picture": "1f94e0d6c6f5d3b0"
+    },
+    {
+     "stl": "9a5003237dbced5c",
+     "stl_picture": "277a581c9ee74c71"
+    }
+   ],
+   "brf": "36b5792940bae1dd"
+  },
+  {
+   "idea": "a teddy bear left in the park",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "827400db41e6e237",
+     "stl_picture": "dcc7dd8c8246735f"
+    },
+    {
+     "stl": "26682c9da2ae09d1",
+     "stl_picture": "3162dba75fb82c2a"
+    }
+   ],
+   "brf": "41606a2e6aec38d2"
+  },
+  {
+   "idea": "una sirena che sente una campana sotto il mare",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "0642170c00845df5",
+     "stl_picture": "f80c2b01652e1511"
+    },
+    {
+     "stl": "9c1114df3f1bcec9"
+    }
+   ],
+   "brf": "e2cbf7c6bf39a5d3"
+  },
+  {
+   "idea": "a mermaid who hears a bell under the sea",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "7d62e0a302b08e05",
+     "stl_picture": "4deda8e4db5626f5"
+    },
+    {
+     "stl": "8d50f9d6cfc92c70",
+     "stl_picture": "7a87c85d4dc83447"
+    }
+   ],
+   "brf": "66294ddfffb05f15"
+  },
+  {
+   "idea": "a mermaid who hears a bell under the sea",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "12546c972798519d",
+     "stl_picture": "49a6eefcc7a532a9"
+    },
+    {
+     "stl": "a6f095c4e657cf72",
+     "stl_picture": "7fa3228203c03a8f"
+    }
+   ],
+   "brf": "8af0b6ba700f46df"
+  },
+  {
+   "idea": "un dinosauro a cui piace ballare",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "527521f5239471ed",
+     "stl_picture": "f6f9d68a60c10a97"
+    },
+    {
+     "stl": "d80ca0c38f4559f1"
+    }
+   ],
+   "brf": "1cea8c649ae91907"
+  },
+  {
+   "idea": "a dinosaur who loves to dance",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "8772e546e7ee0065",
+     "stl_picture": "2bdddc5dce203a03"
+    },
+    {
+     "stl": "15c280289f51cda7",
+     "stl_picture": "c941f7cae65a7045"
+    }
+   ],
+   "brf": "7b75922c52f04489"
+  },
+  {
+   "idea": "a dinosaur who loves to dance",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "eb4dae295f61c5a6",
+     "stl_picture": "617a6c3ec3be52c4"
+    },
+    {
+     "stl": "ba4a3c632561294f"
+    }
+   ],
+   "brf": "706f2477f5a6860f"
+  },
+  {
+   "idea": "un palloncino che vola sopra la città",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "439841bb28f13b2f",
+     "stl_picture": "7c602d65dddb8ea5"
+    },
+    {
+     "stl": "371c59fa9dc42f1f",
+     "stl_picture": "6bf0156d3342700a"
+    }
+   ],
+   "brf": "c06eb104f1253ceb"
+  },
+  {
+   "idea": "a balloon that floats over the town",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "5600b2596063f283",
+     "stl_picture": "765c240ff7a14bcc"
+    },
+    {
+     "stl": "3c984e534abbca77",
+     "stl_picture": "a2659a33c3a49f88"
+    }
+   ],
+   "brf": "680f3b90c017aaf2"
+  },
+  {
+   "idea": "a balloon that floats over the town",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "8888dde6f4b65c88",
+     "stl_picture": "f22ea6f277a42a6a"
+    },
+    {
+     "stl": "abcd1521c13d251e",
+     "stl_picture": "36e0356b32a9b516"
+    }
+   ],
+   "brf": "a304890f84216811"
+  },
+  {
+   "idea": "uno scoiattolo che nasconde una chiave",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "6e4cab0843f79846",
+     "stl_picture": "bfa5731692f25349"
+    },
+    {
+     "stl": "c80ee03e83e0172f"
+    }
+   ],
+   "brf": "e5f87e56ce0ee63b"
+  },
+  {
+   "idea": "a squirrel who hides a key",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "7a75c2c5012c316a",
+     "stl_picture": "9eba4f02be2efe53"
+    },
+    {
+     "stl": "dba76fc7ea50e374"
+    }
+   ],
+   "brf": "dc123a6400785897"
+  },
+  {
+   "idea": "a squirrel who hides a key",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "7e4572ac64180486",
+     "stl_picture": "0d45cae51c5ae22e"
+    },
+    {
+     "stl": "af25a59213813c5c",
+     "stl_picture": "c64102e6698dea6d"
+    }
+   ],
+   "brf": "0a6052180a917d0d"
+  },
+  {
+   "idea": "un unicorno che trova un arcobaleno",
+   "mode": "it1",
+   "pages": [
+    {
+     "stl": "148742347c27fe9c",
+     "stl_picture": "e88848006b1734f1"
+    },
+    {
+     "stl": "535e4678db4dda23"
+    }
+   ],
+   "brf": "6d910034ae6f06a7"
+  },
+  {
+   "idea": "a unicorn who finds a rainbow",
+   "mode": "en1",
+   "pages": [
+    {
+     "stl": "fa3674e17977eb01",
+     "stl_picture": "34c02ea5f629b363"
+    },
+    {
+     "stl": "131de13160b8981d"
+    }
+   ],
+   "brf": "a86ad7b2448498f5"
+  },
+  {
+   "idea": "a unicorn who finds a rainbow",
+   "mode": "en2",
+   "pages": [
+    {
+     "stl": "2a156e1fe947452f",
+     "stl_picture": "d8731dc548ceda9d"
+    },
+    {
+     "stl": "895da9d85a5623f9"
+    }
+   ],
+   "brf": "58ec41d38926fba6"
+  }
+ ]
+}

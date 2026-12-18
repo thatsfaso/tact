@@ -142,7 +142,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 
 | Layer | Technology | Why |
 |---|---|---|
-| Interface | Single-file HTML + a component-based UI, no build step | opens from disk, deploys as a static file, nothing to compile |
+| Interface | One HTML page over a few plain scripts in `core/` (braille, story, print, pictures, pages, tactile document), no build step | opens from disk, deploys as static files, nothing to compile; the tests run the same files |
 | Speech input | Browser speech recognition | native, free, no key |
 | Story generation | Several hosted models raced behind a key-holding proxy, then an in-browser model over WebGPU, then the reader's own words | a second or two on any device, and still works when the cloud does not |
 | braille | Grade 1 rules for IT + EN, checked against liblouis | offline, matches the reference cell for cell |

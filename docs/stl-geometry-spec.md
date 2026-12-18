@@ -1,6 +1,6 @@
 # STL Geometry Specification
 
-**Status: v1.2.** The browser implementation (`index.html`) is the reference; sections marked as the original Python plan are kept for history. The page is designed to be printed standing up on a 2mm plate.
+**Status: v1.2.** The browser implementation (`core/print.js`) is the reference; sections marked as the original Python plan are kept for history. The page is designed to be printed standing up on a 2mm plate.
 
 This document defines every geometric parameter the STL generator (Module 5) must use to produce tactilely readable, ISO-compliant, FDM-printable Braille pages. All dimensions are in millimetres. All values account for FDM shrinkage unless explicitly noted.
 
@@ -142,7 +142,7 @@ def dot_positions(
 
 ## Tactile Graphic Geometry
 
-**As implemented in the browser (`reliefFromSvg` in `index.html`).** The SVG is drawn onto a canvas, cropped to the drawing itself, fitted aspect-preserving into the 36.8 × 36 mm top-right zone (origin 103.2, 104), and thresholded at **0.4 mm per pixel**, the width of a standard nozzle. Runs of ink in each row become one block, and identical runs in consecutive rows are stacked into one taller block; each block is extruded flat-topped from the top of the plate (Z 2.0) to 1.0 mm above it. Shapes are filled silhouettes (see `docs/shape-library-format.md`, "Tactile rules"), so the bitmap carries surfaces, not thin outlines. The on-screen preview shows this same bitmap.
+**As implemented in the browser (`reliefFromSvg` in `core/print.js`).** The SVG is drawn onto a canvas, cropped to the drawing itself, fitted aspect-preserving into the 36.8 × 36 mm top-right zone (origin 103.2, 104), and thresholded at **0.4 mm per pixel**, the width of a standard nozzle. Runs of ink in each row become one block, and identical runs in consecutive rows are stacked into one taller block; each block is extruded flat-topped from the top of the plate (Z 2.0) to 1.0 mm above it. Shapes are filled silhouettes (see `docs/shape-library-format.md`, "Tactile rules"), so the bitmap carries surfaces, not thin outlines. The on-screen preview shows this same bitmap.
 
 The relief used to be built at 2 mm per pixel, which turned a 38 mm picture into a 19 × 19 grid of square columns: outlines broke into gaps and edges felt like stairs. A blind reader who printed such a page could not tell what the picture was.
 
