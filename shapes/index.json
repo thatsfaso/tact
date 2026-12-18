@@ -1,6 +1,6 @@
 {
  "version": "2.0",
- "updated": "2026-10-26",
+ "updated": "2026-12-18",
  "notes": "Shape SVGs live at shapes/{category}/{name}.svg. Since v2 every shape is a filled tactile silhouette in a flat view; see docs/shape-library-format.md, 'Tactile rules'.",
  "shapes": [
   {
@@ -1744,6 +1744,137 @@
    "description": "Filled tactile silhouette of a robot, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 42,
    "natural_height_mm": 55,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pear",
+   "file": "food/pear.svg",
+   "category": "food",
+   "tags": [
+    "pear",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a pear with stem and leaf, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 55,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "banana",
+   "file": "food/banana.svg",
+   "category": "food",
+   "tags": [
+    "banana",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a banana, curved, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 55,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cherries",
+   "file": "food/cherries.svg",
+   "category": "food",
+   "tags": [
+    "cherries",
+    "cherry",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of two cherries joined by their stems, with a leaf, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 55,
+   "natural_height_mm": 55,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "grapes",
+   "file": "food/grapes.svg",
+   "category": "food",
+   "tags": [
+    "grapes",
+    "grape",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a bunch of grapes with stem and leaf, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 55,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "strawberry",
+   "file": "food/strawberry.svg",
+   "category": "food",
+   "tags": [
+    "strawberry",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a strawberry with its leafy crown, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 55,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lemon",
+   "file": "food/lemon.svg",
+   "category": "food",
+   "tags": [
+    "lemon",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a lemon, oval with pointed ends, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 55,
+   "natural_height_mm": 35,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "watermelon",
+   "file": "food/watermelon.svg",
+   "category": "food",
+   "tags": [
+    "watermelon",
+    "slice",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a slice of watermelon, half disc, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 55,
+   "natural_height_mm": 30,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pineapple",
+   "file": "food/pineapple.svg",
+   "category": "food",
+   "tags": [
+    "pineapple",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of a pineapple with its spiky crown, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 60,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"

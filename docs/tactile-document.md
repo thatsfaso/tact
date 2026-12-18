@@ -1,14 +1,22 @@
 # Tactile document format
 
-**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the test is `tests/suite/check.mjs`.
+**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the tests are `tests/suite/check.mjs` (stories) and `tests/memory/check.mjs` (memory game).
 
 Every tactile thing Tact makes is described the same way: a story, a memory game, a set of cards, a sheet of labels. A module fills in a document; the core lays it out and exports it. A new module only writes the document and gets every output for free:
 
 | Output | Function | What it is |
 |---|---|---|
 | STL | `TACT.doc.toSTL(doc, page, reliefs)` | one plate per page, for a home FDM printer |
-| Swell-paper PDF | `TACT.doc.toSwellPDF(doc, reliefs)` | one A4 sheet per page, for microcapsule paper and a fuser |
+| STL, several cards | `TACT.doc.toSTLPlate(doc, pages, reliefs, { bed_mm })` | cards side by side on one bed (`platePlan` says which) |
+| Swell-paper PDF | `TACT.doc.toSwellPDF(doc, reliefs)` | as many pages as fit on each A4 sheet, for microcapsule paper and a fuser |
 | BRF | `TACT.doc.toBRF(doc)` | the braille text, 40-cell lines, for an embosser or Duxbury |
+| Preview | `TACT.doc.toSVG(doc, page, reliefs)` | the page seen from above, for the interface |
+
+`TACT.doc.check(doc, reliefs)` lists what a program can find wrong before printing:
+- braille that does not fit its lines;
+- braille closer than 3 mm to a picture or to print;
+- print closer than 1 mm to a picture;
+- anything raised closer than 3 mm to the edge or to a cut corner.
 
 All three read the same geometry (`TACT.doc.renderPage`), so the PDF and the print can never disagree.
 
@@ -34,7 +42,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, and later `game`, `card`, `label`, `exhibit`, `art`, `tutorial` |
+| `module` | `story`, `memory`, and later `cards`, `labels`, `exhibit`, `art`, `tutorial` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |
@@ -53,7 +61,9 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 }
 ```
 
-`visual_layer` is reserved for text and pictures meant for sighted readers (games and cards played by blind and sighted players together). The exporters do not draw it yet.
+Optional: `thickness_mm`, the plate (default 0.5, the story page in the app); `cut_corner_mm`, the top-right corner cut straight, which tells which way is up when cards are shuffled (memory cards: 7 mm on a 2 mm plate).
+
+`visual_layer` is reserved. What sighted players read is printed in relief, in the same colour, as a `print` element: one filament, the relief does it all.
 
 ## Elements
 
@@ -82,6 +92,14 @@ Drawn in order.
 
 The SVG is turned into raised blocks by the same code that prints a story picture (`reliefFromSvg`, 0.4 mm per pixel), which needs a browser canvas: `await TACT.doc.resolveReliefs(doc)` returns them, keyed `"page:element"`, and is passed to the exporters.
 
+**Print**, capitals for sighted players, raised strokes of a single-stroke sans (`core/lettering.js`), lower than the braille dots:
+
+```json
+{ "type": "print", "text": "mela", "x_mm": 35, "y_mm": 23, "cap_mm": 5.5, "align": "center" }
+```
+
+`x_mm`, `y_mm`: the anchor on the baseline; `cap_mm`: height of a capital; the stroke is 18% of it and rises 0.5 mm. On swell paper the strokes are black and swell like the braille.
+
 **Relief blocks**, raised rectangles given directly (a picture traced from a photo or drawn by a module):
 
 ```json
@@ -90,8 +108,12 @@ The SVG is turned into raised blocks by the same code that prints a story pictur
 
 ## Swell-paper PDF
 
-Each page is placed at full size on an A4 sheet, centred, 20 mm from the top. Braille dots are black circles of 1.5 mm, the size used on swell paper, at the same spacing as the print; pictures are their raised blocks, filled black. The card outline (a cutting guide) and the footer are light grey, which swells much less than black, but by how much depends on the paper and the fuser: check one sheet before printing a batch. It has not yet been printed on swell paper or read by a blind reader.
+Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins with 10 mm between them (one story page, six memory cards), 20 mm from the top. Cards have a dashed cutting line. Braille dots are black circles of 1.5 mm, the size used on swell paper, at the same spacing as the print; pictures are their raised blocks, filled black. The card outline (a cutting guide) and the footer are light grey, which swells much less than black, but by how much depends on the paper and the fuser: check one sheet before printing a batch. It has not yet been printed on swell paper or read by a blind reader.
 
 ## From a story
 
 `TACT.doc.fromStory(pages, { language, grade, idea, title })`, where each page is `{ text, illustrated, shape, src }` as the app decides them (`buildPages`, `pageIsIllustrated`). `tests/suite/check.mjs` checks, on the 60 stories of the paper's evaluation, that the STL of every page and the BRF of every story built through the document are byte for byte what the app made before the core moved into `core/`.
+
+## Memory game
+
+`TACT.memory.fromRequest(TACT.request.read(sentence))` or `TACT.memory.build({ topic, pairs, language })`. The topic picks a theme (fruit, farm, sea, forest, garden, fairy tales, sky, vehicles, toys, Christmas, animals, nature), a list of library pictures chosen to feel different from each other, each with its word in Italian and English. A topic with no theme is refused with the list of themes, so the interface can ask. Each card is the one in `assets/mockups/memory.svg`: 70 × 70 mm, 2 mm plate, cut corner, picture, the word in raised capitals and in braille at the bottom left, up to 10 cells a line; a longer word goes on two lines with a braille hyphen. `tests/memory/check.mjs` builds every theme in both languages through every output.

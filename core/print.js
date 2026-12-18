@@ -147,9 +147,41 @@
     }
   }
 
-  function dot(tris,cx,cy){
+  // Outline of a card (counter-clockwise): rounded corners, and the top-right
+  // corner cut straight by `cut` mm, the mark that tells which way is up when
+  // cards are shuffled.
+  function cardOutlinePts(x0,y0,x1,y1,r,cut,seg){
+    var pts=[], arcAt=function(cx,cy,a0,a1){
+      for(var i=0;i<=seg;i++){ var a=(a0+(a1-a0)*i/seg)*Math.PI/180; pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)]); }
+    };
+    arcAt(x1-r,y0+r,-90,0);                    // bottom-right
+    pts.push([x1,y1-cut],[x1-cut,y1]);         // the cut corner
+    arcAt(x0+r,y1-r,90,180);                   // top-left
+    arcAt(x0+r,y0+r,180,270);                  // bottom-left
+    return pts;
+  }
+  // A card plate: like roundedSlab (same chamfered foot), with the cut corner.
+  function cardSlab(tris,x0,y0,x1,y1,z0,z1,r,cut,seg){
+    var C=CHAMFER, n, T=tri.bind(null,tris);
+    var full=cardOutlinePts(x0,y0,x1,y1,r,cut,seg);
+    var foot=cardOutlinePts(x0+C,y0+C,x1-C,y1-C,Math.max(r-C,0.5),Math.max(cut-C*0.4142,0),seg);
+    var zc=z0+C, cx=0, cy=0; n=full.length;
+    full.forEach(function(p){ cx+=p[0]/n; cy+=p[1]/n; });
+    for(var i=0;i<n;i++){
+      var p=full[i], q=full[(i+1)%n], a=foot[i], b=foot[(i+1)%n];
+      T([cx,cy,z1],[p[0],p[1],z1],[q[0],q[1],z1]);
+      T([cx,cy,z0],[b[0],b[1],z0],[a[0],a[1],z0]);
+      T([a[0],a[1],z0],[b[0],b[1],z0],[q[0],q[1],zc]);
+      T([a[0],a[1],z0],[q[0],q[1],zc],[p[0],p[1],zc]);
+      T([p[0],p[1],zc],[q[0],q[1],zc],[q[0],q[1],z1]);
+      T([p[0],p[1],zc],[q[0],q[1],z1],[p[0],p[1],z1]);
+    }
+  }
+
+  // zBase: top of the plate the dot stands on (a story page is BASE_H; cards are thicker).
+  function dot(tris,cx,cy,zBase){
     var T=tri.bind(null,tris),PI2=Math.PI*2;
-    var S=8,R=4,zB=BASE_H,zC=zB+CYL_H,hH=DOT_TOTAL_H-CYL_H;
+    var S=8,R=4,zB=zBase==null?BASE_H:zBase,zC=zB+CYL_H,hH=DOT_TOTAL_H-CYL_H;
     // Bottom disc
     for(var i=0;i<S;i++){
       var a0=(i/S)*PI2,a1=((i+1)/S)*PI2;
@@ -338,7 +370,7 @@
 
   // The building blocks of the mesh, for core/tactdoc.js, which lays out any
   // tactile document (story, game, card, label) with the same dots and plate.
-  window.TACT.mesh={ roundedSlab:roundedSlab, dot:dot, box:box, layoutLines:layoutLines,
+  window.TACT.mesh={ roundedSlab:roundedSlab, cardSlab:cardSlab, cardOutlinePts:cardOutlinePts, tri:tri, CHAMFER:CHAMFER, dot:dot, box:box, layoutLines:layoutLines,
     pageNumberPlacement:pageNumberPlacement, ILL_ABOVE:ILL_ABOVE };
 
   // Even pages (pageNum 2,4,...) are text-only: full-width profile, no picture.

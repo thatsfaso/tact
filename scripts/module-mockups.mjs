@@ -114,7 +114,7 @@ function memorySheet() {
   b += note(X, Y + 86, [
     '• Angolo in alto a destra tagliato: dice dove è l’alto, anche a carte mescolate.',
     '• Braille sempre nello stesso punto, in basso a sinistra a 8 mm dal bordo: il dito lo trova senza cercare.',
-    '• Fino a 9 celle per riga (54 mm). Parole più lunghe vanno su due righe e la figura si accorcia.',
+    '• Fino a 10 celle per riga (60 mm). Le parole più lunghe vanno a capo col trattino braille e la figura si accorcia.',
     '• Figura piena, in rilievo come nelle pagine delle storie, almeno 3 mm lontana dal braille.',
     '• Scritta in rilievo, maiuscola, alta 5,5 mm, per chi vede: stesso filamento, la legge l’ombra.',
     '• Variante “abbina”: su una carta la figura, sull’altra solo la parola.',

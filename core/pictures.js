@@ -41,6 +41,10 @@ const SHAPE_PATHS = {
   // ── batch 3: high-frequency story subjects that had no shape ──
   whale:'animals/whale', penguin:'animals/penguin',
   dinosaur:'animals/dinosaur', robot:'objects/robot',
+  // Fruit, drawn for the memory game. No story keywords yet, so picking a
+  // picture for a story is unchanged.
+  pear:'food/pear', banana:'food/banana', cherries:'food/cherries', grapes:'food/grapes',
+  strawberry:'food/strawberry', lemon:'food/lemon', watermelon:'food/watermelon', pineapple:'food/pineapple',
 };
 
 // ─── Fallback helpers (no WebGPU path) ─────────────────────────────────────────
