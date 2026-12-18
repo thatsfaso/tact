@@ -4,7 +4,8 @@ name: Braille
 # tests/braille/check.mjs runs the translator as it ships in core/braille.js
 # and compares every cell with the expected output. The same job checks the
 # picture choice (tests/pictures) and that the core still prints every story
-# of the evaluation exactly as before, in every output (tests/suite).
+# of the evaluation exactly as before, in every output (tests/suite), and that
+# the interface keeps the design rules (tests/design, docs/design-rules.md).
 on:
   push:
   pull_request:
@@ -23,3 +24,4 @@ jobs:
       - run: node tests/braille/check.mjs
       - run: node tests/pictures/check.mjs
       - run: node tests/suite/check.mjs
+      - run: node tests/design/check.mjs

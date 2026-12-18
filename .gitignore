@@ -67,3 +67,6 @@ TACT_mockups_preview/
 ad_assets/
 paper/**/tact_it.tex
 paper/**/tact_it.pdf
+
+# Frontend agent briefs and run logs (local working material)
+.agents/

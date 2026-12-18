@@ -626,7 +626,17 @@ const COPY = {
     listening:  "Listening…",
     stop:       "Tap to stop",
     or:         "or type below",
-    placeholder:"a pirate cat who sails to the moon",
+    placeholder:"a cat on the moon",
+    examples: [
+      "a cat on the moon",
+      "a memory of fruit",
+      "labels for spices",
+      "a paper boat",
+      "forest animal cards",
+      "a lost little robot",
+      "labels for books",
+      "sea memory game",
+    ],
     submit:     "Make my story",
     gradeLabel: "Braille",
     grade1:     "Uncontracted",
@@ -645,7 +655,7 @@ const COPY = {
       "A 3D printer builds your page layer by layer, like a very thin lasagna.",
       "The dots on your page will be about as tall as two sheets of paper stacked up.",
       "Cats can't read braille. They prefer to sit on it.",
-      "The very first braille books were huge — bigger than a pizza box.",
+      "The very first braille books were huge, bigger than a pizza box.",
       "Each of your fingertips has about 3,000 touch sensors. Tiny superheroes.",
       "Astronauts' fingers puff up in space, which makes reading braille extra tricky.",
       "An elephant's trunk is sensitive enough to pick up a single blade of grass. Great braille potential.",
@@ -666,6 +676,16 @@ const COPY = {
       title: "How to print, and how it works",
       close: "Close",
       groups: [
+        { name: "What you can make", items: [
+          { q: "Stories",
+            a: "Say an idea or type it in the box. Tact writes a short story and turns it into braille pages with a raised picture, ready to print." },
+          { q: "Memory game",
+            a: "Ask for \"a memory game with\" and a theme. Each pair has two 70 by 70 mm cards with the same raised picture and word in braille. The back is smooth so face-down cards feel the same, and a cut corner shows which way is up. Coming soon." },
+          { q: "Labels",
+            a: "Ask for \"labels for\" followed by the words you need. Each label has the word in raised letters and in braille, plus two slots for an elastic band so it holds on a jar without glue. Coming soon." },
+          { q: "Collectible cards",
+            a: "Ask for \"collectible cards of\" and a theme. Each card is 70 by 100 mm, with a big raised picture and the name on the front, and facts in braille with the card number on the back. Coming soon." },
+        ]},
         { name: "Printing", items: [
           { q: "How do I print the page?",
             a: "Download the .stl file and open it in your printer's slicing program (Cura, PrusaSlicer, OrcaSlicer, or whatever came with the machine). Lay the page flat on the bed and do not rotate it. You do not need supports, because the dots are low domes that print on their own. Set the layer height between 0.12 and 0.16 mm: at the standard 0.2 mm the dots come out squarer and are harder to feel. Infill at 15 percent is plenty, with a 0.4 mm nozzle. If the page struggles to stick to the bed, turn on a brim." },
@@ -690,7 +710,7 @@ const COPY = {
         ]},
       ],
     },
-    inputLabel: "Describe your story idea",
+    inputLabel: "Describe what you want to make: a story, a memory game, labels or collectible cards",
     useIdea: "Use this idea:",
     resultRegion: "Your finished story",
     ready: "Your story is ready.",
@@ -709,7 +729,17 @@ const COPY = {
     listening:  "Ti ascolto…",
     stop:       "Tocca per fermare",
     or:         "oppure scrivi qui sotto",
-    placeholder:"un gatto pirata che naviga verso la luna",
+    placeholder:"un gatto sulla luna",
+    examples: [
+      "un gatto sulla luna",
+      "un memory di frutta",
+      "etichette da cucina",
+      "una barca di carta",
+      "carte degli animali",
+      "un robot sperduto",
+      "etichette per i libri",
+      "memory del mare",
+    ],
     submit:     "Crea la storia",
     gradeLabel: "Braille",
     grade1:     "Integrale",
@@ -749,6 +779,16 @@ const COPY = {
       title: "Come si stampa, e come funziona",
       close: "Chiudi",
       groups: [
+        { name: "Cosa puoi fare", items: [
+          { q: "Storie",
+            a: "Di' un'idea a voce o scrivila nella casella. Tact scrive una breve storia e la trasforma in pagine in braille con un'immagine in rilievo, pronte da stampare." },
+          { q: "Memory",
+            a: "Chiedi \"un memory con\" e un tema. Ogni coppia ha due tessere da 70 per 70 mm con la stessa immagine in rilievo e la parola in braille. Il retro è liscio così le tessere coperte si sentono uguali, e un angolo tagliato indica il verso giusto. In arrivo presto." },
+          { q: "Etichette",
+            a: "Chiedi \"etichette per\" seguito dalle parole che ti servono. Ogni etichetta ha la parola in lettere in rilievo e in braille, e due fessure per un elastico così sta su un barattolo senza colla. In arrivo presto." },
+          { q: "Carte da collezione",
+            a: "Chiedi \"carte da collezione\" e un tema. Ogni carta misura 70 per 100 mm, con una grande immagine in rilievo e il nome davanti, e curiosità in braille con il numero della carta sul retro. In arrivo presto." },
+        ]},
         { name: "Stampa", items: [
           { q: "Come stampo la pagina?",
             a: "Scarica il file .stl e aprilo nel programma di slicing della tua stampante (Cura, PrusaSlicer, OrcaSlicer o quello fornito con la macchina). Appoggia la pagina piatta sul piano, senza ruotarla. Non servono supporti, perché i puntini sono cupole basse che si stampano da sole. Imposta l'altezza layer tra 0,12 e 0,16 mm: con lo strato standard da 0,2 mm i puntini vengono più squadrati e si sentono peggio. Il riempimento al 15 per cento basta, con ugello da 0,4 mm. Se la pagina fatica ad attaccarsi al piano, attiva il brim." },
@@ -773,7 +813,7 @@ const COPY = {
         ]},
       ],
     },
-    inputLabel: "Descrivi la tua idea di storia",
+    inputLabel: "Descrivi cosa vuoi creare: una storia, un memory, etichette o carte da collezione",
     useIdea: "Usa questa idea:",
     resultRegion: "La tua storia finita",
     ready: "La tua storia è pronta.",
@@ -1395,6 +1435,50 @@ function App() {
   useEffect(() => { setVoiceNote(""); }, [lang]);
   const t = COPY[lang];
 
+  const [exampleIdx, setExampleIdx] = useState(0);
+  const [inputFocused, setInputFocused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const onChange = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) setExampleIdx(0);
+    };
+    mq.addEventListener ? mq.addEventListener("change", onChange) : mq.addListener(onChange);
+    return () => {
+      mq.removeEventListener ? mq.removeEventListener("change", onChange) : mq.removeListener(onChange);
+    };
+  }, []);
+  useEffect(() => { setExampleIdx(0); }, [lang]);
+  useEffect(() => {
+    if (reducedMotion || inputFocused || text.length > 0) return;
+    let id = null;
+    const start = () => {
+      if (id || document.hidden) return;
+      id = setInterval(() => {
+        setExampleIdx((i) => (i + 1) % t.examples.length);
+      }, 4000);
+    };
+    const stop = () => {
+      if (id) { clearInterval(id); id = null; }
+    };
+    const onVis = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [lang, reducedMotion, inputFocused, text.length > 0, t.examples.length]);
+
   const inputRef  = useRef(null);
   const loaderRef = useRef(null);
   const srRef     = useRef(null);
@@ -1676,8 +1760,10 @@ function App() {
                 style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)" }}
                 onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(text.trim()); }}>
                 <input ref={inputRef} type="text" value={text} onChange={(e) => setText(e.target.value)}
+                  onFocus={() => setInputFocused(true)}
+                  onBlur={() => setInputFocused(false)}
                   aria-label={t.inputLabel}
-                  placeholder={t.placeholder} className="flex-1 min-w-0 bg-transparent outline-none px-4 py-2 text-[15px] max-md:px-3"
+                  placeholder={reducedMotion ? t.examples[0] : t.examples[exampleIdx % t.examples.length]} className="flex-1 min-w-0 bg-transparent outline-none px-4 py-2 text-[15px] max-md:px-3"
                   style={{ color: "var(--ink)" }} />
                 <button type="submit" disabled={!text.trim()} className="btn shrink-0"
                   style={{ padding: "10px 18px", opacity: text.trim() ? 1 : 0.4, cursor: text.trim() ? "pointer" : "default" }}>
