@@ -6,7 +6,7 @@
 // capitals, numbers, several words, a text that needs two braille lines, and
 // contracted English):
 //   - the label: 26 mm high (10 mm more for each extra braille line), 50 to
-//     150 mm long, two slots for an elastic band, one at each end, the tactile
+//     150 mm long, print and braille centred, two slots for an elastic band, one at each end, the tactile
 //     checks pass (braille 3 mm from print, everything 3 mm inside the edge and
 //     2 mm from a slot, slots 3 mm inside the edge and off the cut corner);
 //   - the braille is the translation of the words, all of it printed;
@@ -46,7 +46,10 @@ for (const [lang, grade, items] of SETS) {
   if (!r.ok) { fail(`${label}: ${r.reason}`); continue; }
   const d = r.doc;
   if (d.pages.length !== items.length) fail(`${label}: ${d.pages.length} labels for ${items.length} words`);
-  DOC.check(d).forEach(p => fail(`${label} "${items[p.page]}": ${p.text}`));
+  // a very long text has small raised capitals, and only then is it reported
+  const found = DOC.check(d), small = found.filter(p => p.code === 'print_small').map(p => p.page);
+  found.filter(p => p.code !== 'print_small').forEach(p => fail(`${label} "${items[p.page]}": ${p.text}`));
+  items.forEach((t, i) => { if (small.includes(i) !== (t.length > 45)) fail(`${label} "${t}": small print ${small.includes(i) ? '' : 'not '}reported`); });
 
   d.pages.forEach((p, i) => {
     labels++;
@@ -59,6 +62,9 @@ for (const [lang, grade, items] of SETS) {
     const g = DOC.renderPage(d, i), ink = cells.reduce((n, c) => n + (Array.isArray(c) ? c.length : 0), 0);
     if (g.dots.length !== ink) fail(`${label} "${items[i]}": ${g.dots.length} dots printed for ${ink}`);
     if (g.dots.some(dt => dt[0] < S.text_x - 0.01)) fail(`${label} "${items[i]}": braille starts left of ${S.text_x} mm`);
+    const xs = g.dots.map(dt => dt[0]), box = g.strokes[0].box;
+    if (Math.abs((Math.min(...xs) + Math.max(...xs)) / 2 - w / 2) > 0.01) fail(`${label} "${items[i]}": the braille is not centred`);
+    if (Math.abs((box[0] + box[2]) / 2 - w / 2) > 0.5) fail(`${label} "${items[i]}": the print is not centred (${box[0].toFixed(1)}..${box[2].toFixed(1)} of ${w})`);
     if (el.text !== items[i] || p.elements[0].text !== items[i]) fail(`${label} "${items[i]}": print or braille is not the word`);
     const one = checkSTL(DOC.toSTL(d, i), { bed: [w, S.thickness + 0.85], maxZ: h });
     one.problems.forEach(pr => fail(`${label} "${items[i]}" STL: ${pr}`));

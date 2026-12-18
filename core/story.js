@@ -123,6 +123,11 @@ window.TACT = window.TACT || {};
   // Leave CLOUD_ENDPOINT empty to disable it: the page then generates stories
   // in the browser exactly as before. Nothing here is required for Tact to work.
   var CLOUD_ENDPOINT = 'https://tact-story-proxy.tactbraille.workers.dev';
+  // For development: http://localhost:8080/?service=local asks a Worker running
+  // on this computer instead (see worker/README.md). Only a page served from
+  // localhost can do this.
+  var here = typeof location === 'undefined' ? null : location;
+  if (here && here.hostname === 'localhost' && /[?&]service=local(&|$)/.test(here.search || '')) CLOUD_ENDPOINT = 'http://localhost:8788';
 
   function _generateStoryCloud(prompt, lang, targetWords) {
     if (!CLOUD_ENDPOINT) return Promise.reject(new Error('cloud-disabled'));
@@ -244,6 +249,7 @@ window.TACT = window.TACT || {};
 
   TACT.webgpuSupported = webgpuSupported;
   TACT.cloudEnabled = !!CLOUD_ENDPOINT;
+  TACT.cloudEndpoint = CLOUD_ENDPOINT;
   TACT.generateStory = generateStory;
   TACT.refineStoryCloudOnly = refineStoryCloudOnly;
 })(window.TACT);

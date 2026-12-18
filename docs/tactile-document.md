@@ -15,7 +15,7 @@ Every tactile thing Tact makes is described the same way: a story, a memory game
 `TACT.doc.check(doc, reliefs)` lists what a program can find wrong before printing:
 - braille that does not fit its lines;
 - braille closer than 3 mm to a picture or to print;
-- print closer than 1 mm to a picture;
+- print closer than 1 mm to a picture, or with capitals under 3 mm (a very long label);
 - anything raised closer than 3 mm to the edge or to a cut corner.
 
 All three read the same geometry (`TACT.doc.renderPage`), so the PDF and the print can never disagree.
@@ -99,7 +99,7 @@ Drawn in order.
   "x_mm": 103.2, "y_mm": 104, "w_mm": 36.8, "h_mm": 36, "height_mm": 1 }
 ```
 
-The SVG is turned into raised blocks by the same code that prints a story picture (`reliefFromSvg`, 0.4 mm per pixel), which needs a browser canvas, drawn at the size of the element without stretching it. `await TACT.doc.resolveReliefs(doc)` returns the blocks, keyed `"page:element"` (`"page:back:element"` on a back), to pass to the exporters.
+The SVG is drawn at the size of the element, without stretching it, and its edge is followed as a smooth curve (`core/outline.js`, sampled every 0.1 mm), which needs a browser canvas. The story page in the app keeps its own picture, made of 0.4 mm blocks. `await TACT.doc.resolveReliefs(doc)` returns the outlines, keyed `"page:element"` (`"page:back:element"` on a back), to pass to the exporters.
 
 **Print**, capitals for sighted players, raised strokes of a single-stroke sans (`core/lettering.js`), lower than the braille dots:
 
@@ -119,6 +119,10 @@ The SVG is turned into raised blocks by the same code that prints a story pictur
 
 Memory cards, labels and collectible cards are laid out on the print bed standing on their bottom edge, the position in which the story page is printed: the dots come out rounder, and a card can be raised on both faces. `platePlan` fills the bed (150 × 150 mm unless told otherwise) in rows 10 mm apart, at most 8 pieces a plate, because one that comes loose can spoil the others. The pieces are 2 mm thick and up to 100 mm high, so they need a brim, which is set in the slicer. `{ orientation: 'flat' }` lays them down instead; a card with a raised back always stands. The story page keeps its file as it was, lying flat, to be turned in the slicer. None of these plates has been printed yet.
 
+## Downloads
+
+`core/files.js` turns a document into the files a person saves: `TACT.files.stl(doc, reliefs)` (one `.stl`, or a `.zip` with one per plate when there are several), `pdf`, `brf`, each `{ name, bytes, type }`, and `save(file)`. Tested by `tests/files/check.mjs`.
+
 ## Swell-paper PDF
 
 Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins with 10 mm between them (one story page, six memory cards, four collectible cards), 20 mm from the top. Collectible cards take two sheets, the fronts and the backs, with each back placed behind its front, so the two can be glued back to back and cut. Cards have a dashed cutting line. Braille dots are black circles of 1.5 mm, the size used on swell paper, at the same spacing as the print; pictures are their raised blocks, filled black. The card outline (a cutting guide) and the footer are light grey, which swells much less than black, but by how much depends on the paper and the fuser: check one sheet before printing a batch. It has not yet been printed on swell paper or read by a blind reader.
@@ -133,7 +137,7 @@ Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins 
 
 ## Labels
 
-`TACT.labels.fromRequest(TACT.request.read(sentence))` or `TACT.labels.build({ items, topic, language })`. One label per word or phrase, as in `assets/mockups/labels.svg`: 26 mm high, 50 to 150 mm long as the text needs, 2 mm plate, cut corner, a slot for an elastic band at each end, the text in raised capitals above and in braille below, from 11 mm. A text longer than 21 cells wraps onto more braille lines and the label grows 10 mm a line; accented capitals, which are taller, make the print slightly smaller. With a topic and no words nothing is made: the interface asks, and for spices, kitchen and bathroom it can offer a list to confirm.
+`TACT.labels.fromRequest(TACT.request.read(sentence))` or `TACT.labels.build({ items, topic, language })`. One label per word or phrase, as in `assets/mockups/labels.svg`: 26 mm high, 50 to 150 mm long as the text needs, 2 mm plate, cut corner, a slot for an elastic band at each end, the text in raised capitals above and in braille below, both centred between the slots (the mockup had them on the left). A text longer than 21 cells wraps onto more braille lines and the label grows 10 mm a line; accented capitals, which are taller, make the print slightly smaller. A sentence can be spoken: asking words ("ehm, creami"), pauses and lists without commas are read (`core/request.js`), and when the words had to be guessed the request is marked `unsure`, so the interface shows them first. With a topic and no words nothing is made: the interface asks, and for spices, kitchen and bathroom it can offer a list to confirm.
 
 ## Collectible cards
 

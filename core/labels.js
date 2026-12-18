@@ -5,8 +5,8 @@
 // The label is the one in assets/mockups/labels.svg: 26 mm high, as long as
 // its word needs (at least 50 mm, at most a 150 mm bed), on a 2 mm plate, the
 // top-right corner cut so it shows which way is up. The print sits above the
-// braille, as on tactile signs; the braille always starts 11 mm from the left
-// edge. A text too long for one braille line wraps onto more lines and the
+// braille, as on tactile signs, and both are centred between the slots, never
+// closer than 4 mm to one. A text too long for one braille line wraps onto more lines and the
 // label grows 10 mm a line.
 //
 // The words come from the sentence ("labels for salt, pepper and sugar").
@@ -52,6 +52,15 @@
     if (printW > maxText) { cap = cap * maxText / printW; printW = maxText; }
     var w = Math.min(MAX_W, Math.max(MIN_W, Math.ceil(2 * TEXT_X + Math.max(cellsWidth(longest), printW))));
     var widths = lines.map(function () { return MAX_CELLS; });
+    // Centred on the dots that are really there: the first and the last letter
+    // may leave half a cell empty.
+    var x0 = Infinity, x1 = -Infinity;
+    lines.forEach(function (l) {
+      l.forEach(function (c, i) {
+        if (Array.isArray(c)) c.forEach(function (d) { var x = i * 6 + (d > 3 ? 2.5 : 0); x0 = Math.min(x0, x); x1 = Math.max(x1, x); });
+      });
+    });
+    var brailleX = x1 < x0 ? TEXT_X + 0.8 : (w - (x0 + x1)) / 2;
     return {
       number: number, size_mm: [w, h], corner_radius_mm: RADIUS, cut_corner_mm: CUT, thickness_mm: THICK,
       holes: [
@@ -59,9 +68,8 @@
         { type: 'slot', x_mm: w - INSET - SLOT_W / 2, y_mm: h / 2, w_mm: SLOT_W, h_mm: SLOT_H }
       ],
       elements: [
-        { type: 'print', text: text, x_mm: TEXT_X, y_mm: h - PRINT_FROM_TOP, cap_mm: cap, align: 'left' },
-        // x: the first dot sits on the 11 mm line, like the left of the print
-        { type: 'braille', role: 'label', text: text, x_mm: TEXT_X + 0.8, y_mm: BRAILLE_Y + LINE * (lines.length - 1), line_widths: widths }
+        { type: 'print', text: text, x_mm: w / 2, y_mm: h - PRINT_FROM_TOP, cap_mm: cap, align: 'center' },
+        { type: 'braille', role: 'label', text: text, x_mm: brailleX, y_mm: BRAILLE_Y + LINE * (lines.length - 1), line_widths: widths }
       ],
       visual_layer: []
     };

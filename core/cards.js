@@ -60,6 +60,16 @@
     bird_flying: { it: ['ha le ali', 'fa il nido', 'canta al mattino'], en: ['has wings', 'builds a nest', 'sings at dawn'] },
     dinosaur: { it: ['visse molto tempo fa', 'nasceva da un uovo', 'è estinto'], en: ['lived long ago', 'hatched from an egg', 'is extinct'] },
 
+    apple: { it: ['ha la buccia liscia', 'è croccante', 'ha dentro i semi'], en: ['has smooth skin', 'is crunchy', 'has seeds inside'] },
+    pear: { it: ['è stretta in alto', 'è dolce e succosa', 'ha il picciolo'], en: ['narrow at the top', 'sweet and juicy', 'has a stem'] },
+    banana: { it: ['è lunga e curva', 'si sbuccia', 'dentro è morbida'], en: ['long and curved', 'has a thick peel', 'is soft inside'] },
+    cherries: { it: ['stanno a coppie', 'sono piccole', 'hanno un nocciolo'], en: ['hang in pairs', 'small and round', 'have a stone'] },
+    grapes: { it: ['cresce a grappoli', 'ha tanti acini', 'si fa il vino'], en: ['grow in bunches', 'small and juicy', 'make wine'] },
+    strawberry: { it: ['profuma molto', 'ha i semi fuori', 'cresce in basso'], en: ['smells sweet', 'has seeds outside', 'grows low down'] },
+    lemon: { it: ['è molto aspro', 'ha la buccia ruvida', 'profuma'], en: ['is very sour', 'has a rough peel', 'smells fresh'] },
+    watermelon: { it: ['è grande e pesante', 'è piena di acqua', 'si mangia fresca'], en: ['big and heavy', 'full of water', 'eaten in summer'] },
+    pineapple: { it: ['ha la buccia che punge', 'ha un ciuffo', 'è dolce e aspro'], en: ['has a spiky skin', 'has a leafy top', 'sweet and sour'] },
+
     sun: { it: ['è una stella', 'ci dà luce e calore', 'è enorme'], en: ['is a star', 'gives us light and heat', 'is huge'] },
     moon: { it: ['è un satellite', 'riflette il sole', 'si vede di notte'], en: ['goes around us', 'reflects the sun', 'seen at night'] },
     star: { it: ['è un sole lontano', 'fa luce da sola', 'si vede di notte'], en: ['is a far away sun', 'makes its own light', 'seen at night'] },
@@ -81,6 +91,8 @@
       shapes: ['butterfly', 'bee', 'ladybug'] },
     { id: 'garden', name: ['animali del giardino', 'garden animals'], stems: ['giardin', 'prat', 'garden', 'meadow'],
       shapes: ['butterfly', 'bee', 'ladybug', 'snail', 'frog', 'hedgehog', 'bird_flying'] },
+    { id: 'fruit', name: ['frutta', 'fruit'], stems: ['frutt', 'fruit'],
+      shapes: ['apple', 'pear', 'banana', 'cherries', 'grapes', 'strawberry', 'lemon', 'watermelon', 'pineapple'] },
     { id: 'sky', name: ['cielo', 'sky'], stems: ['ciel', 'sky', 'meteo', 'weather'],
       shapes: ['sun', 'moon', 'star', 'cloud', 'rainbow', 'snowflake'] },
     { id: 'animals', name: ['animali', 'animals'], stems: ['animal', 'besti', 'zoo', 'savan'],
@@ -110,28 +122,26 @@
   }
 
   // ── The card, as in the mockup (mm, origin bottom left of each face) ───────
-  var W = 70, H = 100, RADIUS = 4, CUT = 7, THICK = 2.0, LINE = 10, HYPHEN = [3, 6];
+  var W = 70, H = 100, RADIUS = 4, CUT = 7, THICK = 2.0, LINE = 10;
   var X = 8.8, BOTTOM = 9.8;                  // first dot of the last line, on both faces
   var NAME_CELLS = 10, NAME_CAP = 6, NAME_Y = 27, NAME_MAX_W = W - 12;
   var PIC = { x: 8, y: 37, w: 54, h: 56 };
   var FACT_CELLS = 9, FACT_LINES = 7, FACT_TOP = 84.2;   // bottom dot row of the first line
   var NUMBER_CAP = 5, NUMBER_Y = 9;
 
-  // Cells wrapped at spaces, up to `max` a line; a word longer than a line is
-  // split with a braille hyphen. Returns the lines.
-  function wrap(cells, max) {
-    var words = [[]], lines = [], line = [];
-    cells.forEach(function (c) {
-      if (Array.isArray(c) && c.length) words[words.length - 1].push(c); else words.push([]);
+  var wrap = T.doc.wrapCells;
+  // The facts that fit on the back as they are: whole words, seven lines in all.
+  function fitFacts(facts, lang, grade) {
+    var rows = 0;
+    return facts.filter(function (f) {
+      var lines = wrap(T.doc.translate(f, lang, grade || 1), FACT_CELLS);
+      if (lines.some(function (l) { return l.indexOf(T.doc.HYPHEN) >= 0; }) || rows + lines.length > FACT_LINES) return false;
+      rows += lines.length;
+      return true;
     });
-    words.filter(function (w) { return w.length; }).forEach(function (w) {
-      if (line.length && line.length + 1 + w.length > max) { lines.push(line); line = []; }
-      while (w.length > max) { lines.push(w.slice(0, max - 1).concat([HYPHEN])); w = w.slice(max - 1); }
-      line = line.length ? line.concat([[]], w) : w;
-    });
-    if (line.length) lines.push(line);
-    return lines;
   }
+  // A name that fits on a card: two lines of braille.
+  function fitName(name, lang, grade) { return wrap(T.doc.translate(name, lang, grade || 1), NAME_CELLS).length <= 2; }
   // Lines as one braille element. The element is one cell wider than the text,
   // so the layout never wraps a line that is already cut to size.
   function braille(role, text, lines, y, max, room) {
@@ -183,7 +193,7 @@
       });
       if (list.some(function (c) { return !c.name; })) return { ok: false, reason: 'no_name', series: [] };
     } else {
-      var s = findSeries(opts.topic), shapes = s ? s.shapes : namedShapes(opts.topic, li);
+      var s = opts.none ? null : findSeries(opts.topic), shapes = s ? s.shapes : opts.none ? [] : namedShapes(opts.topic, li);
       if (!shapes.length) {
         return { ok: false, reason: opts.topic ? 'unknown_topic' : 'no_topic', series: SERIES.map(function (x) { return x.name[li]; }) };
       }
@@ -207,10 +217,10 @@
   // From what TACT.request.read() returned.
   function fromRequest(req, opts) {
     opts = opts || {};
-    return build({ topic: req.topic, count: req.count && req.count.n, language: req.language, grade: opts.grade,
+    return build({ topic: req.topic, cards: req.cards, none: req.none, count: req.count && req.count.n, language: req.language, grade: opts.grade,
       source: { kind: opts.sourceKind || 'idea', text: req.text } });
   }
 
-  window.TACT.cards = { build: build, fromRequest: fromRequest, findSeries: findSeries, SERIES: SERIES, FACTS: FACTS,
+  window.TACT.cards = { build: build, fitFacts: fitFacts, fitName: fitName, fromRequest: fromRequest, findSeries: findSeries, SERIES: SERIES, FACTS: FACTS,
     CARD: { width: W, height: H, thickness: THICK, name_cells: NAME_CELLS, fact_cells: FACT_CELLS, fact_lines: FACT_LINES } };
 })();

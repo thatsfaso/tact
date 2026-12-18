@@ -13,7 +13,13 @@ not a dependency.
 
 - Accepts `POST` with `{ "prompt": "a fox who guarded a castle", "lang": "it" }`
 - Returns `{ "story": "..." }`
-- Holds the system prompt itself, so it can only ever write a children's story
+- Accepts `POST /understand` with `{ "text": "fammi delle carte stile frutta", "lang": "it", "pictures": [...] }`
+  and returns `{ "answer": { "kind": "cards", ... } }`: what the sentence asks for
+  (a story, labels, a memory game, cards), read by the same models
+  (`understand.js`). The answer is rebuilt field by field, so only known fields,
+  pictures of the library and short texts come out. If no model answers, the page
+  reads the sentence with its own rules
+- Holds the prompts itself, so it can only write a children's story or that list
 - Accepts requests only from the site's own origins
 - Reports upstream rate limiting as `busy` so the page can fall back
 
@@ -34,6 +40,18 @@ npx wrangler deploy
 The Mistral key is worth the extra two minutes: it is an independent free
 allowance from a different company, so exhausting Groq's daily quota no
 longer means dropping straight to the smaller model.
+
+### Trying it on your own computer
+
+No Cloudflare login is needed. Put at least one key in `worker/.dev.vars`
+(git ignores the file), as `GROQ_API_KEY=...`, then:
+
+```bash
+cd worker && npx wrangler dev --port 8788
+```
+
+Serve the page on port 8080 and open `http://localhost:8080/?service=local`.
+Your origin must be in `ALLOWED_ORIGINS`.
 
 A provider earns a seat here only after a live test on a real key — first
 `GET /models?p=<name>` to see which model ids the key can actually reach,

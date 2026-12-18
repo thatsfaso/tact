@@ -29,6 +29,23 @@
     return el.cells || translate(el.text || '', doc.language, doc.braille_grade);
   }
 
+  var HYPHEN = [3, 6];                       // braille hyphen, the same in Italian and English
+  // Cells wrapped at spaces, up to `max` a line; a word longer than a line is
+  // split with a braille hyphen. Returns the lines.
+  function wrapCells(cells, max) {
+    var words = [[]], lines = [], line = [];
+    cells.forEach(function (c) {
+      if (Array.isArray(c) && c.length) words[words.length - 1].push(c); else words.push([]);
+    });
+    words.filter(function (w) { return w.length; }).forEach(function (w) {
+      if (line.length && line.length + 1 + w.length > max) { lines.push(line); line = []; }
+      while (w.length > max) { lines.push(w.slice(0, max - 1).concat([HYPHEN])); w = w.slice(max - 1); }
+      line = line.length ? line.concat([[]], w) : w;
+    });
+    if (line.length) lines.push(line);
+    return lines;
+  }
+
   // ── From a story, as the app builds it ─────────────────────────────────────
   // pages: [{ text, illustrated, shape, src }], in reading order. illustrated is
   // what the app decided (pageIsIllustrated); shape and src name the picture.
@@ -78,8 +95,10 @@
   // A shape is drawn from its SVG by the same code the app prints with
   // (reliefFromSvg), which needs a browser canvas, at the size of its element:
   // as large as fits without stretching the drawing, and centred.
-  // Result: { "page:element": [x0,y0,x1,y1, ...] in page mm }, with "page:back:
-  // element" for a picture on the back of a card.
+  // Result: { "page:element": picture }, with "page:back:element" for a picture
+  // on the back of a card. A picture is a list of outlines ({ outer, holes },
+  // core/outline.js) or, as in a story, of blocks [x0,y0,x1,y1, ...], in page mm.
+  function isOutline(v) { return !!(v && v.length && typeof v[0] === 'object'); }
   function reliefKey(pi, ei, face) { return pi + (face === 'back' ? ':back:' : ':') + ei; }
   // The faces of a page: every page has a front, a collectible card also a back.
   function facesOf(page) { return page.back ? ['front', 'back'] : ['front']; }
@@ -95,8 +114,9 @@
           .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error(el.src)); })
           .then(function (svg) {
             return new Promise(function (done) {
-              T.reliefFromSvg(svg, function (r) { reliefs[key] = r.blocks; done(); },
-                { x: el.x_mm, y: el.y_mm, w: el.w_mm, h: el.h_mm });
+              T.reliefFromSvg(svg, function (r) { reliefs[key] = r.shapes; done(); },
+                // a hair inside the box: the traced edge may lie between two samples
+                { x: el.x_mm + 0.1, y: el.y_mm + 0.1, w: el.w_mm - 0.2, h: el.h_mm - 0.2 });
             });
           })
           .catch(function () { reliefs[key] = []; }));
@@ -125,7 +145,7 @@
   // elements whose text did not fit their lines. face is 'front' (the default)
   // or 'back'; the back has its own coordinates, as seen looking at it.
   function renderPage(doc, pi, reliefs, face) {
-    var page = doc.pages[pi], back = face === 'back', dots = [], blocks = [], strokes = [], overflow = [];
+    var page = doc.pages[pi], back = face === 'back', dots = [], blocks = [], shapes = [], strokes = [], overflow = [];
     elementsOf(page, face).forEach(function (el, ei) {
       if (el.type === 'braille') {
         var widths = el.line_widths, lines = M.layoutLines(elementCells(doc, el), widths, el.indent_cells || 0);
@@ -141,7 +161,8 @@
       } else if (el.type === 'shape' || el.type === 'relief_blocks') {
         var b = el.type === 'shape' ? ((reliefs && reliefs[reliefKey(pi, ei, face)]) || []) : (el.blocks || []);
         var h = el.height_mm || M.ILL_ABOVE;
-        for (var i = 0; i < b.length; i += 4) blocks.push([b[i], b[i + 1], b[i + 2], b[i + 3], h]);
+        if (isOutline(b)) b.forEach(function (s) { shapes.push({ outer: s.outer, holes: s.holes, height: h }); });
+        else for (var i = 0; i < b.length; i += 4) blocks.push([b[i], b[i + 1], b[i + 2], b[i + 3], h]);
       } else if (el.type === 'print') {
         var lay = T.lettering.layout(el.text, el.x_mm, el.y_mm, el.cap_mm, el.align || 'left');
         strokes.push({ lines: lay.lines, width: lay.width, box: lay.box, height: el.height_mm || T.lettering.HEIGHT_MM, element: ei });
@@ -156,7 +177,7 @@
       holes: (page.holes || []).map(function (h) {
         return holePts(back ? { x_mm: page.size_mm[0] - h.x_mm, y_mm: h.y_mm, w_mm: h.w_mm, h_mm: h.h_mm } : h);
       }),
-      dots: dots, blocks: blocks, strokes: strokes, overflow: overflow
+      dots: dots, blocks: blocks, shapes: shapes, strokes: strokes, overflow: overflow
     };
   }
 
@@ -175,6 +196,7 @@
   function raised(tris, g) {
     g.dots.forEach(function (d) { M.dot(tris, d[0], d[1], g.base); });
     g.blocks.forEach(function (b) { M.box(tris, b[0], b[1], g.base, b[2], b[3], g.base + b[4]); });
+    g.shapes.forEach(function (s) { T.outline.prism(tris, s, g.base, g.base + s.height); });
     g.strokes.forEach(function (st) { T.lettering.strokesMesh(tris, st.lines, st.width, g.base, g.base + st.height); });
   }
   // The page lying on its back, front up, plate from z = 0 to its thickness.
@@ -340,6 +362,7 @@
   // print keeps 1 mm from a picture. Without reliefs a picture counts as its
   // whole box, which is stricter than the drawing. Returns a list of problems.
   var CLEAR_BRAILLE = 3, EDGE = 3, CLEAR_PRINT = 1, CLEAR_HOLE = 2;
+  var PRINT_MIN = 3;   // capitals lower than this are hard to see in relief
   function gapBetween(a, b) {   // boxes [x0,y0,x1,y1]: distance between them, 0 if they touch
     var dx = Math.max(0, Math.max(a[0], b[0]) - Math.min(a[2], b[2]));
     var dy = Math.max(0, Math.max(a[1], b[1]) - Math.min(a[3], b[3]));
@@ -373,7 +396,8 @@
     elements.forEach(function (el, ei) {
       if (el.type !== 'shape') return;
       var bl = reliefs && reliefs[reliefKey(pi, ei, face)], box;
-      if (bl && bl.length) {
+      if (isOutline(bl)) box = T.outline.box(bl);
+      else if (bl && bl.length) {
         box = [Infinity, Infinity, -Infinity, -Infinity];
         for (var i = 0; i < bl.length; i += 4) { box[0] = Math.min(box[0], bl[i]); box[1] = Math.min(box[1], bl[i + 1]); box[2] = Math.max(box[2], bl[i + 2]); box[3] = Math.max(box[3], bl[i + 3]); }
       } else box = [el.x_mm, el.y_mm, el.x_mm + el.w_mm, el.y_mm + el.h_mm];
@@ -394,6 +418,7 @@
       if (el.type !== 'print') return;
       var bad = T.lettering.upper(el.text).split('').filter(function (ch) { return !T.lettering.supported(ch); });
       if (bad.length) say('print_char', 'no raised letter for ' + bad.join(' '));
+      if (el.cap_mm < PRINT_MIN) say('print_small', 'print is ' + el.cap_mm.toFixed(1) + ' mm high, under ' + PRINT_MIN);
     });
     g.strokes.forEach(function (st) {
       nearHole(st.box, 'print');
@@ -432,8 +457,10 @@
       parts.push('<path d="M' + h.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join('L') + 'Z" fill="' + (opts.background || '#fafaf7') + '" stroke="' + ink + '" stroke-opacity="0.35" stroke-width="0.3"/>');
     });
     g.blocks.forEach(function (b) {
-      parts.push('<rect x="' + x(b[0]) + '" y="' + y(b[3]) + '" width="' + x(b[2] - b[0]) + '" height="' + x(b[3] - b[1]) + '" fill="' + ink + '"/>');
+      parts.push('<rect x="' + x(b[0]) + '" y="' + y(b[3]) + '" width="' + x(b[2] - b[0]) + '" height="' + x(b[3] - b[1]) + '" fill="' + ink + '" shape-rendering="crispEdges"/>');
     });
+    var ring = function (r) { return 'M' + r.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join('L') + 'Z'; };
+    if (g.shapes.length) parts.push('<path d="' + g.shapes.map(function (s) { return [s.outer].concat(s.holes).map(ring).join(''); }).join('') + '" fill="' + ink + '" fill-rule="evenodd"/>');
     g.strokes.forEach(function (st) {
       parts.push('<path d="' + st.lines.map(function (pl) { return 'M' + pl.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join('L'); }).join('') +
         '" fill="none" stroke="' + ink + '" stroke-opacity="0.88" stroke-width="' + st.width.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>');
@@ -511,6 +538,10 @@
       g.blocks.forEach(function (b) {
         ops.push(f(ox + b[0]) + ' ' + f(oy + b[1]) + ' ' + f(b[2] - b[0]) + ' ' + f(b[3] - b[1]) + ' re f');
       });
+      g.shapes.forEach(function (s) {
+        [s.outer].concat(s.holes).forEach(function (r) { r.forEach(function (p, i) { ops.push(f(ox + p[0]) + ' ' + f(oy + p[1]) + (i ? ' l' : ' m')); }); ops.push('h'); });
+        ops.push('f*');
+      });
       g.dots.forEach(function (d) { pdfCircle(ops, ox + d[0], oy + d[1], SWELL_DOT_R); });
       if (g.strokes.length) {
         g.strokes.forEach(function (st) {
@@ -573,6 +604,6 @@
   window.TACT.doc = {
     VERSION: VERSION, fromStory: fromStory, resolveReliefs: resolveReliefs, renderPage: renderPage,
     toSTL: toSTL, toSTLPlate: toSTLPlate, platePlan: platePlan, toBRF: toBRF, brfParagraph: brfParagraph,
-    toSwellPDF: toSwellPDF, swellSheets: swellSheets, toSVG: toSVG, check: check, checkPage: checkPage, translate: translate
+    toSwellPDF: toSwellPDF, swellSheets: swellSheets, toSVG: toSVG, check: check, checkPage: checkPage, translate: translate, wrapCells: wrapCells, HYPHEN: HYPHEN
   };
 })();

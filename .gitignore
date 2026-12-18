@@ -40,6 +40,7 @@ output/
 # API keys (never commit these)
 .env
 *.env.local
+.dev.vars*
 settings.local.json
 
 # Large model files

@@ -522,12 +522,21 @@
 
 <!-- ─── Tact core: braille, story service, print geometry, pictures, pages ─── -->
 <!-- Plain scripts, no build. The same files run in the tests (tests/). -->
-<script src="core/braille.js"></script>
-<script src="core/story.js"></script>
-<script src="core/print.js"></script>
-<script src="core/tactdoc.js"></script>
-<script src="core/pictures.js"></script>
-<script src="core/pages.js"></script>
+<script src="core/braille.js?v=eb73bbb7"></script>
+<script src="core/story.js?v=d1b1491a"></script>
+<script src="core/print.js?v=442f3632"></script>
+<script src="core/lettering.js?v=72a5cb22"></script>
+<script src="core/outline.js?v=df997732"></script>
+<script src="core/tactdoc.js?v=fcaf97bd"></script>
+<script src="core/pictures.js?v=d036ce1d"></script>
+<script src="core/pages.js?v=364203ff"></script>
+<script src="core/request.js?v=190211ad"></script>
+<script src="core/listen.js?v=10e1bdf3"></script>
+<script src="core/memory.js?v=19f2855d"></script>
+<script src="core/labels.js?v=b109f7f8"></script>
+<script src="core/cards.js?v=ea06efa1"></script>
+<script src="core/mind.js?v=11176405"></script>
+<script src="core/files.js?v=87ade073"></script>
 
 
 <!-- ─── React app ────────────────────────────────────────────────────────── -->
@@ -624,6 +633,13 @@ const COPY = {
     noVoice:    "Voice input does not work in this browser. Type your idea in the box below.",
     micBlocked: "The microphone is blocked for this site. Allow it in the browser, or type your idea in the box below.",
     listening:  "Listening…",
+    oneMoment:  "One moment…",
+    reading:    "Reading your idea…",
+    notHeard:   "I did not hear anything. Tap and try again, or type in the box below.",
+    noIdea:     "I did not catch what to make. Say for example: labels for salt and pepper.",
+    voiceFailed: "Voice input stopped working. Check the connection, or type your idea in the box below.",
+    cancel:     "Go back",
+    bigModel:   "The story service did not answer, so a writing model is being downloaded to this device (up to 1.8 GB). It can take minutes: you can go back.",
     stop:       "Tap to stop",
     or:         "or type below",
     placeholder:"a cat on the moon",
@@ -637,7 +653,37 @@ const COPY = {
       "labels for books",
       "sea memory game",
     ],
-    submit:     "Make my story",
+    make: { idle: "Create", story: "Make my story", memory: "Make the game", labels: "Make the labels", cards: "Make the cards" },
+    pieces: {
+      title:   { memory: "Your memory game", labels: "Your labels", cards: "Your cards" },
+      ready:   { memory: "Your memory game is ready.", labels: "Your labels are ready.", cards: "Your cards are ready." },
+      count:   { memory: (n) => `${n} pairs`, labels: (n) => n === 1 ? "1 label" : `${n} labels`, cards: (n) => n === 1 ? "1 card" : `${n} cards` },
+      card: "Card", prev: "Previous card", next: "Next card",
+      print: (n, plates) => `Prints standing up, 2 mm thick, with the brim on. ${n === 1 ? "One piece" : n + " pieces"} on ${plates === 1 ? "one plate" : plates + " plates"}.`,
+      stl: "Download for 3D printer", pdf: "Download for swell paper", brf: "Download braille",
+      pdfHint: "An A4 PDF for swell (microcapsule) paper, with lines to cut along",
+      change: { memory: "Change theme", labels: "Change the words", cards: "Change theme" },
+      again: "Make something else", asStory: "I wanted a story",
+      fewer: (n) => `There are ${n} pictures for this theme, so I made ${n}.`,
+      noPicture: "A picture did not load, so it is missing here and in the files. Check the connection and try again.",
+      noLetter: (list) => `No raised letter for ${list}: it is only in the braille.`,
+      small: (list) => `The raised letters are very small on: ${list}. The braille is full size.`,
+      problem: (list) => `Something does not fit well on: ${list}. Shorter words will help.`,
+      preparing: "Preparing the pictures…",
+      byModel: "The facts on these cards were written by artificial intelligence: check them before printing.",
+      noModel: "The artificial intelligence did not answer, so I read your sentence with simple rules. Check that it is what you wanted.",
+      failed: "Something went wrong and nothing was made. Your words are still in the box: try again.",
+    },
+    ask: {
+      memory: "What should the memory game be about?", cards: "What should the cards be about?", labels: "Which words go on the labels?",
+      unknown: (topic) => `I have no pictures for “${topic}” yet. These are the themes I can make:`,
+      few: (topic, n) => `For “${topic}” I have only ${n === 1 ? "one picture" : n + " pictures"}, not enough for a memory game. These are the themes I can make:`,
+      pick: "These are the themes I can make:",
+      words: "One on each line, or separated by commas.",
+      suggested: "Here is a list to start from. Change it as you like.",
+      check: "This is what I understood. Check it before I make them.",
+      wordsLabel: "Words for the labels",
+    },
     gradeLabel: "Braille",
     grade1:     "Uncontracted",
     grade2:     "Contracted",
@@ -680,15 +726,17 @@ const COPY = {
           { q: "Stories",
             a: "Say an idea or type it in the box. Tact writes a short story and turns it into braille pages with a raised picture, ready to print." },
           { q: "Memory game",
-            a: "Ask for \"a memory game with\" and a theme. Each pair has two 70 by 70 mm cards with the same raised picture and word in braille. The back is smooth so face-down cards feel the same, and a cut corner shows which way is up. Coming soon." },
+            a: "Ask for \"a memory game with\" and a theme. Each pair has two 70 by 70 mm cards with the same raised picture and word in braille. The back is smooth so face-down cards feel the same, and a cut corner shows which way is up." },
           { q: "Labels",
-            a: "Ask for \"labels for\" followed by the words you need. Each label has the word in raised letters and in braille, plus two slots for an elastic band so it holds on a jar without glue. Coming soon." },
+            a: "Ask for \"labels for\" followed by the words you need. Each label has the word in raised letters and in braille, plus two slots for an elastic band so it holds on a jar without glue." },
           { q: "Collectible cards",
-            a: "Ask for \"collectible cards of\" and a theme. Each card is 70 by 100 mm, with a big raised picture and the name on the front, and facts in braille with the card number on the back. Coming soon." },
+            a: "Ask for \"collectible cards of\" and a theme. Each card is 70 by 100 mm, with a big raised picture and the name on the front, and facts in braille with the card number on the back." },
         ]},
         { name: "Printing", items: [
           { q: "How do I print the page?",
             a: "Download the .stl file and open it in your printer's slicing program (Cura, PrusaSlicer, OrcaSlicer, or whatever came with the machine). Lay the page flat on the bed and do not rotate it. You do not need supports, because the dots are low domes that print on their own. Set the layer height between 0.12 and 0.16 mm: at the standard 0.2 mm the dots come out squarer and are harder to feel. Infill at 15 percent is plenty, with a 0.4 mm nozzle. If the page struggles to stick to the bed, turn on a brim." },
+          { q: "How do I print cards and labels?",
+            a: "The .stl file already has them standing on their bottom edge, up to eight on a plate: that way the dots come out rounder, and a card can have something to touch on both sides. Do not lay them down. Turn on the brim, because they are tall and only 2 mm thick, and print one or two before a whole plate. If you need more than one plate, you get a .zip with one file for each. Without a 3D printer there is the PDF for swell paper, and the braille file for an embosser." },
           { q: "Which material should I use?",
             a: "Start with PLA. It is cheap, it prints well on any machine, and it tells you whether your settings are right. Once that works, move to PETG, which stands up much better to small hands and does not soften on a warm day. TPU is the nicest to touch, because the page stays soft and bends instead of snapping, but it is also the hardest to print, so leave it for last." },
           { q: "What printer do I need?",
@@ -727,6 +775,13 @@ const COPY = {
     noVoice:    "In questo browser la dettatura non funziona. Scrivi la tua idea nella casella qui sotto.",
     micBlocked: "Il microfono è bloccato per questo sito. Consentilo nel browser, oppure scrivi la tua idea nella casella qui sotto.",
     listening:  "Ti ascolto…",
+    oneMoment:  "Un attimo…",
+    reading:    "Leggo la tua idea…",
+    notHeard:   "Non ho sentito niente. Tocca e riprova, oppure scrivi nella casella qui sotto.",
+    noIdea:     "Non ho capito cosa creare. Di' per esempio: etichette per il sale e il pepe.",
+    voiceFailed: "La dettatura si è interrotta. Controlla la connessione, oppure scrivi la tua idea nella casella qui sotto.",
+    cancel:     "Torna indietro",
+    bigModel:   "Il servizio delle storie non ha risposto, quindi sto scaricando sul dispositivo un modello che scrive (fino a 1,8 GB). Può volerci qualche minuto: puoi tornare indietro.",
     stop:       "Tocca per fermare",
     or:         "oppure scrivi qui sotto",
     placeholder:"un gatto sulla luna",
@@ -740,7 +795,37 @@ const COPY = {
       "etichette per i libri",
       "memory del mare",
     ],
-    submit:     "Crea la storia",
+    make: { idle: "Crea", story: "Crea la storia", memory: "Crea il memory", labels: "Crea le etichette", cards: "Crea le carte" },
+    pieces: {
+      title:   { memory: "Il tuo memory", labels: "Le tue etichette", cards: "Le tue carte" },
+      ready:   { memory: "Il tuo memory è pronto.", labels: "Le tue etichette sono pronte.", cards: "Le tue carte sono pronte." },
+      count:   { memory: (n) => `${n} coppie`, labels: (n) => n === 1 ? "1 etichetta" : `${n} etichette`, cards: (n) => n === 1 ? "1 carta" : `${n} carte` },
+      card: "Carta", prev: "Carta precedente", next: "Carta successiva",
+      print: (n, plates) => `Si stampa in piedi, spesso 2 mm, con il brim acceso. ${n === 1 ? "Un pezzo" : n + " pezzi"} su ${plates === 1 ? "una lastra" : plates + " lastre"}.`,
+      stl: "Scarica per la stampante 3D", pdf: "Scarica per carta a microcapsule", brf: "Scarica braille",
+      pdfHint: "Un PDF in A4 per carta a microcapsule, con le linee da ritagliare",
+      change: { memory: "Cambia tema", labels: "Cambia le parole", cards: "Cambia tema" },
+      again: "Crea altro", asStory: "Volevo una storia",
+      fewer: (n) => `Per questo tema ho ${n} figure, quindi ne ho fatte ${n}.`,
+      noPicture: "Una figura non si è caricata, quindi manca qui e nei file. Controlla la connessione e riprova.",
+      noLetter: (list) => `Non c'è la lettera in rilievo per ${list}: si trova solo nel braille.`,
+      small: (list) => `Le lettere in rilievo sono molto piccole su: ${list}. Il braille è a misura piena.`,
+      problem: (list) => `Qualcosa non ci sta bene su: ${list}. Con parole più corte si risolve.`,
+      preparing: "Preparo le figure…",
+      byModel: "Alcune informazioni sulle carte le ha scritte l'intelligenza artificiale: controllale prima di stampare.",
+      noModel: "L'intelligenza artificiale non ha risposto, quindi ho letto la frase con regole semplici. Controlla che sia quello che volevi.",
+      failed: "Qualcosa è andato storto e non ho creato niente. Le tue parole sono ancora nella casella: riprova.",
+    },
+    ask: {
+      memory: "Di cosa faccio il memory?", cards: "Di cosa faccio le carte?", labels: "Quali parole scrivo sulle etichette?",
+      unknown: (topic) => `Per “${topic}” non ho ancora le figure. Questi sono i temi che so fare:`,
+      few: (topic, n) => `Per “${topic}” ho solo ${n === 1 ? "una figura, e non basta" : n + " figure, e non bastano"} per un memory. Questi sono i temi che so fare:`,
+      pick: "Questi sono i temi che so fare:",
+      words: "Una per riga, oppure separate da virgole.",
+      suggested: "Ecco un elenco per cominciare. Cambialo come vuoi.",
+      check: "Ho capito così. Controlla prima che le crei.",
+      wordsLabel: "Parole per le etichette",
+    },
     gradeLabel: "Braille",
     grade1:     "Integrale",
     grade2:     "Contratto",
@@ -783,15 +868,17 @@ const COPY = {
           { q: "Storie",
             a: "Di' un'idea a voce o scrivila nella casella. Tact scrive una breve storia e la trasforma in pagine in braille con un'immagine in rilievo, pronte da stampare." },
           { q: "Memory",
-            a: "Chiedi \"un memory con\" e un tema. Ogni coppia ha due tessere da 70 per 70 mm con la stessa immagine in rilievo e la parola in braille. Il retro è liscio così le tessere coperte si sentono uguali, e un angolo tagliato indica il verso giusto. In arrivo presto." },
+            a: "Chiedi \"un memory con\" e un tema. Ogni coppia ha due tessere da 70 per 70 mm con la stessa immagine in rilievo e la parola in braille. Il retro è liscio così le tessere coperte si sentono uguali, e un angolo tagliato indica il verso giusto." },
           { q: "Etichette",
-            a: "Chiedi \"etichette per\" seguito dalle parole che ti servono. Ogni etichetta ha la parola in lettere in rilievo e in braille, e due fessure per un elastico così sta su un barattolo senza colla. In arrivo presto." },
+            a: "Chiedi \"etichette per\" seguito dalle parole che ti servono. Ogni etichetta ha la parola in lettere in rilievo e in braille, e due fessure per un elastico così sta su un barattolo senza colla." },
           { q: "Carte da collezione",
-            a: "Chiedi \"carte da collezione\" e un tema. Ogni carta misura 70 per 100 mm, con una grande immagine in rilievo e il nome davanti, e curiosità in braille con il numero della carta sul retro. In arrivo presto." },
+            a: "Chiedi \"carte da collezione\" e un tema. Ogni carta misura 70 per 100 mm, con una grande immagine in rilievo e il nome davanti, e curiosità in braille con il numero della carta sul retro." },
         ]},
         { name: "Stampa", items: [
           { q: "Come stampo la pagina?",
             a: "Scarica il file .stl e aprilo nel programma di slicing della tua stampante (Cura, PrusaSlicer, OrcaSlicer o quello fornito con la macchina). Appoggia la pagina piatta sul piano, senza ruotarla. Non servono supporti, perché i puntini sono cupole basse che si stampano da sole. Imposta l'altezza layer tra 0,12 e 0,16 mm: con lo strato standard da 0,2 mm i puntini vengono più squadrati e si sentono peggio. Il riempimento al 15 per cento basta, con ugello da 0,4 mm. Se la pagina fatica ad attaccarsi al piano, attiva il brim." },
+          { q: "Come stampo carte ed etichette?",
+            a: "Nel file .stl sono già in piedi sul bordo più basso, fino a otto per lastra: così i puntini vengono più rotondi e una carta può avere qualcosa da toccare su entrambi i lati. Non coricarle. Attiva il brim, perché sono alte e spesse solo 2 mm, e prova con una o due prima di riempire la lastra. Se serve più di una lastra ricevi un file .zip con un file per ciascuna. Senza stampante 3D c'è il PDF per la carta a microcapsule, e il file braille per l'embosser." },
           { q: "Che materiale conviene usare?",
             a: "Parti dal PLA. Costa poco, viene bene su qualsiasi macchina e ti dice se le impostazioni sono giuste. Quando funziona passa al PETG, che regge molto meglio le mani dei bambini e non si ammorbidisce in una giornata calda. Il TPU è il più bello da toccare, perché la pagina resta morbida e si piega invece di spezzarsi, ma è anche il più difficile da stampare, quindi lascialo per ultimo." },
           { q: "Che stampante serve?",
@@ -1139,7 +1226,7 @@ function HintMarquee({ hints, onPick, useIdeaLabel }) {
 }
 
 // ─── Loading screen ───────────────────────────────────────────────────────────
-function LoadingScreen({ msg, progress, t }) {
+function LoadingScreen({ msg, progress, t, onCancel }) {
   // After 6 seconds of waiting, start rotating little fun facts to make the
   // wait feel shorter (and teach something worth smiling about).
   const [factIdx, setFactIdx] = useState(-1);
@@ -1185,6 +1272,9 @@ function LoadingScreen({ msg, progress, t }) {
             {t.facts[factIdx]}
           </div>
         )}
+        {progress !== null && <p className="text-[14px] leading-[1.5] text-center" style={{ color: 'var(--muted)' }}>{t.bigModel}</p>}
+        {/* Never a screen with no way out. */}
+        <button onClick={onCancel} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: 'var(--ink)', minHeight: 44 }}>{t.cancel}</button>
       </div>
     </main>
   );
@@ -1400,6 +1490,147 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
   );
 }
 
+// ─── Games, labels and cards ──────────────────────────────────────────────────
+// What the person asked for, when it is not a story: the pieces as they will be
+// printed, their words as text, and the files. job: { req, doc, reliefs, note }.
+const DOWNLOAD_ICON = <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>;
+const pieceName = (page) => (page.elements.find(e => e.type === "braille") || {}).text || "";
+
+function Piece({ job, index, face, style }) {
+  const svg = useMemo(() => window.TACT.doc.toSVG(job.doc, index, job.reliefs, { face })
+    .replace(/<svg ([^>]*?) width="[^"]*" height="[^"]*"/, '<svg $1 width="100%" style="display:block;height:auto"'), [job, index, face]);
+  // A shadow on the box, not a CSS filter: Safari draws filtered pieces at low
+  // resolution, and the pictures came out blurred.
+  return <div style={{ borderRadius: 10, boxShadow: "0 16px 26px -14px rgba(10,10,12,0.28)", ...style }} dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+function PiecesResult({ job, t, onAgain, onChange, onStory }) {
+  const { doc, req } = job, kind = doc.module, p = t.pieces;
+  const [at, setAt] = useState(0);
+  const headingRef = useRef(null);
+  useEffect(() => { if (headingRef.current) headingRef.current.focus({ preventScroll: true }); }, []);
+  const plates = useMemo(() => window.TACT.doc.platePlan(doc).plates.length, [doc]);
+  // A memory game has every picture twice: one card of each pair is shown.
+  const shown = doc.pages.map((_, i) => i).filter(i => kind !== "memory" || i % 2 === 0);
+  const words = shown.map(i => pieceName(doc.pages[i]));
+  const facts = kind === "cards" ? doc.pages[at].back.elements.filter(e => e.role === "fact").map(e => e.text) : [];
+  const [live, setLive] = useState("");
+  useEffect(() => { setLive(`${p.ready[kind]} ${p.count[kind](shown.length)}: ${words.join(", ")}. ${job.note || ""}`); }, [job]);
+  const go = (i) => {
+    window.SFX && window.SFX.play("pageTurn");
+    setAt(i);
+    setLive(`${p.card} ${i + 1} ${t.of} ${shown.length}. ${words[i]}. ${doc.pages[i].back.elements.filter(e => e.role === "fact").map(e => e.text).join(". ")}.`);
+  };
+  const save = (what) => {
+    window.SFX && window.SFX.play("download");
+    window.TACT.files.save(window.TACT.files[what](doc, job.reliefs));
+  };
+  return (
+    <main aria-label={p.title[kind]} className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
+      <div className="sr-only" role="status" aria-live="polite">{live}</div>
+      <div className="w-full max-w-[1100px] my-auto grid grid-cols-12 gap-10 items-center max-md:grid-cols-1 max-md:gap-7">
+
+        {/* The pieces, drawn from the same geometry as the print. Decorative
+            for assistive tech: every word on them is text beside them. */}
+        <div className="col-span-7 rise max-md:col-span-1" aria-hidden="true">
+          {kind === "memory" && (
+            <div className="mx-auto grid grid-cols-4 gap-4 max-md:grid-cols-3 max-md:gap-3" style={{ maxWidth: 560 }}>
+              {shown.map(i => <Piece key={i} job={job} index={i} />)}
+            </div>
+          )}
+          {kind === "labels" && (
+            <div className="mx-auto flex flex-wrap items-start justify-center" style={{ maxWidth: 560, gap: 16 }}>
+              {shown.map(i => <Piece key={i} job={job} index={i} style={{ width: `min(100%, ${Math.round(doc.pages[i].size_mm[0] * 3)}px)` }} />)}
+            </div>
+          )}
+          {kind === "cards" && (
+            <div className="mx-auto grid grid-cols-2 gap-5 max-md:gap-3" style={{ maxWidth: 540 }}>
+              {["front", "back"].map(face => <Piece key={face} job={job} index={at} face={face} />)}
+            </div>
+          )}
+        </div>
+
+        <div className="col-span-5 flex flex-col gap-5 rise-slow max-md:col-span-1">
+          <h1 ref={headingRef} tabIndex={-1} className="mono text-[13px] tracking-[0.18em] uppercase outline-none" style={{ color: "var(--muted)", fontWeight: "inherit" }}>
+            {p.title[kind]} · {kind === "memory" ? p.count.memory(shown.length) : shown.length}
+          </h1>
+          {job.note && <p className="text-[15px] px-4 py-3 rounded-xl" style={{ background: "rgba(10,10,12,0.06)", color: "var(--ink)" }}>{job.note}</p>}
+
+          {kind !== "cards" ? (
+            <p lang={doc.language} className="serif text-[32px] leading-[1.2] max-md:text-[24px]" style={{ letterSpacing: "-0.01em" }}>{words.join(", ")}</p>
+          ) : (
+            <React.Fragment>
+              <div lang={doc.language}>
+                <h2 className="serif text-[36px] leading-[1.1] max-md:text-[28px]" style={{ letterSpacing: "-0.01em" }}>{words[at]}</h2>
+                <ul className="mt-3 text-[17px] leading-[1.6]" style={{ color: "var(--muted)" }}>{facts.map(f => <li key={f}>{f}</li>)}</ul>
+              </div>
+              {shown.length > 1 && (
+                <div className="flex items-center gap-3">
+                  <button onClick={() => go(at - 1)} disabled={at === 0} aria-label={p.prev} className="focus-ring w-11 h-11 rounded-full flex items-center justify-center"
+                    style={{ background: "rgba(250,250,247,0.6)", boxShadow: "0 0 0 1px var(--hairline-strong) inset", opacity: at === 0 ? 0.35 : 1 }}>‹</button>
+                  <span className="mono text-[13px]" style={{ color: "var(--muted)" }}>{at + 1} / {shown.length}</span>
+                  <button onClick={() => go(at + 1)} disabled={at === shown.length - 1} aria-label={p.next} className="focus-ring w-11 h-11 rounded-full flex items-center justify-center"
+                    style={{ background: "rgba(250,250,247,0.6)", boxShadow: "0 0 0 1px var(--hairline-strong) inset", opacity: at === shown.length - 1 ? 0.35 : 1 }}>›</button>
+                </div>
+              )}
+            </React.Fragment>
+          )}
+
+          <div className="flex flex-col items-start gap-3 max-md:items-stretch">
+            <button className="btn focus-ring" onClick={() => save("stl")}>{DOWNLOAD_ICON}{p.stl}</button>
+            <button className="btn btn-ghost focus-ring" title={p.pdfHint} onClick={() => save("pdf")}>{DOWNLOAD_ICON}{p.pdf}</button>
+            <button className="btn btn-ghost focus-ring" title={t.downloadBrailleHint} onClick={() => save("brf")}>{DOWNLOAD_ICON}{p.brf}</button>
+          </div>
+          <p className="text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>{p.print(doc.pages.length, plates)}</p>
+
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {[[p.change[kind], onChange], [p.again, onAgain], [p.asStory, onStory]].map(([label, act]) => (
+              <button key={label} onClick={act} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+// One question, only when something is missing: the words of the labels, or a
+// theme there are pictures for. ask: { req, reason, options, words, suggested }.
+function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
+  const kind = ask.req.kind, a = t.ask;
+  const [words, setWords] = useState((ask.words || []).join("\n"));
+  const headingRef = useRef(null);
+  useEffect(() => { if (headingRef.current) headingRef.current.focus(); }, []);
+  const list = words.split(/[\n,;]+/).map(w => w.trim()).filter(Boolean);
+  return (
+    <main className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
+      <div className="w-full max-w-[620px] my-auto flex flex-col items-center gap-6 text-center rise">
+        <h1 ref={headingRef} tabIndex={-1} className="serif outline-none" style={{ fontSize: "clamp(32px, 6vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.02em" }}>{a[kind]}</h1>
+        {kind === "labels" ? (
+          <form className="w-full flex flex-col items-center gap-5" onSubmit={(e) => { e.preventDefault(); if (list.length) onWords(list); }}>
+            <p id="ask-words" className="text-[16px] leading-[1.55]" style={{ color: "var(--muted)" }}>{ask.noModel ? t.pieces.noModel + " " : ""}{ask.reason === "unsure" ? a.check + " " : ask.suggested ? a.suggested + " " : ""}{a.words}</p>
+            <textarea value={words} onChange={(e) => setWords(e.target.value)} aria-label={a.wordsLabel} aria-describedby="ask-words" rows={Math.max(4, Math.min(9, words.split("\n").length + 1))}
+              className="card focus-ring w-full max-w-[420px] px-6 py-5 text-[18px] leading-[1.6] outline-none resize-none" style={{ color: "var(--ink)" }} />
+            <button type="submit" className="btn focus-ring" disabled={!list.length} style={{ opacity: list.length ? 1 : 0.4 }}>{t.make.labels}</button>
+          </form>
+        ) : (
+          <React.Fragment>
+            <p className="text-[16px] leading-[1.55]" style={{ color: "var(--muted)" }}>{ask.reason !== "unknown_topic" ? a.pick : ask.req.few ? a.few(ask.req.topic, ask.req.few) : a.unknown(ask.req.topic)}</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {ask.options.map(o => <button key={o} lang={ask.req.language} onClick={() => onTopic(o)} className="btn btn-ghost focus-ring">{o}</button>)}
+            </div>
+          </React.Fragment>
+        )}
+        <div className="flex flex-wrap justify-center gap-x-5">
+          {[[t.pieces.again, onAgain], [t.pieces.asStory, onStory]].map(([label, act]) => (
+            <button key={label} onClick={act} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
+
 // ─── Main app ─────────────────────────────────────────────────────────────────
 function App() {
   // about.html links back with ?lang=it so the app opens in the language the
@@ -1426,6 +1657,8 @@ function App() {
   const [phase, setPhase] = useState("idle");
   const [text,  setText]  = useState("");
   const [pages, setPages] = useState(null);
+  const [job, setJob] = useState(null);   // a game, labels or cards, made
+  const [ask, setAsk] = useState(null);   // the same, with something missing
   const [helpOpen,        setHelpOpen]        = useState(false);
   const [loadingMsg,      setLoadingMsg]      = useState("");
   const [loadingProgress, setLoadingProgress] = useState(null);
@@ -1487,79 +1720,63 @@ function App() {
     if (loaderRef.current) { loaderRef.current.stop(); loaderRef.current = null; }
   };
 
+  const [closing, setClosing] = useState(false);   // stop was tapped, the last words are on their way
   const toggleListen = () => {
     if (phase === "listening") {
-      // Stop listening, but let onend decide what happens: if words were
-      // captured they are submitted, otherwise we return to idle. This is what
-      // lets a reader speak a full sentence and tap stop when they are done.
-      if (srRef.current) { srRef.current.stop(); }
+      // Nothing is made until the whole sentence has arrived (core/listen.js).
+      if (srRef.current) { setClosing(true); srRef.current.stop(); }
       window.SFX && window.SFX.play("listenEnd");
       return;
     }
     // No speech recognition (Firefox, which many NVDA users browse with, has
-    // none). This used to pretend to listen and then submit a sample idea the
-    // reader never said. Say so plainly and move them to the text box.
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
+    // none). Say so plainly and move them to the text box.
+    if (!window.TACT.listen.available()) {
       setVoiceNote(t.noVoice);
       inputRef.current && inputRef.current.focus();
       return;
     }
-    setVoiceNote("");
+    const closeMic = () => {
+      srRef.current = null; setClosing(false); setPhase("idle");
+      window.SFX && window.SFX.recording && window.SFX.recording(false);
+    };
+    setVoiceNote(""); setText("");
     window.SFX && window.SFX.play("listenStart");
     setPhase("listening");
-
-    const sr = new SR();
-    srRef.current = sr;
-    sr.lang = lang === "it" ? "it-IT" : "en-US";
-    // Continuous, so a slow or thoughtful speaker is never cut off mid-sentence:
-    // the old setting stopped at the first pause and submitted whatever it had.
-    // Now recognition runs until the reader taps stop (or the browser ends it),
-    // and only then is the whole idea submitted. Interim results make the words
-    // appear live, which is also the feedback a low-vision user leans on.
-    sr.continuous = true;
-    sr.interimResults = true;
-    let finalTranscript = "";
-    sr.onresult = (e) => {
-      let interim = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const chunk = e.results[i][0].transcript;
-        if (e.results[i].isFinal) finalTranscript += chunk;
-        else interim += chunk;
-      }
-      setText((finalTranscript + interim).trim());
-    };
-    const finishListening = () => {
-      srRef.current = null;
-      window.SFX && window.SFX.recording && window.SFX.recording(false);
-      const phrase = finalTranscript.trim();
-      if (phrase) { setText(phrase); doSubmit(phrase); }
-      else setPhase("idle");
-    };
-    sr.onerror = (e) => {
-      window.SFX && window.SFX.play("listenEnd");
-      if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) {
-        setVoiceNote(t.micBlocked);
-        inputRef.current && inputRef.current.focus();
-      }
-      finishListening();
-    };
-    sr.onend   = finishListening;
     try {
       window.SFX && window.SFX.recording && window.SFX.recording(true);
-      sr.start();
+      srRef.current = window.TACT.listen.start({
+        lang: lang === "it" ? "it-IT" : "en-US",
+        onEnd: ({ text: said, spoken, reason }) => {
+          closeMic();
+          if (reason !== "stopped") window.SFX && window.SFX.play("listenEnd");
+          if (said) { submit(said, spoken); return; }
+          setVoiceNote(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
+          if (reason === "blocked" || reason === "failed") inputRef.current && inputRef.current.focus();
+        },
+      });
     } catch (err) {
-      window.SFX && window.SFX.recording && window.SFX.recording(false);
-      // start() can throw synchronously (mic blocked, InvalidStateError, etc.)
-      // — recover instead of stranding the UI on the listening screen.
+      // start() can throw at once (mic blocked, InvalidStateError): back to the
+      // sentence instead of stranding the page on the listening screen.
       console.warn("[TACT] speech recognition could not start:", err && err.message);
-      srRef.current = null;
-      setPhase("idle");
+      closeMic();
+      setVoiceNote(t.voiceFailed);
       window.SFX && window.SFX.play("listenEnd");
     }
   };
 
+  // Every request has a number: going back while it works makes its answer late,
+  // and a late answer is dropped.
+  const runRef = useRef(0);
+  const backToSentence = () => {
+    runRef.current++;
+    stopLoader();
+    window.SFX && window.SFX.play("tap");
+    setLoadingMsg(""); setLoadingProgress(null); setPhase("idle");
+  };
+
   const doSubmit = async (q) => {
+    const run = ++runRef.current, gone = () => run !== runRef.current;
+    setText(q);
     setPhase("loading");
     setLoadingMsg(t.weaving);
     setLoadingProgress(null);
@@ -1600,6 +1817,7 @@ function App() {
         // is cloud-only and optional; only the first can fall back further.
         extra = window.TACT.refineStoryCloudOnly(q, lang, secondAsk).catch(() => null);
         storyText = await window.TACT.generateStory(q, lang, (pct, statusText, modelLabel, fromCache) => {
+          if (gone()) return;
           if (pct < 1) {
             setLoadingMsg((fromCache ? t.modelCached : t.modelDownloading) + (modelLabel ? " · " + modelLabel : ""));
             setLoadingProgress(pct);
@@ -1615,6 +1833,7 @@ function App() {
       // Either request is enough: if the first one failed but the parallel one
       // came back, that story is used instead of the reader's bare idea.
       const alt = await extra;
+      if (gone()) return;
       // Every answer with the length it was asked for: the last round below
       // aims from all of them.
       const seen = [];
@@ -1648,6 +1867,7 @@ function App() {
             const ask = wordTargetFrom(lastText, lastAsk);
             const asks = [ask, Math.max(45, Math.round(ask * 0.92))];
             const got = await Promise.allSettled(asks.map(a => window.TACT.refineStoryCloudOnly(q, lang, a)));
+            if (gone()) return;
             const ok = got.map((g, i) => g.status === "fulfilled" ? { text: g.value, ask: asks[i], fit: measureFit(g.value) } : null).filter(Boolean);
             if (!ok.length) break;
             ok.forEach(c => { seen.push(c); if (fitScore(c.fit) > fitScore(bestFit)) { storyText = c.text; bestFit = c.fit; } });
@@ -1691,6 +1911,7 @@ function App() {
         return { text: p.text, illustration: p.illustration, full: p.full, brailleCells, demo: isDemo };
       }));
 
+      if (gone()) return;
       stopLoader();
       window.SFX && window.SFX.play("ready");
       setPages(storyPages);
@@ -1698,6 +1919,7 @@ function App() {
 
     } catch (err) {
       console.error('[TACT] submit failed:', err);
+      if (gone()) return;
       stopLoader();
       const fallback = DEMO_PAGES[lang].map(p => ({ ...p, brailleCells: null, demo: true }));
       window.SFX && window.SFX.play("ready");
@@ -1706,13 +1928,91 @@ function App() {
     }
   };
 
-  const submit = (q) => { if (q && q.trim()) doSubmit(q.trim()); };
+  // The sentence chooses: a story goes where it always went, anything else is
+  // made here, at once and without a model. Something missing is asked.
+  // spoken: the same sentence with its pauses, when it was said aloud.
+  //
+  // A model reads it first (core/mind.js). The plain rules are there for when
+  // no model answers, and the page says so.
+  const submit = async (q, spoken) => {
+    q = (q || "").trim();
+    if (!q) return;
+    const rules = window.TACT.request.read(spoken || q, lang);
+    setText(q); setVoiceNote("");
+    // "Una storia su...": nothing to understand, the story starts at once.
+    if (rules.kind === "story" && rules.confidence === "sure") { doSubmit(q); return; }
+    const run = ++runRef.current;
+    setLoadingMsg(t.reading); setLoadingProgress(null); setPhase("loading");
+    let req = rules;
+    try { req = window.TACT.mind.toRequest(await window.TACT.mind.understand(spoken || q, lang), rules); }
+    catch (err) {
+      console.warn("[TACT] no model read the sentence, using the rules:", err && err.message);
+      req = { ...rules, noModel: true };
+    }
+    if (run !== runRef.current) return;
+    if (req.missing.includes("idea")) { setVoiceNote(t.noIdea); setPhase("idle"); return; }
+    if (req.kind === "story") { doSubmit(q); return; }
+    // Words that had to be guessed, or that nobody said, are shown before they
+    // become an object.
+    if (req.unsure) askFor(req, { reason: "unsure" }, req.items);
+    else if (req.proposed) askFor(req, { reason: "no_items", suggest: req.items });
+    else makePieces(req);
+  };
+  const askFor = (req, r, words) => {
+    setAsk({ req, reason: r.reason, options: r.themes || r.series || [], words: words || r.suggest || [], suggested: !words && !!(r.suggest || []).length, noModel: req.noModel });
+    setPhase("ask");
+  };
+  const makePieces = async (req) => {
+    const p = t.pieces, run = ++runRef.current, gone = () => run !== runRef.current;
+    // The pictures take a moment only on a slow connection.
+    const slow = setTimeout(() => { if (gone()) return; setLoadingMsg(p.preparing); setLoadingProgress(null); setPhase("loading"); }, 400);
+    try {
+      let g = 1, notes = req.noModel ? [p.noModel] : [];
+      if (req.kind === "cards" && (req.cards || []).some(c => c.written)) notes.push(p.byModel);
+      if (req.language === "en" && grade === 2) {
+        try { await window.TACT.loadGrade2(); g = 2; } catch (e) { notes.push(t.grade2Failed); }
+      }
+      const r = window.TACT[req.kind].fromRequest(req, { grade: g });
+      if (gone()) return;
+      if (!r.ok) { askFor(req, r); return; }
+      const doc = r.doc, reliefs = await window.TACT.doc.resolveReliefs(doc);
+      if (gone()) return;
+      const made = r.pairs || r.count;
+      if (r.asked && req.count && r.asked > made) notes.push(p.fewer(made));
+      if (Object.keys(reliefs).some(k => !reliefs[k].length)) notes.push(p.noPicture);
+      const problems = window.TACT.doc.check(doc, reliefs);
+      const letters = new Set(), small = new Set(), tight = new Set();
+      problems.forEach(x => {
+        const name = pieceName(doc.pages[x.page]);
+        if (x.code === "print_char") window.TACT.lettering.upper(name).split("").forEach(ch => { if (!window.TACT.lettering.supported(ch)) letters.add(ch); });
+        else if (x.code === "print_small") small.add(name);
+        else tight.add(name);
+      });
+      if (letters.size) notes.push(p.noLetter([...letters].join(" ")));
+      if (small.size) notes.push(p.small([...small].join(", ")));
+      if (tight.size) notes.push(p.problem([...tight].join(", ")));
+      window.SFX && window.SFX.play("ready");
+      setJob({ req, doc, reliefs, note: notes.join(" ") });
+      setPhase("pieces");
+    } catch (err) {
+      // Nothing to show: back to the sentence, still in its box, and say so.
+      console.error('[TACT] pieces failed:', err);
+      if (gone()) return;
+      setVoiceNote(p.failed);
+      setPhase("idle");
+    } finally { clearTimeout(slow); }
+  };
+  const changePieces = () => {
+    if (job.req.kind === "labels") askFor(job.req, { reason: "change" }, job.doc.pages.map(pieceName));
+    else askFor(job.req, window.TACT[job.req.kind].build({ topic: "", language: job.req.language }));
+  };
 
   const reset = () => {
     stopLoader();
-    if (srRef.current) { srRef.current.stop(); srRef.current = null; }
+    runRef.current++;
+    if (srRef.current) { srRef.current.cancel(); srRef.current = null; }
     window.SFX && window.SFX.play("tap");
-    setPages(null); setText(""); setPhase("idle");
+    setPages(null); setJob(null); setAsk(null); setText(""); setPhase("idle");
     setLoadingMsg(""); setLoadingProgress(null);
   };
 
@@ -1747,7 +2047,7 @@ function App() {
             <div className="flex flex-col items-center gap-4 rise-slow mt-2">
               <MicButton state={phase === "listening" ? "listening" : "idle"} onClick={toggleListen} t={t} />
               <div aria-hidden="true" className="mono text-[11px] tracking-[0.22em] uppercase" style={{ color: phase === "listening" ? "var(--ink)" : "var(--muted)" }}>
-                {phase === "listening" ? t.listening : t.tap}
+                {phase === "listening" ? (closing ? t.oneMoment : t.listening) : t.tap}
               </div>
               <div role="status" aria-live="polite" className="text-[14px] text-center max-w-[420px]" style={{ color: "var(--ink)" }}>
                 {voiceNote}
@@ -1767,7 +2067,7 @@ function App() {
                   style={{ color: "var(--ink)" }} />
                 <button type="submit" disabled={!text.trim()} className="btn shrink-0"
                   style={{ padding: "10px 18px", opacity: text.trim() ? 1 : 0.4, cursor: text.trim() ? "pointer" : "default" }}>
-                  {t.submit}
+                  {t.make[text.trim() ? window.TACT.request.read(text, lang).kind : "idle"]}
                 </button>
               </form>
               {lang === "en" && (
@@ -1797,8 +2097,11 @@ function App() {
         </main>
       )}
 
-      {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} />}
+      {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} onCancel={backToSentence} />}
       {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote} />}
+      {phase === "pieces" && job && <PiecesResult key={job.doc.title + job.doc.pages.length} job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)} />}
+      {phase === "ask" && ask && <AskMissing key={ask.reason + ask.req.kind} ask={ask} t={t} onAgain={reset} onStory={() => doSubmit(text)}
+        onWords={(items) => makePieces({ ...ask.req, items, noModel: false })} onTopic={(topic) => makePieces({ ...ask.req, topic, cards: null, none: false, few: 0, noModel: false })} />}
     </div>
   );
 }

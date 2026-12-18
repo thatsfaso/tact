@@ -84,7 +84,7 @@ for (const th of MEM.THEMES) {
         if (cells.length <= MEM.CARD.cells) { if (el.cells) fail(`${label}: "${el.text}" fits a line but is split`); }
         else {
           const shown = JSON.stringify(el.cells || []);
-          const joined = JSON.stringify(cells.slice(0, MEM.CARD.cells - 1).concat([[3, 6]], cells.slice(MEM.CARD.cells - 1)));
+          const joined = JSON.stringify(cells.slice(0, MEM.CARD.cells - 1).concat([[3, 6], 'BR'], cells.slice(MEM.CARD.cells - 1)));
           if (shown !== joined || !shown.includes(HYPHEN)) fail(`${label}: "${el.text}" is not split with a hyphen`);
         }
         const g = DOC.renderPage(d, pi);

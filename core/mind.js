@@ -1,0 +1,62 @@
+// Understanding the sentence with a model: the same hosted models that write
+// the stories (worker/understand.js) read what was said or typed and answer
+// what to make, with which words or pictures. Tact's own rules
+// (core/request.js) are only the spare, for when no model answers.
+//
+// understand(text, lang) asks; toRequest(answer, rules) turns the answer into
+// the same request the rules give, so the modules do not care who read it.
+// Nothing from the model is trusted as it is: pictures must be in the library,
+// words must fit the card, and facts already written in core/cards.js win.
+//
+// Plain script, no build. toRequest runs in Node (tests/understand).
+(function () {
+  var T = window.TACT;
+  var WAIT = 15000;
+
+  function understand(text, lang) {
+    if (!T.cloudEndpoint) return Promise.reject(new Error('cloud-disabled'));
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, WAIT);
+    return fetch(T.cloudEndpoint + '/understand', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+      body: JSON.stringify({ text: text, lang: lang, pictures: Object.keys(SHAPE_PATHS) })
+    }).then(function (r) {
+      if (!r.ok) throw new Error('understand-http-' + r.status);
+      return r.json();
+    }).then(function (d) {
+      if (!d || !d.answer || !d.answer.kind) throw new Error('understand-empty');
+      return d.answer;
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  // rules: what core/request.js read in the same sentence.
+  function toRequest(a, rules) {
+    var lang = a.language === 'en' ? 'en' : 'it';
+    var req = { kind: a.kind, confidence: 'model', topic: a.title || '', items: [], count: null, language: lang, missing: [], unsure: false, text: rules.text };
+    if (a.kind === 'story') { req.topic = ''; return req; }
+    if (a.kind === 'unclear') {
+      // An object was asked for by name, but not which: ask about that object.
+      if (rules.kind === 'story') { req.kind = 'story'; req.missing = ['idea']; return req; }
+      rules.unsure = rules.items.length > 0;
+      return rules;
+    }
+    if (a.kind === 'labels') {
+      req.items = (a.labels || []).slice();
+      req.proposed = !!a.proposed && req.items.length > 0;
+      if (!req.items.length) req.missing.push('items');
+      return req;
+    }
+    req.cards = (a.cards || []).filter(function (c) { return SHAPE_PATHS[c.picture]; }).map(function (c) {
+      var word = T.memory.WORDS[c.picture], known = T.cards.FACTS[c.picture];
+      return { shape: c.picture, name: word ? word[lang === 'it' ? 0 : 1] : c.name,
+        facts: known ? known[lang] : T.cards.fitFacts(c.facts || [], lang), written: !known && (c.facts || []).length > 0 };
+    }).filter(function (c) { return T.cards.fitName(c.name, lang); });
+    // One or two pairs are not a game, unless that is what was asked for.
+    var n = req.cards.length, asked = rules.count && (rules.count.unit === 'cards' ? Math.ceil(rules.count.n / 2) : rules.count.n);
+    if (a.kind === 'memory' && n && n < 3 && !(asked && asked <= n)) { req.few = n; req.cards = []; }
+    // The theme is clear but there is nothing in the library for it.
+    if (!req.cards.length) { req.cards = null; req.none = true; if (!req.topic) req.missing.push('topic'); }
+    return req;
+  }
+
+  T.mind = { understand: understand, toRequest: toRequest };
+})();

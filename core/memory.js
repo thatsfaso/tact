@@ -87,20 +87,18 @@
 
   // ── The card, as in the mockup (mm, origin bottom left) ────────────────────
   var CARD = 70, RADIUS = 4, CUT = 7, THICK = 2.0, CELLS = 10;   // 10 cells end 3.9 mm from the edge
-  var HYPHEN = [3, 6];                       // braille hyphen, the same in Italian and English
   var BRAILLE_X = 8.8, BRAILLE_Y = 8.8;     // first dot of the last line
   var PRINT_CAP = 5.5, PRINT_Y = 23, PRINT_MAX_W = CARD - 12;
-  var PIC = { x: 15, y: 30, w: 40, h: 34 };
+  var PIC = { x: 15, y: 31.5, w: 40, h: 32.5 };   // 2.5 mm above the print
 
   function card(word, shape, lang, grade, number) {
     var cells = T.doc.translate(word, lang, grade), shown = null;
-    var lines = cells.length > CELLS ? 2 : 1, up = (lines - 1) * 10;
-    // A word longer than a line is split with a braille hyphen, never cut bare.
-    // (A full first line wraps by itself, so no line break is added.)
-    if (lines === 2 && !cells.some(function (c) { return Array.isArray(c) && !c.length; }))
-      shown = cells.slice(0, CELLS - 1).concat([HYPHEN], cells.slice(CELLS - 1));
+    var rows = T.doc.wrapCells(cells, CELLS), lines = Math.min(rows.length, 2), up = (lines - 1) * 10;
+    // A longer name goes on two lines: at a space, or with a braille hyphen,
+    // never cut bare. One cell wider than the text, so nothing wraps again.
+    if (rows.length > 1) rows.forEach(function (l, i) { shown = (shown || []).concat(i ? ['BR'] : [], l); });
     var cap = Math.min(PRINT_CAP, PRINT_CAP * PRINT_MAX_W / T.lettering.measure(word, PRINT_CAP));
-    var widths = []; for (var i = 0; i < lines; i++) widths.push(CELLS);
+    var widths = []; for (var i = 0; i < lines; i++) widths.push(shown ? CELLS + 1 : CELLS);
     return {
       number: number, size_mm: [CARD, CARD], corner_radius_mm: RADIUS, cut_corner_mm: CUT, thickness_mm: THICK,
       elements: [
@@ -114,15 +112,18 @@
     };
   }
 
-  // opts: { topic, pairs, language, grade, source }
+  // opts: { topic, pairs, language, grade, source }, or cards: [{ shape, name }]
+  // chosen by someone else (a model, core/mind.js) instead of a theme
   // → { ok: true, doc, theme, pairs, asked } or { ok: false, reason, themes }
   function build(opts) {
     var lang = opts.language === 'en' ? 'en' : 'it', li = lang === 'it' ? 0 : 1;
     var grade = lang === 'en' && opts.grade === 2 ? 2 : 1;
-    var th = findTheme(opts.topic);
+    var chosen = opts.cards && opts.cards.length >= MIN_PAIRS ? opts.cards : null;   // [{ shape, name }]
+    var th = chosen ? { id: 'custom', name: [opts.topic || '', opts.topic || ''], shapes: chosen.map(function (c) { return c.shape; }) }
+                    : opts.none ? null : findTheme(opts.topic);
     var themes = THEMES.map(function (t) { return t.name[li]; });
     if (!th) return { ok: false, reason: opts.topic ? 'unknown_topic' : 'no_topic', themes: themes };
-    var asked = opts.pairs || DEFAULT_PAIRS;
+    var asked = opts.pairs || (chosen ? chosen.length : DEFAULT_PAIRS);
     var n = Math.max(MIN_PAIRS, Math.min(asked, th.shapes.length));
     var doc = {
       version: T.doc.VERSION, module: 'memory', language: lang, braille_grade: grade,
@@ -134,7 +135,7 @@
       pages: []
     };
     th.shapes.slice(0, n).forEach(function (shape, k) {
-      var word = WORDS[shape][li];
+      var word = chosen ? chosen[k].name : WORDS[shape][li];
       for (var copy = 0; copy < 2; copy++) {
         var page = card(word, shape, lang, grade, doc.pages.length + 1);
         page.pair = k;
@@ -149,7 +150,7 @@
     opts = opts || {};
     var pairs = null;
     if (req.count) pairs = req.count.unit === 'cards' ? Math.ceil(req.count.n / 2) : req.count.n;
-    return build({ topic: req.topic, pairs: pairs, language: req.language, grade: opts.grade,
+    return build({ topic: req.topic, pairs: pairs, cards: req.cards, none: req.none, language: req.language, grade: opts.grade,
       source: { kind: opts.sourceKind || 'idea', text: req.text } });
   }
 

@@ -3,7 +3,8 @@
  *
  * Keeps API keys out of the browser. The site is a static page, so it cannot
  * hold a secret; this Worker is the only piece that can. It accepts a one-line
- * story idea and returns story prose, nothing else.
+ * story idea and returns story prose, or (POST /understand) reads a sentence and
+ * returns what to make as a short checked list, nothing else.
  *
  * Story generation runs several providers as a HEDGED race, not a queue. The
  * preferred one starts immediately; if it has not answered within a short
@@ -39,6 +40,7 @@
  */
 
 import { DurableObject } from 'cloudflare:workers';
+import { LIMITS, systemPrompt, userPrompt, cleanPictures, clean } from './understand.js';
 
 // Exact request counting, one object per key (an IP, or 'all' for the global
 // ceiling). Cloudflare's own rate-limiting binding was tried first and failed
@@ -67,6 +69,7 @@ const ALLOWED_ORIGINS = [
   'https://tactbraille.com',
   'https://www.tactbraille.com',
   'https://thatsfaso.github.io',
+  'http://localhost:8080',   // TEMPORARY (December 2026), to try games, labels and cards: remove and deploy again before publishing
   // 'http://localhost:8080' was here and has been removed deliberately.
   // This is an open-source project, so cloning it and serving it locally is the
   // most natural thing a reader of the repository can do — and with localhost
@@ -407,12 +410,16 @@ const HEDGE_MS = 1600;
 // scope: a Worker isolate is reused across requests, so it survives long enough
 // to matter, and losing it on eviction is harmless — the worst case is one
 // slow request that repopulates it.
-const cooldownUntil = Object.create(null);
+const storyCooldown = Object.create(null), understandCooldown = Object.create(null);
 const COOLDOWN_MS = 60000;
 
 // Run the providers as a hedged race. Resolves with the first story to arrive;
 // rejects only once every provider has failed.
-function raceProviders(chain, language, idea, targetWords, log) {
+// ask(p) is one attempt against one provider. `memory` is where failures are
+// remembered: a model that cannot write the list for /understand may still
+// write good stories, so each job keeps its own.
+function raceProviders(chain, ask, log, memory) {
+  const cooldownUntil = memory;
   const now = Date.now();
   // Anything in cooldown goes to the back, but is still tried: if every
   // provider is cooling down, the least recently failed one still gets a turn.
@@ -436,7 +443,7 @@ function raceProviders(chain, language, idea, targetWords, log) {
       const t0 = Date.now();
       const hedge = setTimeout(startNext, HEDGE_MS);
 
-      askProvider(p, language, idea, targetWords).then(function (story) {
+      ask(p).then(function (story) {
         clearTimeout(hedge);
         log.push(p.name + ':ok:' + (Date.now() - t0) + 'ms');
         delete cooldownUntil[p.name];
@@ -491,6 +498,53 @@ async function askProvider(p, language, idea, targetWords) {
   // Some models run long or short of any length they are given; lengthScale
   // asks them for proportionally less or more, so the story fits the page.
   if (targetWords && p.lengthScale) targetWords = Math.max(30, Math.round(targetWords * p.lengthScale));
+  const story = await complete(p, {
+    messages: [
+      { role: 'system', content: buildSystemPrompt(language, targetWords, p.tune) },
+      { role: 'user', content: 'Write the story in ' + language + ' about: ' + idea },
+    ],
+    temperature: 0.85,
+    top_p: 0.9,
+    max_tokens: p.maxTokens || 600,
+    ...(p.extra || {}),
+    // Identical requests come back byte-for-byte identical from some
+    // providers, so the same idea would always produce the same story.
+    // A fresh seed per request makes each telling different.
+    ...(p.omitSeed ? {} : { seed: Math.floor(Math.random() * 1e9) }),
+  });
+  if (story.length < 8) {
+    const e = new Error(p.name + ' empty story');
+    e.kind = 'upstream';
+    throw e;
+  }
+  return story;
+}
+
+// One attempt to read a sentence. Throws when the answer is not the list that
+// was asked for, so the race moves on to the next provider.
+async function askUnderstand(p, text, lang, pictures) {
+  const raw = await complete(p, {
+    messages: [
+      { role: 'system', content: systemPrompt(pictures) },
+      { role: 'user', content: userPrompt(text, lang) },
+    ],
+    temperature: 0.2,
+    max_tokens: 2000,
+    ...(p.extra || {}),
+  });
+  const answer = clean(raw, pictures);
+  if (!answer) {
+    const e = new Error(p.name + ' unreadable answer');
+    e.kind = 'upstream';
+    e.detail = raw.slice(0, 200);
+    throw e;
+  }
+  return answer;
+}
+
+// The call itself, the same for every provider: text out, or an Error whose
+// .kind distinguishes rate limiting from everything else.
+async function complete(p, request) {
   const res = await fetch(p.url, {
     method: 'POST',
     headers: {
@@ -499,21 +553,7 @@ async function askProvider(p, language, idea, targetWords) {
       // newline or space, which makes the upstream reject every request.
       'Authorization': 'Bearer ' + String(p.key).trim(),
     },
-    body: JSON.stringify({
-      model: p.model,
-      messages: [
-        { role: 'system', content: buildSystemPrompt(language, targetWords, p.tune) },
-        { role: 'user', content: 'Write the story in ' + language + ' about: ' + idea },
-      ],
-      temperature: 0.85,
-      top_p: 0.9,
-      max_tokens: p.maxTokens || 600,
-      ...(p.extra || {}),
-      // Identical requests come back byte-for-byte identical from some
-      // providers, so the same idea would always produce the same story.
-      // A fresh seed per request makes each telling different.
-      ...(p.omitSeed ? {} : { seed: Math.floor(Math.random() * 1e9) }),
-    }),
+    body: JSON.stringify({ model: p.model, ...request }),
     signal: AbortSignal.timeout(p.timeoutMs),
   });
 
@@ -538,14 +578,8 @@ async function askProvider(p, language, idea, targetWords) {
   }
 
   const data = await res.json();
-  const story = ((data.choices && data.choices[0] && data.choices[0].message &&
-                  data.choices[0].message.content) || '').trim();
-  if (story.length < 8) {
-    const e = new Error(p.name + ' empty story');
-    e.kind = 'upstream';
-    throw e;
-  }
-  return story;
+  return ((data.choices && data.choices[0] && data.choices[0].message &&
+           data.choices[0].message.content) || '').trim();
 }
 
 export default {
@@ -682,6 +716,20 @@ export default {
       return reply({ error: 'bad-request' }, 400, origin, allowed);
     }
 
+    // What does this sentence ask for? See understand.js. The page has its own
+    // plain rules for when no provider answers.
+    if (new URL(request.url).pathname === '/understand') {
+      const text = String(body.text || '').trim().slice(0, LIMITS.text);
+      if (!text) return reply({ error: 'empty-prompt' }, 400, origin, allowed);
+      const lang = body.lang === 'it' ? 'it' : 'en', pictures = cleanPictures(body.pictures), log = [];
+      try {
+        const won = await raceProviders(chain, function (p) { return askUnderstand(p, text, lang, pictures); }, log, understandCooldown);
+        return reply({ answer: won.story, provider: won.provider, chain: log }, 200, origin, allowed);
+      } catch (e) {
+        return reply({ error: e.busy ? 'busy' : 'upstream', chain: log }, e.busy ? 429 : 502, origin, allowed);
+      }
+    }
+
     // Cap the idea length: this is a one-line prompt, not a document.
     const idea = String(body.prompt || '').trim().slice(0, 300);
     if (!idea) return reply({ error: 'empty-prompt' }, 400, origin, allowed);
@@ -698,7 +746,7 @@ export default {
     // preferred model is sick and something else covered for it".
     const log = [];
     try {
-      const won = await raceProviders(chain, language, idea, targetWords, log);
+      const won = await raceProviders(chain, function (p) { return askProvider(p, language, idea, targetWords); }, log, storyCooldown);
       return reply({ story: won.story, provider: won.provider, chain: log }, 200, origin, allowed);
     } catch (e) {
       if (e.busy) return reply({ error: 'busy', chain: log }, 429, origin, allowed);

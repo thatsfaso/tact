@@ -305,19 +305,16 @@
   // the fingers will meet rather than the smoother vector drawing.
   //
   // zone { x, y, w, h } in mm: where the picture goes, for a card of another
-  // size; the story's corner when left out. Drawn at its own size, so the steps
-  // stay 0.4 mm on a large picture too. With a zone there is no mask.
+  // size; the story's corner when left out. With a zone, cb receives { shapes }:
+  // the smooth outlines of the drawing at that size (core/outline.js).
   function svgSize(svgText){
     var vb=/viewBox\s*=\s*"([^"]+)"/.exec(svgText);
     if(vb){ var n=vb[1].trim().split(/[\s,]+/).map(Number); if(n[2]>0&&n[3]>0) return [n[2],n[3]]; }
     return [200,200];
   }
   function reliefFromSvg(svgText,cb,zone){
-    var pw=Math.round(ILL_W/ILL_PIX),ph=Math.round(ILL_H/ILL_PIX),ox=ILL_X,oy=ILL_Y;
-    if(zone){
-      pw=Math.floor(zone.w/ILL_PIX+1e-6); ph=Math.floor(zone.h/ILL_PIX+1e-6);
-      ox=zone.x+(zone.w-pw*ILL_PIX)/2; oy=zone.y+(zone.h-ph*ILL_PIX)/2;
-    }
+    var pw=Math.round(ILL_W/ILL_PIX),ph=Math.round(ILL_H/ILL_PIX),step=zone?window.TACT.outline.STEP:ILL_PIX;
+    if(zone){ pw=Math.floor(zone.w/step+1e-6); ph=Math.floor(zone.h/step+1e-6); }
     var canvas=document.createElement('canvas');
     canvas.width=pw;canvas.height=ph;
     var ctx=canvas.getContext('2d');
@@ -351,11 +348,15 @@
       ctx.drawImage(probe,x0,y0,cw,ch,dx,dy,dw,dh);
       URL.revokeObjectURL(blobUrl);
       var d=ctx.getImageData(0,0,pw,ph).data, on=new Uint8Array(pw*ph);
+      if(zone){
+        for(var z=0;z<pw*ph;z++) on[z]=255-(d[z*4]*0.299+d[z*4+1]*0.587+d[z*4+2]*0.114);
+        cb({ shapes: window.TACT.outline.trace(on,pw,ph,{ x:zone.x+(zone.w-pw*step)/2, y:zone.y+(zone.h-ph*step)/2, step:step }) });
+        return;
+      }
       for(var p=0;p<pw*ph;p++){
         var i=p*4, lum=d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114;
         on[p]=(d[i+3]>32&&lum<160)?1:0;
       }
-      if(zone){ cb({ blocks: mergeBlocks(on,pw,ph,ox,oy), mask: null }); return; }
       // Mask for the preview: the same drawing and threshold at about 0.07 mm
       // instead of 0.4 mm. At 0.4 mm a phone's dense screen magnified the
       // bitmap about three times and showed every step, which the print does
@@ -372,15 +373,15 @@
         hp[j]=hp[j+1]=hp[j+2]=0; hp[j+3]=(l<160)?255:0;
       }
       hctx.putImageData(hd,0,0);
-      cb({ blocks: mergeBlocks(on,pw,ph,ox,oy), mask: hi.toDataURL('image/png') });
+      cb({ blocks: mergeBlocks(on,pw,ph), mask: hi.toDataURL('image/png') });
     };
-    img.onerror=function(){ URL.revokeObjectURL(blobUrl); cb({ blocks: [], mask: null }); };
+    img.onerror=function(){ URL.revokeObjectURL(blobUrl); cb({ blocks: [], shapes: [], mask: null }); };
     img.src=blobUrl;
   }
   // Runs of ink along each row become one block; identical runs in consecutive
   // rows are stacked into one taller block. A 37 mm picture is a few hundred
   // blocks instead of thousands of single-pixel pillars.
-  function mergeBlocks(on,pw,ph,ox,oy){
+  function mergeBlocks(on,pw,ph){
     var blocks=[], open={};               // "x0,x1" -> [x0,x1,topRow,bottomRow]
     for(var py=0;py<=ph;py++){
       var runs={};
@@ -394,8 +395,8 @@
       for(var k in open){
         if(runs[k]){ open[k][3]=py; delete runs[k]; }
         else { var o=open[k]; delete open[k];
-          blocks.push(ox+o[0]*ILL_PIX, oy+(ph-1-o[3])*ILL_PIX,
-                      ox+o[1]*ILL_PIX, oy+(ph-o[2])*ILL_PIX); }
+          blocks.push(ILL_X+o[0]*ILL_PIX, ILL_Y+(ph-1-o[3])*ILL_PIX,
+                      ILL_X+o[1]*ILL_PIX, ILL_Y+(ph-o[2])*ILL_PIX); }
       }
       for(var r in runs){ open[r]=[runs[r][0],runs[r][1],py,py]; }
     }
