@@ -106,6 +106,14 @@
     return Promise.all(jobs).then(function () { return reliefs; });
   }
 
+  // A hole through the plate. Only one kind so far: a slot for an elastic band.
+  function holePts(h) { return M.slotPts(h.x_mm, h.y_mm, h.w_mm, h.h_mm, 8); }
+  function outlinePts(g, inset) {
+    var C = inset || 0, r = Math.max(g.r - C, 0.5);
+    return g.cut ? M.cardOutlinePts(C, C, g.w - C, g.h - C, r, Math.max(g.cut - C * 0.4142, 0), 8)
+                 : M.roundedRectPts(C, C, g.w - C, g.h - C, r, 8);
+  }
+
   // ── Layout: a page becomes dots and raised blocks ──────────────────────────
   // The one place where a document turns into geometry, shared by every
   // exporter, so STL and PDF can never disagree. overflow lists the braille
@@ -138,6 +146,7 @@
       r: page.corner_radius_mm == null ? L.CORNER_R : page.corner_radius_mm,
       cut: page.cut_corner_mm || 0,
       base: page.thickness_mm || L.BASE_H,
+      holes: (page.holes || []).map(holePts),
       dots: dots, blocks: blocks, strokes: strokes, overflow: overflow
     };
   }
@@ -145,7 +154,8 @@
   // ── STL: one plate per page, or several cards on one plate ─────────────────
   function pageTris(doc, pi, reliefs) {
     var g = renderPage(doc, pi, reliefs), tris = [], base = g.base;
-    if (g.cut) M.cardSlab(tris, 0, 0, g.w, g.h, 0, base, g.r, g.cut, 8);
+    if (g.holes.length) M.slabWithHoles(tris, outlinePts(g), outlinePts(g, M.CHAMFER), g.holes, 0, base);
+    else if (g.cut) M.cardSlab(tris, 0, 0, g.w, g.h, 0, base, g.r, g.cut, 8);
     else M.roundedSlab(tris, 0, 0, g.w, g.h, 0, base, g.r, 8);
     g.dots.forEach(function (d) { M.dot(tris, d[0], d[1], base); });
     g.blocks.forEach(function (b) { M.box(tris, b[0], b[1], base, b[2], b[3], base + b[4]); });
@@ -169,9 +179,40 @@
   // How cards share a print bed: a grid of whole cards with a gap between
   // them. Returns [[page indices of plate 1], [plate 2], ...] and the grid.
   // The default bed is 150 x 150 mm, the smallest Tact asks for.
+  // Pages of different sizes (labels): rows left to right, top to bottom, a
+  // new group when the area is full. Offsets of each page's top left corner
+  // from the area's top left, x right and y down; each group is centred.
+  function shelfPack(doc, areaW, areaH, gap) {
+    var groups = [], cur = null, x = 0, y = 0, rowH = 0;
+    var open = function () { cur = { pages: [], place: {}, w: 0, h: 0 }; groups.push(cur); x = 0; y = 0; rowH = 0; };
+    open();
+    doc.pages.forEach(function (p, pi) {
+      var w = p.size_mm[0], h = p.size_mm[1];
+      if (x > 0 && x + w > areaW) { x = 0; y += rowH + gap; rowH = 0; }
+      if (y + h > areaH && cur.pages.length) open();
+      cur.pages.push(pi); cur.place[pi] = [x, y];
+      cur.w = Math.max(cur.w, x + w); cur.h = Math.max(cur.h, y + h);
+      x += w + gap; rowH = Math.max(rowH, h);
+    });
+    return groups;
+  }
+  function uniform(doc) {
+    var s = doc.pages[0].size_mm;
+    return doc.pages.every(function (p) { return p.size_mm[0] === s[0] && p.size_mm[1] === s[1]; });
+  }
   function platePlan(doc, opts) {
     opts = opts || {};
     var bed = opts.bed_mm || [150, 150], gap = opts.gap_mm == null ? 10 : opts.gap_mm;
+    if (!uniform(doc)) {
+      var groups = shelfPack(doc, bed[0], bed[1], gap), place = {};
+      groups.forEach(function (g) {
+        var ox = (bed[0] - g.w) / 2, oy = (bed[1] - g.h) / 2;
+        g.pages.forEach(function (pi) {   // to bed coordinates, y up, bottom left of the page
+          place[pi] = [ox + g.place[pi][0], bed[1] - oy - g.place[pi][1] - doc.pages[pi].size_mm[1]];
+        });
+      });
+      return { plates: groups.map(function (g) { return g.pages; }), gap: gap, bed: bed, place: place };
+    }
     var size = doc.pages[0].size_mm;
     var cols = Math.max(1, Math.floor((bed[0] + gap) / (size[0] + gap)));
     var rows = Math.max(1, Math.floor((bed[1] + gap) / (size[1] + gap)));
@@ -192,6 +233,7 @@
     pages.forEach(function (pi, k) {
       var c = k % plan.cols, r = Math.floor(k / plan.cols);
       var dx = x0 + c * (size[0] + plan.gap), dy = y0 + gh - (r + 1) * size[1] - r * plan.gap;
+      if (plan.place) { dx = plan.place[pi][0]; dy = plan.place[pi][1]; }
       pageTris(doc, pi, reliefs).forEach(function (t) {
         out.push([t[0], t[1], t[2], t[3] + dx, t[4] + dy, t[5], t[6] + dx, t[7] + dy, t[8], t[9] + dx, t[10] + dy, t[11]]);
       });
@@ -255,7 +297,7 @@
   // everything raised stays 3 mm inside the edge and off the cut corner, and
   // print keeps 1 mm from a picture. Without reliefs a picture counts as its
   // whole box, which is stricter than the drawing. Returns a list of problems.
-  var CLEAR_BRAILLE = 3, EDGE = 3, CLEAR_PRINT = 1;
+  var CLEAR_BRAILLE = 3, EDGE = 3, CLEAR_PRINT = 1, CLEAR_HOLE = 2;
   function gapBetween(a, b) {   // boxes [x0,y0,x1,y1]: distance between them, 0 if they touch
     var dx = Math.max(0, Math.max(a[0], b[0]) - Math.min(a[2], b[2]));
     var dy = Math.max(0, Math.max(a[1], b[1]) - Math.min(a[3], b[3]));
@@ -292,10 +334,28 @@
       pictures.push(box);
       if (!inside(box[0], box[1], box[2], box[3])) say('edge', 'picture is closer than ' + EDGE + ' mm to the edge');
     });
+    var holeBoxes = g.holes.map(function (h) {
+      var b = [Infinity, Infinity, -Infinity, -Infinity];
+      h.forEach(function (p) { b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]); b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]); });
+      // the hole's own outline, not its box: a round end sits farther from a cut corner
+      if (h.some(function (p) { return !inside(p[0], p[1], p[0], p[1]); })) say('hole_edge', 'a hole is closer than ' + EDGE + ' mm to the edge');
+      return b;
+    });
+    var nearHole = function (b, what) {
+      holeBoxes.forEach(function (h) { if (gapBetween(b, h) < CLEAR_HOLE) say('hole', what + ' is closer than ' + CLEAR_HOLE + ' mm to a hole'); });
+    };
+    page.elements.forEach(function (el) {
+      if (el.type !== 'print') return;
+      var bad = T.lettering.upper(el.text).split('').filter(function (ch) { return !T.lettering.supported(ch); });
+      if (bad.length) say('print_char', 'no raised letter for ' + bad.join(' '));
+    });
     g.strokes.forEach(function (st) {
+      nearHole(st.box, 'print');
       if (!inside(st.box[0], st.box[1], st.box[2], st.box[3])) say('edge', 'print is closer than ' + EDGE + ' mm to the edge');
       pictures.forEach(function (p) { if (gapBetween(st.box, p) < CLEAR_PRINT) say('print_picture', 'print is closer than ' + CLEAR_PRINT + ' mm to the picture'); });
     });
+    brailleBoxes.forEach(function (b) { nearHole(b, 'braille'); });
+    pictures.forEach(function (b) { nearHole(b, 'picture'); });
     brailleBoxes.forEach(function (b) {
       pictures.forEach(function (p) { if (gapBetween(b, p) < CLEAR_BRAILLE) say('braille_picture', 'braille is closer than ' + CLEAR_BRAILLE + ' mm to the picture'); });
       g.strokes.forEach(function (st) { if (gapBetween(b, st.box) < CLEAR_BRAILLE) say('braille_print', 'braille is closer than ' + CLEAR_BRAILLE + ' mm to the print'); });
@@ -321,6 +381,9 @@
     parts.push(outline
       ? '<path d="M' + outline.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join('L') + 'Z" fill="' + paper + '" stroke="' + ink + '" stroke-opacity="0.35" stroke-width="0.3"/>'
       : '<rect x="0" y="0" width="' + g.w + '" height="' + g.h + '" rx="' + g.r + '" fill="' + paper + '" stroke="' + ink + '" stroke-opacity="0.35" stroke-width="0.3"/>');
+    g.holes.forEach(function (h) {
+      parts.push('<path d="M' + h.map(function (p) { return x(p[0]) + ',' + y(p[1]); }).join('L') + 'Z" fill="' + (opts.background || '#fafaf7') + '" stroke="' + ink + '" stroke-opacity="0.35" stroke-width="0.3"/>');
+    });
     g.blocks.forEach(function (b) {
       parts.push('<rect x="' + x(b[0]) + '" y="' + y(b[3]) + '" width="' + x(b[2] - b[0]) + '" height="' + x(b[3] - b[1]) + '" fill="' + ink + '"/>');
     });
@@ -376,17 +439,24 @@
     var rows = Math.max(1, Math.floor((A4[1] - TOP_MM - 25 + SHEET_GAP) / (size[1] + SHEET_GAP)));
     return { cols: cols, rows: rows };
   }
+  var SHEET_AREA = [A4[0] - 2 * SHEET_MARGIN, A4[1] - TOP_MM - 25];
   function swellSheetOps(doc, pages, sheet, sheets, reliefs) {
     var size = doc.pages[pages[0]].size_mm, grid = sheetGrid(size), ops = [];
     var gw = grid.cols * size[0] + (grid.cols - 1) * SHEET_GAP;
-    var left = (A4[0] - gw) / 2, top = A4[1] - TOP_MM;
+    var left = (A4[0] - gw) / 2, top = A4[1] - TOP_MM, packed = null;
+    if (!uniform(doc)) {
+      packed = shelfPack(doc, SHEET_AREA[0], SHEET_AREA[1], SHEET_GAP).filter(function (g) { return g.pages[0] === pages[0]; })[0];
+      left = (A4[0] - packed.w) / 2;
+    }
     pages.forEach(function (pi, k) {
       var g = renderPage(doc, pi, reliefs), c = k % grid.cols, r = Math.floor(k / grid.cols);
       var ox = left + c * (g.w + SHEET_GAP), oy = top - (r + 1) * g.h - r * SHEET_GAP;
+      if (packed) { ox = left + packed.place[pi][0]; oy = top - packed.place[pi][1] - g.h; }
       // the cutting line, light grey: a story page as before, cards dashed
       ops.push('0.8 G 0.3 w');
       if (g.cut) { ops.push('[3 2] 0 d'); pdfPolygon(ops, M.cardOutlinePts(0, 0, g.w, g.h, g.r, g.cut, 6), ox, oy, true); ops.push('[] 0 d'); }
       else pdfRoundedRect(ops, ox, oy, ox + g.w, oy + g.h, g.r);
+      if (g.holes.length) { ops.push('[3 2] 0 d'); g.holes.forEach(function (h) { pdfPolygon(ops, h, ox, oy, true); }); ops.push('[] 0 d'); }
       ops.push('0 g');
       g.blocks.forEach(function (b) {
         ops.push(f(ox + b[0]) + ' ' + f(oy + b[1]) + ' ' + f(b[2] - b[0]) + ' ' + f(b[3] - b[1]) + ' re f');
@@ -406,6 +476,7 @@
     return ops.join('\n');
   }
   function swellSheets(doc) {
+    if (!uniform(doc)) return shelfPack(doc, SHEET_AREA[0], SHEET_AREA[1], SHEET_GAP).map(function (g) { return g.pages; });
     var grid = sheetGrid(doc.pages[0].size_mm), per = grid.cols * grid.rows, out = [];
     for (var i = 0; i < doc.pages.length; i += per) {
       var group = [];

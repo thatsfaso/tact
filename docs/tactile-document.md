@@ -1,6 +1,6 @@
 # Tactile document format
 
-**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the tests are `tests/suite/check.mjs` (stories) and `tests/memory/check.mjs` (memory game).
+**Status: draft, version 1.** Field names and the list of element types are a proposal, to be confirmed before other modules are built on it. The code is in `core/tactdoc.js`; the tests are `tests/suite/check.mjs` (stories), `tests/memory/check.mjs` and `tests/labels/check.mjs`.
 
 Every tactile thing Tact makes is described the same way: a story, a memory game, a set of cards, a sheet of labels. A module fills in a document; the core lays it out and exports it. A new module only writes the document and gets every output for free:
 
@@ -42,7 +42,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, `memory`, and later `cards`, `labels`, `exhibit`, `art`, `tutorial` |
+| `module` | `story`, `memory`, `labels`, and later `cards`, `exhibit`, `art`, `tutorial` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |
@@ -61,7 +61,12 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 }
 ```
 
-Optional: `thickness_mm`, the plate (default 0.5, the story page in the app); `cut_corner_mm`, the top-right corner cut straight, which tells which way is up when cards are shuffled (memory cards: 7 mm on a 2 mm plate).
+Optional:
+- `thickness_mm`: the plate (default 0.5, the story page in the app).
+- `cut_corner_mm`: the top-right corner cut straight, which tells which way is up when cards are shuffled (memory cards and labels: 7 mm on a 2 mm plate).
+- `holes`: openings through the plate, so far `{ "type": "slot", "x_mm", "y_mm", "w_mm", "h_mm" }`, a rounded slot centred on x, y (the elastic slots of a label). Raised parts keep 2 mm from a hole, a hole 3 mm from the edge.
+
+Pages of one document may have different sizes (labels are as long as their word); plates and A4 sheets are then filled row by row.
 
 `visual_layer` is reserved. What sighted players read is printed in relief, in the same colour, as a `print` element: one filament, the relief does it all.
 
@@ -112,8 +117,16 @@ Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins 
 
 ## From a story
 
-`TACT.doc.fromStory(pages, { language, grade, idea, title })`, where each page is `{ text, illustrated, shape, src }` as the app decides them (`buildPages`, `pageIsIllustrated`). `tests/suite/check.mjs` checks, on the 60 stories of the paper's evaluation, that the STL of every page and the BRF of every story built through the document are byte for byte what the app made before the core moved into `core/`.
+`TACT.doc.fromStory(pages, { language, grade, idea, title })`, where each page is `{ text, illustrated, shape, src }` as the app decides them (`buildPages`, `pageIsIllustrated`). `tests/suite/check.mjs` checks, on the 60 stories of the paper's evaluation, that the STL of every page and the BRF of every story built through the document are the recorded ones: what the app made before the core moved into `core/`, with the braille dot corrected since (see Braille dots below).
 
 ## Memory game
 
 `TACT.memory.fromRequest(TACT.request.read(sentence))` or `TACT.memory.build({ topic, pairs, language })`. The topic picks a theme (fruit, farm, sea, forest, garden, fairy tales, sky, vehicles, toys, Christmas, animals, nature), a list of library pictures chosen to feel different from each other, each with its word in Italian and English. A topic with no theme is refused with the list of themes, so the interface can ask. Each card is the one in `assets/mockups/memory.svg`: 70 × 70 mm, 2 mm plate, cut corner, picture, the word in raised capitals and in braille at the bottom left, up to 10 cells a line; a longer word goes on two lines with a braille hyphen. `tests/memory/check.mjs` builds every theme in both languages through every output.
+
+## Labels
+
+`TACT.labels.fromRequest(TACT.request.read(sentence))` or `TACT.labels.build({ items, topic, language })`. One label per word or phrase, as in `assets/mockups/labels.svg`: 26 mm high, 50 to 150 mm long as the text needs, 2 mm plate, cut corner, a slot for an elastic band at each end, the text in raised capitals above and in braille below, from 11 mm. A text longer than 21 cells wraps onto more braille lines and the label grows 10 mm a line; accented capitals, which are taller, make the print slightly smaller. With a topic and no words nothing is made: the interface asks, and for spices, kitchen and bathroom it can offer a list to confirm.
+
+## Braille dots
+
+Every module prints the same dot (`docs/stl-geometry-spec.md`, `TACT.mesh.dot`), a closed solid with its faces turned out. Until December 2026 its faces were turned in and its tip the other way. The corners and triangles are the same as before, only their direction changed. `tests/stl.mjs` checks that every STL, stories included, is made of closed solids.

@@ -1,17 +1,17 @@
 {
- "about": "What the app printed before its core moved out of index.html into core/ (index.html of commit 2ed8f93): SHA-256 (first 16 hex digits) of every page STL, without a picture and with the test picture of tests/suite/check.mjs, and of every story BRF. One entry per story of tests/pictures/cases.json, in the same order; mode is the braille it was made in (it1, en1, en2).",
+ "about": "SHA-256 (first 16 hex digits) of every page STL, without a picture and with the test picture of tests/suite/check.mjs, and of every story BRF. First recorded from index.html of commit 2ed8f93, before its core moved into core/; the STL hashes were recorded again in December 2026, when the braille dot became a closed solid with its faces turned out (same corners and same triangles on every page, only their direction changed). One entry per story of tests/pictures/cases.json, in the same order; mode is the braille it was made in (it1, en1, en2).",
  "stories": [
   {
    "idea": "una balena che canta alle stelle",
    "mode": "it1",
    "pages": [
     {
-     "stl": "e883492772379670",
-     "stl_picture": "7c103f45dbfbd691"
+     "stl": "554550fe2be13aa2",
+     "stl_picture": "457b52d0ae9db6ba"
     },
     {
-     "stl": "126e535523a9eb8c",
-     "stl_picture": "d6691e2c8f2e1097"
+     "stl": "70fe78500d489377",
+     "stl_picture": "7c057531c5c86410"
     }
    ],
    "brf": "7fe7ecbae74f074b"
@@ -21,12 +21,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "4847b7a0703c5100",
-     "stl_picture": "88b85216e1eb4670"
+     "stl": "1d52c215b76ef0a4",
+     "stl_picture": "4a60befc21b34527"
     },
     {
-     "stl": "08b4304fa39a0720",
-     "stl_picture": "ae7cdd88ae8f9f7a"
+     "stl": "4e48febeacebc6ab",
+     "stl_picture": "c2b72741f5cc2e8c"
     }
    ],
    "brf": "a284f07189e132e3"
@@ -36,12 +36,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "a8114090f689bea5",
-     "stl_picture": "5455667384a4993a"
+     "stl": "a5e64717c1bfbe24",
+     "stl_picture": "d82ff2252e8a7c68"
     },
     {
-     "stl": "a16d3abf591254b3",
-     "stl_picture": "8f3719cba0e66c79"
+     "stl": "5cefb21e8cb74052",
+     "stl_picture": "f9a62bd84d2af2ea"
     }
    ],
    "brf": "be67cf62d8ec16c5"
@@ -51,12 +51,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "fc3d8240e91f443b",
-     "stl_picture": "9b63d0dde1bcc102"
+     "stl": "388b7ac2c914d1ee",
+     "stl_picture": "43c32c2a6948a0b7"
     },
     {
-     "stl": "d9a7ce401602a479",
-     "stl_picture": "f56eb60fd31bdd89"
+     "stl": "98c6e58c483cf92b",
+     "stl_picture": "8c463139f8a7cab2"
     }
    ],
    "brf": "dc6d6d071a11db8d"
@@ -66,12 +66,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "f3abe6ddc86a2d3f",
-     "stl_picture": "5c9f9b642a0b81a8"
+     "stl": "9848a34f9a8edbec",
+     "stl_picture": "303117c41fa7343d"
     },
     {
-     "stl": "1bcd70993ec87aa5",
-     "stl_picture": "c3317c253e296779"
+     "stl": "f530d91e991df2a2",
+     "stl_picture": "ca9eca5aee89c3df"
     }
    ],
    "brf": "4ab8933eaf770536"
@@ -81,12 +81,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "a38757b62ecb9539",
-     "stl_picture": "1c4a4f5d8ed819ef"
+     "stl": "3410afdb56ba51d7",
+     "stl_picture": "84e371faf4bc0eeb"
     },
     {
-     "stl": "eb3fe3f3e919f4da",
-     "stl_picture": "705a299da2673ebc"
+     "stl": "38cc50b17c8d8bc6",
+     "stl_picture": "8c783cf10ac94404"
     }
    ],
    "brf": "57a332a2fdb89a00"
@@ -96,12 +96,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "6a2242866b026ed0",
-     "stl_picture": "a2b27a08e855d795"
+     "stl": "ad5cf77ecbf6b395",
+     "stl_picture": "b4fc05b44867a506"
     },
     {
-     "stl": "b067c0d1190e076f",
-     "stl_picture": "1a9706ddf92ec07b"
+     "stl": "37944ad54ad223a3",
+     "stl_picture": "d0b7b07845bd4f67"
     }
    ],
    "brf": "4d8e4389397ee884"
@@ -111,11 +111,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "4cfbba41b41daa5a",
-     "stl_picture": "d47b8cda450ffa5b"
+     "stl": "f77c055583ca6c44",
+     "stl_picture": "118c2e47db7b59e9"
     },
     {
-     "stl": "12e9c52aff591c0b"
+     "stl": "311059f297603281"
     }
    ],
    "brf": "75ab9a1c6dde32a0"
@@ -125,12 +125,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "42adf8762e1f8f1c",
-     "stl_picture": "0a5f1850eabbe2c5"
+     "stl": "08a062a97c73d43b",
+     "stl_picture": "9f1269190dbed3b1"
     },
     {
-     "stl": "e7414ab9a600c314",
-     "stl_picture": "7725754aeb126470"
+     "stl": "42102732811d6739",
+     "stl_picture": "ec89f9dd7c144044"
     }
    ],
    "brf": "8e074faad0d464f4"
@@ -140,12 +140,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "7997ffbb82433ee7",
-     "stl_picture": "449a17f665be0e94"
+     "stl": "71c4e1d2ae009d90",
+     "stl_picture": "d10a64b1346256a5"
     },
     {
-     "stl": "2237e83e752d150e",
-     "stl_picture": "40d3f1086a0bb722"
+     "stl": "da019a9770746c35",
+     "stl_picture": "79e7b7b45686069e"
     }
    ],
    "brf": "e0565889d6d69975"
@@ -155,12 +155,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "034a6fcaafae670d",
-     "stl_picture": "5ba379527bca14a3"
+     "stl": "1ab479b2c4eb8e2e",
+     "stl_picture": "05cb9f7050980dce"
     },
     {
-     "stl": "8066429940c098ac",
-     "stl_picture": "f3fce3ec25dd39b0"
+     "stl": "ad2b3fa4f2ad27f1",
+     "stl_picture": "399ee2397a55d86d"
     }
    ],
    "brf": "fdd42546b3145fa9"
@@ -170,12 +170,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "0542576355bb0562",
-     "stl_picture": "610ce13d2e0e07a7"
+     "stl": "4901da114b24c244",
+     "stl_picture": "52952cae0d77d7fd"
     },
     {
-     "stl": "65fbdecfc1c6e31a",
-     "stl_picture": "43e35a4cdec9a31a"
+     "stl": "408526766221aacd",
+     "stl_picture": "5a0b84b932cb6271"
     }
    ],
    "brf": "f5dcfaf1be31d0b6"
@@ -185,12 +185,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "a59c9d2005f4f078",
-     "stl_picture": "224816ba7e08847e"
+     "stl": "a0728a7e694635e8",
+     "stl_picture": "89542517b9e5abb3"
     },
     {
-     "stl": "9b99ee9ffc8cb12d",
-     "stl_picture": "4f92cb16b14e058c"
+     "stl": "92bad84aa7d12f1a",
+     "stl_picture": "1f0dd64a5f4f0319"
     }
    ],
    "brf": "1002d1f9333a55af"
@@ -200,11 +200,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "ec2d8ccf390d48e2",
-     "stl_picture": "b78181d5412fe522"
+     "stl": "ff7ec728b0a51ca0",
+     "stl_picture": "93cc110cba486ca0"
     },
     {
-     "stl": "c0f40d8146c3bfd5"
+     "stl": "a898d53addf8d369"
     }
    ],
    "brf": "9c8cf0e0e0706968"
@@ -214,12 +214,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "9e9d869be8d70224",
-     "stl_picture": "a9e5ffb82c8f1114"
+     "stl": "0fdf55c9342d44a5",
+     "stl_picture": "0ef9dd4c79a54ffd"
     },
     {
-     "stl": "5aa7575f78e4f230",
-     "stl_picture": "407c9a8ce1e8ff90"
+     "stl": "664fda9a9b1d82c8",
+     "stl_picture": "87717819128d1eeb"
     }
    ],
    "brf": "e2d302e62237342f"
@@ -229,12 +229,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "8b47bbfb633ddc91",
-     "stl_picture": "79e15e28e3e7a178"
+     "stl": "bf533da7b98e7c7b",
+     "stl_picture": "52e404c999ee376a"
     },
     {
-     "stl": "01a211ca3eeef427",
-     "stl_picture": "6beeef0eee315a43"
+     "stl": "9bdf110d0a8acc42",
+     "stl_picture": "e175a2237e594def"
     }
    ],
    "brf": "f0564d9b41e272ee"
@@ -244,11 +244,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "f485bfee483ddb27",
-     "stl_picture": "9b298b79398f0b0d"
+     "stl": "5e4e08a9c2008683",
+     "stl_picture": "eb9b19ba14ceef0a"
     },
     {
-     "stl": "199d7b357666d1cd"
+     "stl": "9aeaa319ff04dec3"
     }
    ],
    "brf": "b57788f2734ab09e"
@@ -258,12 +258,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "025a412ac6639edf",
-     "stl_picture": "615d0c5598392740"
+     "stl": "fde85e4a9b41aa6a",
+     "stl_picture": "620313960873adb3"
     },
     {
-     "stl": "81576ef4b4c6428b",
-     "stl_picture": "2f5996e25da871e0"
+     "stl": "cc782482a9f4382f",
+     "stl_picture": "6fb8a911582943a2"
     }
    ],
    "brf": "84c6fbe4e021306d"
@@ -273,11 +273,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "2b7dbae166e07f0a",
-     "stl_picture": "9230170ab632d402"
+     "stl": "4f02b41c3b47322f",
+     "stl_picture": "0f4361df127d2b3a"
     },
     {
-     "stl": "74ff428097577999"
+     "stl": "2e55a943fba85fb9"
     }
    ],
    "brf": "91f1fb9cf47a7d34"
@@ -287,12 +287,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "dc65def671aaed42",
-     "stl_picture": "2bc2a91a95ec1d04"
+     "stl": "ea6c6c93fd9a5d22",
+     "stl_picture": "01ace1661fe65394"
     },
     {
-     "stl": "09c2f556a93afb46",
-     "stl_picture": "5d6ce31bd4d4a403"
+     "stl": "cba3514992c8de21",
+     "stl_picture": "113863fa13d68e6d"
     }
    ],
    "brf": "39aab90a71217e02"
@@ -302,12 +302,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "36cff984974b2aaf",
-     "stl_picture": "1df8e572bc0bda27"
+     "stl": "cf305ee85f266516",
+     "stl_picture": "47f0ed6995a2e11e"
     },
     {
-     "stl": "e9d9091056c1e18c",
-     "stl_picture": "c42511e4826a8120"
+     "stl": "0146cc7825b2f38c",
+     "stl_picture": "d85ee4f93f9c7265"
     }
    ],
    "brf": "5c1e1be4abf06028"
@@ -317,12 +317,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "505f39a54d77e5c2",
-     "stl_picture": "ef7853ce0dfa5db7"
+     "stl": "53d4f7db39caeffe",
+     "stl_picture": "f87c927228d45609"
     },
     {
-     "stl": "2cfb8ddc7f89c247",
-     "stl_picture": "ca915e5c80cd898f"
+     "stl": "e55f6b9536c55096",
+     "stl_picture": "51dfc29ece52e475"
     }
    ],
    "brf": "66c91cf113f3aab3"
@@ -332,12 +332,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "2bfd1dec61393170",
-     "stl_picture": "dbb44d9d3d59daed"
+     "stl": "8adf9ac9744e8701",
+     "stl_picture": "df79731993429faa"
     },
     {
-     "stl": "37a79b1095d51158",
-     "stl_picture": "dc73b7c429c5e7c5"
+     "stl": "cb5563907d2cb5f5",
+     "stl_picture": "dbbbfd251216291f"
     }
    ],
    "brf": "5f48d8402e52cbd3"
@@ -347,12 +347,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "7b7be6f5ed26cfea",
-     "stl_picture": "63d8a38e53f206d2"
+     "stl": "5666e89b1061f94a",
+     "stl_picture": "689e98d59b3d3144"
     },
     {
-     "stl": "993f556708fcde81",
-     "stl_picture": "30a900c8758f9eb4"
+     "stl": "b48b49bbc9b5072e",
+     "stl_picture": "62b08e351df40325"
     }
    ],
    "brf": "60a64ca36f58768f"
@@ -362,12 +362,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "a7b5a437133a6bc6",
-     "stl_picture": "647ca4d1a8c12193"
+     "stl": "8c6234ff2fa361f6",
+     "stl_picture": "b947983af7ebc528"
     },
     {
-     "stl": "001f6dc96ba54ebc",
-     "stl_picture": "4d71438cd597cfe2"
+     "stl": "e437c648efa533c7",
+     "stl_picture": "0a5eb29ce777e42d"
     }
    ],
    "brf": "b6ea7fd47f6ba99f"
@@ -377,12 +377,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "739becd99d9db936",
-     "stl_picture": "131666e3959a0514"
+     "stl": "48b5a83e3ebfd28f",
+     "stl_picture": "4b7b552a53de7633"
     },
     {
-     "stl": "3d6f400be0886361",
-     "stl_picture": "58336ce7e56c657b"
+     "stl": "407bb18c92dafe05",
+     "stl_picture": "c9e9c058a89a3075"
     }
    ],
    "brf": "ffb2423d03c4102d"
@@ -392,12 +392,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "608c79f6feef8e5b",
-     "stl_picture": "04a41a42df00c0e2"
+     "stl": "d8b5f551da1b58d2",
+     "stl_picture": "55061d515b60c3c0"
     },
     {
-     "stl": "d29d9c553b8f208a",
-     "stl_picture": "2a971f2cfcdededc"
+     "stl": "012f51358259b0ab",
+     "stl_picture": "a6473bcf9c1a6168"
     }
    ],
    "brf": "9f138dc20ee65fe8"
@@ -407,12 +407,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "08cf5e550ed3fea0",
-     "stl_picture": "ae3ae1cdbdb1ea31"
+     "stl": "0eb893b3f6c8c526",
+     "stl_picture": "1faf6319075e30ea"
     },
     {
-     "stl": "37418524185bb441",
-     "stl_picture": "4d7cc5b13770201b"
+     "stl": "807588624d1a7c4e",
+     "stl_picture": "9fee61489b59c8df"
     }
    ],
    "brf": "43c7563c554748e6"
@@ -422,11 +422,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "5ce89cfde9121159",
-     "stl_picture": "71cfe0d196c22fdf"
+     "stl": "80b6d354e7711e4d",
+     "stl_picture": "d27d7ff942ccaed5"
     },
     {
-     "stl": "4a318af77b065d52"
+     "stl": "e8429f615550bda1"
     }
    ],
    "brf": "7528554232e728f2"
@@ -436,12 +436,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "6ec76cc5018505c8",
-     "stl_picture": "83c87eb8c7c15cfb"
+     "stl": "b3c3f38a41670ca4",
+     "stl_picture": "d6b9f74d85f8a75a"
     },
     {
-     "stl": "3553dabfacff1ef3",
-     "stl_picture": "852455735d1b0e0a"
+     "stl": "1d3129726c83be3f",
+     "stl_picture": "bea7a07dd3734526"
     }
    ],
    "brf": "e79eb3f0930a954c"
@@ -451,12 +451,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "bd8f143e62e2ab02",
-     "stl_picture": "d05e154c48912a74"
+     "stl": "235faf7b019d2f29",
+     "stl_picture": "25c6e2bdb8305134"
     },
     {
-     "stl": "9ed2696e9b997907",
-     "stl_picture": "f0e2b5e6b91c8181"
+     "stl": "3b36093b58b59d38",
+     "stl_picture": "5083cfe5a69858e1"
     }
    ],
    "brf": "284f08c3d89761dd"
@@ -466,12 +466,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "b95c3d856eea9ae5",
-     "stl_picture": "433490b6694bc0cb"
+     "stl": "f0f8658c71791f5e",
+     "stl_picture": "9f35bebb08b9aea0"
     },
     {
-     "stl": "7b166203db31dcb5",
-     "stl_picture": "75c6ad1b91537df4"
+     "stl": "8536f1344dbb8e42",
+     "stl_picture": "8737f6b022e0aafa"
     }
    ],
    "brf": "f7ec26d55fa1e884"
@@ -481,12 +481,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "70b1b941250b2f53",
-     "stl_picture": "3d712603924e2575"
+     "stl": "ddd20c498b07037c",
+     "stl_picture": "324451e4d382120c"
     },
     {
-     "stl": "cfab7d78713795a5",
-     "stl_picture": "05075706253e7eb7"
+     "stl": "6bdd07c7966e7480",
+     "stl_picture": "2685a12b75cd42fb"
     }
    ],
    "brf": "e6df1901125631d6"
@@ -496,12 +496,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "8e703d67c60b7429",
-     "stl_picture": "bac7c05acd31d8c9"
+     "stl": "c181ace9563c48b2",
+     "stl_picture": "c47d797e2209c750"
     },
     {
-     "stl": "72f27e59e8f8e269",
-     "stl_picture": "3d4ea8608a5e470b"
+     "stl": "0ee8dfeb90895f0f",
+     "stl_picture": "21896ba8744ae4d6"
     }
    ],
    "brf": "aadf5f5b1eefb78f"
@@ -511,12 +511,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "f4a7d723757de4bc",
-     "stl_picture": "c56c125b976f6160"
+     "stl": "756c074e7e696e5d",
+     "stl_picture": "e0f916f7aff65636"
     },
     {
-     "stl": "77ea0306a0adb49c",
-     "stl_picture": "229f93db7bfcbd7b"
+     "stl": "590fc7a468d7b712",
+     "stl_picture": "d07deb1cd79009dd"
     }
    ],
    "brf": "6d16671d2cea487b"
@@ -526,12 +526,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "223c7bb1cb61371b",
-     "stl_picture": "a102703d40f56385"
+     "stl": "7773567c306cc434",
+     "stl_picture": "c78bff77e3e7dfd5"
     },
     {
-     "stl": "93b7be10e4d6df8c",
-     "stl_picture": "b1228872b7f56992"
+     "stl": "f86339d95de12ad9",
+     "stl_picture": "101504a4214162e9"
     }
    ],
    "brf": "7127f8b812984618"
@@ -541,11 +541,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "bb4aecd46f0c855d",
-     "stl_picture": "388a1b7eed3e3ae3"
+     "stl": "a66e6f2670384b12",
+     "stl_picture": "b9a457b3c10752a6"
     },
     {
-     "stl": "02f88b023630cfe1"
+     "stl": "dcaa97eb29656bd7"
     }
    ],
    "brf": "c1b9b993b77f0761"
@@ -555,12 +555,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "c84a89b812df62cb",
-     "stl_picture": "4c9700e9e6f9f4b9"
+     "stl": "1005828d882e1d0d",
+     "stl_picture": "b46c0801b051bdf6"
     },
     {
-     "stl": "e7127e0c51f63ae8",
-     "stl_picture": "2135653f1b2dd169"
+     "stl": "3d6ea152aaf9372b",
+     "stl_picture": "97d59c91cc05cad0"
     }
    ],
    "brf": "6c0bb60d6a655c02"
@@ -570,12 +570,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "3eba04fea85e0b94",
-     "stl_picture": "4848d78b02400224"
+     "stl": "20b7d5aa2bce043d",
+     "stl_picture": "ea162f800e1b85a7"
     },
     {
-     "stl": "9cef153548d25079",
-     "stl_picture": "1dd5a861ce54ad01"
+     "stl": "124b2cef85299c45",
+     "stl_picture": "32be6c004a7bdcd9"
     }
    ],
    "brf": "e2bb8cc66b347ad5"
@@ -585,11 +585,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "f7de28c74f728f79",
-     "stl_picture": "0a8f4eede7e873e4"
+     "stl": "de74cb40fa49613f",
+     "stl_picture": "610fad1d4f7fddf4"
     },
     {
-     "stl": "af70d8408ebe61fa"
+     "stl": "a97750424b60e1a9"
     }
    ],
    "brf": "ad9ccd3008a249a7"
@@ -599,12 +599,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "a94abeafbb213149",
-     "stl_picture": "d7e8f23d12d7e653"
+     "stl": "c656b8911c054836",
+     "stl_picture": "7571a960a713fe8c"
     },
     {
-     "stl": "f8c43d2fbeab6ff0",
-     "stl_picture": "2c7f5ddc5120994f"
+     "stl": "13fabfdf5f4011c0",
+     "stl_picture": "367fda53b2a9d3ba"
     }
    ],
    "brf": "5b9e660f3ca7d579"
@@ -614,12 +614,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "6d9101590b5d71eb",
-     "stl_picture": "6576c912afda8c51"
+     "stl": "453b26ff9f80bdcf",
+     "stl_picture": "2a6fc7847b694d6e"
     },
     {
-     "stl": "64cdfe2c8ede4bf2",
-     "stl_picture": "19129c8cf1c95a9c"
+     "stl": "b5f30b85b1333649",
+     "stl_picture": "a508e2739abc5b66"
     }
    ],
    "brf": "51ca2276e6ded226"
@@ -629,12 +629,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "9b180e6c80b0fe5f",
-     "stl_picture": "e77bcbfbf5de070c"
+     "stl": "f64797adb781e9f5",
+     "stl_picture": "2911d5c9ddd6c248"
     },
     {
-     "stl": "6b469baa42d88675",
-     "stl_picture": "7ca579ac63bacc37"
+     "stl": "b8a78a422171e52a",
+     "stl_picture": "11fa721543a73187"
     }
    ],
    "brf": "b99c27f2df5b319e"
@@ -644,12 +644,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "c965bff903c8e09d",
-     "stl_picture": "1f94e0d6c6f5d3b0"
+     "stl": "49daf8a25450a553",
+     "stl_picture": "222534f69689aa25"
     },
     {
-     "stl": "9a5003237dbced5c",
-     "stl_picture": "277a581c9ee74c71"
+     "stl": "c6df55ac13c8c0c4",
+     "stl_picture": "3714effa9a4b3e9e"
     }
    ],
    "brf": "36b5792940bae1dd"
@@ -659,12 +659,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "827400db41e6e237",
-     "stl_picture": "dcc7dd8c8246735f"
+     "stl": "e0926fa40e7df4a7",
+     "stl_picture": "1d07a7b317ad2f02"
     },
     {
-     "stl": "26682c9da2ae09d1",
-     "stl_picture": "3162dba75fb82c2a"
+     "stl": "7bc9db567b23880e",
+     "stl_picture": "17ca93dfa967994f"
     }
    ],
    "brf": "41606a2e6aec38d2"
@@ -674,11 +674,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "0642170c00845df5",
-     "stl_picture": "f80c2b01652e1511"
+     "stl": "74fa96b21a104449",
+     "stl_picture": "ba11e0d8af636c4b"
     },
     {
-     "stl": "9c1114df3f1bcec9"
+     "stl": "1d1de78caf0256f5"
     }
    ],
    "brf": "e2cbf7c6bf39a5d3"
@@ -688,12 +688,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "7d62e0a302b08e05",
-     "stl_picture": "4deda8e4db5626f5"
+     "stl": "0f8b8003a5f88442",
+     "stl_picture": "f1b77c5c5967ccf9"
     },
     {
-     "stl": "8d50f9d6cfc92c70",
-     "stl_picture": "7a87c85d4dc83447"
+     "stl": "060adb3460927c28",
+     "stl_picture": "796a6b86d53dde97"
     }
    ],
    "brf": "66294ddfffb05f15"
@@ -703,12 +703,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "12546c972798519d",
-     "stl_picture": "49a6eefcc7a532a9"
+     "stl": "a3fb37a0b6006810",
+     "stl_picture": "7f2bdac6e8da32a6"
     },
     {
-     "stl": "a6f095c4e657cf72",
-     "stl_picture": "7fa3228203c03a8f"
+     "stl": "748458a30f350f2b",
+     "stl_picture": "ea257c5b2ed7ae50"
     }
    ],
    "brf": "8af0b6ba700f46df"
@@ -718,11 +718,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "527521f5239471ed",
-     "stl_picture": "f6f9d68a60c10a97"
+     "stl": "3b04a97c5822b18e",
+     "stl_picture": "6cec7e58263b3576"
     },
     {
-     "stl": "d80ca0c38f4559f1"
+     "stl": "0c2638edc5144f7f"
     }
    ],
    "brf": "1cea8c649ae91907"
@@ -732,12 +732,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "8772e546e7ee0065",
-     "stl_picture": "2bdddc5dce203a03"
+     "stl": "19ae2f92fa2caaec",
+     "stl_picture": "4e847b1ce13abe7c"
     },
     {
-     "stl": "15c280289f51cda7",
-     "stl_picture": "c941f7cae65a7045"
+     "stl": "26937b35efeec48e",
+     "stl_picture": "fe61637f0904ef27"
     }
    ],
    "brf": "7b75922c52f04489"
@@ -747,11 +747,11 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "eb4dae295f61c5a6",
-     "stl_picture": "617a6c3ec3be52c4"
+     "stl": "66a38315b13bd341",
+     "stl_picture": "212fecedaccb1bad"
     },
     {
-     "stl": "ba4a3c632561294f"
+     "stl": "9cab3417feec90f0"
     }
    ],
    "brf": "706f2477f5a6860f"
@@ -761,12 +761,12 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "439841bb28f13b2f",
-     "stl_picture": "7c602d65dddb8ea5"
+     "stl": "3300adb11a632814",
+     "stl_picture": "8e3c1a567c875e0b"
     },
     {
-     "stl": "371c59fa9dc42f1f",
-     "stl_picture": "6bf0156d3342700a"
+     "stl": "09e9f2e5da414027",
+     "stl_picture": "89a2d0471b703d6f"
     }
    ],
    "brf": "c06eb104f1253ceb"
@@ -776,12 +776,12 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "5600b2596063f283",
-     "stl_picture": "765c240ff7a14bcc"
+     "stl": "1f94b75b961898ce",
+     "stl_picture": "61139aa3229bfc9c"
     },
     {
-     "stl": "3c984e534abbca77",
-     "stl_picture": "a2659a33c3a49f88"
+     "stl": "c42617c9e6741265",
+     "stl_picture": "56a520dd490fb5ce"
     }
    ],
    "brf": "680f3b90c017aaf2"
@@ -791,12 +791,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "8888dde6f4b65c88",
-     "stl_picture": "f22ea6f277a42a6a"
+     "stl": "6184fff8e6dbdbad",
+     "stl_picture": "a62ee7fb21ab4ae4"
     },
     {
-     "stl": "abcd1521c13d251e",
-     "stl_picture": "36e0356b32a9b516"
+     "stl": "86bf225d85c7a93d",
+     "stl_picture": "63c384e40662c3e3"
     }
    ],
    "brf": "a304890f84216811"
@@ -806,11 +806,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "6e4cab0843f79846",
-     "stl_picture": "bfa5731692f25349"
+     "stl": "615851e2e965c004",
+     "stl_picture": "2b3ff1cc0a07e48d"
     },
     {
-     "stl": "c80ee03e83e0172f"
+     "stl": "fcb64e1329469bef"
     }
    ],
    "brf": "e5f87e56ce0ee63b"
@@ -820,11 +820,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "7a75c2c5012c316a",
-     "stl_picture": "9eba4f02be2efe53"
+     "stl": "00ca4c9daf9b68dd",
+     "stl_picture": "a1eeec0417d02f04"
     },
     {
-     "stl": "dba76fc7ea50e374"
+     "stl": "45ac1d9fece483b2"
     }
    ],
    "brf": "dc123a6400785897"
@@ -834,12 +834,12 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "7e4572ac64180486",
-     "stl_picture": "0d45cae51c5ae22e"
+     "stl": "58c702b2baddd015",
+     "stl_picture": "6e8d25d6c6221812"
     },
     {
-     "stl": "af25a59213813c5c",
-     "stl_picture": "c64102e6698dea6d"
+     "stl": "9967b25faca2027e",
+     "stl_picture": "259affe4791b1edc"
     }
    ],
    "brf": "0a6052180a917d0d"
@@ -849,11 +849,11 @@
    "mode": "it1",
    "pages": [
     {
-     "stl": "148742347c27fe9c",
-     "stl_picture": "e88848006b1734f1"
+     "stl": "f5132c2fdeff828d",
+     "stl_picture": "d71cfa96bb3578b9"
     },
     {
-     "stl": "535e4678db4dda23"
+     "stl": "decb26446e1d26d9"
     }
    ],
    "brf": "6d910034ae6f06a7"
@@ -863,11 +863,11 @@
    "mode": "en1",
    "pages": [
     {
-     "stl": "fa3674e17977eb01",
-     "stl_picture": "34c02ea5f629b363"
+     "stl": "d3d7a77b3ef21517",
+     "stl_picture": "034f60e9b14fa185"
     },
     {
-     "stl": "131de13160b8981d"
+     "stl": "64844c3d91f99509"
     }
    ],
    "brf": "a86ad7b2448498f5"
@@ -877,11 +877,11 @@
    "mode": "en2",
    "pages": [
     {
-     "stl": "2a156e1fe947452f",
-     "stl_picture": "d8731dc548ceda9d"
+     "stl": "de00e96c5f2213ca",
+     "stl_picture": "542fc138ffeedad5"
     },
     {
-     "stl": "895da9d85a5623f9"
+     "stl": "afa8df79a3c78815"
     }
    ],
    "brf": "58ec41d38926fba6"

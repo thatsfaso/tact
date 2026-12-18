@@ -11,7 +11,7 @@
 //     over); the braille is the translation of the word, and a word longer
 //     than a line is split with a braille hyphen;
 //   - STL: each plate is a valid binary STL, its cards inside a 150 x 150 bed,
-//     nothing higher than the plate, dots and picture;
+//     nothing higher than the plate, dots and picture, every part a closed solid;
 //   - swell-paper PDF: well formed, six cards to an A4 sheet, one dashed
 //     cutting line and one braille dot drawn per card dot;
 //   - BRF: one line per card, the whole word in braille ASCII.
@@ -21,6 +21,7 @@
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { loadCore, ROOT } from '../load-core.mjs';
+import { checkSTL as stlCheck } from '../stl.mjs';
 
 const window = loadCore(['braille', 'print', 'lettering', 'tactdoc', 'pictures', 'request', 'memory']);
 const { TACT, TACT_LAYOUT: L } = window;
@@ -32,18 +33,9 @@ const fail = (msg) => { failures++; if (failures <= 30) console.log('  FAIL ' + 
 const HYPHEN = '[3,6]';
 
 function checkSTL(buf, bed, maxZ, label) {
-  const dv = new DataView(buf), n = dv.getUint32(80, true);
-  if (buf.byteLength !== 84 + n * 50) return fail(`${label}: STL size ${buf.byteLength} for ${n} triangles`);
-  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, top = -Infinity, low = Infinity;
-  for (let t = 0; t < n; t++) for (let v = 0; v < 3; v++) {
-    const o = 84 + t * 50 + 12 + v * 12, x = dv.getFloat32(o, true), y = dv.getFloat32(o + 4, true), z = dv.getFloat32(o + 8, true);
-    if (!Number.isFinite(x + y + z)) return fail(`${label}: a vertex is not a number`);
-    minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-    top = Math.max(top, z); low = Math.min(low, z);
-  }
-  if (minX < 0 || minY < 0 || maxX > bed[0] || maxY > bed[1]) fail(`${label}: plate runs off the ${bed} bed (${minX.toFixed(1)}..${maxX.toFixed(1)}, ${minY.toFixed(1)}..${maxY.toFixed(1)})`);
-  if (low < -1e-4 || top > maxZ + 1e-3) fail(`${label}: height ${low.toFixed(2)}..${top.toFixed(2)} mm`);
-  return n;
+  const r = stlCheck(buf, { bed, maxZ });
+  r.problems.forEach(p => fail(`${label}: ${p}`));
+  return r.triangles;
 }
 
 function checkPDF(bytes, sheets, label) {

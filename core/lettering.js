@@ -110,6 +110,13 @@
     return { lines: lines, width: sw, box: [left, y - (s.indexOf('Q') >= 0 ? 0.04 * cap + sw / 2 : sw / 2), left + w, y + (/[ÀÈÉÌÒÙ]/.test(s) ? 1.32 : 1) * cap + sw / 2] };
   }
 
+  // The largest cap height, up to cap, whose letters (accents included) rise
+  // no more than room mm above the baseline.
+  function fitCap(text, cap, room) {
+    var top = (/[ÀÈÉÌÒÙ]/.test(upper(text)) ? 1.32 : 1) + STROKE / 2;
+    return Math.min(cap, room / top);
+  }
+
   // ── Mesh: each segment a flat-topped bar, each joint a short octagonal post,
   // so corners and ends are round enough and the strokes are one solid.
   function post(tris, cx, cy, r, z0, z1) {
@@ -145,7 +152,7 @@
   }
 
   window.TACT.lettering = {
-    STROKE: STROKE, HEIGHT_MM: HEIGHT_MM, measure: measure, layout: layout,
+    STROKE: STROKE, HEIGHT_MM: HEIGHT_MM, measure: measure, layout: layout, fitCap: fitCap,
     supported: supported, upper: upper, strokesMesh: strokesMesh, prism: prism
   };
 })();

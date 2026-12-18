@@ -1,6 +1,6 @@
 // Tact core test: stories go through the whole core (core/*.js) and must come
-// out exactly as the app printed them before the core was split out of
-// index.html (golden.json), and the common document format must hold.
+// out exactly as recorded in golden.json, and the common document format must
+// hold.
 //
 //   node tests/suite/check.mjs
 //
@@ -9,7 +9,8 @@
 //   - pages: paginateStory splits the story as the app did, and pageIsIllustrated
 //     gives each card the same profile;
 //   - STL: every page, built from the common document (core/tactdoc.js), has the
-//     recorded SHA-256, without a picture and with a test picture;
+//     recorded SHA-256, without a picture and with a test picture, and is made
+//     of closed solids with their faces turned out (tests/stl.mjs);
 //   - BRF: the document's BRF and the app's storyToBRF both have the recorded hash;
 //   - swell-paper PDF: well formed (offsets, A4 pages), one black dot per braille
 //     dot and one filled block per raised block, nothing outside the card;
@@ -21,6 +22,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { loadCore, ROOT } from '../load-core.mjs';
+import { checkSTL } from '../stl.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const window = loadCore(['braille', 'print', 'tactdoc', 'pictures', 'pages']);
@@ -41,6 +43,13 @@ const sha = (b) => createHash('sha256').update(typeof b === 'string' ? b : new U
 
 let failures = 0;
 const fail = (msg) => { failures++; if (failures <= 20) console.log('FAIL ' + msg); };
+
+// A story page: 150 x 150 mm, 0.5 mm plate, the picture 1 mm above it.
+function checkMesh(label, stl) {
+  const { problems } = checkSTL(stl, { bed: [L.PAGE_W, L.PAGE_H], maxZ: 1.5 });
+  if (problems.length) fail(`${label}: ${problems.join('; ')}`);
+  else n.closed++;
+}
 
 function checkPDF(label, doc, reliefs) {
   const bytes = DOC.toSwellPDF(doc, reliefs);
@@ -69,7 +78,7 @@ function checkPDF(label, doc, reliefs) {
   return bytes.length;
 }
 
-const n = { stories: 0, split: 0, pages: 0, stl: 0, stlPicture: 0, brf: 0, pdf: 0, pdfBytes: 0, overflow: 0 };
+const n = { stories: 0, split: 0, pages: 0, stl: 0, stlPicture: 0, pictures: 0, closed: 0, brf: 0, pdf: 0, pdfBytes: 0, overflow: 0 };
 for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
   if (grade === 2) await TACT.loadGrade2();
   TACT.setBrailleMode(lang, grade);
@@ -95,11 +104,16 @@ for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
     doc.pages.forEach((page, pi) => {
       n.pages++;
       if (DOC.renderPage(doc, pi, reliefs).overflow.length) { n.overflow++; fail(`${label} page ${pi + 1}: braille runs past the last line`); }
-      if (sha(DOC.toSTL(doc, pi, {})) === want.pages[pi].stl) n.stl++;
-      else fail(`${label} page ${pi + 1}: STL differs from the app's`);
+      const plain = DOC.toSTL(doc, pi, {});
+      checkMesh(`${label} page ${pi + 1}`, plain);
+      if (sha(plain) === want.pages[pi].stl) n.stl++;
+      else fail(`${label} page ${pi + 1}: STL differs from the recorded one`);
       if (split[pi][1]) {
-        if (sha(DOC.toSTL(doc, pi, reliefs)) === want.pages[pi].stl_picture) n.stlPicture++;
-        else fail(`${label} page ${pi + 1}: STL with a picture differs from the app's`);
+        n.pictures++;
+        const withPicture = DOC.toSTL(doc, pi, reliefs);
+        checkMesh(`${label} page ${pi + 1} with a picture`, withPicture);
+        if (sha(withPicture) === want.pages[pi].stl_picture) n.stlPicture++;
+        else fail(`${label} page ${pi + 1}: STL with a picture differs from the recorded one`);
       }
     });
     const brfDoc = DOC.toBRF(doc), brfApp = core.storyToBRF(split.map(([t]) => t).join(' '));
@@ -115,9 +129,10 @@ if (JSON.stringify(JSON.parse(JSON.stringify(sample))) !== JSON.stringify(sample
 
 const mark = (ok) => (ok ? 'ok  ' : 'FAIL');
 console.log(`${mark(n.split === n.stories)} pages: ${n.split}/${n.stories} stories split exactly as the app split them`);
-console.log(`${mark(n.stl === n.pages)} STL: ${n.stl}/${n.pages} pages identical to the app's, and ${n.stlPicture} with a picture`);
+console.log(`${mark(n.stl === n.pages && n.stlPicture === n.pictures)} STL: ${n.stl}/${n.pages} pages as recorded, and ${n.stlPicture} with a picture`);
+console.log(`${mark(n.closed === n.pages + n.pictures)} mesh: ${n.closed} files made of closed solids, faces turned out`);
 console.log(`${mark(n.brf === n.stories)} BRF: ${n.brf}/${n.stories} stories identical to the app's`);
 console.log(`${mark(n.pdf === n.stories)} PDF: ${n.pdf} swell-paper files, ${(n.pdfBytes / Math.max(1, n.pdf) / 1024).toFixed(0)} KB on average`);
 console.log(`${mark(!n.overflow)} no page runs past its last line`);
-console.log(failures ? `\n${failures} failure(s)` : '\nThe core prints every story exactly as before.');
+console.log(failures ? `\n${failures} failure(s)` : '\nThe core prints every story exactly as recorded.');
 process.exit(failures ? 1 : 0);

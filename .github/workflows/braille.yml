@@ -4,10 +4,11 @@ name: Braille
 # tests/braille/check.mjs runs the translator as it ships in core/braille.js
 # and compares every cell with the expected output. The same job checks the
 # picture choice (tests/pictures) and that the core still prints every story
-# of the evaluation exactly as before, in every output (tests/suite), and that
-# a sentence is read as the module it asks for (tests/request), every memory
-# game prints, swells and embosses as designed (tests/memory), and the
-# interface keeps the design rules (tests/design, docs/design-rules.md).
+# of the evaluation exactly as recorded, in every output (tests/suite), that a
+# sentence is read as the module it asks for (tests/request), that every memory
+# game and every label prints, swells and embosses as designed (tests/memory,
+# tests/labels), and that the interface keeps the design rules (tests/design,
+# docs/design-rules.md).
 on:
   push:
   pull_request:
@@ -28,4 +29,5 @@ jobs:
       - run: node tests/suite/check.mjs
       - run: node tests/request/check.mjs
       - run: node tests/memory/check.mjs
+      - run: node tests/labels/check.mjs
       - run: node tests/design/check.mjs

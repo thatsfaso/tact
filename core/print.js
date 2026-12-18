@@ -178,33 +178,115 @@
     }
   }
 
-  // zBase: top of the plate the dot stands on (a story page is BASE_H; cards are thicker).
-  function dot(tris,cx,cy,zBase){
-    var T=tri.bind(null,tris),PI2=Math.PI*2;
-    var S=8,R=4,zB=zBase==null?BASE_H:zBase,zC=zB+CYL_H,hH=DOT_TOTAL_H-CYL_H;
-    // Bottom disc
-    for(var i=0;i<S;i++){
-      var a0=(i/S)*PI2,a1=((i+1)/S)*PI2;
-      T([cx,cy,zB],[cx+DOT_R*Math.cos(a0),cy+DOT_R*Math.sin(a0),zB],[cx+DOT_R*Math.cos(a1),cy+DOT_R*Math.sin(a1),zB]);
-    }
-    // Cylinder sides
-    for(var i=0;i<S;i++){
-      var a0=(i/S)*PI2,a1=((i+1)/S)*PI2;
-      var x0=cx+DOT_R*Math.cos(a0),y0=cy+DOT_R*Math.sin(a0);
-      var x1=cx+DOT_R*Math.cos(a1),y1=cy+DOT_R*Math.sin(a1);
-      T([x0,y0,zB],[x0,y0,zC],[x1,y1,zC]);
-      T([x0,y0,zB],[x1,y1,zC],[x1,y1,zB]);
-    }
-    // Oblate hemisphere cap: x=r*cos(φ)*cos(θ), y=r*cos(φ)*sin(θ), z=zC+hH*sin(φ)
-    // φ=0 → equator (r=DOT_R, z=zC), φ=π/2 → pole (r=0, z=zC+hH)
-    var vH=function(p,t){return[cx+DOT_R*Math.cos(p)*Math.cos(t),cy+DOT_R*Math.cos(p)*Math.sin(t),zC+hH*Math.sin(p)];};
-    for(var ring=0;ring<R;ring++){
-      var p0=(ring/R)*(Math.PI/2),p1=((ring+1)/R)*(Math.PI/2);
-      for(var i=0;i<S;i++){
-        var t0=(i/S)*PI2,t1=((i+1)/S)*PI2;
-        if(ring===R-1){ T(vH(p0,t0),vH(p0,t1),[cx,cy,zC+hH]); }
-        else{ var v00=vH(p0,t0),v01=vH(p0,t1),v10=vH(p1,t0),v11=vH(p1,t1); T(v00,v10,v11);T(v00,v11,v01); }
+  // ── Plates with holes (the elastic slots of a label) ──
+  // Signed area: positive when the points turn counter-clockwise.
+  function area2(pts){ var a=0; for(var i=0;i<pts.length;i++){ var p=pts[i],q=pts[(i+1)%pts.length]; a+=p[0]*q[1]-q[0]*p[1]; } return a/2; }
+  function cross(o,a,b){ return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); }
+  function segCross(a,b,c,d){   // proper crossing of segments ab and cd, shared ends excluded
+    var same=function(p,q){ return Math.abs(p[0]-q[0])<1e-9&&Math.abs(p[1]-q[1])<1e-9; };
+    if(same(a,c)||same(a,d)||same(b,c)||same(b,d)) return false;
+    var d1=cross(c,d,a),d2=cross(c,d,b),d3=cross(a,b,c),d4=cross(a,b,d);
+    return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0));
+  }
+  function inTri(p,a,b,c){
+    var s1=cross(a,b,p),s2=cross(b,c,p),s3=cross(c,a,p);
+    return s1>1e-12&&s2>1e-12&&s3>1e-12;
+  }
+  // Triangles covering an outline (counter-clockwise) minus holes: each hole
+  // is joined to the outline by a bridge to a vertex it can see, then the one
+  // polygon is cut into ears. Returns [[a,b,c], ...] of points, counter-clockwise.
+  function triangulate(outer,holes){
+    var poly=outer.slice();
+    if(area2(poly)<0) poly.reverse();
+    var hs=(holes||[]).map(function(h){ h=h.slice(); if(area2(h)>0) h.reverse(); return h; });
+    hs.sort(function(a,b){ return Math.max.apply(null,b.map(function(p){return p[0];}))-Math.max.apply(null,a.map(function(p){return p[0];})); });
+    hs.forEach(function(h,hi){
+      var m=0; h.forEach(function(p,i){ if(p[0]>h[m][0]) m=i; });
+      var M=h[m], best=-1, bd=Infinity;
+      var others=hs.slice(hi+1);
+      poly.forEach(function(P,i){
+        if(P[0]<M[0]-1e-9) return;
+        var d=(P[0]-M[0])*(P[0]-M[0])+(P[1]-M[1])*(P[1]-M[1]);
+        if(d>=bd) return;
+        for(var k=0;k<poly.length;k++){ if(segCross(M,P,poly[k],poly[(k+1)%poly.length])) return; }
+        for(var k2=0;k2<h.length;k2++){ if(segCross(M,P,h[k2],h[(k2+1)%h.length])) return; }
+        for(var o=0;o<others.length;o++) for(var k3=0;k3<others[o].length;k3++){ if(segCross(M,P,others[o][k3],others[o][(k3+1)%others[o].length])) return; }
+        best=i; bd=d;
+      });
+      var ring=h.slice(m).concat(h.slice(0,m+1));
+      poly=poly.slice(0,best+1).concat(ring,[poly[best]],poly.slice(best+1));
+    });
+    var tris=[], idx=poly.map(function(_,i){ return i; }), guard=0;
+    while(idx.length>3&&guard++<100000){
+      var cut=false;
+      for(var i=0;i<idx.length;i++){
+        var a=poly[idx[(i+idx.length-1)%idx.length]], b=poly[idx[i]], c=poly[idx[(i+1)%idx.length]];
+        if(cross(a,b,c)<=1e-12) continue;
+        var ok=true;
+        for(var j=0;j<idx.length&&ok;j++){
+          var q=poly[idx[j]];
+          if(q===a||q===b||q===c) continue;
+          if((q[0]===a[0]&&q[1]===a[1])||(q[0]===b[0]&&q[1]===b[1])||(q[0]===c[0]&&q[1]===c[1])) continue;
+          if(inTri(q,a,b,c)) ok=false;
+        }
+        if(!ok) continue;
+        tris.push([a,b,c]); idx.splice(i,1); cut=true; break;
       }
+      if(!cut) break;
+    }
+    if(idx.length===3) tris.push([poly[idx[0]],poly[idx[1]],poly[idx[2]]]);
+    return tris;
+  }
+  // A plate from its outline (full size at the top, foot inset at the bottom,
+  // with the same chamfer as every Tact plate) with straight holes through it.
+  function slabWithHoles(tris,full,foot,holes,z0,z1){
+    var C=CHAMFER, zc=z0+C, T=tri.bind(null,tris), n=full.length;
+    triangulate(full,holes).forEach(function(t){ T([t[0][0],t[0][1],z1],[t[1][0],t[1][1],z1],[t[2][0],t[2][1],z1]); });
+    triangulate(foot,holes).forEach(function(t){ T([t[0][0],t[0][1],z0],[t[2][0],t[2][1],z0],[t[1][0],t[1][1],z0]); });
+    for(var i=0;i<n;i++){
+      var p=full[i], q=full[(i+1)%n], a=foot[i], b=foot[(i+1)%n];
+      T([a[0],a[1],z0],[b[0],b[1],z0],[q[0],q[1],zc]);
+      T([a[0],a[1],z0],[q[0],q[1],zc],[p[0],p[1],zc]);
+      T([p[0],p[1],zc],[q[0],q[1],zc],[q[0],q[1],z1]);
+      T([p[0],p[1],zc],[q[0],q[1],z1],[p[0],p[1],z1]);
+    }
+    (holes||[]).forEach(function(h){
+      if(area2(h)<0) h=h.slice().reverse();     // counter-clockwise; the wall faces into the hole
+      for(var i=0;i<h.length;i++){
+        var p=h[i], q=h[(i+1)%h.length];
+        T([q[0],q[1],z0],[p[0],p[1],z0],[p[0],p[1],z1]);
+        T([q[0],q[1],z0],[p[0],p[1],z1],[q[0],q[1],z1]);
+      }
+    });
+  }
+  // A slot for an elastic band: a stadium, w wide and h long, standing up.
+  function slotPts(cx,cy,w,h,seg){
+    var r=w/2, pts=[], top=cy+h/2-r, bot=cy-h/2+r;
+    for(var i=0;i<=seg;i++){ var a=Math.PI*i/seg; pts.push([cx+r*Math.cos(a),top+r*Math.sin(a)]); }
+    for(var j=0;j<=seg;j++){ var b=Math.PI+Math.PI*j/seg; pts.push([cx+r*Math.cos(b),bot+r*Math.sin(b)]); }
+    return pts;
+  }
+
+  // One braille dot: a short cylinder with a domed cap, a closed solid with its
+  // faces turned out. Until December 2026 the faces were turned in and the tip
+  // the other way; slicers repaired it, so the printed dot is the same.
+  // zBase: top of the plate it stands on (a story page is BASE_H; cards are thicker).
+  function dot(tris,cx,cy,zBase){
+    var T=tri.bind(null,tris),S=8,R=4,zB=zBase==null?BASE_H:zBase,zC=zB+CYL_H,hH=DOT_TOTAL_H-CYL_H;
+    var cs=[],sn=[];
+    for(var i=0;i<S;i++){ cs.push(Math.cos(i/S*Math.PI*2)); sn.push(Math.sin(i/S*Math.PI*2)); }
+    var ring=function(k,i){             // k = 0: equator (top of the cylinder), k = R: the tip
+      i%=S;
+      if(k===R) return [cx,cy,zC+hH];
+      var p=k/R*Math.PI/2, r=DOT_R*Math.cos(p);
+      return [cx+r*cs[i],cy+r*sn[i],zC+hH*Math.sin(p)];
+    };
+    var foot=function(i){ i%=S; return [cx+DOT_R*cs[i],cy+DOT_R*sn[i],zB]; };
+    for(var i=0;i<S;i++){
+      T([cx,cy,zB],foot(i+1),foot(i));                                  // bottom, facing down
+      T(foot(i),foot(i+1),ring(0,i+1)); T(foot(i),ring(0,i+1),ring(0,i)); // side
+      for(var k=0;k<R-1;k++){ T(ring(k,i),ring(k,i+1),ring(k+1,i+1)); T(ring(k,i),ring(k+1,i+1),ring(k+1,i)); }
+      T(ring(R-1,i),ring(R-1,i+1),ring(R,i));                           // around the tip
     }
   }
 
@@ -370,7 +452,7 @@
 
   // The building blocks of the mesh, for core/tactdoc.js, which lays out any
   // tactile document (story, game, card, label) with the same dots and plate.
-  window.TACT.mesh={ roundedSlab:roundedSlab, cardSlab:cardSlab, cardOutlinePts:cardOutlinePts, tri:tri, CHAMFER:CHAMFER, dot:dot, box:box, layoutLines:layoutLines,
+  window.TACT.mesh={ roundedSlab:roundedSlab, roundedRectPts:roundedRectPts, cardSlab:cardSlab, cardOutlinePts:cardOutlinePts, slabWithHoles:slabWithHoles, triangulate:triangulate, slotPts:slotPts, area2:area2, tri:tri, CHAMFER:CHAMFER, dot:dot, box:box, layoutLines:layoutLines,
     pageNumberPlacement:pageNumberPlacement, ILL_ABOVE:ILL_ABOVE };
 
   // Even pages (pageNum 2,4,...) are text-only: full-width profile, no picture.
