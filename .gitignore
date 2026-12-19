@@ -71,3 +71,6 @@ paper/**/tact_it.pdf
 
 # Frontend agent briefs and run logs (local working material)
 .agents/
+
+# Files made with tools/tact.mjs
+tact-files/

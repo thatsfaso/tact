@@ -2,6 +2,15 @@
 
 The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.md).
 
+## Unreleased
+
+### Added
+- Stories also come as a PDF for swell paper.
+- Tact from the command line and as tools for a model, in `tools/`.
+
+### Fixed
+- The tactile checks no longer report a story's picture as too close to its text.
+
 ## 2026-12-19
 
 ### Added

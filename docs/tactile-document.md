@@ -99,7 +99,7 @@ Drawn in order.
   "x_mm": 103.2, "y_mm": 104, "w_mm": 36.8, "h_mm": 36, "height_mm": 1 }
 ```
 
-The SVG is drawn at the size of the element, without stretching it, and its edge is followed as a smooth curve (`core/outline.js`, sampled every 0.1 mm), which needs a browser canvas. The story page in the app keeps its own picture, made of 0.4 mm blocks. `await TACT.doc.resolveReliefs(doc)` returns the outlines, keyed `"page:element"` (`"page:back:element"` on a back), to pass to the exporters.
+The SVG is drawn at the size of the element, without stretching it, and its edge is followed as a smooth curve (`core/outline.js`, sampled every 0.1 mm), which the page does with a canvas and `tools/` with its own drawing engine. The story page in the app keeps its own picture, made of 0.4 mm blocks. `await TACT.doc.resolveReliefs(doc)` returns the outlines, keyed `"page:element"` (`"page:back:element"` on a back), to pass to the exporters.
 
 **Print**, capitals for sighted players, raised strokes of a single-stroke sans (`core/lettering.js`), lower than the braille dots:
 

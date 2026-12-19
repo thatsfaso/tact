@@ -40,7 +40,7 @@ export function loadCore(names) {
   // scripts but are not properties of window; expose what the tests read.
   vm.runInContext(`this.core = {
     ${names.includes('pictures') ? 'SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText, shapeLabel,' : ''}
-    ${names.includes('pages') ? 'textToBrailleCells, paginateStory, storyToBRF, buildPages, measureFit, pageIsIllustrated,' : ''}
+    ${names.includes('pages') ? 'textToBrailleCells, paginateStory, storyToBRF, buildPages, storyDoc, measureFit, wordTargetFrom, pageIsIllustrated,' : ''}
   };`, context);
   return context;
 }

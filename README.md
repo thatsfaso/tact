@@ -111,7 +111,9 @@ Open `index.html` in any modern desktop browser. Nothing to install, nothing to 
 3. Look at the preview, true to the size it will print at.
 4. Download the `.stl` file and print it in PLA or PETG on any FDM printer with a 180 × 180 mm bed and 150 mm of height. The pieces are already standing on their bottom edge: do not lay them down, turn on an 8 mm brim and leave supports off. The [print profiles](print-profiles/) set this for you.
 
-No 3D printer? Every result also comes as a `.brf` braille file for an embosser, and games, labels and cards as a PDF for swell paper.
+No 3D printer? Every result also comes as a `.brf` braille file for an embosser or a braille display, and as a PDF for swell paper.
+
+**Outside the page.** The same four things can be made from a terminal, or by a model on your own computer, with only [Node](https://nodejs.org) 22: see [`tools/`](tools/README.md).
 
 No sign-up, and no single point of failure: the hosted model is an accelerator, not a dependency. Switch it off and the app writes stories in the browser; switch that off too and the reader's own words still become a real braille page. A family that has the file keeps a working tool.
 
@@ -191,7 +193,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 - [ ] Test prints of the 2 mm page, the games, the labels and the cards
 - [ ] Independent testing with blind and low-vision readers
 - [ ] Partnership conversations with Italian accessibility organizations
-- [ ] Optional command-line version for batch/offline use
+- [x] Command line, and tools for a model (MCP), in [`tools/`](tools/README.md)
 
 ---
 

@@ -54,6 +54,16 @@ function downloadBRF(text, slug) {
   window.TACT.saveFile(storyToBRF(text), (slug || "tact") + ".brf", "text/plain");
 }
 
+// A story as a tactile document (core/tactdoc.js), for the swell-paper PDF and
+// for the tools outside the page. pages: what buildPages returns.
+function storyDoc(pages, lang, opts = {}) {
+  return window.TACT.doc.fromStory(pages.map((p, i) => {
+    const illustrated = pageIsIllustrated(i + 1, pages.length, p.text);
+    const shape = illustrated ? p.illustration?.elements?.[0]?.shape || null : null;
+    return { text: p.text, illustrated, shape, src: shape && SHAPE_PATHS[shape] ? 'shapes/' + SHAPE_PATHS[shape] + '.svg' : null };
+  }), { language: lang, grade: lang === 'en' && window.TACT.grade2Active() ? 2 : 1, idea: opts.idea, title: opts.title });
+}
+
 // How many Braille rows a run of words needs under a given width profile.
 function lineCount(words, widths, indent = 0) {
   return layoutBrailleLinesVar(textToBrailleCells(words.join(' ')), widths, indent).length;

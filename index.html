@@ -535,9 +535,9 @@
 <script src="core/print.js?v=3b4419d2"></script>
 <script src="core/lettering.js?v=72a5cb22"></script>
 <script src="core/outline.js?v=df997732"></script>
-<script src="core/tactdoc.js?v=468a1acb"></script>
+<script src="core/tactdoc.js?v=bca108b2"></script>
 <script src="core/pictures.js?v=ff9c19c2"></script>
-<script src="core/pages.js?v=364203ff"></script>
+<script src="core/pages.js?v=096f6d5e"></script>
 <script src="core/request.js?v=f8fd16de"></script>
 <script src="core/listen.js?v=10e1bdf3"></script>
 <script src="core/memory.js?v=4d959560"></script>
@@ -1518,6 +1518,16 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
               {t.download}
               <span className="mono text-[10px] opacity-60 ml-1">.STL</span>
+            </button>
+            <button className="btn btn-ghost" title={t.pieces.pdfHint} onClick={async () => {
+              // Every page at full size on A4, for microcapsule paper and a fuser.
+              window.SFX && window.SFX.play("download");
+              const doc = storyDoc(pages, lang, { title: "tact" });
+              window.TACT.files.save(window.TACT.files.pdf(doc, await window.TACT.doc.resolveReliefs(doc)));
+            }}>
+              {DOWNLOAD_ICON}
+              {t.pieces.pdf}
+              <span className="mono text-[10px] opacity-60 ml-1">.PDF</span>
             </button>
             <button className="btn btn-ghost" title={t.downloadBrailleHint} onClick={() => {
               // The whole story as one braille document, for anyone who reads or

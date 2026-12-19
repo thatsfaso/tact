@@ -390,6 +390,7 @@
       if (!mine.length) return;
       var b = [Infinity, Infinity, -Infinity, -Infinity];
       mine.forEach(function (d) { b[0] = Math.min(b[0], d[0] - r); b[1] = Math.min(b[1], d[1] - r); b[2] = Math.max(b[2], d[0] + r); b[3] = Math.max(b[3], d[1] + r); });
+      b.dots = mine;
       brailleBoxes.push(b);
       if (!inside(b[0], b[1], b[2], b[3])) say('edge', 'braille element ' + ei + ' is closer than ' + EDGE + ' mm to the edge');
     });
@@ -429,7 +430,8 @@
     brailleBoxes.forEach(function (b) { nearHole(b, 'braille'); });
     pictures.forEach(function (b) { nearHole(b, 'picture'); });
     brailleBoxes.forEach(function (b) {
-      pictures.forEach(function (p) { if (gapBetween(b, p) < CLEAR_BRAILLE) say('braille_picture', 'braille is closer than ' + CLEAR_BRAILLE + ' mm to the picture'); });
+      // dot by dot: a story's first lines are short to make room for the picture
+      pictures.forEach(function (p) { if (b.dots.some(function (d) { return gapBetween([d[0] - r, d[1] - r, d[0] + r, d[1] + r], p) < CLEAR_BRAILLE; })) say('braille_picture', 'braille is closer than ' + CLEAR_BRAILLE + ' mm to the picture'); });
       g.strokes.forEach(function (st) { if (gapBetween(b, st.box) < CLEAR_BRAILLE) say('braille_print', 'braille is closer than ' + CLEAR_BRAILLE + ' mm to the print'); });
     });
     return problems;

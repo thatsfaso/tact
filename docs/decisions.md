@@ -181,6 +181,11 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Decision:** The library grows from 93 to 132 shapes, with fruit, sport, school and music for games and cards. Nineteen drawings were redone: four had detached parts, the others were hard to recognise when shown without their names.
 **Rationale:** A picture that has to be explained does not work under a finger either. The check is by sight: the one by touch is still to be done.
 
+### D031 - The same tools for a person and for a model
+**Decision:** `tools/` runs the core in Node, as a command line and as an MCP server with seven tools. The model understands, chooses and writes; the tools know what fits under a finger, say what they left out and refuse what does not exist. They return a cost (grams, hours, sheets, braille lines) with everything they make, and write files only after the person has said yes.
+**Rationale:** A model that draws its own braille page gets it wrong in ways nobody sighted would notice. With tools it can only make what Tact would make. The cost is there because the choice between plastic, swell paper and a braille file depends on it.
+**Rejected:** Asking people to install a browser, or anything besides Node: `tools/raster.mjs` draws the pictures by itself.
+
 ---
 
 ## Resolved (were pending)
@@ -204,5 +209,5 @@ The whole pipeline (STT → generate → Braille → layout → STL) is implemen
 7. ✅ LLM generator (hosted models, then WebLLM adaptive, D017) + fallback
 8. ✅ STT (Web Speech API)
 9. ✅ Memory games, labels, collectible cards (D028, D029)
-10. ⏳ Python CLI — optional, not started
+10. ✅ Command line and tools for a model, in Node (D031)
 11. ⏳ Contact Italian organizations with the working demo
