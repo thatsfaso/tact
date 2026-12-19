@@ -94,6 +94,8 @@ const CASES = [
   ['carte collezionabili sui pianeti', 'it', { kind: 'cards', confidence: 'sure', topic: 'pianeti' }],
   ['figurine dei dinosauri', 'it', { kind: 'cards', confidence: 'sure', topic: 'dinosauri' }],
   ['carte degli animali', 'it', { kind: 'cards', confidence: 'guess', topic: 'animali' }],
+  ['carte sullo sport', 'it', { kind: 'cards', topic: 'sport' }],
+  ['un memory sugli strumenti musicali', 'it', { kind: 'memory', topic: 'strumenti musicali' }],
   ['12 carte dei dinosauri', 'it', { kind: 'cards', topic: 'dinosauri', count: { n: 12, unit: 'cards' } }],
   ['collectible cards of forest animals', 'en', { kind: 'cards', confidence: 'sure', topic: 'forest animals' }],
   ['trading cards about the planets', 'en', { kind: 'cards', confidence: 'sure', topic: 'planets' }],

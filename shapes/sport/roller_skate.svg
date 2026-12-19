@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: roller_skate | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 46,14 L 106,14 L 106,76 Q 168,80 176,116 L 176,136 L 46,136 Z" fill="#000000"/>
+<path d="M 40,44 L 106,44" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="36" y="128" width="148" height="16" rx="6" fill="#000000"/>
+<circle cx="70" cy="164" r="22" fill="#000000"/>
+<circle cx="150" cy="164" r="22" fill="#000000"/>
+</svg>

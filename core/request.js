@@ -46,7 +46,7 @@
     { kind: 'memory', sure: true, lang: 'en', re: /^\s*(?:(?:a|the)\s+)?memory\b|\bplay\s+(?:a\s+)?memory\b/ },
     { kind: 'labels', sure: true, re: /(?:\b(?:delle|le|some|the|my)\s+)?\b(?:un'|una\s+|an?\s+)?(?:etichett[ae]|cartellin[io]|targhett[ae]|etichettare|etichettarmi|labels?)\b/ },
     { kind: 'cards', sure: true, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\b(?:carte|cartine)\s+(?:da\s+)?collezion\w*|\bfigurin[ae]\b|\b(?:collectible|collector|collectable|trading)\s+cards?\b)/ },
-    { kind: 'cards', sure: false, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\bcarte\s+(?:da\s+gioco\s+)?(?=(?:dei|degli|delle|del|della|dello|di|sui|sugli|sulle|sul|sulla|con|stile|tipo|a\s+tema|riguardo|riguardanti)\b)|\bcards(?=\s+(?:of|about|with|on)\b|\s*[.!]?\s*$))/ }
+    { kind: 'cards', sure: false, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\bcarte\s+(?:da\s+gioco\s+)?(?=(?:dei|degli|delle|del|della|dello|di|sui|sugli|sulle|sul|sullo|sulla|con|stile|tipo|a\s+tema|riguardo|riguardanti)\b)|\bcards(?=\s+(?:of|about|with|on)\b|\s*[.!]?\s*$))/ }
   ];
 
   var NUMBERS = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: medal | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 44,8 L 80,8 L 114,86 L 84,96 Z" fill="#000000"/>
+<path d="M 156,8 L 120,8 L 86,86 L 116,96 Z" fill="#000000"/>
+<circle cx="100" cy="138" r="52" fill="#000000"/>
+<path d="M 100.0,107.0 L 108.2,127.7 L 130.4,129.1 L 113.3,143.3 L 118.8,164.9 L 100.0,153.0 L 81.2,164.9 L 86.7,143.3 L 69.6,129.1 L 91.8,127.7 Z" fill="#ffffff"/>
+</svg>

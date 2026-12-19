@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: trophy | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 58,16 L 142,16 Q 142,92 100,106 Q 58,92 58,16 Z" fill="#000000"/>
+<path d="M 62,32 C 14,30 18,86 72,86" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138,32 C 186,30 182,86 128,86" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="89" y="98" width="22" height="44" rx="0" fill="#000000"/>
+<rect x="76" y="134" width="48" height="18" rx="4" fill="#000000"/>
+<rect x="58" y="150" width="84" height="28" rx="6" fill="#000000"/>
+</svg>

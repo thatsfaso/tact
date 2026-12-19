@@ -42,7 +42,17 @@
     teddy_bear: ['orsetto', 'teddy'], robot: ['robot', 'robot'], gift: ['regalo', 'gift'], book: ['libro', 'book'],
     bell: ['campana', 'bell'], candle: ['candela', 'candle'], lantern: ['lanterna', 'lantern'], mountain: ['montagna', 'mountain'],
     elephant: ['elefante', 'elephant'], lion: ['leone', 'lion'], monkey: ['scimmia', 'monkey'], snake: ['serpente', 'snake'],
-    penguin: ['pinguino', 'penguin'], dinosaur: ['dinosauro', 'dinosaur'], heart: ['cuore', 'heart'], key: ['chiave', 'key']
+    penguin: ['pinguino', 'penguin'], dinosaur: ['dinosauro', 'dinosaur'], heart: ['cuore', 'heart'], key: ['chiave', 'key'],
+    racket: ['racchetta', 'racket'], trophy: ['coppa', 'trophy'], medal: ['medaglia', 'medal'], whistle: ['fischietto', 'whistle'],
+    jersey: ['maglia', 'shirt'], hoop: ['canestro', 'hoop'], bowling_pin: ['birillo', 'bowling pin'], roller_skate: ['pattino', 'skate'],
+    goal: ['porta', 'goal'], sneaker: ['scarpa', 'shoe'], pencil: ['matita', 'pencil'], scissors: ['forbici', 'scissors'],
+    ruler: ['righello', 'ruler'], backpack: ['zaino', 'backpack'], notebook: ['quaderno', 'notebook'], globe: ['mappamondo', 'globe'],
+    clock: ['orologio', 'clock'], paintbrush: ['pennello', 'paintbrush'], calculator: ['calcolatrice', 'calculator'], guitar: ['chitarra', 'guitar'],
+    violin: ['violino', 'violin'], piano: ['pianoforte', 'piano'], drum: ['tamburo', 'drum'], trumpet: ['tromba', 'trumpet'],
+    flute: ['flauto', 'recorder'], harp: ['arpa', 'harp'], maracas: ['maracas', 'maracas'], xylophone: ['xilofono', 'xylophone'],
+    music_note: ['nota', 'note'], triangle: ['triangolo', 'triangle'], microphone: ['microfono', 'microphone'], house_simple: ['casa', 'house'],
+    hat_pirate: ['cappello', 'hat'], pumpkin: ['zucca', 'pumpkin'], swan: ['cigno', 'swan'], mirror: ['specchio', 'mirror'],
+    bridge: ['ponte', 'bridge']
   };
 
   // Themes, most specific first: "animali del bosco" is the forest, not every
@@ -64,6 +74,12 @@
       shapes: ['sun', 'moon', 'star', 'cloud', 'rocket', 'rainbow', 'airplane', 'kite', 'snowflake', 'bird_flying'] },
     { id: 'vehicles', name: ['mezzi di trasporto', 'vehicles'], stems: ['mezz', 'trasport', 'veicol', 'viagg', 'vehicle', 'transport', 'travel'],
       shapes: ['car_simple', 'bicycle', 'airplane', 'train_simple', 'rocket', 'boat_sailboat'] },
+    { id: 'sport', name: ['sport', 'sport'], stems: ['sport', 'calci', 'tennis', 'basket', 'palestr', 'atlet', 'olimpi', 'football', 'soccer', 'gym'],
+      shapes: ['ball', 'racket', 'whistle', 'jersey', 'goal', 'trophy', 'sneaker', 'hoop', 'medal', 'bowling_pin', 'roller_skate', 'bicycle'] },
+    { id: 'school', name: ['scuola', 'school'], stems: ['scuol', 'scolast', 'cancelleri', 'school', 'classroom', 'stationer'],
+      shapes: ['pencil', 'book', 'scissors', 'backpack', 'ruler', 'notebook', 'clock', 'globe', 'paintbrush', 'calculator'] },
+    { id: 'music', name: ['musica', 'music'], stems: ['music', 'strument', 'orchestr', 'instrument', 'orchestra'],
+      shapes: ['guitar', 'drum', 'trumpet', 'piano', 'violin', 'flute', 'maracas', 'xylophone', 'harp', 'triangle', 'bell', 'microphone', 'music_note'] },
     { id: 'toys', name: ['giocattoli', 'toys'], stems: ['giocattol', 'giochi', 'toy'],
       shapes: ['ball', 'balloon', 'kite', 'teddy_bear', 'robot', 'gift', 'book', 'bell'] },
     { id: 'christmas', name: ['Natale', 'Christmas'], stems: ['natal', 'christmas', 'xmas', 'invern', 'winter'],

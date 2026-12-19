@@ -112,7 +112,7 @@ Every SVG must include this comment block as the second line (after `<svg ...>`)
 |---|---|---|---|
 | `name` | string | yes | Snake_case. Matches the SVG filename (without `.svg`). |
 | `file` | string | yes | Relative path from `shapes/`: `{category}/{name}.svg`. |
-| `category` | string | yes | One of: `animals`, `vehicles`, `nature`, `buildings`, `people`, `objects`. |
+| `category` | string | yes | One of: `animals`, `vehicles`, `nature`, `buildings`, `people`, `food`, `sport`, `school`, `music`, `objects`. |
 | `tags` | string[] | yes | 3–10 lowercase single-word tags. Include synonyms. Used by art director for fuzzy matching. |
 | `description` | string | yes | 1–2 sentences. Describe the visual appearance precisely — what is visible, what orientation, what detail is present or absent. The art director reads this. |
 | `natural_width_mm` | number | yes | The intended print width at scale 1.0, in mm. Used by the renderer to compute scale factors. |
@@ -130,13 +130,17 @@ Every SVG must include this comment block as the second line (after `<svg ...>`)
 | `nature` | Trees, flowers, sun, moon, stars, clouds, mountains, water, rainbow, snowflake |
 | `buildings` | Houses, castles, lighthouses, towers, bridges |
 | `people` | Human & fairy-tale figures — princess, king, queen, witch, wizard, fairy, mermaid, knight, ghost |
+| `food` | Fruit |
+| `sport` | Equipment and prizes: racket, goal, whistle, trophy |
+| `school` | Pencil, scissors, ruler, backpack, globe, clock |
+| `music` | Instruments, microphone, note |
 | `objects` | Hats, books, crowns, food, tools, toys, magic wand, sword, lantern, gift… |
 
-### Current catalogue (~89 shapes)
+### Current catalogue (132 shapes)
 
 The library shipped with TACT is **hand-crafted tactile line art** (quality bar: the cat). It was expanded from a study of the most-cited subjects in children's fairy/bedtime stories. `shapes/index.json` is authoritative; `shapes/{category}/{name}.svg` are the files.
 
-**Shape selection (browser):** the illustration for a page is chosen from the story text by `pickShapeFromText` in `core/pictures.js`, using **whole-word** keyword matching (a keyword must equal a full word — so "mare"/sea never matches "re"/king) with comprehensive Italian + English lists (singular, plural, common diminutives) for every shape. Unmatched text falls back to `star`.
+**Shape selection (browser):** the illustration for a page is chosen from the story text by `pickShapeFromText` in `core/pictures.js`, using **whole-word** keyword matching (a keyword must equal a full word — so "mare"/sea never matches "re"/king) with comprehensive Italian + English lists (singular, plural, common diminutives) for every shape. Unmatched text falls back to `star`. Fruit, sport, school and music have no story keywords: they are for games and cards.
 
 **Note:** every shape in the library is hand-crafted. The early parametric generator has been removed from the repository — edit the SVGs directly.
 

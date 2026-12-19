@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: guitar | category: music | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="80" y="2" width="40" height="30" rx="6" fill="#000000"/>
+<rect x="89" y="24" width="22" height="70" rx="0" fill="#000000"/>
+<circle cx="100" cy="96" r="34" fill="#000000"/>
+<circle cx="100" cy="148" r="46" fill="#000000"/>
+<circle cx="100" cy="120" r="16" fill="#ffffff"/>
+</svg>

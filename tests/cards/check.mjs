@@ -90,7 +90,8 @@ for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
       if (facts.some(e => JSON.stringify(e.cells).includes(HYPHEN))) fail(`${what}: a word of a fact is split`);
       if (number.length !== 1 || JSON.stringify(number[0].cells) !== JSON.stringify(DOC.translate(String(pi + 1), lang, grade))) fail(`${what}: number`);
       const tr = (t) => ink(DOC.translate(t, lang, grade));
-      if (DOC.renderPage(d, pi).dots.length !== tr(name.text)) fail(`${what}: "${name.text}" is not all printed`);
+      const split = JSON.stringify(name.cells || []).split(HYPHEN).length - 1;   // a name cut in two gains the two dots of the hyphen
+      if (DOC.renderPage(d, pi).dots.length !== tr(name.text) + 2 * split) fail(`${what}: "${name.text}" is not all printed`);
       if (DOC.renderPage(d, pi, null, 'back').dots.length !== facts.reduce((n, e) => n + tr(e.text), tr(String(pi + 1)))) fail(`${what}: the back is not all printed`);
     });
 
@@ -160,7 +161,7 @@ console.log(`${failures === before ? 'ok  ' : 'FAIL'} mistakes on the back are c
 before = failures;
 const SENT = [['carte da collezione degli animali del bosco', 'it', 'forest', 7], ['collectible cards of farm animals', 'en', 'farm', 9],
   ['5 carte da collezione degli animali', 'it', 'animals', 5], ['figurine degli insetti', 'it', 'insects', 3],
-  ['carte degli animali', 'it', 'animals', 12], ['carte da collezione della volpe e del gufo', 'it', 'custom', 2]];
+  ['carte sugli strumenti musicali', 'it', 'music', 12], ['carte sullo sport', 'it', 'sport', 12], ['cards about school', 'en', 'school', 10], ['carte degli animali', 'it', 'animals', 12], ['carte da collezione della volpe e del gufo', 'it', 'custom', 2]];
 for (const [q, lang, series, n] of SENT) {
   const r = CARDS.fromRequest(REQ.read(q, lang));
   if (!r.ok || r.series !== series || r.count !== n || r.doc.language !== lang) fail(`"${q}": ${r.ok ? r.series + ' ' + r.count : r.reason}`);

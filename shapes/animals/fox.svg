@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: fox | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<ellipse cx="98" cy="104" rx="50" ry="24" fill="#000000"/>
-<path d="M 134,92 L 190,94 L 150,72 Z" fill="#000000"/>
-<path d="M 140,78 L 146,48 L 160,74 Z" fill="#000000"/>
-<path d="M 156,74 L 170,50 L 172,82 Z" fill="#000000"/>
-<path d="M 52,100 Q 12,98 6,62 Q 34,72 60,90 Z" fill="#000000"/>
-<rect x="56" y="114" width="12" height="46" rx="5" fill="#000000"/>
-<rect x="84" y="114" width="12" height="46" rx="5" fill="#000000"/>
-<rect x="114" y="114" width="12" height="46" rx="5" fill="#000000"/>
-<rect x="142" y="114" width="12" height="46" rx="5" fill="#000000"/>
+<ellipse cx="92" cy="108" rx="54" ry="25" fill="#000000"/>
+<path d="M 120,98 L 132,42 L 148,62 L 162,42 L 168,72 L 196,94 L 162,104 Q 148,114 130,118 Z" fill="#000000"/>
+<path d="M 48,98 Q 10,106 4,62 Q 36,58 70,90 Z" fill="#000000"/>
+<rect x="47" y="106" width="14" height="56" rx="5" fill="#000000"/>
+<rect x="75" y="106" width="14" height="56" rx="5" fill="#000000"/>
+<rect x="103" y="106" width="14" height="56" rx="5" fill="#000000"/>
+<rect x="131" y="106" width="14" height="56" rx="5" fill="#000000"/>
 </svg>

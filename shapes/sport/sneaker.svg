@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: sneaker | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 20,52 Q 42,64 66,48 Q 84,82 112,88 L 152,98 Q 186,106 186,138 L 20,138 Z" fill="#000000"/>
+<path d="M 98,138 L 122,100" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="14" y="152" width="178" height="22" rx="10" fill="#000000"/>
+</svg>

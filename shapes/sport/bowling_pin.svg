@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bowling_pin | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,8 C 124,8 128,34 120,56 C 114,76 142,94 142,136 C 142,162 130,182 124,192 L 76,192 C 70,182 58,162 58,136 C 58,94 86,76 80,56 C 72,34 76,8 100,8 Z" fill="#000000"/>
+<path d="M 60,70 L 140,70" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

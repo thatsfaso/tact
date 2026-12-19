@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: hoop | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="26" y="6" width="148" height="80" rx="6" fill="#000000"/>
+<rect x="68" y="32" width="64" height="32" rx="0" fill="#ffffff"/>
+<rect x="84" y="82" width="32" height="30" rx="0" fill="#000000"/>
+<rect x="32" y="108" width="136" height="16" rx="6" fill="#000000"/>
+<path d="M 44,120 L 62,188" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 156,120 L 138,188" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,120 L 100,188" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 54,156 L 146,156" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

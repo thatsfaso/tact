@@ -45,6 +45,15 @@ const SHAPE_PATHS = {
   // picture for a story is unchanged.
   pear:'food/pear', banana:'food/banana', cherries:'food/cherries', grapes:'food/grapes',
   strawberry:'food/strawberry', lemon:'food/lemon', watermelon:'food/watermelon', pineapple:'food/pineapple',
+  // Sport, school and music, for games and cards. No story keywords either.
+  bowling_pin:'sport/bowling_pin', goal:'sport/goal', hoop:'sport/hoop', jersey:'sport/jersey',
+  medal:'sport/medal', racket:'sport/racket', roller_skate:'sport/roller_skate', sneaker:'sport/sneaker',
+  trophy:'sport/trophy', whistle:'sport/whistle', backpack:'school/backpack', calculator:'school/calculator',
+  clock:'school/clock', globe:'school/globe', notebook:'school/notebook', paintbrush:'school/paintbrush',
+  pencil:'school/pencil', ruler:'school/ruler', scissors:'school/scissors', drum:'music/drum',
+  flute:'music/flute', guitar:'music/guitar', harp:'music/harp', maracas:'music/maracas',
+  microphone:'music/microphone', music_note:'music/music_note', piano:'music/piano', triangle:'music/triangle',
+  trumpet:'music/trumpet', violin:'music/violin', xylophone:'music/xylophone',
 };
 
 // ─── Fallback helpers (no WebGPU path) ─────────────────────────────────────────

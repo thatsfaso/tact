@@ -46,11 +46,11 @@ eq(r.req.missing, ['idea'], 'nonsense');
 // Cards and memory: pictures of the library, words that fit.
 r = way('fammi delle carte stile frutta', { kind: 'cards', language: 'it', title: 'frutta', cards: [
   { picture: 'apple', name: 'la mela rossa', facts: ['inventato'] }, { picture: 'mango', name: 'mango', facts: [] }, { picture: 'apple', name: 'mela due', facts: [] },
-  { picture: 'pumpkin', name: 'zucca', facts: ['ha la buccia dura', 'straordinariamente arancione', 'si mangia', 'in più'] }] });
-eq(names(r.made).filter((_, i) => true), ['mela', 'zucca'], 'cards: unknown or repeated pictures');
+  { picture: 'person_child', name: 'bambina', facts: ['corre e gioca', 'straordinariamente allegra', 'ha le trecce', 'in più'] }] });
+eq(names(r.made).filter((_, i) => true), ['mela', 'bambina'], 'cards: unknown or repeated pictures');
 const backs = r.made.doc.pages.map(p => p.back.elements.filter(e => e.role === 'fact').map(e => e.text));
 eq(backs[0], TACT.cards.FACTS.apple.it, 'the facts written by hand do not win');
-eq(backs[1], ['ha la buccia dura', 'si mangia'], 'a fact with a word too long for the card');
+eq(backs[1], ['corre e gioca', 'ha le trecce'], 'a fact with a word too long for the card');
 eq(r.req.cards.map(c => c.written), [false, true], 'facts written by a model are not marked');
 eq(TACT.doc.check(r.made.doc), [], 'cards');
 r = way('un coso per trovare le coppie con le cose che volano', { kind: 'memory', language: 'it', title: 'cose che volano', cards: [{ picture: 'bee', name: 'ape' }, { picture: 'swan', name: 'cigno' }, { picture: 'kite', name: 'kite' }] });

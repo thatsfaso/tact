@@ -56,6 +56,18 @@ for (let seed = 1; seed <= 12; seed++) {       // blobs at random, many holes an
   scene(`blobs ${seed}`, 30, 30, cuts.reduce((a, c) => minus(a, c), or(...blobs)), { exact: false });
 }
 
+// Holes in rows, as on a calculator or a racket: same height, same corners, so
+// the cuts that join them must not run along each other.
+for (const side of [4, 8, 12, 24]) for (const [cols, rows] of [[2, 2], [3, 3], [5, 2], [1, 4]]) for (const turn of [0, Math.PI / side]) {
+  n++;
+  const ring = (cx, cy, r) => Array.from({ length: side }, (_, i) => [cx + r * Math.cos(turn - i * 2 * Math.PI / side), cy + r * Math.sin(turn - i * 2 * Math.PI / side)]);
+  const holes = []; for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) holes.push(ring(6 + 6 * x, 6 + 6 * y, 2));
+  const W = 6 * cols + 6, H = 6 * rows + 6, shape = { outer: [[0, 0], [W, 0], [W, H], [0, H]], holes }, r = solid([shape]);
+  const want = W * H - holes.reduce((a, h) => a - M.area2(h), 0);
+  r.problems.forEach(p => fail(`${cols} x ${rows} holes of ${side} sides: ${p}`));
+  if (Math.abs(r.volume - want) > 1e-3 * want) fail(`${cols} x ${rows} holes of ${side} sides: area ${r.volume.toFixed(2)}, expected ${want.toFixed(2)}`);
+}
+
 // In a document: the same outline in the print, the sheet and the preview.
 const doc = { version: 1, module: 'cards', language: 'it', braille_grade: 1, title: 'prova', pages: [{ number: 1, size_mm: [70, 70], corner_radius_mm: 4, cut_corner_mm: 7, thickness_mm: 2,
   elements: [{ type: 'shape', shape: 'x', x_mm: 20, y_mm: 25, w_mm: 24, h_mm: 24 }], visual_layer: [] }] };

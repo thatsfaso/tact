@@ -85,7 +85,8 @@ for (const th of MEM.THEMES) {
         else {
           const shown = JSON.stringify(el.cells || []);
           const joined = JSON.stringify(cells.slice(0, MEM.CARD.cells - 1).concat([[3, 6], 'BR'], cells.slice(MEM.CARD.cells - 1)));
-          if (shown !== joined || !shown.includes(HYPHEN)) fail(`${label}: "${el.text}" is not split with a hyphen`);
+          if (cells.includes(null) || /\s/.test(el.text)) { if (!shown.includes('"BR"') || shown.includes(HYPHEN)) fail(`${label}: "${el.text}" is not split at its space`); }
+          else if (shown !== joined || !shown.includes(HYPHEN)) fail(`${label}: "${el.text}" is not split with a hyphen`);
         }
         const g = DOC.renderPage(d, pi);
         const ink = (el.cells || cells).reduce((n, c) => n + (Array.isArray(c) ? c.length : 0), 0);
@@ -142,7 +143,7 @@ for (const [s, lang, theme, pairs] of SENT) {
   if (!r.ok || r.theme !== theme || r.pairs !== pairs || r.doc.language !== lang) fail(`"${s}": ${r.ok ? r.theme + ' ' + r.pairs + ' ' + r.doc.language : r.reason}`);
   else sent++;
 }
-const none = MEM.fromRequest(read('un memory dei calciatori', 'it'));
+const none = MEM.fromRequest(read('un memory dei vulcani', 'it'));
 if (none.ok || none.reason !== 'unknown_topic' || !none.themes.includes('frutta')) fail('an unknown topic is not refused with the themes');
 const empty = MEM.fromRequest(read('un memory', 'it'));
 if (empty.ok || empty.reason !== 'no_topic') fail('a game with no topic is not refused');

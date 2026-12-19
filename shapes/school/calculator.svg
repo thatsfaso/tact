@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: calculator | category: school | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="40" y="8" width="120" height="184" rx="12" fill="#000000"/>
+<rect x="58" y="26" width="84" height="36" rx="4" fill="#ffffff"/>
+<circle cx="70" cy="92" r="8.5" fill="#ffffff"/>
+<circle cx="100" cy="92" r="8.5" fill="#ffffff"/>
+<circle cx="130" cy="92" r="8.5" fill="#ffffff"/>
+<circle cx="70" cy="126" r="8.5" fill="#ffffff"/>
+<circle cx="100" cy="126" r="8.5" fill="#ffffff"/>
+<circle cx="130" cy="126" r="8.5" fill="#ffffff"/>
+<circle cx="70" cy="160" r="8.5" fill="#ffffff"/>
+<circle cx="100" cy="160" r="8.5" fill="#ffffff"/>
+<circle cx="130" cy="160" r="8.5" fill="#ffffff"/>
+</svg>

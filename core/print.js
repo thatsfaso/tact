@@ -188,9 +188,20 @@
     var d1=cross(c,d,a),d2=cross(c,d,b),d3=cross(a,b,c),d4=cross(a,b,d);
     return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0));
   }
+  // Inside the triangle or on its edge: an ear with a point on its cut would
+  // leave two pieces that only touch there.
   function inTri(p,a,b,c){
-    var s1=cross(a,b,p),s2=cross(b,c,p),s3=cross(c,a,p);
-    return s1>1e-12&&s2>1e-12&&s3>1e-12;
+    return cross(a,b,p)>-1e-12&&cross(b,c,p)>-1e-12&&cross(c,a,p)>-1e-12;
+  }
+  function onSeg(p,a,b){        // p strictly between a and b, on their line
+    var t=(p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]), l=(b[0]-a[0])*(b[0]-a[0])+(b[1]-a[1])*(b[1]-a[1]);
+    return t>1e-9&&t<l-1e-9&&Math.abs(cross(a,b,p))<1e-9*Math.sqrt(l);
+  }
+  // Is M on the inner side of the corner at poly[i]? After a bridge the same
+  // point is in the polygon twice, and only one of the two corners faces M.
+  function facesIn(poly,i,M){
+    var n=poly.length, A=poly[(i+n-1)%n], P=poly[i], B=poly[(i+1)%n], u=cross(A,P,M)>1e-12, v=cross(P,B,M)>1e-12;
+    return cross(A,P,B)>0 ? u&&v : u||v;
   }
   // Triangles covering an outline (counter-clockwise) minus holes: each hole
   // is joined to the outline by a bridge to a vertex it can see, then the one
@@ -208,9 +219,12 @@
         if(P[0]<M[0]-1e-9) return;
         var d=(P[0]-M[0])*(P[0]-M[0])+(P[1]-M[1])*(P[1]-M[1]);
         if(d>=bd) return;
-        for(var k=0;k<poly.length;k++){ if(segCross(M,P,poly[k],poly[(k+1)%poly.length])) return; }
-        for(var k2=0;k2<h.length;k2++){ if(segCross(M,P,h[k2],h[(k2+1)%h.length])) return; }
-        for(var o=0;o<others.length;o++) for(var k3=0;k3<others[o].length;k3++){ if(segCross(M,P,others[o][k3],others[o][(k3+1)%others[o].length])) return; }
+        if(!facesIn(poly,i,M)) return;
+        var blocks=function(ring){
+          for(var k=0;k<ring.length;k++){ if(segCross(M,P,ring[k],ring[(k+1)%ring.length])||onSeg(ring[k],M,P)) return true; }
+          return false;
+        };
+        if(blocks(poly)||blocks(h)||others.some(blocks)) return;
         best=i; bd=d;
       });
       var ring=h.slice(m).concat(h.slice(0,m+1));

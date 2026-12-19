@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: music_note | category: music | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="46" cy="160" rx="30" ry="22" fill="#000000"/>
+<ellipse cx="146" cy="142" rx="30" ry="22" fill="#000000"/>
+<rect x="62" y="42" width="14" height="118" rx="0" fill="#000000"/>
+<rect x="162" y="24" width="14" height="118" rx="0" fill="#000000"/>
+<path d="M 62,42 L 176,18 L 176,52 L 62,76 Z" fill="#000000"/>
+</svg>

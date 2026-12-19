@@ -1,6 +1,6 @@
 {
  "version": "2.0",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "notes": "Shape SVGs live at shapes/{category}/{name}.svg. Since v2 every shape is a filled tactile silhouette in a flat view; see docs/shape-library-format.md, 'Tactile rules'.",
  "shapes": [
   {
@@ -1875,6 +1875,507 @@
    "description": "Filled tactile silhouette of a pineapple with its spiky crown, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 35,
    "natural_height_mm": 60,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bowling_pin",
+   "file": "sport/bowling_pin.svg",
+   "category": "sport",
+   "tags": [
+    "bowling",
+    "object",
+    "pin",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a bowling pin, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "goal",
+   "file": "sport/goal.svg",
+   "category": "sport",
+   "tags": [
+    "goal",
+    "object",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a goal, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hoop",
+   "file": "sport/hoop.svg",
+   "category": "sport",
+   "tags": [
+    "hoop",
+    "object",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a hoop, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "jersey",
+   "file": "sport/jersey.svg",
+   "category": "sport",
+   "tags": [
+    "jersey",
+    "object",
+    "shirt",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a shirt, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "medal",
+   "file": "sport/medal.svg",
+   "category": "sport",
+   "tags": [
+    "medal",
+    "object",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a medal, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "racket",
+   "file": "sport/racket.svg",
+   "category": "sport",
+   "tags": [
+    "object",
+    "racket",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a racket, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "roller_skate",
+   "file": "sport/roller_skate.svg",
+   "category": "sport",
+   "tags": [
+    "object",
+    "roller",
+    "skate",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a skate, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sneaker",
+   "file": "sport/sneaker.svg",
+   "category": "sport",
+   "tags": [
+    "object",
+    "shoe",
+    "sneaker",
+    "sport"
+   ],
+   "description": "Filled tactile silhouette of a shoe, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "trophy",
+   "file": "sport/trophy.svg",
+   "category": "sport",
+   "tags": [
+    "object",
+    "sport",
+    "trophy"
+   ],
+   "description": "Filled tactile silhouette of a trophy, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "whistle",
+   "file": "sport/whistle.svg",
+   "category": "sport",
+   "tags": [
+    "object",
+    "sport",
+    "whistle"
+   ],
+   "description": "Filled tactile silhouette of a whistle, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "backpack",
+   "file": "school/backpack.svg",
+   "category": "school",
+   "tags": [
+    "backpack",
+    "object",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a backpack, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "calculator",
+   "file": "school/calculator.svg",
+   "category": "school",
+   "tags": [
+    "calculator",
+    "object",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a calculator, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "clock",
+   "file": "school/clock.svg",
+   "category": "school",
+   "tags": [
+    "clock",
+    "object",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a clock, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "globe",
+   "file": "school/globe.svg",
+   "category": "school",
+   "tags": [
+    "globe",
+    "object",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a globe, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "notebook",
+   "file": "school/notebook.svg",
+   "category": "school",
+   "tags": [
+    "notebook",
+    "object",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a notebook, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "paintbrush",
+   "file": "school/paintbrush.svg",
+   "category": "school",
+   "tags": [
+    "object",
+    "paintbrush",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a paintbrush, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pencil",
+   "file": "school/pencil.svg",
+   "category": "school",
+   "tags": [
+    "object",
+    "pencil",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a pencil, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ruler",
+   "file": "school/ruler.svg",
+   "category": "school",
+   "tags": [
+    "object",
+    "ruler",
+    "school"
+   ],
+   "description": "Filled tactile silhouette of a ruler, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "scissors",
+   "file": "school/scissors.svg",
+   "category": "school",
+   "tags": [
+    "object",
+    "school",
+    "scissors"
+   ],
+   "description": "Filled tactile silhouette of a pair of scissors, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "drum",
+   "file": "music/drum.svg",
+   "category": "music",
+   "tags": [
+    "drum",
+    "instrument",
+    "music"
+   ],
+   "description": "Filled tactile silhouette of a drum, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "flute",
+   "file": "music/flute.svg",
+   "category": "music",
+   "tags": [
+    "flute",
+    "instrument",
+    "music",
+    "recorder"
+   ],
+   "description": "Filled tactile silhouette of a recorder, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "guitar",
+   "file": "music/guitar.svg",
+   "category": "music",
+   "tags": [
+    "guitar",
+    "instrument",
+    "music"
+   ],
+   "description": "Filled tactile silhouette of a guitar, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "harp",
+   "file": "music/harp.svg",
+   "category": "music",
+   "tags": [
+    "harp",
+    "instrument",
+    "music"
+   ],
+   "description": "Filled tactile silhouette of a harp, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "maracas",
+   "file": "music/maracas.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "maracas",
+    "music"
+   ],
+   "description": "Filled tactile silhouette of a pair of maracas, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "microphone",
+   "file": "music/microphone.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "microphone",
+    "music"
+   ],
+   "description": "Filled tactile silhouette of a microphone, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "music_note",
+   "file": "music/music_note.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "note"
+   ],
+   "description": "Filled tactile silhouette of a note, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "piano",
+   "file": "music/piano.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "piano"
+   ],
+   "description": "Filled tactile silhouette of a piano, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "triangle",
+   "file": "music/triangle.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "triangle"
+   ],
+   "description": "Filled tactile silhouette of a triangle, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "trumpet",
+   "file": "music/trumpet.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "trumpet"
+   ],
+   "description": "Filled tactile silhouette of a trumpet, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "violin",
+   "file": "music/violin.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "violin"
+   ],
+   "description": "Filled tactile silhouette of a violin, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "xylophone",
+   "file": "music/xylophone.svg",
+   "category": "music",
+   "tags": [
+    "instrument",
+    "music",
+    "xylophone"
+   ],
+   "description": "Filled tactile silhouette of a xylophone, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 45,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"

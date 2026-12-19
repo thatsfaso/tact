@@ -45,8 +45,10 @@
       if (!req.items.length) req.missing.push('items');
       return req;
     }
+    // Two drawings of one animal or thing share the facts written for it.
+    var SAME = { cat_standing: 'cat_sitting', dog_sitting: 'dog_standing', bird_perched: 'bird_flying', boat_small: 'boat_sailboat' };
     req.cards = (a.cards || []).filter(function (c) { return SHAPE_PATHS[c.picture]; }).map(function (c) {
-      var word = T.memory.WORDS[c.picture], known = T.cards.FACTS[c.picture];
+      var word = T.memory.WORDS[c.picture], known = T.cards.FACTS[SAME[c.picture] || c.picture];
       return { shape: c.picture, name: word ? word[lang === 'it' ? 0 : 1] : c.name,
         facts: known ? known[lang] : T.cards.fitFacts(c.facts || [], lang), written: !known && (c.facts || []).length > 0 };
     }).filter(function (c) { return T.cards.fitName(c.name, lang); });

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: flute | category: music | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<g transform="rotate(45 100 100)">
+<rect x="78" y="-14" width="44" height="228" rx="12" fill="#000000"/>
+<rect x="91" y="14" width="18" height="18" rx="0" fill="#ffffff"/>
+<circle cx="100" cy="62" r="8" fill="#ffffff"/>
+<circle cx="100" cy="88" r="8" fill="#ffffff"/>
+<circle cx="100" cy="114" r="8" fill="#ffffff"/>
+<circle cx="100" cy="140" r="8" fill="#ffffff"/>
+<circle cx="100" cy="166" r="8" fill="#ffffff"/>
+</g>
+</svg>
