@@ -229,7 +229,7 @@
     var it = a.language === 'it', scene = { language: it ? 'it' : 'en', title: a.title || '', author: a.author || '', things: [] }, out = [];
     var asked = (a.things || []).filter(function (x) { return OUT[x.picture]; }), n = asked.length;
     var list = asked.slice(0, MAX).map(function (x, i) {
-      var size = x.size || (n === 1 ? 'huge' : SKY.test(x.picture) && !x.row ? 36 : n === 2 ? 'large' : i === 0 ? 52 : 'medium');
+      var size = x.size || (n === 1 ? 'huge' : SKY.test(x.picture) && !x.row ? 30 : n === 2 ? 'large' : i === 0 ? 52 : 'medium');
       return { a: x, t: thing(Object.assign({}, x, { size: size })), i: i };
     });
     // What stands on the ground shares its width, so it can stay on one line.
@@ -253,8 +253,16 @@
   // An offer is a list of steps too, with the exact spot found (spot: [x, y]).
   // steps: [{ do: 'add', picture, place, size, row, on, count } | { do: 'remove', id } |
   //   { do: 'size', id, by | to } | { do: 'move', id, to | by, bit } | { do: 'title', text }]
+  // Two things in each other's place, each with its own size, or null.
+  function swapped(a, b, things) {
+    if (!a || !b || a.row || b.row) return null;
+    var rest = things.filter(function (o) { return o !== a && o !== b; });
+    // standing things keep standing: the foot goes where the other's foot was
+    var na = settle(a, rest, b.x, b.y - half(b)[1] + half(a)[1], 30, true), nb = na && settle(b, rest.concat([na]), a.x, a.y - half(a)[1] + half(b)[1], 30, true);
+    return nb ? [na, nb] : null;
+  }
   function change(scene, steps) {
-    var it = scene.language === 'it', s = Object.assign({}, scene, { things: scene.things.slice() }), says = [], touched = {};
+    var it = scene.language === 'it', s = Object.assign({}, scene, { things: scene.things.slice() }), says = [], touched = {}, snug = {};
     var stop = function (said, offer) { return { scene: scene, said: said + ' ' + (it ? 'Non ho cambiato nulla.' : 'I changed nothing.') + (offer ? (it ? ' Vuoi che faccia così?' : ' Shall I do it that way?') : ''), offer: offer || null, refused: true }; };
     var find = function (id) { return s.things.filter(function (t) { return t.id === id; })[0]; };
     if (!steps.length) return stop(it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.');
@@ -286,13 +294,19 @@
       if (!t) return stop(it ? 'Non trovo sulla tavola quello che dici.' : 'I cannot find that on the board.');
       var others = s.things.filter(function (o) { return o !== t; }), name = call(s, t, it);
       if (st.do === 'remove') { s.things = others; says.push((it ? 'Ho tolto ' : 'I took away ') + name + '.'); continue; }
+      if (st.do === 'swap') {
+        var pair = swapped(t, find(st.with), s.things);
+        if (!pair) return stop(it ? 'Non riesco a scambiarli.' : 'I cannot swap them.');
+        s.things = s.things.map(function (o) { return o.id === pair[0].id ? pair[0] : o.id === pair[1].id ? pair[1] : o; });
+        continue;
+      }
       if (st.do !== 'size' && st.do !== 'move') return stop(it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.');
       // "più grande e a sinistra" is one change: the new size is tried in the
       // new place, not in the old one.
-      var size = t.size, goal = [t.x, t.y], far = 30, moves = false, sizes = false, grows = 0;
+      var size = t.size, goal = [t.x, t.y], far = 30, moves = false, sizes = false, vague = false, grows = 0;
       for (; i < steps.length && steps[i].id === t.id && (steps[i].do === 'size' || steps[i].do === 'move'); i++) {
         var one = steps[i];
-        if (one.do === 'size') { grows = SIZES[one.to] || (typeof one.to === 'number' ? one.to : size * (BY[one.by] || 1)); size = Math.max(SMALLEST, Math.min(t.row ? 41 : LARGEST, grows)); sizes = true; }
+        if (one.do === 'size') { grows = SIZES[one.to] || (typeof one.to === 'number' ? one.to : size * (BY[one.by] || 1)); size = Math.max(SMALLEST, Math.min(t.row ? 41 : LARGEST, grows)); sizes = true; vague = !!one.by; }
         else {
           if (one.spot) { goal = one.spot; far = 1; moves = true; continue; }
           var pl = PLACES[one.to], d = STEP[one.by] || [0, 0];
@@ -309,12 +323,20 @@
       if (same && next && went < 4) return stop(cap(name) + (it ? (gender(t).many ? ' sono già lì.' : ' è già lì.') : ' is already there.'));
       if (!next) {
         var fit = shrink(big, others, goal[0], goal[1], far, moves ? SMALLEST : t.size * 1.08);
+        // "molto più grande" is no exact size: nearly that much is done, and said.
+        if (fit && vague && size > t.size * 1.1 && fit.size > Math.max(t.size * 1.1, size * 0.85)) { next = fit; snug[t.id] = true; }
+        var there = !fit && moves && others.filter(function (o) { return !o.row && Math.sqrt(Math.pow(o.x - goal[0], 2) + Math.pow(o.y - goal[1], 2)) < 34; }).sort(function (a, b) {
+          return Math.pow(a.x - goal[0], 2) + Math.pow(a.y - goal[1], 2) - Math.pow(b.x - goal[0], 2) - Math.pow(b.y - goal[1], 2); })[0];
+        if (there && !t.row && swapped(t, there, s.things)) return stop((it ? 'Lì ' + (gender(there).many ? 'ci sono ' : 'c\'è ') : 'In that place is ') + call(s, there, it) + (it ? '. Posso scambiarli di posto.' : '. I can swap them.'),
+          done.concat([{ do: 'swap', id: t.id, with: there.id }], rest));
         if (!fit) return stop(moves ? (it ? 'Lì non c\'è posto per ' + name + '. Sposta o togli prima quello che c\'è.' : 'There is no room there for ' + name + '. Move or take away what is there first.')
           : (it ? 'Non c\'è posto per ingrandire ' + name + '. Sposta o togli prima qualcosa vicino.' : 'There is no room to make ' + name + ' larger. Move or take away something near it first.'));
-        var pct = Math.round(100 * (fit.size / t.size - 1));
-        var could = pct > 1 ? (it ? 'al massimo può crescere di ' + pct + ' per cento.' : 'at most it can grow by ' + pct + ' percent.') : pct < -1 ? (it ? 'ci sta se diventa più ' + end(t, it, 'piccol') + '.' : 'it fits if it gets smaller.') : (it ? 'ci sta se resta della misura di adesso.' : 'it fits if it keeps its present size.');
-        return stop((it ? cap(name) + ' di questa misura non ci sta' + (moves ? ' lì' : '') + ': ' : cap(name) + ' does not fit ' + (moves ? 'there ' : '') + 'at this size: ') + could,
-          done.concat([{ do: 'size', id: t.id, to: fit.size }, { do: 'move', id: t.id, spot: [fit.x, fit.y] }], rest));
+        if (!next) {
+          var pct = Math.round(100 * (fit.size / t.size - 1));
+          var could = pct > 1 ? (it ? 'al massimo può crescere di ' + pct + ' per cento.' : 'at most it can grow by ' + pct + ' percent.') : pct < -1 ? (it ? 'ci sta se diventa più ' + end(t, it, 'piccol') + '.' : 'it fits if it gets smaller.') : (it ? 'ci sta se resta della misura di adesso.' : 'it fits if it keeps its present size.');
+          return stop((it ? cap(name) + ' di questa misura non ci sta' + (moves ? ' lì' : '') + ': ' : cap(name) + ' does not fit ' + (moves ? 'there ' : '') + 'at this size: ') + could,
+            done.concat([{ do: 'size', id: t.id, to: fit.size }, { do: 'move', id: t.id, spot: [fit.x, fit.y] }], rest));
+        }
       }
       s.things[s.things.indexOf(t)] = next; touched[next.id] = true;
     }
@@ -326,6 +348,7 @@
       if (Math.abs(k - 1) > 0.01) {
         by = it ? 'più ' + (k > 1 ? (g.many ? 'grandi' : 'grande') : end(t, it, 'piccol')) + (k > 1.6 ? ', quasi il doppio' : k < 0.62 ? ', circa la metà' : '') :
           (k > 1 ? 'larger' : 'smaller') + (k > 1.6 ? ', almost twice the size' : k < 0.62 ? ', about half the size' : '');
+        if (snug[t.id]) by += it ? ', quanto ci sta' : ', as much as fits';
       }
       var shift = Math.sqrt(Math.pow(t.x - was.x, 2) + Math.pow(t.y - was.y, 2)) > 3, where = shift || !by ? whereSays(t, it) : '';
       var same = where && placeOf(t) === placeOf(was) && !by, dx = t.x - was.x, dy = t.y - was.y;
@@ -383,6 +406,8 @@
     var c = /\b(?:sinistra|left)\b/.test(p) ? 'left' : /\b(?:destra|right)\b/.test(p) ? 'right' : '';
     return (r && c ? r + ' ' + c : r || c) || (/\b(?:al centro|in mezzo|cent(?:er|re)|middle)\b/.test(p) ? 'center' : '');
   }
+  // "più a destra" is a shift from where it is, "a destra" is a place.
+  function nudge(p) { return /\b(?:piu|un po'?|poco|further|more|a (?:little|bit)|slightly)\s+(?:a |in |verso |to the )*(?:destra|sinistra|alto|basso|su|giu|left|right|up|down)\b/.test(p); }
   // A first sentence: what to put on the board.
   function things(text, lang) {
     var p = T.request.plain(text), found = pictures(text, lang), out = [];
@@ -417,13 +442,13 @@
       if (up || down) steps.push({ do: 'size', id: cur, by: (much ? 'much_' : bit ? 'bit_' : '') + (up ? 'bigger' : 'smaller') });
       if (at && !(up || down) || (at && /\b(?:destra|sinistra|left|right|alto|basso|centro|top|bottom|center|centre)\b/.test(part))) {
         var dir = { left: 'left', right: 'right', top: 'up', bottom: 'down' }[at];
-        var more = /\b(?:piu|un po'?|poco|further|more|a (?:little|bit)|slightly)\s+(?:a |in |verso |to the )*(?:destra|sinistra|alto|basso|su|giu|left|right|up|down)\b/.test(part);
+        var more = nudge(part);
         steps.push(dir && more ? { do: 'move', id: cur, by: dir, bit: bit } : { do: 'move', id: cur, to: at });
       }
     });
     return steps;
   }
 
-  T.art = { load: load, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, read: read, placeOf: placeOf,
+  T.art = { load: load, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
     MAX: MAX, GAP: GAP, PLACES: Object.keys(PLACES), SIZES: Object.keys(SIZES), BY: Object.keys(BY), ROWS: Object.keys(ROWS), name: function (t, lang) { return word(t, lang === 'it'); }, outline: function (p) { return OUT[p]; } };
 })();
