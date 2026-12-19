@@ -2,15 +2,15 @@
 
 # Tact
 
-**A story a blind child asks for, turned into a page they can read with their own hands, printed at home, on a €70 3D printer, for the cost of the filament.**
+**A story a blind child asks for, turned into a page they can read with their own hands, printed at home, on a €70 3D printer, for the cost of the filament. And now memory games, labels and collectible cards too.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0a0a0c.svg?style=flat-square)](LICENSE)
-[![Runs in the browser](https://img.shields.io/badge/runs-100%25%20client--side-0a0a0c.svg?style=flat-square)](#how-it-works)
+[![Runs in the browser](https://img.shields.io/badge/runs-in%20the%20browser-0a0a0c.svg?style=flat-square)](#how-it-works)
 [![braille](https://img.shields.io/badge/braille-ISO%2017049%3A2013-0a0a0c.svg?style=flat-square)](#braille-standards)
 [![Languages](https://img.shields.io/badge/languages-IT%20%7C%20EN-0a0a0c.svg?style=flat-square)](#bilingual-by-design)
 [![No account](https://img.shields.io/badge/account-none%20required-0a0a0c.svg?style=flat-square)](#try-it-now)
 
-<sub>📄 The full design and engineering report (every decision, every study, every rejected alternative) lives in <a href="paper/v2/tact.pdf"><b>paper/v2/tact.pdf</b></a>.</sub>
+<sub>📄 The full design and engineering report (every decision, every study, every rejected alternative) lives in <a href="paper/v3/tact.pdf"><b>paper/v3/tact.pdf</b></a>.</sub>
 
 </div>
 
@@ -20,26 +20,42 @@
 
 Braille literacy among blind children has fallen from roughly **50% in 1960 to under 10% today.** The reason is not technology. It is content. A braille book costs many times more than its print equivalent, takes weeks to produce, and only exists if someone already decided it was worth transcribing. A sighted five-year-old can ask for a story about *anything* and see it appear that evening. A blind five-year-old, in practice, cannot.
 
-Tact exists to close exactly that gap: an idea, spoken out loud, becomes a physical braille page with a raised tactile picture, ready to print, the same day.
+Tact exists to close exactly that gap: an idea, spoken out loud, becomes a physical braille page with a raised tactile picture, ready to print, the same day. The same sentence can ask for something to play with or to use:
+
+| You say | Tact makes |
+|---|---|
+| *a fox who guarded a castle* | a short story on two braille cards, with a raised picture |
+| *a memory game with fruit* | pairs of 70 × 70 mm cards, same picture and word, smooth on the back |
+| *labels for salt, pepper and lemons* | a label for each word, in raised letters and braille, with slots for an elastic band |
+| *collectible cards of forest animals* | 70 × 100 mm cards, picture and name in front, facts in braille on the back |
+
+There is no menu to choose from: the sentence decides.
 
 ---
 
 ## How it works
 
-A parent, teacher, or the child themselves speaks a one-line idea. Everything downstream happens automatically:
+A parent, teacher, or the child themselves speaks one sentence. Everything downstream happens automatically:
 
 ```mermaid
 flowchart LR
-    A["🎙️ Voice or text\n'a fox who guarded a castle'"] --> B["Story writing\n(story service, in-browser model as fallback)"]
+    A["🎙️ Voice or text\n'a fox who guarded a castle'"] --> U["Understanding\n(hosted models, fixed rules as fallback)"]
+    U -- "story" --> B["Story writing\n(story service, in-browser model as fallback)"]
+    U -- "memory, labels, cards" --> M["Cards and labels\nwords, facts, pictures"]
     B --> C["Braille translation\nGrade 1 IT / EN, Grade 2 EN"]
-    B --> D["Illustration matching\n93 tactile shapes"]
+    B --> D["Illustration matching\n132 tactile shapes"]
     C --> E["Page layout\nsquare, picture top-right"]
     D --> E
-    E --> F["Binary STL export"]
-    F --> G["🖨️ FDM 3D printer\nTPU / PETG"]
+    M --> T["Tactile document\nall in millimetres"]
+    E --> F["Binary STL, standing on the bed"]
+    T --> F
+    T --> P["PDF for swell paper"]
+    E --> Q["BRF for an embosser"]
+    T --> Q
+    F --> G["🖨️ FDM 3D printer\nPLA / PETG"]
 ```
 
-The full architecture, module by module:
+The path of a story, step by step:
 
 <div align="center">
 <img src="assets/tact_pipeline_architecture.svg" alt="Tact pipeline architecture: voice/text input, speech-to-text, story writing (story service, in-browser model as fallback), parallel braille translation and tactile pictures, page layout, STL generation, 3D printer output" width="720"/>
@@ -56,6 +72,10 @@ The result: a page roughly the size of a postcard, with domed braille dots and a
 ## What's actually interesting here
 
 A few decisions this project made on purpose, because the obvious version of this tool would have failed the people it's for:
+
+**One sentence decides everything, and a model reads it.** People do not speak in commands: they hesitate, repeat, forget commas. So the sentence goes to the same free hosted models that write the stories, which answer with a short list: what to make, in which language, with which words, pictures and facts. The answer is checked field by field before anything is built, and only pictures from Tact's own library can appear. When a theme has few fitting pictures, Tact says so instead of filling in with wrong ones. If no model answers, fixed rules read the sentence, and the page says that too.
+
+**Every product comes from the same core.** A memory card, a label and a collectible card are all [tactile documents](docs/tactile-document.md): braille, pictures and raised letters placed in millimetres. The core turns a document into a file for the 3D printer, a PDF for swell paper and a braille file for an embosser, and checks it first: braille that does not fit, parts too close to each other or to the edge, meshes that are not closed. Games and cards are a single colour, because the relief does all the work.
 
 **Stories come from free hosted models, and the browser can write them on its own.** A small hosted function sends only the one-line idea to several independent free-tier providers at once and returns a story in a second or two, so no single one can take it down. If none answers, Tact loads a small language model over WebGPU and generates the story entirely on the reader's own device. The app profiles the device at runtime and steps down through a tier list, from a 3-billion-parameter model on capable hardware to progressively lighter ones, so nobody is locked out by their laptop, and on that path nothing leaves their machine. Removing the hosted path from the configuration returns the app to browser-only generation. If the device has no GPU at all, the pipeline doesn't fall back to a canned demo: it takes the words the person actually spoke or typed and turns *those* into real braille and a real tactile page. Every visitor gets a working product; the model is a bonus, not a dependency.
 
@@ -76,7 +96,7 @@ The picture now sits in the top-right corner, the way a picture book sets an ill
 <img src="assets/tact_layout_band_vs_corner.png" alt="Two illustrated pages side by side. Left, labelled Old version: nine full-width braille lines with a small picture centred in a wide band across the bottom. Right, labelled Updated version: the picture sits in the top-right corner, the first four braille lines are slightly shorter beside it and the first one starts indented, and nine full-width lines fill the rest of the page." width="720"/>
 </div>
 
-**The tactile shape library is hand-drawn, not clip art.** Ninety-three filled silhouettes (animals, fairy-tale figures, everyday objects, weather and sky), each in a flat side or front view, with strokes of at least 2.5 mm and gaps of at least 3 mm at print size. Filled shapes, not outlines: in a study with early blind children, raised-line drawings were the hardest pictures to identify, because they give the fingers few cues and are easy to confuse with the background (Theurel et al. 2013). The relief is built at 0.4 mm, the width of the nozzle, and the on-screen preview shows that exact relief, so what a parent sees is what the fingers will meet. Illustrations are matched to a story by whole-word keyword search across Italian and English, covering plurals and diminutives, so "a *lupo*" and "a *wolf*" both correctly summon the same wolf.
+**The tactile shape library is hand-drawn, not clip art.** One hundred and thirty-two filled silhouettes (animals, fairy-tale figures, everyday objects, weather and sky, fruit, sport, school, music), each in a flat view from the side, the front or above, with strokes of at least 2.5 mm and gaps of at least 3 mm at print size. Filled shapes, not outlines: in a study with early blind children, raised-line drawings were the hardest pictures to identify, because they give the fingers few cues and are easy to confuse with the background (Theurel et al. 2013). The relief of a story page is built at 0.4 mm, the width of the nozzle, and the on-screen preview shows that exact relief, so what a parent sees is what the fingers will meet. Illustrations are matched to a story by whole-word keyword search across Italian and English, covering plurals and diminutives, so "a *lupo*" and "a *wolf*" both correctly summon the same wolf. The pictures were also shown without names to a vision model, and the ones it took for something else were drawn again. That says they look right; whether they feel right is for blind readers to say.
 
 **Everything is free, permanently, by construction, not as a pricing tier.** No step in the pipeline has a paid-only path: speech recognition, story writing, braille translation, illustration, and the 3D file itself are all computed locally or via technology with no usage cost. The only recurring expense is the plastic.
 
@@ -86,10 +106,12 @@ The picture now sits in the top-right corner, the way a picture book sets an ill
 
 Open `index.html` in any modern desktop browser. Nothing to install, nothing to configure, no account, no server.
 
-1. Tap the microphone (or type) and describe a story in one sentence, in Italian or English.
-2. The page composes a short story, translates it to Grade 1 braille, and picks a matching tactile illustration.
-3. Preview the square page: braille dots and illustration, true to the size it will print at.
-4. Download the `.stl` file and slice it for TPU or PETG on any FDM printer with a 220 × 220 mm bed.
+1. Tap the microphone (or type) and say in one sentence what you would like, in Italian or English: a story, a memory game, labels or collectible cards.
+2. Tact writes the story, or prepares the cards and labels, translates everything to braille and picks the tactile pictures.
+3. Look at the preview, true to the size it will print at.
+4. Download the `.stl` file and print it in PLA or PETG on any FDM printer with a 180 × 180 mm bed and 150 mm of height. The pieces are already standing on their bottom edge: do not lay them down, turn on an 8 mm brim and leave supports off. The [print profiles](print-profiles/) set this for you.
+
+No 3D printer? Every result also comes as a `.brf` braille file for an embosser, and games, labels and cards as a PDF for swell paper.
 
 No sign-up, and no single point of failure: the hosted model is an accelerator, not a dependency. Switch it off and the app writes stories in the browser; switch that off too and the reader's own words still become a real braille page. A family that has the file keeps a working tool.
 
@@ -109,9 +131,9 @@ Every dimension follows **ISO 17049:2013**, over-built by roughly 20 to 30% to c
 | Dot spacing (within a cell) | 2.5 mm center-to-center | | |
 | Cell spacing | 6.0 mm center-to-center | 5.9 mm | |
 | Line spacing | 10.0 mm center-to-center | | |
-| Base plate | 2 mm | | printed standing up |
+| Base plate | 2 mm | | printed standing up, about 58 g and five and a half hours a page (slicer estimate, PETG, 40 mm/s) |
 
-Printed values come from a single reference print (budget FDM, PLA, measured with a digital caliper on one page), not a multi-printer distribution. Both dot values fall inside the ISO 17049:2013 tolerance band. A blind reader has printed and read a page of the earlier layout, and that feedback shaped the current one (see above). The current layout has not been tested by blind readers yet.
+Printed values come from a single reference print (budget FDM, PLA, measured with a digital caliper on one page), not a multi-printer distribution. Both dot values fall inside the ISO 17049:2013 tolerance band. A blind reader has printed and read a page of the earlier layout, and that feedback shaped the current one (see above). The current layout, and the games, labels and cards, have not been tested by blind readers yet, and test prints are still under way.
 
 <div align="center">
 <img src="assets/tact_page_layout_geometry_corner.svg" alt="Dimensioned diagram of the shipped layout: 150x150mm page, four short braille rows of 15 cells beside a 36.8 by 36mm picture zone at origin (103.2, 104) in the top-right corner, and nine full rows of 21 cells below" width="720"/>
@@ -131,9 +153,9 @@ Italian and English are both first-class from the first commit, not a default la
 
 Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kingroon KP3S, an Elegoo Neptune) rather than a purpose-built braille embosser, because:
 
-- A printed TPU or PETG page survives years of small hands and washing; embossed paper does not.
+- A plastic page can be wiped clean and does not flatten under the fingers the way embossed paper does.
 - The same €70 device that prints a page can also print a phone stand or a toy, with no single-purpose hardware purchase required.
-- Recycled PET filament brings the marginal cost of a page close to zero.
+- The only cost of a page is its plastic, about 58 g.
 - Families and classrooms are far more likely to already own, or be able to justify, a general-purpose 3D printer than a specialized embosser costing three to five times as much.
 
 ---
@@ -142,13 +164,16 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 
 | Layer | Technology | Why |
 |---|---|---|
-| Interface | One HTML page over a few plain scripts in `core/` (braille, story, print, pictures, pages, tactile document), no build step | opens from disk, deploys as static files, nothing to compile; the tests run the same files |
+| Interface | One HTML page over a few plain scripts in `core/`, no build step | opens from disk, deploys as static files, nothing to compile; the tests run the same files |
 | Speech input | Browser speech recognition | native, free, no key |
+| Understanding the sentence | The same hosted models, asked for a short checked list, then fixed rules | a person speaks as they like, and it still works when the cloud does not |
 | Story generation | Several hosted models raced behind a key-holding proxy, then an in-browser model over WebGPU, then the reader's own words | a second or two on any device, and still works when the cloud does not |
 | braille | Grade 1 rules for IT + EN, checked against liblouis | offline, matches the reference cell for cell |
-| Illustration | 93 hand-drawn filled silhouettes, whole-word bilingual matching | tactile-legible, not decorative clip art |
+| Games, labels, cards | One [tactile document format](docs/tactile-document.md) for all | a new product only describes its pieces and gets every output |
+| Illustration | 132 hand-drawn filled silhouettes, whole-word bilingual matching | tactile-legible, not decorative clip art |
 | Page geometry | One shared coordinate system (mm) for preview and export | preview matches print, exactly |
-| 3D export | Hand-rolled binary STL writer | no dependency, full control over dot and pillar geometry |
+| 3D export | Hand-rolled binary STL writer, closed solids checked by tests | no dependency, full control over dot and picture geometry |
+| Other outputs | PDF for swell paper, BRF for embossers | a home without a 3D printer is not left out |
 | Hosting | Static file, any web host or none at all | works from `file://`, zero infrastructure |
 
 ---
@@ -160,7 +185,10 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 - [x] In-browser story generation with adaptive model selection and a real (non-demo) offline fallback
 - [x] Grade 1 braille translation, Italian and English
 - [x] True-to-scale page preview and matching binary STL export
-- [x] 93-shape hand-drawn tactile illustration library (filled silhouettes)
+- [x] 132-shape hand-drawn tactile illustration library (filled silhouettes)
+- [x] Optional contracted English (UEB Grade 2), braille page numbers, BRF files
+- [x] Memory games, labels and collectible cards from one sentence, with STL, swell-paper PDF and BRF
+- [ ] Test prints of the 2 mm page, the games, the labels and the cards
 - [ ] Independent testing with blind and low-vision readers
 - [ ] Partnership conversations with Italian accessibility organizations
 - [ ] Optional command-line version for batch/offline use
@@ -186,7 +214,7 @@ MIT. Free to use, fork, and adapt, including for schools, libraries, and nonprof
 
 An independent fork that rebuilt Tact as a production web application. It replaces the in-browser language model with a fast server-side one, so a story arrives in seconds on any device with no model download; cuts the JavaScript payload by roughly 94%; moves the codebase to TypeScript with a modular architecture and unit tests on the braille tables; adds SEO infrastructure, a reader mode and a responsive navigation; and fixes a bug where the Italian toggle still produced English stories.
 
-The idea of reaching a language model over the network, rather than downloading one into the browser, comes from that work and is the reason Tact now offers the same option. The two projects share no code and evolve independently.
+The idea of reaching a language model over the network, rather than downloading one into the browser, comes from that work and is the reason Tact now offers the same option. The two projects evolve independently.
 
 ---
 

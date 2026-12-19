@@ -3,9 +3,13 @@
 // (plate, braille dots, raised blocks), the picture relief from an SVG, and
 // the story page STL. Measurements: docs/stl-geometry-spec.md.
 (function () {
-  // Square page (fits the 220×220 bed with margins). Matches the square page the
+  // Square page (standing, with its brim, it needs a 180 mm bed). Matches the square page the
   // design sketches assume; the preview mirrors this exactly.
-  var PAGE_W=150, PAGE_H=150, BASE_H=0.5;
+  var PAGE_W=150, PAGE_H=150;
+  // The page is printed standing on its bottom edge, which gives the roundest
+  // dots. At 0.5 mm it buckled for a blind reader who printed one that way;
+  // stiffness grows with the cube of the thickness, so 2 mm is 64 times stiffer.
+  var BASE_H=2;
   var CORNER_R=10; // rounded page corners (mm) — soft to hold, matches the preview
   var CHAMFER=0.4; // bottom-edge chamfer (mm) — absorbs first-layer spread
   var DOT_R=0.8, DOT_TOTAL_H=0.85, CYL_H=0.35;
@@ -421,6 +425,8 @@
   // Otherwise the illustrated profile is used and illBlocks (from reliefFromSvg)
   // are raised in the top-right corner. Page 1 opens the story's paragraph, so
   // its first line starts in cell 3; later pages continue it from cell 1.
+  // The file has the page standing on its bottom edge, reading side towards the
+  // front of the printer, so nobody has to turn it in the slicer.
   function generateSTL(brailleCells,pageNum,slug,illBlocks,full){
     var widths = full ? LINE_WIDTHS_FULL : LINE_WIDTHS;
     var tris=[];
@@ -445,6 +451,12 @@
             illBlocks[i+2],illBlocks[i+3],BASE_H+ILL_ABOVE);
       }
     }
+    // From lying on its back to standing, as core/tactdoc.js does for
+    // cards (the zeros keep -0 out, so both write the same bytes).
+    var front=BASE_H+(full?DOT_TOTAL_H:ILL_ABOVE);
+    tris=tris.map(function(t){
+      return [t[0]+0,0-t[2],t[1]+0, t[3],front-t[5],t[4], t[6],front-t[8],t[7], t[9],front-t[11],t[10]];
+    });
     // Binary STL
     var buf=new ArrayBuffer(80+4+tris.length*50);
     var dv=new DataView(buf);

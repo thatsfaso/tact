@@ -1,8 +1,34 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.md).
 
-The format is loosely based on [Keep a Changelog](https://keepachangelog.com/).
+## 2026-12-19
 
-## [Unreleased]
-- Initial changelog scaffold.
+### Added
+- **Memory games, labels and collectible cards**, asked for in the same sentence box as stories. Each comes as an STL for the 3D printer, a PDF for swell paper and a BRF for an embosser.
+- **Understanding.** Hosted models read the sentence, typed or spoken, and fixed rules take over when none answers.
+- **39 new pictures**: fruit, sport, school and music. The library now has 132.
+- The text box shows ideas that keep changing, 42 in each language.
+- A common format for everything tactile, checks on every mesh, and design rules for the interface, all run at every push.
+
+### Changed
+- **The story page is 2 mm thick and its file has it standing on its bottom edge.** It was 0.5 mm and lay flat. Turn on an 8 mm brim, leave supports off. The print profiles are updated.
+- 19 pictures redrawn to be easier to recognise.
+- `index.html` is lighter: its core moved into plain scripts in `core/`.
+
+### Fixed
+- Braille dots are closed solids with their faces turned out.
+
+## 2026-11-11
+- Third version of the paper (`paper/v3/`).
+
+## 2026-10-26 to 2026-11
+- The picture moves to the top-right corner, and every drawing becomes a filled silhouette.
+- Braille page numbers, BRF files, optional contracted English (UEB Grade 2).
+- Uncontracted braille follows liblouis in both languages.
+
+## 2026-09-11
+- Full-width braille lines, with the picture in a band at the bottom.
+
+## 2026-07-01
+- Square 150 × 150 mm page with a preview true to scale.

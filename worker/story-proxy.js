@@ -69,14 +69,14 @@ const ALLOWED_ORIGINS = [
   'https://tactbraille.com',
   'https://www.tactbraille.com',
   'https://thatsfaso.github.io',
-  'http://localhost:8080',   // TEMPORARY (December 2026), to try games, labels and cards: remove and deploy again before publishing
   // 'http://localhost:8080' was here and has been removed deliberately.
   // This is an open-source project, so cloning it and serving it locally is the
   // most natural thing a reader of the repository can do — and with localhost
   // allowed, every one of those requests silently spent THIS deployment's model
   // quota. The allowance is the binding constraint on the whole service, so the
-  // convenience was not worth it. Add it back temporarily when developing
-  // against the live Worker; a fork's own deployment should list its own origin.
+  // convenience was not worth it. To develop, run the Worker on your own computer
+  // with DEV_ORIGIN in worker/.dev.vars (see README.md); a fork's own deployment
+  // should list its own origin.
 ];
 
 // Providers in order of preference. Groq first: llama-3.3-70b-versatile is a
@@ -585,7 +585,8 @@ async function complete(p, request) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
-    const allowed = ALLOWED_ORIGINS.includes(origin);
+    // DEV_ORIGIN exists only in worker/.dev.vars, on a developer's computer.
+    const allowed = ALLOWED_ORIGINS.includes(origin) || (!!env.DEV_ORIGIN && origin === env.DEV_ORIGIN);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin, allowed) });

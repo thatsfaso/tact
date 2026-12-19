@@ -532,10 +532,10 @@
 <!-- Plain scripts, no build. The same files run in the tests (tests/). -->
 <script src="core/braille.js?v=eb73bbb7"></script>
 <script src="core/story.js?v=d1b1491a"></script>
-<script src="core/print.js?v=cec64f34"></script>
+<script src="core/print.js?v=3b4419d2"></script>
 <script src="core/lettering.js?v=72a5cb22"></script>
 <script src="core/outline.js?v=df997732"></script>
-<script src="core/tactdoc.js?v=fcaf97bd"></script>
+<script src="core/tactdoc.js?v=468a1acb"></script>
 <script src="core/pictures.js?v=ff9c19c2"></script>
 <script src="core/pages.js?v=364203ff"></script>
 <script src="core/request.js?v=f8fd16de"></script>
@@ -738,13 +738,13 @@ const COPY = {
         ]},
         { name: "Printing", items: [
           { q: "How do I print the page?",
-            a: "Download the .stl file and open it in your printer's slicing program (Cura, PrusaSlicer, OrcaSlicer, or whatever came with the machine). Lay the page flat on the bed and do not rotate it. You do not need supports, because the dots are low domes that print on their own. Set the layer height between 0.12 and 0.16 mm: at the standard 0.2 mm the dots come out squarer and are harder to feel. Infill at 15 percent is plenty, with a 0.4 mm nozzle. If the page struggles to stick to the bed, turn on a brim." },
+            a: "Download the .stl file and open it in your printer's slicing program (Cura, PrusaSlicer, OrcaSlicer, or whatever came with the machine). The page is already standing on its bottom edge, the position that gives the roundest dots: do not lay it down. It is 2 mm thick and 150 mm tall, so turn on a brim of 8 mm and keep the bed clean. You do not need supports, and they would scar the dots, even if the program suggests them. The normal 0.2 mm layer and a 0.4 mm nozzle are fine. At a slow speed, about 40 mm per second, a page takes around five and a half hours and 58 grams of plastic." },
           { q: "How do I print cards and labels?",
             a: "The .stl file already has them standing on their bottom edge, up to eight on a plate: that way the dots come out rounder, and a card can have something to touch on both sides. Do not lay them down. Turn on the brim, because they are tall and only 2 mm thick, and print one or two before a whole plate. If you need more than one plate, you get a .zip with one file for each. Without a 3D printer there is the PDF for swell paper, and the braille file for an embosser." },
           { q: "Which material should I use?",
-            a: "Start with PLA. It is cheap, it prints well on any machine, and it tells you whether your settings are right. Once that works, move to PETG, which stands up much better to small hands and does not soften on a warm day. TPU is the nicest to touch, because the page stays soft and bends instead of snapping, but it is also the hardest to print, so leave it for last." },
+            a: "Start with PLA. It is cheap, it prints well on any machine, and it tells you whether your settings are right. Once that works, move to PETG, which stands up much better to small hands and does not soften on a warm day. TPU is soft and bends instead of snapping, but it is the hardest to print, even more so standing up, so leave it for last." },
           { q: "What printer do I need?",
-            a: "Any FDM printer with a bed of at least 150 by 150 mm. Cheap machines are fine: an Ender 3, a Kingroon KP3S, an Elegoo Neptune all work. Nothing special is required, no unusual nozzle and no particular bed." },
+            a: "Any FDM printer with a bed of at least 180 by 180 mm, which leaves room for the brim, and 150 mm of height. Cheap machines are fine: an Ender 3, a Kingroon KP3S, an Elegoo Neptune all work. Nothing special is required, no unusual nozzle and no particular bed." },
           { q: "Is there a ready-made settings file?",
             a: "Yes. The repository has a print-profiles folder with a profile for OrcaSlicer and Bambu Studio, one for PrusaSlicer and SuperSlicer, and one for Cura. Import it once and every page prints with the right settings, with no numbers to type in. It is at github.com/thatsfaso/tact in the print-profiles folder." },
           { q: "I do not have a 3D printer",
@@ -875,13 +875,13 @@ const COPY = {
         ]},
         { name: "Stampa", items: [
           { q: "Come stampo la pagina?",
-            a: "Scarica il file .stl e aprilo nel programma di slicing della tua stampante (Cura, PrusaSlicer, OrcaSlicer o quello fornito con la macchina). Appoggia la pagina piatta sul piano, senza ruotarla. Non servono supporti, perché i puntini sono cupole basse che si stampano da sole. Imposta l'altezza layer tra 0,12 e 0,16 mm: con lo strato standard da 0,2 mm i puntini vengono più squadrati e si sentono peggio. Il riempimento al 15 per cento basta, con ugello da 0,4 mm. Se la pagina fatica ad attaccarsi al piano, attiva il brim." },
+            a: "Scarica il file .stl e aprilo nel programma di slicing della tua stampante (Cura, PrusaSlicer, OrcaSlicer o quello fornito con la macchina). La pagina è già in piedi sul bordo più basso, la posizione che dà i puntini più rotondi: non coricarla. È spessa 2 mm e alta 150 mm, quindi attiva un brim di 8 mm e tieni pulito il piano. I supporti non servono, e rovinerebbero i puntini, anche se il programma li propone. Vanno bene lo strato normale da 0,2 mm e un ugello da 0,4 mm. A velocità bassa, circa 40 mm al secondo, una pagina richiede circa cinque ore e mezza e 58 grammi di plastica." },
           { q: "Come stampo carte ed etichette?",
             a: "Nel file .stl sono già in piedi sul bordo più basso, fino a otto per lastra: così i puntini vengono più rotondi e una carta può avere qualcosa da toccare su entrambi i lati. Non coricarle. Attiva il brim, perché sono alte e spesse solo 2 mm, e prova con una o due prima di riempire la lastra. Se serve più di una lastra ricevi un file .zip con un file per ciascuna. Senza stampante 3D c'è il PDF per la carta a microcapsule, e il file braille per l'embosser." },
           { q: "Che materiale conviene usare?",
-            a: "Parti dal PLA. Costa poco, viene bene su qualsiasi macchina e ti dice se le impostazioni sono giuste. Quando funziona passa al PETG, che regge molto meglio le mani dei bambini e non si ammorbidisce in una giornata calda. Il TPU è il più bello da toccare, perché la pagina resta morbida e si piega invece di spezzarsi, ma è anche il più difficile da stampare, quindi lascialo per ultimo." },
+            a: "Parti dal PLA. Costa poco, viene bene su qualsiasi macchina e ti dice se le impostazioni sono giuste. Quando funziona passa al PETG, che regge molto meglio le mani dei bambini e non si ammorbidisce in una giornata calda. Il TPU è morbido e si piega invece di spezzarsi, ma è il più difficile da stampare, ancora di più in piedi, quindi lascialo per ultimo." },
           { q: "Che stampante serve?",
-            a: "Una qualsiasi stampante FDM con un piano di almeno 150 per 150 mm. Vanno benissimo le macchine economiche: una Ender 3, una Kingroon KP3S o una Elegoo Neptune fanno il loro lavoro. Non serve niente di speciale, né un ugello particolare né un piano fuori dal comune." },
+            a: "Una qualsiasi stampante FDM con un piano di almeno 180 per 180 mm, così c'è posto per il brim, e 150 mm di altezza. Vanno benissimo le macchine economiche: una Ender 3, una Kingroon KP3S o una Elegoo Neptune fanno il loro lavoro. Non serve niente di speciale, né un ugello particolare né un piano fuori dal comune." },
           { q: "Esiste un file di impostazioni già pronto?",
             a: "Sì. Nel repository c'è una cartella print-profiles con un profilo per OrcaSlicer e Bambu Studio, uno per PrusaSlicer e SuperSlicer e uno per Cura. Lo importi una volta sola e ogni pagina esce con le impostazioni giuste, senza numeri da digitare. Si trova su github.com/thatsfaso/tact nella cartella print-profiles." },
           { q: "Non ho una stampante 3D",
@@ -1534,8 +1534,8 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
 
           <div className="mono text-[10px] uppercase tracking-[0.22em] flex flex-wrap gap-x-4 gap-y-1 mt-2" style={{ color: "var(--muted-soft)" }}>
             <span>● {lang === "it" ? "Italiano · Grado 1" : (window.TACT.grade2Active() ? "English · Grade 2 UEB" : "English · Grade 1 UEB")}</span>
-            <span>● 220 × 220 mm</span>
-            <span>● TPU / PETG</span>
+            <span>● 180 × 180 mm</span>
+            <span>● PLA / PETG</span>
           </div>
         </div>
       </div>

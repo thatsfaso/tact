@@ -59,6 +59,7 @@
       title: opts.title || '',
       source: { kind: opts.sourceKind || 'idea', text: opts.idea || '' },
       review: { status: 'pending' },
+      print: { orientation: 'standing' },
       pages: []
     };
     pages.forEach(function (p, i) {
@@ -215,8 +216,8 @@
     }
     return tris;
   }
-  // Cards and labels are printed standing on their bottom edge, like the story
-  // page: the dots come out rounder, and a card can be raised on both sides.
+  // Everything is printed standing on its bottom edge, story pages, cards and
+  // labels: the dots come out rounder, and a card can be raised on both sides.
   // A document asks for it with print: { orientation: 'standing' }.
   function standing(doc, opts) {
     if (twoSided(doc)) return true;               // cannot lie on a raised back

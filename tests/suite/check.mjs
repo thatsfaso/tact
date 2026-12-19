@@ -10,7 +10,8 @@
 //     gives each card the same profile;
 //   - STL: every page, built from the common document (core/tactdoc.js), has the
 //     recorded SHA-256, without a picture and with a test picture, and is made
-//     of closed solids with their faces turned out (tests/stl.mjs);
+//     of closed solids with their faces turned out (tests/stl.mjs), and the file
+//     the app downloads (TACT.generateSTL) is the same one;
 //   - BRF: the document's BRF and the app's storyToBRF both have the recorded hash;
 //   - swell-paper PDF: well formed (offsets, A4 pages), one black dot per braille
 //     dot and one filled block per raised block, nothing outside the card;
@@ -44,9 +45,10 @@ const sha = (b) => createHash('sha256').update(typeof b === 'string' ? b : new U
 let failures = 0;
 const fail = (msg) => { failures++; if (failures <= 20) console.log('FAIL ' + msg); };
 
-// A story page: 150 x 150 mm, 0.5 mm plate, the picture 1 mm above it.
+// A story page: 150 x 150 mm on a 2 mm plate, the picture 1 mm above it,
+// standing on its bottom edge.
 function checkMesh(label, stl) {
-  const { problems } = checkSTL(stl, { bed: [L.PAGE_W, L.PAGE_H], maxZ: 1.5 });
+  const { problems } = checkSTL(stl, { bed: [L.PAGE_W, 3], maxZ: L.PAGE_H });
   if (problems.length) fail(`${label}: ${problems.join('; ')}`);
   else n.closed++;
 }
@@ -78,7 +80,7 @@ function checkPDF(label, doc, reliefs) {
   return bytes.length;
 }
 
-const n = { stories: 0, split: 0, pages: 0, stl: 0, stlPicture: 0, pictures: 0, closed: 0, brf: 0, pdf: 0, pdfBytes: 0, overflow: 0 };
+const n = { stories: 0, split: 0, pages: 0, stl: 0, stlPicture: 0, pictures: 0, app: 0, closed: 0, brf: 0, pdf: 0, pdfBytes: 0, overflow: 0 };
 for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
   if (grade === 2) await TACT.loadGrade2();
   TACT.setBrailleMode(lang, grade);
@@ -108,6 +110,10 @@ for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
       checkMesh(`${label} page ${pi + 1}`, plain);
       if (sha(plain) === want.pages[pi].stl) n.stl++;
       else fail(`${label} page ${pi + 1}: STL differs from the recorded one`);
+      // What the download button makes, which does not go through the document.
+      const cells = core.textToBrailleCells(split[pi][0]);
+      if (sha(TACT.generateSTL(cells, pi + 1, 'tact', split[pi][1] ? FAKE_BLOCKS : [], !split[pi][1])) === sha(split[pi][1] ? DOC.toSTL(doc, pi, reliefs) : plain)) n.app++;
+      else fail(`${label} page ${pi + 1}: the app's file differs from the document's`);
       if (split[pi][1]) {
         n.pictures++;
         const withPicture = DOC.toSTL(doc, pi, reliefs);
@@ -130,6 +136,7 @@ if (JSON.stringify(JSON.parse(JSON.stringify(sample))) !== JSON.stringify(sample
 const mark = (ok) => (ok ? 'ok  ' : 'FAIL');
 console.log(`${mark(n.split === n.stories)} pages: ${n.split}/${n.stories} stories split exactly as the app split them`);
 console.log(`${mark(n.stl === n.pages && n.stlPicture === n.pictures)} STL: ${n.stl}/${n.pages} pages as recorded, and ${n.stlPicture} with a picture`);
+console.log(`${mark(n.app === n.pages)} app: ${n.app}/${n.pages} downloads identical to the document's`);
 console.log(`${mark(n.closed === n.pages + n.pictures)} mesh: ${n.closed} files made of closed solids, faces turned out`);
 console.log(`${mark(n.brf === n.stories)} BRF: ${n.brf}/${n.stories} stories identical to the app's`);
 console.log(`${mark(n.pdf === n.stories)} PDF: ${n.pdf} swell-paper files, ${(n.pdfBytes / Math.max(1, n.pdf) / 1024).toFixed(0)} KB on average`);

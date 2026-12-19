@@ -33,7 +33,7 @@ How it got here:
 ```
 Page size:  150 mm × 150 mm (square)
 Margins:    10 mm on all sides
-Print bed:  fits 220×220mm bed with 35mm clearance each side
+Print bed:  fits a 180×180mm bed, standing, with an 8mm brim, and needs 150mm of height
 ```
 
 ```

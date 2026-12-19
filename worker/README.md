@@ -1,8 +1,8 @@
 # Tact story proxy
 
 Tact is a static page, so it cannot keep a secret. This small Cloudflare Worker
-is the only component that can: it holds the Agnes API key and turns a one-line
-story idea into story prose.
+is the only component that can: it holds the model keys, turns a one-line idea
+into story prose and reads what a sentence asks for.
 
 The site works without it. If this Worker is missing, unreachable, or rate
 limited, the page falls back to generating the story in the browser, and then to
@@ -44,14 +44,17 @@ longer means dropping straight to the smaller model.
 ### Trying it on your own computer
 
 No Cloudflare login is needed. Put at least one key in `worker/.dev.vars`
-(git ignores the file), as `GROQ_API_KEY=...`, then:
+(git ignores the file), as `GROQ_API_KEY=...`, and the address of your page, as
+`DEV_ORIGIN=http://localhost:8080`, then:
 
 ```bash
 cd worker && npx wrangler dev --port 8788
 ```
 
 Serve the page on port 8080 and open `http://localhost:8080/?service=local`.
-Your origin must be in `ALLOWED_ORIGINS`.
+`DEV_ORIGIN` is read only from that file, so the deployed Worker never accepts
+requests from anyone's own computer. `node tests/understand/live.mjs
+http://localhost:8080 http://localhost:8788` asks it ten sentences.
 
 A provider earns a seat here only after a live test on a real key — first
 `GET /models?p=<name>` to see which model ids the key can actually reach,
@@ -103,8 +106,8 @@ curl -H "Origin: https://tactbraille.com" "https://tact-story-proxy.<your-subdom
 `configured: false` means the secret is missing: run `wrangler secret put
 AGNES_API_KEY` again and redeploy.
 
-Put that URL in `index.html`, in the `CLOUD_ENDPOINT` constant near the top of
-the story-generation script. Leaving it empty disables the cloud path entirely
+Put that URL in `core/story.js`, in the `CLOUD_ENDPOINT` constant, and run
+`node scripts/stamp-core.mjs`. Leaving it empty disables the cloud path entirely
 and the page uses in-browser generation, which is a safe default.
 
 ## If you forked this project
@@ -115,7 +118,7 @@ model, and if that is unavailable it turns your own words into a real Braille
 page. Nothing here is required.
 
 What you do not get without your own key is the fast path. The endpoint in
-`index.html` points at this project's own Worker, which accepts requests only
+`core/story.js` points at this project's own Worker, which accepts requests only
 from its own origins, so a fork receives `403` and the page falls back
 automatically. That is by design rather than an obstacle: one project's free
 allowance cannot fund everybody's stories.
@@ -125,12 +128,12 @@ To get sub-second generation on your own deployment:
 1. Get a free key from <https://console.groq.com>
 2. Deploy this Worker to your own Cloudflare account (steps above)
 3. Add your site's origin to `ALLOWED_ORIGINS` in `story-proxy.js`
-4. Point `CLOUD_ENDPOINT` in `index.html` at your Worker URL
+4. Point `CLOUD_ENDPOINT` in `core/story.js` at your Worker URL
 
 The origin check is not a security boundary — any non-browser client can send
 whatever header it likes — and it is not meant to be one. Two real protections
 sit behind it. The system prompt is fixed server-side, so the endpoint can only
-ever write a children's story and cannot be repurposed as a general-purpose
+ever write a children's story or list what a sentence asks for, and cannot be repurposed as a general-purpose
 model. And every request passes an exact rate limit (20 a minute per IP, 240 a
 minute overall, counted by a Durable Object) before it is allowed to reach any
 model, so even a caller who fakes the origin header cannot spend more than

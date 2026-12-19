@@ -1,6 +1,6 @@
 # STL Geometry Specification
 
-**Status: v1.2.** The browser implementation (`core/print.js`) is the reference; sections marked as the original Python plan are kept for history. The page is designed to be printed standing up on a 2mm plate.
+**Status: v1.3.** The browser implementation (`core/print.js`) is the reference; sections marked as the original Python plan are kept for history. The page is printed standing up on a 2mm plate, and since December 2026 the app's file has it already standing.
 
 This document defines every geometric parameter the STL generator (Module 5) must use to produce tactilely readable, ISO-compliant, FDM-printable Braille pages. All dimensions are in millimetres. All values account for FDM shrinkage unless explicitly noted.
 
@@ -27,7 +27,7 @@ Z range:            0.0 → 2.0mm
 Bottom edge:        0.4mm chamfer (the foot is inset 0.4mm, Z 0 → 0.4), which absorbs first-layer spread
 ```
 
-**Why 2mm thickness:** the page is printed standing up, on its bottom edge, the orientation that gives the roundest dots. A 0.5mm page printed that way buckled for a blind reader who printed one; stiffness grows with the cube of the thickness, so a 2mm plate is 64 times stiffer. A 2mm page takes about 57 g of PETG. Test prints of the 2mm page are under way.
+**Why 2mm thickness:** the page is printed standing up, on its bottom edge, the orientation that gives the roundest dots. A 0.5mm page printed that way buckled for a blind reader who printed one; stiffness grows with the cube of the thickness, so a 2mm plate is 64 times stiffer. A 2mm page takes about 58 g of PETG and five and a half hours at 40 mm/s (PrusaSlicer estimate with the profile in `print-profiles/`). Test prints of the 2mm page are under way.
 
 **Corner treatment:** Use a 2D hull with 2mm radius rounded corners, then extrude in Z. This is a minkowski sum of the rectangle with a 2mm circle — `trimesh.creation.extrude_polygon(shapely_polygon)`.
 
@@ -302,7 +302,7 @@ Tact pages are meant to be held and read, not bent; no material is recommended f
 
 - Format: **binary STL** (not ASCII — binary is ~5× smaller, universally supported by slicers)
 - One file per page: `{slug}_page_{n:02d}.stl`
-- Coordinate system: matches the page format spec. Slicers (Cura, PrusaSlicer) display the page correctly with Z up.
+- Coordinate system: the page is modelled as in the page format spec, then stood on its bottom edge: x stays x, the page's y becomes the height (Z), and the reading side faces the front of the printer. Nothing has to be turned in the slicer.
 - No additional metadata embedded — STL format does not support it cleanly. A separate `{slug}_manifest.json` (future) will carry per-page metadata.
 
 ---
@@ -312,13 +312,13 @@ Tact pages are meant to be held and read, not bent; no material is recommended f
 These are guidelines to include in the TACT documentation, not enforced by the software:
 
 ```
-Orientation:       standing on the page's bottom edge (rounder dots); use a brim of
-                   8-10mm, since the page stands on a 150 × 2mm strip
+Orientation:       standing on the page's bottom edge, as in the file (rounder dots); use
+                   a brim of 8-10mm, since the page stands on a 150 × 2mm strip
 Layer height:      0.20mm
 Infill:            100% (it's already a thin slab — infill setting is effectively irrelevant)
-Walls:             2 perimeters
+Walls:             3 perimeters
 Top/bottom layers: 3
-Print speed:       25–35mm/s (slower = better dot definition)
+Print speed:       30–40mm/s (slower = better dot definition)
 Temperature:       per material (TPU: 220-230°C / PETG: 230-240°C)
 Supports:          NONE — design is self-supporting
 Raft:              optional (helps with TPU bed adhesion)
@@ -333,3 +333,4 @@ Raft:              optional (helps with TPU bed adhesion)
 | 1.0 | 2026-05-04 | Initial spec. Base plate, Braille dot profile, tactile graphic extrusion, assembly, calibration, materials, file format. |
 | 1.1 | 2026-10-28 | Bottom-edge chamfer; thickness and orientation under test; materials described without a flexibility claim. |
 | 1.2 | 2026-11-11 | 2mm plate printed standing up; 10mm corners. |
+| 1.3 | 2026-12-19 | The app follows: 2mm plate, page standing in the file. |

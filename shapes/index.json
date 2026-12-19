@@ -217,7 +217,7 @@
     "grizzly",
     "polar"
    ],
-   "description": "Filled tactile silhouette of a bear, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a bear walking, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 65,
    "natural_height_mm": 50,
    "has_fill": true,
@@ -337,7 +337,7 @@
     "sea",
     "reptile"
    ],
-   "description": "Filled tactile silhouette of a turtle, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a turtle seen from above, with a hexagon on its shell. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 60,
    "natural_height_mm": 40,
    "has_fill": true,
@@ -437,7 +437,7 @@
     "wings",
     "jet"
    ],
-   "description": "Filled tactile silhouette of an airplane, seen from above. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of an airplane with swept wings, seen from above. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 75,
    "natural_height_mm": 40,
    "has_fill": true,
@@ -758,7 +758,7 @@
     "young",
     "person"
    ],
-   "description": "Filled tactile silhouette of a person child, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a child with open arms and a tuft of hair, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 30,
    "natural_height_mm": 55,
    "has_fill": true,
@@ -818,7 +818,7 @@
     "skull",
     "tricorn"
    ],
-   "description": "Filled tactile silhouette of a hat pirate, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a pirate's hat with a skull and crossbones, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 60,
    "natural_height_mm": 45,
    "has_fill": true,
@@ -934,7 +934,7 @@
     "wild",
     "forest"
    ],
-   "description": "Filled tactile silhouette of a wolf, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a wolf sitting and howling, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 50,
    "natural_height_mm": 50,
    "has_fill": true,
@@ -1403,7 +1403,7 @@
     "coil",
     "slither"
    ],
-   "description": "Filled tactile silhouette of a snake, side view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a snake in an S, with a pointed tail and a forked tongue. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 50,
    "natural_height_mm": 50,
    "has_fill": true,
@@ -1557,7 +1557,7 @@
     "reflection",
     "magic"
    ],
-   "description": "Filled tactile silhouette of a mirror, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a hand mirror with an oval frame and two lines of reflection. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 50,
    "natural_height_mm": 50,
    "has_fill": true,
@@ -1702,7 +1702,7 @@
     "antarctic",
     "waddle"
    ],
-   "description": "Filled tactile silhouette of a penguin, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a penguin standing, head in profile, white belly. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 40,
    "natural_height_mm": 55,
    "has_fill": true,
@@ -1773,7 +1773,7 @@
     "fruit",
     "food"
    ],
-   "description": "Filled tactile silhouette of a banana, curved, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a banana, curved, with blunt ends and a groove along its side. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 55,
    "natural_height_mm": 45,
    "has_fill": true,
@@ -1839,7 +1839,7 @@
     "fruit",
     "food"
    ],
-   "description": "Filled tactile silhouette of a lemon, oval with pointed ends, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a lemon with a stem and a leaf, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 55,
    "natural_height_mm": 35,
    "has_fill": true,
@@ -1856,7 +1856,7 @@
     "fruit",
     "food"
    ],
-   "description": "Filled tactile silhouette of a slice of watermelon, half disc, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a slice of watermelon, half disc with the rind apart and three seeds. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 55,
    "natural_height_mm": 30,
    "has_fill": true,
@@ -1905,7 +1905,7 @@
     "object",
     "sport"
    ],
-   "description": "Filled tactile silhouette of a goal, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a football goal with a net and a ball, front view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 45,
    "natural_height_mm": 45,
    "has_fill": true,
@@ -1970,7 +1970,7 @@
     "racket",
     "sport"
    ],
-   "description": "Filled tactile silhouette of a racket, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a tennis racket with crossed strings, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 45,
    "natural_height_mm": 45,
    "has_fill": true,
@@ -2164,7 +2164,7 @@
     "ruler",
     "school"
    ],
-   "description": "Filled tactile silhouette of a ruler, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
+   "description": "Filled tactile silhouette of a ruler with long and short marks and a hole at one end. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 45,
    "natural_height_mm": 45,
    "has_fill": true,

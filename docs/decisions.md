@@ -161,27 +161,48 @@ The 2mm relief made a 38mm picture into a 19×19 grid with broken outlines. In T
 The new rules match liblouis cell for cell on all 60 stories and on 41 test sentences with numbers, capitals, quotes, brackets, accents and dashes. Long dashes are now kept as a dash (they were folded into a hyphen), which also corrects Grade 2.
 **Rejected:** Loading liblouis for Grade 1 as well, which would add a 470 KB download, plus an Italian table, to every story for rules that fit in a page of code.
 
+### D027 - The page is 2 mm thick and stands in the file
+**Decision:** A story page is 2 mm thick, and its STL has it standing on its bottom edge, like cards and labels. The slicer needs an 8 mm brim and no supports.
+**Rationale:** Printed standing, the dots come out rounder, but the blind reader who printed a 0.5 mm page that way saw it buckle. Stiffness grows with the cube of the thickness, so 2 mm is 64 times stiffer. With the file already standing, nobody has to know they should turn it.
+**Cost:** about 58 g and five and a half hours a page, against 17 g and three hours and twenty for the old page lying flat (PrusaSlicer, each with its own profile). Not printed yet.
+**Rejected:** A 1 mm page lying flat.
+
+### D028 - Memory games, labels and collectible cards on one tactile document
+**Decision:** Tact makes four things from a sentence. Cards and labels are described by a common document in millimetres (`docs/tactile-document.md`), which the core turns into STL, swell-paper PDF and BRF. They are one colour: what sighted players read is raised too.
+**Rationale:** A module only says what goes where, so each new one gets every output and every check for free, and one filament is enough.
+**Rejected:** A separate generator for each product. Colour changes during the print.
+
+### D029 - The sentence is understood by the hosted models, then by rules
+**Decision:** A sentence that is not plainly a story goes to the models that write the stories (`POST /understand`), which answer with a short list. The list is rebuilt field by field, and only library pictures get through. If no model answers, the rules in `core/request.js` read the sentence and the page says so.
+**Rationale:** People dictate without commas, hesitate and ask in their own way, and rules alone misread them.
+**Rejected:** A button for each product, which would turn a question into a menu.
+
+### D030 - 132 shapes, checked by someone who does not know their names
+**Decision:** The library grows from 93 to 132 shapes, with fruit, sport, school and music for games and cards. Nineteen drawings were redone: four had detached parts, the others were hard to recognise when shown without their names.
+**Rationale:** A picture that has to be explained does not work under a finger either. The check is by sight: the one by touch is still to be done.
+
 ---
 
 ## Resolved (were pending)
 
-- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (~89 shapes).
-- **P002 — Page format specification:** DONE. `docs/page-format-spec.md` v3.0 (square band layout, see D022).
-- **P003 — STL geometry specification:** DONE. `docs/stl-geometry-spec.md`; implemented in `index.html`.
+- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (132 shapes, D030).
+- **P002 — Page format specification:** DONE. `docs/page-format-spec.md` v4.1 (picture in the top-right corner, see D023).
+- **P003 — STL geometry specification:** DONE. `docs/stl-geometry-spec.md`; implemented in `core/print.js`.
 
 ---
 
 ## Status vs. original implementation order
 
-The whole pipeline (STT → generate → Braille → layout → STL) is implemented **in the browser** (`index.html`), not as Python modules. The original Python-CLI order below is now optional/secondary future scope.
+The whole pipeline (STT → generate → Braille → layout → STL) is implemented **in the browser** (`index.html` and `core/`), not as Python modules. The original Python-CLI order below is now optional/secondary future scope.
 
 1. ✅ `docs/shape-library-format.md`, `docs/page-format-spec.md`, `docs/stl-geometry-spec.md`
-2. ✅ `shapes/index.json` + shape library (~89 SVGs)
-3. ✅ Braille translation (pure-JS Grade 1, D018)
+2. ✅ `shapes/index.json` + shape library (132 SVGs)
+3. ✅ Braille translation (Grade 1 in the page, D026; optional Grade 2, D025)
 4. ✅ STL generator (browser JS, binary)
-5. ✅ Layout engine (browser JS, `window.TACT_LAYOUT`, D019)
-6. ✅ Tactile graphics (rasterized SVG pillars + keyword picker, D021)
-7. ✅ LLM generator (WebLLM adaptive, D017) + fallback
+5. ✅ Layout engine (browser JS, `window.TACT_LAYOUT`, D023)
+6. ✅ Tactile graphics (relief from SVG, scored picker, D023)
+7. ✅ LLM generator (hosted models, then WebLLM adaptive, D017) + fallback
 8. ✅ STT (Web Speech API)
-9. ⏳ Python CLI — optional, not started
-10. ⏳ Contact Italian organizations with the working demo
+9. ✅ Memory games, labels, collectible cards (D028, D029)
+10. ⏳ Python CLI — optional, not started
+11. ⏳ Contact Italian organizations with the working demo

@@ -18,7 +18,7 @@ Every tactile thing Tact makes is described the same way: a story, a memory game
 - print closer than 1 mm to a picture, or with capitals under 3 mm (a very long label);
 - anything raised closer than 3 mm to the edge or to a cut corner.
 
-All three read the same geometry (`TACT.doc.renderPage`), so the PDF and the print can never disagree.
+All of them read the same geometry (`TACT.doc.renderPage`), so the PDF and the print can never disagree.
 
 ## Coordinates
 
@@ -64,7 +64,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 ```
 
 Optional:
-- `thickness_mm`: the plate (default 0.5, the story page in the app).
+- `thickness_mm`: the plate (default 2, the story page).
 - `cut_corner_mm`: the top-right corner cut straight, which tells which way is up when cards are shuffled (memory cards and labels: 7 mm on a 2 mm plate).
 - `holes`: openings through the plate, so far `{ "type": "slot", "x_mm", "y_mm", "w_mm", "h_mm" }`, a rounded slot centred on x, y (the elastic slots of a label). Raised parts keep 2 mm from a hole, a hole 3 mm from the edge.
 
@@ -117,7 +117,7 @@ The SVG is drawn at the size of the element, without stretching it, and its edge
 
 ## Standing up
 
-Memory cards, labels and collectible cards are laid out on the print bed standing on their bottom edge, the position in which the story page is printed: the dots come out rounder, and a card can be raised on both faces. `platePlan` fills the bed (150 × 150 mm unless told otherwise) in rows 10 mm apart, at most 8 pieces a plate, because one that comes loose can spoil the others. The pieces are 2 mm thick and up to 100 mm high, so they need a brim, which is set in the slicer. `{ orientation: 'flat' }` lays them down instead; a card with a raised back always stands. The story page keeps its file as it was, lying flat, to be turned in the slicer. None of these plates has been printed yet.
+Story pages, memory cards, labels and collectible cards are laid out on the print bed standing on their bottom edge: the dots come out rounder, and a card can be raised on both faces. `platePlan` fills the bed (150 × 150 mm unless told otherwise) in rows 10 mm apart, at most 8 pieces a plate, because one that comes loose can spoil the others. The pieces are 2 mm thick and up to 100 mm high (a story page is 150 mm), so they need a brim, which is set in the slicer. `{ orientation: 'flat' }` lays them down instead; a card with a raised back always stands. A story page has a file of its own, made by `TACT.generateSTL` in `core/print.js` and identical to the one made from its document. None of these plates has been printed yet.
 
 ## Downloads
 
@@ -129,11 +129,11 @@ Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins 
 
 ## From a story
 
-`TACT.doc.fromStory(pages, { language, grade, idea, title })`, where each page is `{ text, illustrated, shape, src }` as the app decides them (`buildPages`, `pageIsIllustrated`). `tests/suite/check.mjs` checks, on the 60 stories of the paper's evaluation, that the STL of every page and the BRF of every story built through the document are the recorded ones: what the app made before the core moved into `core/`, with the braille dot corrected since (see Braille dots below).
+`TACT.doc.fromStory(pages, { language, grade, idea, title })`, where each page is `{ text, illustrated, shape, src }` as the app decides them (`buildPages`, `pageIsIllustrated`). `tests/suite/check.mjs` checks, on the 60 stories of the paper's evaluation, that the STL of every page and the BRF of every story built through the document are the recorded ones: what the app made before the core moved into `core/`, with two changes since, the corrected braille dot (see Braille dots below) and the 2 mm page standing on its edge. It also checks that the file the app downloads is the same.
 
 ## Memory game
 
-`TACT.memory.fromRequest(TACT.request.read(sentence))` or `TACT.memory.build({ topic, pairs, language })`. The topic picks a theme (fruit, farm, sea, forest, garden, fairy tales, sky, vehicles, toys, Christmas, animals, nature), a list of library pictures chosen to feel different from each other, each with its word in Italian and English. A topic with no theme is refused with the list of themes, so the interface can ask. Each card is the one in `assets/mockups/memory.svg`: 70 × 70 mm, 2 mm plate, cut corner, picture, the word in raised capitals and in braille at the bottom left, up to 10 cells a line; a longer word goes on two lines with a braille hyphen. `tests/memory/check.mjs` builds every theme in both languages through every output.
+`TACT.memory.fromRequest(TACT.request.read(sentence))` or `TACT.memory.build({ topic, pairs, language })`. The topic picks a theme (fruit, farm, sea, forest, garden, fairy tales, sky, vehicles, toys, Christmas, animals, nature, sport, school, music), a list of library pictures chosen to feel different from each other, each with its word in Italian and English. A topic with no theme is refused with the list of themes, so the interface can ask. Each card is the one in `assets/mockups/memory.svg`: 70 × 70 mm, 2 mm plate, cut corner, picture, the word in raised capitals and in braille at the bottom left, up to 10 cells a line; a longer word goes on two lines with a braille hyphen. `tests/memory/check.mjs` builds every theme in both languages through every output.
 
 ## Labels
 
@@ -141,11 +141,11 @@ Pages are placed at full size on A4 sheets, as many as fit inside 15 mm margins 
 
 ## Collectible cards
 
-`TACT.cards.fromRequest(TACT.request.read(sentence))` or `TACT.cards.build({ topic, count, language })`. The topic picks a series (forest, farm, sea, insects, garden, sky, animals), or the cards named in it ("carte della volpe e del gufo"). A topic with no series is refused with the list, so the interface can ask. Each card is the one in `assets/mockups/collectible.svg`, 70 × 100 mm on a 2 mm plate:
+`TACT.cards.fromRequest(TACT.request.read(sentence))` or `TACT.cards.build({ topic, count, language })`. The topic picks a series (forest, farm, sea, insects, garden, fruit, sport, school, music, vehicles, fairy tales, sky, animals), or the cards named in it ("carte della volpe e del gufo"). A topic with no series is refused with the list, so the interface can ask. Each card is the one in `assets/mockups/collectible.svg`, 70 × 100 mm on a 2 mm plate:
 - front: a picture up to 54 × 56 mm, the name in raised capitals and in braille at the bottom left, up to 10 cells a line and two lines;
 - back: three facts in up to 7 lines of 9 cells, the number in print at the bottom left and in braille at the bottom right.
 
-The facts of the series are in `core/cards.js`, in Italian and English. They are elementary, but nobody has reviewed them yet. `build({ cards: [{ name, shape, facts }] })` makes cards from anyone's own words; facts that do not fit are reported by `check`, not cut silently. `tests/cards/check.mjs` builds every series in both languages through every output.
+The facts of the series are in `core/cards.js`, in Italian and English. They are elementary and were read through once by the author of Tact, not by a teacher. `build({ cards: [{ name, shape, facts }] })` makes cards from anyone's own words; facts that do not fit are reported by `check`, not cut silently. `tests/cards/check.mjs` builds every series in both languages through every output.
 
 ## Braille dots
 
