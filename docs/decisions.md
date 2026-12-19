@@ -186,6 +186,16 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rationale:** A model that draws its own braille page gets it wrong in ways nobody sighted would notice. With tools it can only make what Tact would make. The cost is there because the choice between plastic, swell paper and a braille file depends on it.
 **Rejected:** Asking people to install a browser, or anything besides Node: `tools/raster.mjs` draws the pictures by itself.
 
+### D032 - Signs: the published Italian code first, then liblouis
+**Decision:** Every sign on a keyboard, and the common ones beyond it, has its braille cells.
+- English follows UEB as liblouis writes it.
+- Italian follows the *Codice Braille Italiano* of the Biblioteca Italiana per i Ciechi (Monza), six dots. For the signs that code does not list (`@`, `#`, `$`, `£`, `¥`, `¢`, `|`, `\`, `^`, the backtick, `©`, `•`) it follows the Italian table of liblouis.
+- Inside a calculation brackets, `*` and `/` change cells in Italian, with the rule of liblouis.
+- What has no braille stays a blank cell and is named to the person. `÷` is one of these in Italian, because the code uses it for "from... to...", not for a division.
+
+**Rationale:** Signs were blank cells and nobody was told. The Italian table of liblouis says it follows the Monza code, but differs from it on `°` (345 in the code, 356 in the table), `€` (46-15, not 45-15), `&` (12346, not 5-12346) and `§` (346 before the number). The code is what Italian readers can look up, so it wins. `tests/braille` holds Tact to both: the signs on which they agree to liblouis, the others to the entries of the code.
+**Still open:** An Italian braille reader should confirm those four. The code has `½` as a simple fraction (numerator in lowered digits); `1/2` typed with a slash is written as a division, which the code also allows.
+
 ---
 
 ## Resolved (were pending)

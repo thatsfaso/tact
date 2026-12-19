@@ -53,7 +53,7 @@ const g2 = await M.makeStory({ text: 'The people with the boat knew that.', lang
 ok(M.TACT.doc.renderPage(g2.doc, 0, {}).dots.length < M.TACT.doc.renderPage(g1.doc, 0, {}).dots.length, 'contracted braille is not shorter');
 const long = await M.makeCards({ title: 'x', language: 'it', cards: [{ name: 'mela', picture: 'apple', facts: ['è straordinariamente buona', 'è dolce'] }] });
 ok(/left out the fact "è straordinariamente buona"/.test(long.notes.join()) && long.doc.pages[0].back.elements.some(e => e.text === 'è dolce'), 'a fact that does not fit is not reported');
-ok(/no braille for %/.test((await M.makeLabels({ items: ['cacao 70%'], language: 'it', title: 'x' })).notes.join()) && !/no braille/.test((await M.makeLabels({ items: ["l'olio (d'oliva), 1", 'perché?'], language: 'it', title: 'x' })).notes.join()), 'a sign without braille is not reported');
+ok(/no braille for ☺/.test((await M.makeLabels({ items: ['cacao ☺'], language: 'it', title: 'x' })).notes.join()) && !/no braille/.test((await M.makeLabels({ items: ["l'olio (d'oliva), 1", 'perché?', 'cacao 70%'], language: 'it', title: 'x' })).notes.join()), 'a sign without braille is not reported');
 await refused(() => M.makeCards({ title: 'x', language: 'it', cards: [{ name: 'computer', picture: 'laptop' }] }), /no picture "laptop"/, 'a picture that does not exist');
 await refused(() => M.makeMemory({ title: 'x', language: 'it', cards: [{ picture: 'apple' }, { picture: 'apple' }] }), /one pair only/, 'the same picture twice');
 await refused(() => M.makeLabels({ items: [], language: 'it', title: 'x' }), /empty/, 'labels without words');

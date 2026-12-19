@@ -25,6 +25,18 @@
     if (grade === 2 && language === 'en') return T.grade2Cells(text);
     return T.grade1Cells(text, language);
   }
+  // The characters of a document that braille cannot write: they print as blank
+  // cells, so the page and the tools say which ones they are.
+  function withoutBraille(doc) {
+    var out = [];
+    doc.pages.forEach(function (p) {
+      p.elements.concat(p.back ? p.back.elements : []).forEach(function (e) {
+        if (e.type !== 'braille' || !e.text) return;
+        T.withoutBraille(e.text, doc.language).forEach(function (ch) { if (out.indexOf(ch) < 0) out.push(ch); });
+      });
+    });
+    return out;
+  }
   function elementCells(doc, el) {
     return el.cells || translate(el.text || '', doc.language, doc.braille_grade);
   }
@@ -607,6 +619,6 @@
   window.TACT.doc = {
     VERSION: VERSION, fromStory: fromStory, resolveReliefs: resolveReliefs, renderPage: renderPage,
     toSTL: toSTL, toSTLPlate: toSTLPlate, platePlan: platePlan, toBRF: toBRF, brfParagraph: brfParagraph,
-    toSwellPDF: toSwellPDF, swellSheets: swellSheets, toSVG: toSVG, check: check, checkPage: checkPage, translate: translate, wrapCells: wrapCells, HYPHEN: HYPHEN
+    toSwellPDF: toSwellPDF, swellSheets: swellSheets, toSVG: toSVG, check: check, checkPage: checkPage, translate: translate, withoutBraille: withoutBraille, wrapCells: wrapCells, HYPHEN: HYPHEN
   };
 })();

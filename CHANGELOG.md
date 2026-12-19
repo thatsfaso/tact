@@ -9,6 +9,10 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - Tact from the command line and as tools for a model, in `tools/`.
 
 ### Fixed
+- **Signs are written in braille.** `%`, `+`, `=`, `&`, `@`, `€`, `°`, `×` and others were left as blank spaces, so a label "cocoa 70%" read "cocoa 70". Italian follows the published Italian code, English follows UEB.
+- A character that has no braille, such as an emoji, still leaves a blank space, and now the page says which one it is.
+- English passages in capitals are marked correctly when a number or a sign stands between the words.
+- "1/2 litre" and "C++" in a list of labels are no longer split in two.
 - The tactile checks no longer report a story's picture as too close to its text.
 
 ## 2026-12-19

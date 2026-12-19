@@ -15,6 +15,7 @@ It needs only Node 22 or later. Nothing to install.
   - `en-ueb-g1.ctb` for English uncontracted;
   - `it-it-comp6.utb` for Italian;
   - `en-ueb-g2.ctb` for English contracted.
+- `BOOK`, inside `check.mjs`, holds the Italian signs on which the published code (Codice Braille Italiano, Biblioteca Italiana per i Ciechi, Monza) and liblouis differ, or which only the code has. There the code wins (D032).
 - `check.mjs` loads the translator from `core/braille.js`, the file the page loads, and compares:
   - Grade 1, which is Tact's own code;
   - Grade 2, which is the liblouis build in `vendor/liblouis`.

@@ -142,9 +142,11 @@
     s = s.replace(/(^|[\s|,])(?:quell[aeo]|quelli|the ones?|those)\s+(?=(?:del|dello|della|dei|degli|delle|di|per|con|for|of|with)\b)/gi, '$1');   // "quella del sale"
     s = s.replace(/(?:^|\s)(?:un'altra|una|uno|one|another)\s+(?:per|con|for|with)\s/gi, ', ');   // "una per il sale una per il pepe"
     s = s.replace(/(\S+)\s*\|\s*/g, function (_, w) { return LINK.test(bareWord(w)) ? w + ' ' : w + ', '; });
+    // "1/2 litro", "3+4" and "C++" are one thing, not a list.
+    s = s.replace(/(\d)\/(?=\d)/g, '$1\u0001').replace(/\+\+/g, '\u0002').replace(/(\d)\+(?=\d)/g, '$1\u0003');
     var commas = /[,;\/+]/.test(s), out = [];
     s.split(/\s*(?:,|;|\/|\be\b(?!')|\bed\b|\band\b|\+)\s*/i).forEach(function (part) {
-      part = trimAsks(part);
+      part = trimAsks(part.replace(/\u0001/g, '/').replace(/\u0002/g, '++').replace(/\u0003/g, '+'));
       if (!trimJoins(part)) return;
       if (commas && trimJoins(part).split(' ').length <= 4 && !/\s(?:il|lo|la|i|gli|le|the)\s/i.test(' ' + trimJoins(part) + ' ')) {
         // written with commas: trusted, except for things it knows side by side

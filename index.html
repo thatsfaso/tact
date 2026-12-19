@@ -530,15 +530,15 @@
 
 <!-- ─── Tact core: braille, story service, print geometry, pictures, pages ─── -->
 <!-- Plain scripts, no build. The same files run in the tests (tests/). -->
-<script src="core/braille.js?v=eb73bbb7"></script>
+<script src="core/braille.js?v=3f45cf3b"></script>
 <script src="core/story.js?v=d1b1491a"></script>
 <script src="core/print.js?v=3b4419d2"></script>
 <script src="core/lettering.js?v=72a5cb22"></script>
 <script src="core/outline.js?v=df997732"></script>
-<script src="core/tactdoc.js?v=bca108b2"></script>
+<script src="core/tactdoc.js?v=c34544f7"></script>
 <script src="core/pictures.js?v=ff9c19c2"></script>
 <script src="core/pages.js?v=096f6d5e"></script>
-<script src="core/request.js?v=f8fd16de"></script>
+<script src="core/request.js?v=3bea9aa9"></script>
 <script src="core/listen.js?v=10e1bdf3"></script>
 <script src="core/memory.js?v=4d959560"></script>
 <script src="core/labels.js?v=b109f7f8"></script>
@@ -693,6 +693,7 @@ const COPY = {
     grade2:     "Contracted",
     grade1Hint: "Grade 1: one cell per letter",
     grade2Hint: "Grade 2 (UEB): with contractions",
+    noBraille: (list) => `There is no braille for ${list}: a blank space is left in its place. Write it in words.`,
     grade2Failed: "Contracted braille could not load, so this story is in uncontracted braille.",
     weaving:    "Weaving your story…",
     generating: "Writing your story…",
@@ -830,6 +831,7 @@ const COPY = {
     grade2:     "Contratto",
     grade1Hint: "Grado 1: una cella per lettera",
     grade2Hint: "Grado 2 (UEB): con contrazioni",
+    noBraille: (list) => `Non c'è il braille per ${list}: al suo posto resta uno spazio vuoto. Scrivilo a parole.`,
     grade2Failed: "Il braille contratto non si è caricato, quindi questa storia è in braille integrale.",
     weaving:    "Sto creando la storia…",
     generating: "Sto scrivendo la storia…",
@@ -1407,12 +1409,12 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
 
   return (
     <main aria-label={t.resultRegion}
-      className="absolute inset-0 flex flex-col items-center justify-center px-6 compact:justify-start compact:overflow-y-auto max-md:px-5 compact:pt-20 compact:pb-10" style={{ zIndex: 5 }}>
+      className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-24 compact:pt-20 compact:pb-10" style={{ zIndex: 5 }}>
       <div className="sr-only" role="status" aria-live="polite">{liveText}</div>
       {/* Phones: one column, page above and story below, and the screen scrolls.
           A single column rather than col-span-12, because twelve columns carry
           eleven gaps, 308px of empty gutter, wider than a 320px phone. */}
-      <div className="w-full max-w-[1100px] grid grid-cols-12 gap-8 items-center max-md:grid-cols-1 compact:my-auto compact:items-start max-md:gap-7">
+      <div className="w-full max-w-[1100px] grid grid-cols-12 gap-8 items-center max-md:grid-cols-1 my-auto compact:items-start max-md:gap-7">
 
         {/* Left — physical page preview, true-to-scale (mm) mirror of the print.
             Decorative for assistive tech: everything it shows is spoken above. */}
@@ -1935,6 +1937,8 @@ function App() {
       if (gone()) return;
       stopLoader();
       window.SFX && window.SFX.play("ready");
+      const noBraille = window.TACT.withoutBraille(rawPages.map(p => p.text).join(" "), lang);
+      if (noBraille.length) setGradeNote(n => [n, t.noBraille(noBraille.join(" "))].filter(Boolean).join(" "));
       setPages(storyPages);
       setPhase("result");
 
@@ -2009,6 +2013,9 @@ function App() {
         else if (x.code === "print_small") small.add(name);
         else tight.add(name);
       });
+      const noBraille = window.TACT.doc.withoutBraille(doc);
+      noBraille.forEach(ch => letters.delete(window.TACT.lettering.upper(ch)));
+      if (noBraille.length) notes.push(t.noBraille(noBraille.join(" ")));
       if (letters.size) notes.push(p.noLetter([...letters].join(" ")));
       if (small.size) notes.push(p.small([...small].join(", ")));
       if (tight.size) notes.push(p.problem([...tight].join(", ")));

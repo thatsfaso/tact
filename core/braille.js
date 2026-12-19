@@ -34,7 +34,17 @@ window.TACT = window.TACT || {};
       letters: {},
       punct: { '.':[[2,5,6]], ',':[[2]], ';':[[2,3]], ':':[[2,5]], '?':[[2,3,6]], '!':[[2,3,5]],
                "'":[[3]], '-':[[3,6]], '—':[[6],[3,6]], '/':[[4,5,6],[3,4]],
-               '(':[[5],[1,2,6]], ')':[[5],[3,4,5]], '[':[[4,6],[1,2,6]], ']':[[4,6],[3,4,5]] },
+               '(':[[5],[1,2,6]], ')':[[5],[3,4,5]], '[':[[4,6],[1,2,6]], ']':[[4,6],[3,4,5]],
+               // Signs, as Unified English Braille writes them.
+               '%':[[4,6],[3,5,6]], '+':[[5],[2,3,5]], '=':[[5],[2,3,5,6]], '×':[[5],[2,3,6]], '÷':[[5],[3,4]],
+               '±':[[4,5,6],[2,3,5]], '<':[[4],[1,2,6]], '>':[[4],[3,4,5]], '*':[[5],[3,5]], '°':[[4,5],[2,4,5]],
+               '&':[[4],[1,2,3,4,6]], '@':[[4],[1]], '#':[[4,5,6],[1,4,5,6]], '_':[[4,6],[3,6]],
+               '€':[[4],[1,5]], '$':[[4],[2,3,4]], '£':[[4],[1,2,3]], '¥':[[4],[1,3,4,5,6]], '¢':[[4],[1,4]],
+               '{':[[4,5,6],[1,2,6]], '}':[[4,5,6],[3,4,5]], '|':[[4,5,6],[1,2,5,6]], '\\':[[4,5,6],[1,6]],
+               '~':[[4],[3,5]], '^':[[4],[2,6]], '`':[[4,6],[1,6]], '«':[[4,5,6],[2,3,6]], '»':[[4,5,6],[3,5,6]],
+               '§':[[4,5],[2,3,4]], '©':[[4,5],[1,4]], '•':[[4,5,6],[2,5,6]],
+               '²':[[5,6],[3,5],[3,4,5,6],[1,2]], '³':[[5,6],[3,5],[3,4,5,6],[1,4]],
+               '½':[[3,4,5,6],[1],[3,4],[1,2]], '¼':[[3,4,5,6],[1],[3,4],[1,4,5]], '¾':[[3,4,5,6],[1,4],[3,4],[1,4,5]] },
       openQuote: [2,3,6], closeQuote: [3,5,6],
       decimal: [2,5,6],          // 1.5
       afterNumber: [5,6],        // grade 1 indicator before a-j right after digits: 12a
@@ -51,7 +61,20 @@ window.TACT = window.TACT || {};
                  'ü':[1,2,5,6], 'ç':[1,2,3,4,6], 'ñ':[1,2,4,5,6] },
       punct: { '.':[[2,5,6]], ',':[[2]], ';':[[2,3]], ':':[[2,5]], '?':[[2,6]], '!':[[2,3,5]],
                "'":[[3]], '-':[[3,6]], '—':[[4,5,6],[3,6]], '/':[[3,4]],
-               '(':[[2,3,5,6]], ')':[[2,3,5,6]], '[':[[1,2,3,5,6]], ']':[[2,3,4,5,6]] },
+               '(':[[2,3,5,6]], ')':[[2,3,5,6]], '[':[[1,2,3,5,6]], ']':[[2,3,4,5,6]],
+               // Signs, as the published Italian code writes them (Codice Braille
+               // Italiano, Biblioteca Italiana per i Ciechi, Monza; six dots).
+               '%':[[3,4,5,6],[3,5,6]], '‰':[[3,4,5,6],[3,5,6],[3,5,6]], '+':[[2,3,5]], '=':[[2,3,5,6]],
+               '×':[[2,3,6]], '±':[[2,3,5],[3,6]], '<':[[1,2,6]], '>':[[3,4,5]], '≤':[[1,2,6],[2,3,5,6]],
+               '≥':[[3,4,5],[2,3,5,6]], '~':[[5],[2,3,5,6]], '*':[[3,5]], '°':[[3,4,5]], '€':[[4,6],[1,5]],
+               '&':[[1,2,3,4,6]], '§':[[3,4,6]], '_':[[4,5,6]], '{':[[1,2,3,4,6]], '}':[[1,3,4,5,6]],
+               '«':[[2,3,6]], '»':[[3,5,6]], '²':[[3,4,5,6],[1,2],[1,6]], '³':[[3,4,5,6],[1,4],[1,6]],
+               '½':[[3,4,5,6],[2],[1,2]], '¼':[[3,4,5,6],[2],[1,4,5]], '¾':[[3,4,5,6],[2,5],[1,4,5]],
+               // Signs that code does not list, as liblouis writes them.
+               '@':[[3,4,5]], '#':[[3,4,5,6]], '$':[[4,5],[2,3,4]], '£':[[4,5],[1,2,3]], '¥':[[4,5],[1,3,4,5,6]],
+               '¢':[[4],[1,4]], '|':[[4],[4,5,6]], '\\':[[1,6]], '^':[[4]], '`':[[6]], '©':[[5],[1,4]], '•':[[2,4,6],[1,3,5]] },
+      // Inside a calculation these four change: 3*(2+1), 1/2.
+      sums: { '(':[2,6], ')':[3,5], '*':[2,3,6], '/':[2,5,6] },
       openQuote: [2,3,6], closeQuote: [3,5,6],
       decimal: [3],
       afterNumber: [4,5,6],
@@ -75,11 +98,38 @@ window.TACT = window.TACT || {};
       .replace(/[“”„‟]/g, '"')  // “ ” „ ‟
       .replace(/…/g, '...')                     // … → three periods
       .replace(/[–―]/g, '—')                    // – ― → —
+      .replace(/[\u200b-\u200d\u2060\ufe0e\ufe0f\ufeff]/g, '')   // signs that show nothing
       .replace(/[   ]/g, ' ');        // non-breaking spaces
   }
 
   function isLetter(ch) { return !!ch && ch.toLowerCase() !== ch.toUpperCase(); }
   function isUpper(ch) { return isLetter(ch) && ch === ch.toUpperCase() && ch !== ch.toLowerCase(); }
+
+  // Italian only: which characters belong to a calculation. One starts where a
+  // word begins with a number, a square or a curly bracket, or with a round
+  // bracket that holds a sum ("(3+4)", not "(3 uova)"), and lasts until the word
+  // ends or something that is not mathematics comes: the rule of liblouis.
+  function sumsIn(chars) {
+    var on = [], open = false;
+    chars.forEach(function (ch, i) {
+      var starts = i === 0 || /\s/.test(chars[i - 1]);
+      if (starts) open = /[0-9\[{]/.test(ch) || (ch === '(' && /^\([0-9][0-9.,]*[+\-*\/=<>]/.test(chars.slice(i, i + 24).join('')));
+      else if (open && !/[0-9a-z,+\-*\/()\[\]{}=<>_]/.test(ch) && !(ch === '.' && DIGITS[chars[i + 1]])) open = false;
+      on.push(open);
+    });
+    return on;
+  }
+
+  // The characters of a text that braille has no cells for here (an emoji,
+  // another alphabet). They become blank cells, so whoever asks must be told.
+  function withoutBraille(text, lang) {
+    var R = G1[(lang || brailleMode.lang) === 'it' ? 'it' : 'en'], out = [];
+    Array.from(normalisePunctuation(text)).forEach(function (ch) {
+      if (/\s/.test(ch) || DIGITS[ch] || ch === '"' || R.punct[ch] || letterCells(ch, R)[0].length) return;
+      if (out.indexOf(ch) < 0) out.push(ch);
+    });
+    return out;
+  }
 
   // The cells of one letter, without any capital sign.
   function letterCells(ch, R) {
@@ -111,14 +161,17 @@ window.TACT = window.TACT || {};
         if (!sp && s < 0) s = k;
         if (sp && s >= 0) { words.push([s, k]); s = -1; }
       }
+      // true, false, or null for a word without letters ("+", "12"): it neither
+      // counts nor interrupts a passage ("A + B = C").
       var caps = words.map(function (w) {
         var letters = chars.slice(w[0], w[1]).filter(isLetter);
-        return letters.length > 0 && letters.every(isUpper);
+        return letters.length ? letters.every(isUpper) : null;
       });
       for (var w = 0; w < words.length; ) {
         if (!caps[w]) { w++; continue; }
-        var e = w; while (e + 1 < words.length && caps[e + 1]) e++;
-        if (e - w + 1 >= 3) {
+        var e = w, count = 1;
+        for (var x = w + 1; x < words.length && caps[x] !== false; x++) if (caps[x]) { e = x; count++; }
+        if (count >= 3) {
           for (var q = w; q <= e; q++) for (var c = words[q][0]; c < words[q][1]; c++) capWordAt[c] = 'passage';
           passageStart[words[w][0]] = true;
           passageEnd[words[e][1] - 1] = true;
@@ -127,6 +180,7 @@ window.TACT = window.TACT || {};
       }
     }
 
+    var sums = R.sums ? sumsIn(chars) : null;
     var cells = [];
     var push = function (list) { list.forEach(function (x) { cells.push(x); }); };
     var inNumber = false, inCapsRun = false, passageOpen = false;
@@ -176,6 +230,8 @@ window.TACT = window.TACT || {};
           cells.push(opens ? R.openQuote : R.closeQuote);
         } else if (ch === '.' && R.ellipsis && next === '.' && chars[i + 2] === '.') {
           cells.push(R.ellipsis); cells.push(R.ellipsis); cells.push(R.ellipsis); i += 2;
+        } else if (sums && sums[i] && R.sums[ch]) {
+          cells.push(R.sums[ch]);
         } else if (R.punct[ch]) {
           if (R.inWord && ',;:?!'.indexOf(ch) >= 0 && isLetter(prev) && isLetter(next)) cells.push(R.inWord);
           push(R.punct[ch]);
@@ -255,7 +311,11 @@ window.TACT = window.TACT || {};
   // Unicode braille (U+2800 + dot bits) back to Tact's cell form: dots[] per
   // cell, [] for a blank cell, which is also where a line may break.
   function grade2Cells(text) {
-    var codes = g2.translate(normalisePunctuation(text).replace(/\s+/g, ' '));
+    // What has no braille is a blank cell in both grades: liblouis would spell
+    // out its computer code instead.
+    var none = withoutBraille(text, 'en');
+    var known = Array.from(normalisePunctuation(text)).map(function (ch) { return none.indexOf(ch) < 0 ? ch : ' '; }).join('');
+    var codes = g2.translate(known.replace(/\s+/g, ' '));
     return codes.map(function (c) {
       var bits = (c >= 0x2800 && c <= 0x28ff) ? c - 0x2800 : 0, dots = [];
       for (var d = 0; d < 6; d++) if (bits & (1 << d)) dots.push(d + 1);
@@ -268,6 +328,7 @@ window.TACT = window.TACT || {};
 
   TACT.normalisePunctuation = normalisePunctuation;
   TACT.grade1Cells = grade1Cells;
+  TACT.withoutBraille = withoutBraille;
   TACT.translateBraille = translateBraille;
   TACT.loadGrade2 = loadGrade2;
   TACT.grade2Cells = grade2Cells;

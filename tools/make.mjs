@@ -33,13 +33,8 @@ async function braille(lang, grade) {
 }
 async function finish(doc, notes) {
   const reliefs = await DOC.resolveReliefs(doc);
-  // A sign the translator does not know becomes an empty cell: say it, or a
-  // label "50%" would read "50" and nobody would notice.
-  const lost = new Set();
-  doc.pages.forEach(p => [...p.elements, ...(p.back ? p.back.elements : [])].forEach(e => {
-    if (e.type === 'braille' && e.text) for (const ch of e.text) if (ch.trim() && !DOC.translate(ch, doc.language, 1).some(c => Array.isArray(c) && c.length)) lost.add(ch);
-  }));
-  if (lost.size) notes.push(`no braille for ${[...lost].join(' ')}: left blank. Write it in words.`);
+  const lost = DOC.withoutBraille(doc);
+  if (lost.length) notes.push(`no braille for ${lost.join(' ')}: left blank. Write it in words.`);
   DOC.check(doc, reliefs).forEach(p => notes.push(`piece ${p.page + 1}: ${p.text}`));
   return { doc, reliefs, notes };
 }

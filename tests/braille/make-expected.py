@@ -33,7 +33,8 @@ def fold(text):
 
 def louis(texts, table):
     run = subprocess.run(['lou_translate', '--forward', 'unicode.dis,' + table],
-                         input='\n'.join(texts) + '\n', capture_output=True, text=True, check=True)
+                         # A backslash starts an escape for this command: double it.
+                         input='\n'.join(t.replace('\\', '\\\\') for t in texts) + '\n', capture_output=True, text=True, check=True)
     out = run.stdout.rstrip('\n').split('\n')
     assert len(out) == len(texts), (table, len(out), len(texts))
     return out

@@ -17,11 +17,14 @@
 //     dot and one filled block per raised block, nothing outside the card;
 //   - no page's braille runs past its last line;
 //   - a document survives JSON.
+//
+// The stories are shared out among four threads, so the check takes less time.
 
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import { loadCore, ROOT } from '../load-core.mjs';
 import { checkSTL } from '../stl.mjs';
 
@@ -42,8 +45,10 @@ const FAKE_BLOCKS = [
 ];
 const sha = (b) => createHash('sha256').update(typeof b === 'string' ? b : new Uint8Array(b)).digest('hex').slice(0, 16);
 
+const THREADS = 4;
 let failures = 0;
-const fail = (msg) => { failures++; if (failures <= 20) console.log('FAIL ' + msg); };
+const said = [];
+const fail = (msg) => { failures++; if (failures <= 20) said.push('FAIL ' + msg); };
 
 // A story page: 150 x 150 mm on a 2 mm plate, the picture 1 mm above it,
 // standing on its bottom edge.
@@ -81,10 +86,25 @@ function checkPDF(label, doc, reliefs) {
 }
 
 const n = { stories: 0, split: 0, pages: 0, stl: 0, stlPicture: 0, pictures: 0, app: 0, closed: 0, brf: 0, pdf: 0, pdfBytes: 0, overflow: 0 };
-for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
+if (isMainThread) {
+  await Promise.all(Array.from({ length: THREADS }, (_, part) => new Promise((resolve) => {
+    let reported = false;
+    const w = new Worker(new URL(import.meta.url), { workerData: part });
+    w.on('message', (r) => {
+      reported = true;
+      for (const k of Object.keys(n)) n[k] += r.n[k];
+      failures += r.failures; said.push(...r.said);
+    });
+    w.on('error', (e) => fail(`part ${part + 1} stopped: ${e.stack || e}`));
+    w.on('exit', () => { if (!reported) fail(`part ${part + 1} ended without a result`); resolve(); });
+  })));
+  // Every story must have been through one of the threads.
+  if (n.stories !== stories.length) fail(`${n.stories} stories checked, there are ${stories.length}`);
+} else for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
   if (grade === 2) await TACT.loadGrade2();
   TACT.setBrailleMode(lang, grade);
   for (const [i, [storyLang, idea, , story, split]] of stories.entries()) {
+    if (i % THREADS !== workerData) continue;
     const want = golden[i];
     if (storyLang !== lang || want.mode !== lang + grade) continue;
     const label = `${lang}${grade} "${idea}"`;
@@ -130,9 +150,11 @@ for (const [lang, grade] of [['it', 1], ['en', 1], ['en', 2]]) {
   }
 }
 
+if (isMainThread) {
 const sample = DOC.fromStory([{ text: 'A cat sat by the sea.', illustrated: true, shape: 'cat', src: 'shapes/x.svg' }], { language: 'en' });
 if (JSON.stringify(JSON.parse(JSON.stringify(sample))) !== JSON.stringify(sample)) fail('a document does not survive JSON');
 
+said.slice(0, 20).forEach((line) => console.log(line));
 const mark = (ok) => (ok ? 'ok  ' : 'FAIL');
 console.log(`${mark(n.split === n.stories)} pages: ${n.split}/${n.stories} stories split exactly as the app split them`);
 console.log(`${mark(n.stl === n.pages && n.stlPicture === n.pictures)} STL: ${n.stl}/${n.pages} pages as recorded, and ${n.stlPicture} with a picture`);
@@ -143,3 +165,4 @@ console.log(`${mark(n.pdf === n.stories)} PDF: ${n.pdf} swell-paper files, ${(n.
 console.log(`${mark(!n.overflow)} no page runs past its last line`);
 console.log(failures ? `\n${failures} failure(s)` : '\nThe core prints every story exactly as recorded.');
 process.exit(failures ? 1 : 0);
+} else parentPort.postMessage({ n, failures, said });
