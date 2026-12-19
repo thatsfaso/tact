@@ -76,7 +76,7 @@ try {
   ok(hi.result.serverInfo.name === 'tact' && hi.result.capabilities.tools && /after the person says yes/.test(hi.result.instructions), 'initialize');
   p.stdin.write('{"jsonrpc":"2.0","method":"notifications/initialized"}\n');
   const list = (await ask('tools/list')).result.tools;
-  ok(list.length === 7 && list.every(t => t.description && t.inputSchema.type === 'object'), 'tools/list');
+  ok(list.length === 8 && list.every(t => t.description && t.inputSchema.type === 'object'), 'tools/list');
   const made = await use('make_labels', { items: ['sale', 'pepe'], language: 'it', title: '../../cucina' }), m = JSON.parse(made.content[0].text);
   ok(m.id === 'labels-1' && m.pieces.length === 2 && m.cost.grams > 0, 'make_labels');
   ok((await use('preview', { id: m.id, piece: 2 })).content[0].mimeType === 'image/png', 'preview over MCP');

@@ -196,6 +196,17 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rationale:** Signs were blank cells and nobody was told. The Italian table of liblouis says it follows the Monza code, but differs from it on `°` (345 in the code, 356 in the table), `€` (46-15, not 45-15), `&` (12346, not 5-12346) and `§` (346 before the number). The code is what Italian readers can look up, so it wins. `tests/braille` holds Tact to both: the signs on which they agree to liblouis, the others to the entries of the code.
 **Still open:** An Italian braille reader should confirm those four. The code has `½` as a simple fraction (numerator in lowered digits); `1/2` typed with a slash is written as a division, which the code also allows.
 
+### D033 - From a video: read twice, checked by a person, then braille
+**Decision:** `tools/video.mjs` turns a video file into plain texts, and `core/sheet.js` turns a checked text into braille.
+- What is in the video decides what to make, the amount of braille decides what to print it on. A recipe is a full sheet for paper and a plastic card with only the amounts, heat and times. Code is a text file, and its explanation a sheet: no plastic.
+- The model watches twice. The second time it only gets the questions, not its first answers. Values that differ, or that the video itself contradicts, are written as `??` with both, and no file is made until a person chooses.
+- What is missing is listed, never filled in.
+- It runs on the person's computer with their own Google login. It is not on the site.
+
+**Rationale:** A wrong number in braille cannot be noticed at a glance, and the reader may have no way to see the screen it came from. Asking the model "are you sure?" proves little if it sees its own answer. Plain text files can be read and corrected with any screen reader, with no new interface.
+**Rejected:** A whole recipe in plastic as the usual choice (over five hours for 14 lines). Code in six-dot braille: an indentation or a sign read wrongly changes the program, and eight-dot braille needs its own study. New pictures from video frames: a separate work.
+**Still open:** Real, long, edited videos; links; what blind cooks and programmers find useful.
+
 ---
 
 ## Resolved (were pending)
@@ -219,5 +230,5 @@ The whole pipeline (STT → generate → Braille → layout → STL) is implemen
 7. ✅ LLM generator (hosted models, then WebLLM adaptive, D017) + fallback
 8. ✅ STT (Web Speech API)
 9. ✅ Memory games, labels, collectible cards (D028, D029)
-10. ✅ Command line and tools for a model, in Node (D031)
+10. ✅ Command line and tools for a model, in Node (D031); sheets and a first version of video to braille (D033)
 11. ⏳ Contact Italian organizations with the working demo

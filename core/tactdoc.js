@@ -167,7 +167,7 @@
           var cy = el.y_mm - li * L.LINE_H;
           line.forEach(function (cell, ci) {
             if (!cell || !cell.length) return;
-            var cx = el.x_mm + ci * L.CELL_W;
+            var cx = el.x_mm + (ci + (li ? el.hang_cells || 0 : 0)) * L.CELL_W;
             cell.forEach(function (d) { var o = L.DOFF[d]; if (o) dots.push([cx + o[0], cy + o[1]]); });
           });
         });
@@ -359,9 +359,10 @@
       page.elements.concat(elementsOf(page, 'back')).forEach(function (el) {
         if (el.type !== 'braille' || el.role === 'page_number' || el.role === 'number') return;
         // the whole word from its text, not the hyphenated cells of a card
-        var cells = el.text ? translate(el.text, doc.language, doc.braille_grade) : el.cells;
-        M.layoutLines(cells, [40], 0).forEach(function (line) {
-          out += line.map(cellAscii).join('').replace(/\s+$/, '') + '\r\n';
+        var cells = el.text ? translate(el.text, doc.language, doc.braille_grade) : el.cells, hang = el.hang_cells || 0;
+        if (el.space_before && out) out += '\r\n';
+        M.layoutLines(cells, [40, 40 - hang], 0).forEach(function (line, li) {
+          out += (li ? ' '.repeat(hang) : '') + line.map(cellAscii).join('').replace(/\s+$/, '') + '\r\n';
         });
       });
     });

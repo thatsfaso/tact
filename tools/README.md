@@ -1,6 +1,6 @@
 # Tact outside the page
 
-The same core as the site, for a terminal and for a model on your own computer. Needs Node 22 and nothing else. Nothing is sent anywhere.
+The same core as the site, for a terminal and for a model on your own computer. Needs Node 22 and nothing else. Nothing is sent anywhere, except by `video` (below).
 
 ## From a terminal
 
@@ -9,12 +9,31 @@ node tools/tact.mjs labels "sale, pepe, limoni" --title cucina
 node tools/tact.mjs memory frutta
 node tools/tact.mjs cards "forest animals" --lang en
 node tools/tact.mjs story my-story.txt --title "the hedgehog" --lang en --picture hedgehog
+node tools/tact.mjs sheet recipe.txt --lang en
 node tools/tact.mjs pictures sport
 ```
 
 Files go in `tact-files/`, or where `--out` says: `.stl` for a 3D printer, `.pdf` for swell paper, `.brf` for an embosser or a braille display (`--formats pdf,brf` for only some). `--preview` adds a picture of each piece, `--grade 2` uses contracted English. Every command says how much plastic and time it takes, and what did not fit.
 
 It does not write stories: that is for you, or for the model you use.
+
+A sheet is braille to look things up in: one thing a line, the first line is the title, an empty line before each part. It comes as a PDF for swell paper and a BRF. With `--card` it is a small plastic card, at most 13 lines.
+
+## From a video
+
+```bash
+node tools/tact.mjs video recipe.mp4 --lang en
+```
+
+This is a first version, tried on short videos made for the purpose. It needs the Antigravity command line (`agy`), signed in with your own Google account. **The video is sent to Google**, and it uses your weekly allowance: do not use videos of children, or of people who have not agreed. Links are not read yet, only files on your computer.
+
+1. Gemini watches the video and lists what is in it: things, amounts, steps, exact code, what is pointed at without being said, what is missing.
+2. It watches again and answers questions about each number, without being told its first answers.
+3. Tact writes plain texts to read and correct: `check.txt` (start here), `sheet.txt`, `card.txt` for things made with the hands, and the code as files.
+4. Where the two looks differ, or the voice and the screen disagree, the line says `??` with both values. Write the right one. `sheet` refuses a text that still has `??`.
+5. `node tools/tact.mjs sheet .../sheet.txt` makes the files to print. Nothing is made before you run it.
+
+Two looks can agree and still be wrong. For a medicine, an allergy or an electrical repair, check every number on the video itself. Code is never run and never put in braille: a screen reader or a braille display reads the file exactly.
 
 ## For a model
 
@@ -29,8 +48,8 @@ Then ask in your own words: "three cards about musical instruments for a six yea
 | Tool | What it does |
 |---|---|
 | `find_pictures` | searches the library, in Italian or English |
-| `make_story`, `make_labels`, `make_memory`, `make_cards` | lay out the piece, check it, say what it costs and what did not fit |
+| `make_story`, `make_labels`, `make_memory`, `make_cards`, `make_sheet` | lay out the piece, check it, say what it costs and what did not fit |
 | `preview` | a picture of a piece, front or back |
 | `save` | writes the files |
 
-Pictures are drawn by `raster.mjs`, with smooth edges as on the cards; the story page of the site draws its picture in 0.4 mm steps. Otherwise the files are the same. Tested by `tests/tools/check.mjs`. The time is an estimate for a slow printer (see `cost` in `make.mjs`).
+Pictures are drawn by `raster.mjs`, with smooth edges as on the cards; the story page of the site draws its picture in 0.4 mm steps. Otherwise the files are the same. Tested by `tests/tools/check.mjs` and `tests/video/check.mjs`. The time is an estimate for a slow printer (see `cost` in `make.mjs`).

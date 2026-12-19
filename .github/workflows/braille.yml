@@ -10,7 +10,8 @@ name: Braille
 # become clean outlines (tests/outline), that every memory
 # game, label and collectible card prints, swells and embosses as designed
 # (tests/memory, tests/labels, tests/cards, tests/files), that the tools
-# outside the page make the same things (tests/tools), and that the interface keeps the design rules (tests/design, docs/design-rules.md).
+# outside the page make the same things (tests/tools), that what is read in a
+# video is checked before it becomes braille (tests/video), and that the interface keeps the design rules (tests/design, docs/design-rules.md).
 on:
   push:
   pull_request:
@@ -39,4 +40,5 @@ jobs:
       - run: node tests/cards/check.mjs
       - run: node tests/files/check.mjs
       - run: node tests/tools/check.mjs
+      - run: node tests/video/check.mjs
       - run: node tests/design/check.mjs

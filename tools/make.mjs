@@ -9,7 +9,7 @@ import path from 'node:path';
 import { loadCore, ROOT } from '../tests/load-core.mjs';
 import { draw, ink, png } from './raster.mjs';
 
-const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'pages', 'request', 'memory', 'labels', 'cards', 'files']);
+const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'pages', 'request', 'memory', 'labels', 'cards', 'sheet', 'files']);
 export const { TACT, core } = w;
 const { SHAPE_PATHS } = core, WORDS = TACT.memory.WORDS, FACTS = TACT.cards.FACTS, DOC = TACT.doc;
 
@@ -108,6 +108,15 @@ export async function makeCards({ title, cards, language, grade }) {
   return finish(r.doc, notes);
 }
 
+// text: one line for each thing to find. on: 'paper' or 'card' (plastic).
+export async function makeSheet({ text, title, on, language, grade }) {
+  const lang = lang2(language), g = await braille(lang, grade), t = String(text || '');
+  if (t.includes('??')) refuse('some lines still have "??": choose the right words there, then make it again');
+  const r = TACT.sheet.build({ text: t, title, on, language: lang, grade: g });
+  if (!r.ok) refuse(r.reason === 'empty' ? 'text is empty' : `too tall for a card: ${r.lines} lines of braille, at most ${r.max}. Shorten it, or use paper.`);
+  return finish(r.doc, []);
+}
+
 // ── Looking at it, weighing it, saving it ────────────────────────────────────
 function volume(stl) {
   const dv = new DataView(stl), n = dv.getUint32(80, true); let v = 0;
@@ -119,6 +128,8 @@ function volume(stl) {
 // a gram for a story page and a card, up to 9 for small pieces. A fast
 // printer can be three times quicker.
 export function cost({ doc, reliefs }) {
+  // A sheet for paper is never plastic: no grams and no hours to count.
+  if (doc.on === 'paper') return { pieces: doc.pages.length, plates: 0, grams: 0, hours_3d: 0, swell_sheets: DOC.swellSheets(doc).length, braille_lines: DOC.toBRF(doc).split('\r\n').length - 1 };
   const grams = doc.pages.reduce((g, _, i) => g + volume(DOC.toSTL(doc, i, reliefs)) * 1.27, 0);
   const brf = DOC.toBRF(doc), lines = brf.split('\r\n').length - 1;
   return { pieces: doc.pages.length, plates: DOC.platePlan(doc).plates.length, grams: Math.round(grams), hours_3d: Math.round(grams * 6.3 / 6) / 10,
@@ -140,8 +151,9 @@ export function preview({ doc, reliefs }, piece = 1, face = 'front') {
 const FORMATS = { stl: 1, pdf: 1, brf: 1 };
 // Writes into `dir` only: names come from the title, in plain ASCII.
 export function save({ doc, reliefs }, formats, dir) {
-  const F = TACT.files, list = formats && formats.length ? formats : Object.keys(FORMATS);
+  const F = TACT.files, list = formats && formats.length ? formats : Object.keys(FORMATS).filter(f => f !== 'stl' || doc.on !== 'paper');
   list.forEach(f => { if (!FORMATS[f]) refuse(`format "${f}": use stl, pdf or brf`); });
+  if (doc.on === 'paper' && list.includes('stl')) refuse('this sheet is for paper: use pdf or brf, or make a card');
   mkdirSync(dir, { recursive: true });
   return list.map(f => { const file = F[f](doc, reliefs), to = path.join(dir, file.name); writeFileSync(to, file.bytes); return to; });
 }

@@ -42,7 +42,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, `memory`, `labels`, `cards`, and later `exhibit`, `art`, `tutorial` |
+| `module` | `story`, `memory`, `labels`, `cards`, `sheet` (with `on`: `card` or `paper`), and later `exhibit`, `art` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |
@@ -89,6 +89,7 @@ Drawn in order.
 - `x_mm`, `y_mm`: bottom left of the first cell of the first line.
 - `line_widths`: cells per line, top to bottom; the element has as many lines as entries. Text is word-wrapped exactly as on a story page; text that does not fit is reported (`renderPage(...).overflow`) and not printed.
 - `text` is translated with the document's language and grade; `cells` (dot numbers per cell) is printed as given.
+- `hang_cells`: optional, every line after the first starts this many cells in, also in the BRF; `line_widths` already counts it. `space_before`: an empty line before it in the BRF.
 - `role`: `body` text goes into the BRF; `page_number` and `number` never do. Games, cards and labels put every other braille element on its own line.
 - `paragraph`: `start` opens a paragraph in the BRF (cell 3); `continue` joins the previous one, as a story does across its pages, so a capital or number that spans a page break is translated as in one text.
 

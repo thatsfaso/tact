@@ -8,6 +8,9 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - Stories also come as a PDF for swell paper.
 - Tact from the command line and as tools for a model, in `tools/`.
 
+- **Sheets**: braille to look things up in, on A4 paper or on a small plastic card (`tools/`).
+- **From a video to braille, on your own computer** (`tools/`, first version): a recipe becomes a full braille sheet and a card with the amounts, a programming tutorial becomes a file with the code and a braille sheet with the explanation. A person checks the texts before anything is made.
+
 ### Fixed
 - **Signs are written in braille.** `%`, `+`, `=`, `&`, `@`, `€`, `°`, `×` and others were left as blank spaces, so a label "cocoa 70%" read "cocoa 70". Italian follows the published Italian code, English follows UEB.
 - A character that has no braille, such as an emoji, still leaves a blank space, and now the page says which one it is.
