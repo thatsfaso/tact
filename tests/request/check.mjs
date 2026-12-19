@@ -8,14 +8,15 @@
 // - Every story idea Tact has been tested with (tests/pictures/cases.json, the
 //   paper's evaluation) and every idea button of the page must stay a story:
 //   the main screen must not change for people who want a story.
-// - The examples that turn in the text box (index.html) give the module they
-//   show.
+// - The ideas that turn in the text box (index.html) give the module they
+//   show, with a theme there are pictures for.
 
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { loadCore, ROOT } from '../load-core.mjs';
 
-const { read } = loadCore(['request']).TACT.request;
+const { TACT } = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'request', 'memory', 'cards']), { read } = TACT.request;
 let failures = 0;
 const fail = (msg) => { failures++; console.log('  FAIL ' + msg); };
 
@@ -148,17 +149,21 @@ for (const [lang, idea] of ideas) {
 }
 console.log(`${stories === ideas.length ? 'ok  ' : 'FAIL'} story ideas stay stories: ${stories}/${ideas.length}`);
 
-// The examples in the text box show each module, in this order.
-const ORDER = ['story', 'memory', 'labels', 'story', 'cards', 'story', 'labels', 'memory'];
-const examples = [...html.matchAll(/examples:\s*\[([^\]]*)\]/g)].map(m => JSON.parse('[' + m[1].replace(/,\s*$/, '') + ']'));
-if (examples.length !== 2) fail(`expected the examples in two languages, found ${examples.length}`);
+// The ideas that turn in the text box, grouped by the module they show: each is
+// read as that module, and games and cards name a theme there is.
+const groups = [...html.matchAll(/examples:\s*(\{[^}]*\})/g)].map(m => vm.runInNewContext('(' + m[1] + ')'));
+if (groups.length !== 2) fail(`expected the examples in two languages, found ${groups.length}`);
 let ex = 0, exTotal = 0;
-examples.forEach((list, li) => list.forEach((s, i) => {
-  exTotal++;
-  const got = read(s, li ? 'it' : 'en');
-  if (got.kind !== ORDER[i]) fail(`example "${s}" read as ${got.kind}, shows ${ORDER[i]}`);
-  else if (got.kind !== 'story' && got.missing.length && got.kind !== 'labels') fail(`example "${s}" misses ${got.missing}`);
-  else ex++;
+groups.forEach((g, li) => Object.entries(g).forEach(([kind, list]) => {
+  if (list.length < 6) fail(`only ${list.length} ${kind} examples`);
+  for (const s of list) {
+    exTotal++;
+    const lang = li ? 'it' : 'en', got = read(s, lang), made = kind === 'memory' || kind === 'cards' ? TACT[kind].fromRequest(got) : null;
+    if (got.kind !== kind) fail(`example "${s}" read as ${got.kind}, shows ${kind}`);
+    else if (got.language !== lang) fail(`example "${s}" read in ${got.language}`);
+    else if (made && !made.ok) fail(`example "${s}": ${made.reason}`);
+    else ex++;
+  }
 }));
 console.log(`${ex === exTotal ? 'ok  ' : 'FAIL'} text box examples: ${ex}/${exTotal}`);
 

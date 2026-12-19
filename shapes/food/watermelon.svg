@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: watermelon | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<path d="M 20,78 L 180,78 A 80,80 0 0 1 20,78 Z" fill="#000000"/>
+<path d="M 8,62 L 192,62 A 92,92 0 0 1 8,62 Z" fill="#000000"/>
+<path d="M 26,50 L 40,50 L 40,62 A 60,60 0 0 0 160,62 L 160,50 L 174,50 L 174,62 A 74,74 0 0 1 26,62 Z" fill="#ffffff"/>
+<circle cx="76" cy="84" r="8" fill="#ffffff"/>
+<circle cx="124" cy="84" r="8" fill="#ffffff"/>
+<circle cx="100" cy="102" r="8" fill="#ffffff"/>
 </svg>

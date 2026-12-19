@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: hat_pirate | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<path d="M 8,132 Q 38,40 100,34 Q 162,40 192,132 Q 100,100 8,132 Z" fill="#000000"/>
-<circle cx="100" cy="80" r="15" fill="#ffffff"/>
+<path d="M 6,118 C 34,116 44,88 56,62 C 68,38 84,28 100,28 C 116,28 132,38 144,62 C 156,88 166,116 194,118 C 180,156 142,172 100,172 C 58,172 20,156 6,118 Z" fill="#000000"/>
+<circle cx="100" cy="78" r="20" fill="#ffffff"/>
+<rect x="90" y="88" width="20" height="20" rx="4" fill="#ffffff"/>
+<path d="M 70,122 L 130,150 M 130,122 L 70,150" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

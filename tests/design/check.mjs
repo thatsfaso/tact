@@ -22,7 +22,7 @@ const FONTS = new Set(['geist', 'instrument serif', 'geist mono', 'cormorant gar
   'ui-monospace', 'monospace', '-apple-system', 'blinkmacsystemfont', 'sf pro display', 'system-ui', 'sans-serif', 'inherit']);
 const HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.tailwindcss.com', 'unpkg.com', 'tactbraille.com', 'github.com',
   'www.w3.org', 'schema.org', 'opensource.org', 'www.unimi.it']);
-const ANIMATIONS = new Set(['drift', 'mic-pulse', 'wave', 'rise', 'rise-slow', 'float-soft']);
+const ANIMATIONS = new Set(['drift', 'mic-pulse', 'wave', 'rise', 'rise-slow', 'float-soft', 'idea-in', 'idea-out']);
 const TAILWIND_HUES = /\b(?:text|bg|border|ring|from|to|via|fill|stroke|outline|shadow|accent|caret|decoration)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/g;
 const MIN_PX = 9;        // what the page has today; new text: 13 px (docs/design-rules.md)
 const SMALL_PX = 13;

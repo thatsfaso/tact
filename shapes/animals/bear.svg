@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: bear | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<ellipse cx="95" cy="100" rx="66" ry="38" fill="#000000"/>
-<circle cx="162" cy="82" r="26" fill="#000000"/>
-<ellipse cx="184" cy="92" rx="12" ry="10" fill="#000000"/>
-<circle cx="150" cy="58" r="11" fill="#000000"/>
-<circle cx="30" cy="88" r="9" fill="#000000"/>
-<rect x="35" y="112" width="18" height="46" rx="8" fill="#000000"/>
-<rect x="69" y="112" width="18" height="46" rx="8" fill="#000000"/>
-<rect x="113" y="112" width="18" height="46" rx="8" fill="#000000"/>
-<rect x="147" y="112" width="18" height="46" rx="8" fill="#000000"/>
+<path d="M 14,104 C 14,66 44,54 78,58 C 100,44 120,44 136,54 L 138,96 L 142,164 L 112,164 L 106,124 L 74,124 L 68,164 L 24,164 C 30,140 14,130 14,104 Z" fill="#000000"/>
+<circle cx="152" cy="76" r="28" fill="#000000"/>
+<path d="M 160,60 L 190,78 Q 194,94 178,98 L 152,102 Z" fill="#000000"/>
+<circle cx="138" cy="50" r="13" fill="#000000"/>
 </svg>

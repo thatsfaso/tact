@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: person_child | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<circle cx="100" cy="50" r="30" fill="#000000"/>
-<circle cx="62" cy="42" r="13" fill="#000000"/>
-<circle cx="138" cy="42" r="13" fill="#000000"/>
-<rect x="44" y="82" width="112" height="16" rx="8" fill="#000000"/>
-<rect x="78" y="82" width="44" height="52" rx="10" fill="#000000"/>
-<rect x="44" y="86" width="16" height="46" rx="8" fill="#000000"/>
-<rect x="140" y="86" width="16" height="46" rx="8" fill="#000000"/>
-<rect x="75" y="128" width="16" height="48" rx="7" fill="#000000"/>
-<rect x="109" y="128" width="16" height="48" rx="7" fill="#000000"/>
+<circle cx="100" cy="52" r="36" fill="#000000"/>
+<path d="M 98,20 Q 100,6 116,8" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 78,88 L 122,88 L 130,150 L 70,150 Z" fill="#000000"/>
+<path d="M 86,104 L 34,96" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 114,104 L 166,96" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="140" width="21" height="48" rx="8" fill="#000000"/>
+<rect x="107" y="140" width="21" height="48" rx="8" fill="#000000"/>
+<ellipse cx="76" cy="186" rx="17" ry="8" fill="#000000"/>
+<ellipse cx="124" cy="186" rx="17" ry="8" fill="#000000"/>
 </svg>

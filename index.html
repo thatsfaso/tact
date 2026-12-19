@@ -166,9 +166,17 @@
   }
   .rise-slow { animation: rise-slow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
+  /* The ideas in the text box: the old one floats up and fades, the new one
+     comes up letter by letter, like dots rising from the page. */
+  @keyframes idea-in  { from { opacity: 0; transform: translateY(0.75em); } to { opacity: 1; transform: none; } }
+  @keyframes idea-out { to { opacity: 0; transform: translateY(-0.75em); } }
+  .idea > span { display: inline-block; white-space: pre; animation: idea-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .idea-out { animation: idea-out 0.35s ease-in both; }
+
   /* Readers who ask their system for less motion get the page at once, still. */
   @media (prefers-reduced-motion: reduce) {
-    .rise, .rise-slow, .drift, .wbar { animation: none; }
+    .rise, .rise-slow, .drift, .wbar, .idea > span { animation: none; }
+    .idea-out { display: none; }
     .mic-pulse::before, .mic-pulse::after { display: none; }
   }
 
@@ -642,17 +650,13 @@ const COPY = {
     bigModel:   "The story service did not answer, so a writing model is being downloaded to this device (up to 1.8 GB). It can take minutes: you can go back.",
     stop:       "Tap to stop",
     or:         "or type below",
-    placeholder:"a cat on the moon",
-    examples: [
-      "a cat on the moon",
-      "a memory of fruit",
-      "labels for spices",
-      "a paper boat",
-      "forest animal cards",
-      "a lost little robot",
-      "labels for books",
-      "sea memory game",
-    ],
+    // What the text box shows, one at a time. tests/request reads them all.
+    examples: {
+      story: ["a cat on the moon", "a paper boat", "a lost little robot", "a snail in a race", "a dragon with hiccups", "a whale that sings", "a shy ghost", "a fox in the snow", "a penguin on holiday", "a hungry cloud", "a lighthouse that is bored", "two friends and a kite", "a very tired knight", "a mouse who is a detective", "a pumpkin with big dreams", "an owl afraid of the dark"],
+      memory: ["a memory of fruit", "sea memory game", "a memory of music", "farm memory game", "Christmas memory game", "a memory of magic", "a memory about sport", "forest memory game", "a memory game with vehicles", "a memory game about school"],
+      labels: ["labels for spices", "labels for books", "labels for the kitchen", "labels: salt, pepper", "labels for the toy boxes", "labels for tea, coffee and sugar", "labels for the bathroom", "labels for school folders"],
+      cards: ["forest animal cards", "cards about fruit", "cards about insects", "cards about music", "cards about sport", "farm animal cards", "cards about magic", "collectible cards of sea animals"],
+    },
     make: { idle: "Create", story: "Make my story", memory: "Make the game", labels: "Make the labels", cards: "Make the cards" },
     pieces: {
       title:   { memory: "Your memory game", labels: "Your labels", cards: "Your cards" },
@@ -784,17 +788,12 @@ const COPY = {
     bigModel:   "Il servizio delle storie non ha risposto, quindi sto scaricando sul dispositivo un modello che scrive (fino a 1,8 GB). Può volerci qualche minuto: puoi tornare indietro.",
     stop:       "Tocca per fermare",
     or:         "oppure scrivi qui sotto",
-    placeholder:"un gatto sulla luna",
-    examples: [
-      "un gatto sulla luna",
-      "un memory di frutta",
-      "etichette da cucina",
-      "una barca di carta",
-      "carte degli animali",
-      "un robot sperduto",
-      "etichette per i libri",
-      "memory del mare",
-    ],
+    examples: {
+      story: ["un gatto sulla luna", "una barca di carta", "un robot sperduto", "una lumaca in gara", "un drago col singhiozzo", "una balena che canta", "un fantasma timido", "una volpe nella neve", "un pinguino in vacanza", "una nuvola golosa", "un faro che si annoia", "due amici e un aquilone", "un cavaliere molto stanco", "un topo investigatore", "una zucca con un grande sogno", "un gufo che ha paura del buio"],
+      memory: ["un memory di frutta", "memory del mare", "un memory sulla musica", "memory della fattoria", "un memory di Natale", "un memory delle fiabe", "un memory sullo sport", "memory del bosco", "un memory sui mezzi di trasporto", "un memory sulla scuola"],
+      labels: ["etichette da cucina", "etichette per i libri", "etichette per le spezie", "etichette: sale, pepe", "etichette per le scatole dei giochi", "etichette per tè, caffè e zucchero", "etichette per il bagno", "etichette per i quaderni"],
+      cards: ["carte degli animali", "carte della frutta", "carte sugli insetti", "carte sulla musica", "carte sullo sport", "carte della fattoria", "carte delle fiabe", "carte da collezione degli animali del mare"],
+    },
     make: { idle: "Crea", story: "Crea la storia", memory: "Crea il memory", labels: "Crea le etichette", cards: "Crea le carte" },
     pieces: {
       title:   { memory: "Il tuo memory", labels: "Le tue etichette", cards: "Le tue carte" },
@@ -1199,6 +1198,60 @@ function MicButton({ state, onClick, t }) {
 }
 
 // ─── Hint marquee ─────────────────────────────────────────────────────────────
+// The ideas turning in the empty text box. Stories take turns with games, labels
+// and cards, in a new order at every visit; an idea too long for this screen is
+// left out instead of being cut. Only to look at: the box has its own label.
+// Still while the reader is in the box, in a hidden tab, or wants less motion.
+const shuffled = (a) => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const textWidth = (() => { let c = null; return (s, font) => { c = c || document.createElement("canvas").getContext("2d"); c.font = font; return c.measureText(s).width; }; })();
+function turnIdeas(groups, fits) {
+  const left = {}, others = Object.keys(groups).filter(k => k !== "story"), out = [];
+  Object.keys(groups).forEach(k => { left[k] = groups[k].filter(fits); });
+  for (let i = 0; left.story.length || others.some(k => left[k].length); i++) {
+    if (left.story.length) out.push(left.story.shift());
+    const k = others[i % others.length];
+    if (left[k].length) out.push(left[k].shift());
+  }
+  return out;
+}
+function IdeaTicker({ ideas, paused }) {
+  const ref = useRef(null);
+  const groups = useMemo(() => { const g = {}; Object.keys(ideas).forEach(k => { g[k] = shuffled(ideas[k]); }); return g; }, [ideas]);
+  const [list, setList] = useState([]);
+  const [at, setAt] = useState({ n: 0, old: null });
+  useEffect(() => {
+    const fit = () => {
+      const el = ref.current; if (!el) return;
+      const st = getComputedStyle(el), room = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
+      const next = turnIdeas(groups, s => textWidth(s, `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`) <= room);
+      setList(was => was.join() === next.join() ? was : next);
+    };
+    setAt({ n: 0, old: null });
+    fit();
+    document.fonts && document.fonts.ready.then(fit);      // the width changes when the font arrives
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [groups]);
+  useEffect(() => {
+    const less = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (paused || list.length < 2) return;
+    const id = setInterval(() => {
+      if (document.hidden || (less && less.matches)) return;
+      setAt(a => ({ n: a.n + 1, old: list[a.n % list.length] }));
+    }, 4000);
+    return () => clearInterval(id);
+  }, [paused, list]);
+  const idea = list[at.n % (list.length || 1)] || "";
+  return (
+    <div ref={ref} aria-hidden="true" className="absolute inset-0 flex items-center px-4 max-md:px-3 text-[15px] overflow-hidden pointer-events-none" style={{ color: "var(--muted)", whiteSpace: "pre" }}>
+      {at.old && <span key={"old" + at.n} className="idea-out absolute">{at.old}</span>}
+      <span key={at.n} className="idea">
+        {[...idea].map((ch, k) => <span key={k} style={{ animationDelay: `${(at.n ? 180 : 0) + k * 20}ms` }}>{ch}</span>)}
+      </span>
+    </div>
+  );
+}
+
 function HintMarquee({ hints, onPick, useIdeaLabel }) {
   // The list is doubled so the marquee can scroll seamlessly. Only the first
   // copy is real to assistive tech; the second is a visual clone, hidden from
@@ -1668,49 +1721,7 @@ function App() {
   useEffect(() => { setVoiceNote(""); }, [lang]);
   const t = COPY[lang];
 
-  const [exampleIdx, setExampleIdx] = useState(0);
   const [inputFocused, setInputFocused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(() =>
-    typeof window !== "undefined" && window.matchMedia
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false
-  );
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const onChange = () => {
-      setReducedMotion(mq.matches);
-      if (mq.matches) setExampleIdx(0);
-    };
-    mq.addEventListener ? mq.addEventListener("change", onChange) : mq.addListener(onChange);
-    return () => {
-      mq.removeEventListener ? mq.removeEventListener("change", onChange) : mq.removeListener(onChange);
-    };
-  }, []);
-  useEffect(() => { setExampleIdx(0); }, [lang]);
-  useEffect(() => {
-    if (reducedMotion || inputFocused || text.length > 0) return;
-    let id = null;
-    const start = () => {
-      if (id || document.hidden) return;
-      id = setInterval(() => {
-        setExampleIdx((i) => (i + 1) % t.examples.length);
-      }, 4000);
-    };
-    const stop = () => {
-      if (id) { clearInterval(id); id = null; }
-    };
-    const onVis = () => {
-      if (document.hidden) stop();
-      else start();
-    };
-    start();
-    document.addEventListener("visibilitychange", onVis);
-    return () => {
-      stop();
-      document.removeEventListener("visibilitychange", onVis);
-    };
-  }, [lang, reducedMotion, inputFocused, text.length > 0, t.examples.length]);
 
   const inputRef  = useRef(null);
   const loaderRef = useRef(null);
@@ -2059,12 +2070,15 @@ function App() {
               <form className="w-full max-w-[520px] flex items-center gap-2 px-2 py-2 rounded-full"
                 style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)" }}
                 onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(text.trim()); }}>
-                <input ref={inputRef} type="text" value={text} onChange={(e) => setText(e.target.value)}
-                  onFocus={() => setInputFocused(true)}
-                  onBlur={() => setInputFocused(false)}
-                  aria-label={t.inputLabel}
-                  placeholder={reducedMotion ? t.examples[0] : t.examples[exampleIdx % t.examples.length]} className="flex-1 min-w-0 bg-transparent outline-none px-4 py-2 text-[15px] max-md:px-3"
-                  style={{ color: "var(--ink)" }} />
+                <div className="relative flex-1 min-w-0">
+                  {!text && <IdeaTicker ideas={t.examples} paused={inputFocused} />}
+                  <input ref={inputRef} type="text" value={text} onChange={(e) => setText(e.target.value)}
+                    onFocus={() => setInputFocused(true)}
+                    onBlur={() => setInputFocused(false)}
+                    aria-label={t.inputLabel}
+                    className="relative w-full bg-transparent outline-none px-4 py-2 text-[15px] max-md:px-3"
+                    style={{ color: "var(--ink)" }} />
+                </div>
                 <button type="submit" disabled={!text.trim()} className="btn shrink-0"
                   style={{ padding: "10px 18px", opacity: text.trim() ? 1 : 0.4, cursor: text.trim() ? "pointer" : "default" }}>
                   {t.make[text.trim() ? window.TACT.request.read(text, lang).kind : "idle"]}

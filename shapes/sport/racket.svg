@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: racket | category: sport | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<ellipse cx="100" cy="66" rx="52" ry="60" fill="#000000"/>
-<ellipse cx="100" cy="66" rx="38" ry="46" fill="#ffffff"/>
-<path d="M 100,16 L 100,116" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 58,66 L 142,66" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="89" y="120" width="22" height="74" rx="8" fill="#000000"/>
+<ellipse cx="100" cy="72" rx="58" ry="68" fill="#000000"/>
+<ellipse cx="100" cy="72" rx="44" ry="54" fill="#ffffff"/>
+<path d="M 86,24 L 86,120 M 114,24 L 114,120 M 60,58 L 140,58 M 60,86 L 140,86" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="88" y="132" width="24" height="62" rx="9" fill="#000000"/>
 </svg>

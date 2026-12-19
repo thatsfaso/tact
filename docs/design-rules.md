@@ -47,7 +47,7 @@ Transparencies of ink (`rgba(10,10,12,a)`) and paper (`rgba(250,250,247,a)`) are
 
 ## Motion
 
-Only the animations already in the page (`rise`, `rise-slow`, `drift`, `wave`, `mic-pulse`, `float-soft`). Every animation stops for readers who ask for less motion (`prefers-reduced-motion`). Nothing blinks, and nothing moves on its own faster than the rotating examples in the text box.
+Only the animations already in the page (`rise`, `rise-slow`, `drift`, `wave`, `mic-pulse`, `float-soft`, `idea-in`, `idea-out`). Every animation stops for readers who ask for less motion (`prefers-reduced-motion`). Nothing blinks, and nothing moves on its own faster than the ideas in the text box: one every 4 seconds, the old one floating up, the new one rising letter by letter, still while the reader is in the box.
 
 ## Words
 

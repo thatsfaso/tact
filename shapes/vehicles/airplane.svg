@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: airplane | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<rect x="88" y="10" width="24" height="180" rx="12" fill="#000000"/>
-<path d="M 16,92 L 184,92 L 184,116 L 16,116 Z" fill="#000000"/>
-<rect x="58" y="164" width="84" height="16" rx="8" fill="#000000"/>
+<path d="M 100,6 C 112,16 115,32 115,50 L 115,160 L 110,188 L 90,188 L 85,160 L 85,50 C 85,32 88,16 100,6 Z" fill="#000000"/>
+<path d="M 100,62 L 192,122 L 192,142 L 100,116 L 8,142 L 8,122 Z" fill="#000000"/>
+<path d="M 100,146 L 146,172 L 146,188 L 100,178 L 54,188 L 54,172 Z" fill="#000000"/>
 </svg>
