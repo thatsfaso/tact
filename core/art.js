@@ -261,31 +261,49 @@
     var na = settle(a, rest, b.x, b.y - half(b)[1] + half(a)[1], 30, true), nb = na && settle(b, rest.concat([na]), a.x, a.y - half(a)[1] + half(b)[1], 30, true);
     return nb ? [na, nb] : null;
   }
-  function change(scene, steps) {
+  function change(scene, steps, trial) {
     var it = scene.language === 'it', s = Object.assign({}, scene, { things: scene.things.slice() }), says = [], touched = {}, snug = {};
     var stop = function (said, offer) { return { scene: scene, said: said + ' ' + (it ? 'Non ho cambiato nulla.' : 'I changed nothing.') + (offer ? (it ? ' Vuoi che faccia così?' : ' Shall I do it that way?') : ''), offer: offer || null, refused: true }; };
     var find = function (id) { return s.things.filter(function (t) { return t.id === id; })[0]; };
+    // Something to add has no room where it was asked: what can be done instead,
+    // with every new thing in a spot that is really free, and what is left out.
+    var full = function (from) {
+      var there = begun.slice(), plan = steps.slice(0, from), out = [];
+      var can = there.filter(function (t) { return !scene.things.some(function (o) { return o.id === t.id; }); });
+      steps.slice(from).forEach(function (st) {
+        if (st.do !== 'add') { plan.push(st); return; }
+        for (var n = 0; n < Math.max(1, Math.min(MAX, st.count || 1)); n++) {
+          var fresh = OUT[st.picture] && thing(st), to = fresh && target(st, fresh, there, true), put = null;
+          if (!fresh) continue;
+          if (!st.size) fresh.size = fresh.row ? 41 : SIZES.small;
+          if (there.length < MAX) put = settle(fresh, there, to[0], to[1], 200) || shrink(fresh, there, to[0], to[1], 200);
+          if (!put) { out.push(fresh); continue; }
+          there.push(put); can.push(put);
+          plan.push(Object.assign({}, st, { size: put.size, spot: [put.x, put.y], count: 1 }));
+        }
+      });
+      var list = function (l, more) { return l.map(function (t, i) { return named(t, it, l.slice(0, i).some(function (o) { return o.picture === t.picture; }) ? 'other' : 'a') + (more ? ' ' + whereSays(t, it) : ''); }).join(', '); };
+      var six = it ? 'Sulla tavola stanno al massimo sei cose, di più si confondono sotto le dita.' : 'The board holds six things at most, more get confused under the fingers.';
+      if (!can.length || trial || change(scene, plan, true).refused) return stop(there.length >= MAX ? six + (it ? ' Togline una, poi aggiungi ' : ' Take one away, then add ') + list(out.slice(0, 1)) + '.' :
+        (it ? 'Non c\'è posto per ' : 'There is no room for ') + list(out.length ? out : can) + (it ? '. Togli prima qualcosa.' : '. Take something away first.'));
+      return stop((out.length && there.length >= MAX ? six : it ? 'Così non ci sta.' : 'It does not fit that way.') + (it ? ' Posso aggiungere ' : ' I can add ') + list(can, true) + '.' +
+        (out.length ? (it ? ' Resterebbe fuori ' : ' Left out would be ') + list(out) + '.' : ''), plan);
+    };
     if (!steps.length) return stop(it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.');
     for (var i = 0; i < steps.length; i++) {
-      var st = steps[i], t = find(st.id), rest = steps.slice(i + 1), done = steps.slice(0, i);
+      var st = steps[i], t = find(st.id), rest = steps.slice(i + 1), done = steps.slice(0, i), begun = s.things.slice();
       if (st.do === 'title') { s.title = String(st.text || '').trim(); says.push(it ? 'Il titolo ora è «' + s.title + '».' : 'The title is now “' + s.title + '”.'); continue; }
       if (st.do === 'add') {
         for (var n = 0; n < Math.max(1, Math.min(MAX, st.count || 1)); n++) {
           if (!OUT[st.picture]) return stop(it ? 'Non ho questa figura.' : 'I do not have this picture.');
           var fresh = thing(st);
-          if (s.things.length >= MAX) return stop(it ? 'Sulla tavola ci sono già sei cose, e di più si confondono sotto le dita. Togline una e poi aggiungi ' + named(fresh, it, 'a') + '.' : 'The board already has six things, and more get confused under the fingers. Take one away, then add ' + named(fresh, it, 'a') + '.');
+          if (s.things.length >= MAX) return full(i);
           if (!st.size) fresh.size = fresh.row ? 41 : s.things.length ? SIZES.small : SIZES.large;
           var to = st.spot || target(st, fresh, s.things), open = !st.spot && !st.place && !st.on;
           // Without a place: somewhere in the upper part with air around it.
           var tries = open && !fresh.row ? ['top', 'top right', 'top left', 'right', 'left', 'center', 'bottom right', 'bottom left', 'bottom'].map(function (k) { return PLACES[k]; }) : [to], put = null;
           for (var k = 0; k < tries.length && !put; k++) put = settle(fresh, s.things, tries[k][0], tries[k][1], open ? 22 : st.count > 1 ? 45 : 30);
-          if (!put) {
-            var small = null;
-            for (var q = 0; q < tries.length && !small; q++) small = shrink(fresh, s.things, tries[q][0], tries[q][1], 40);
-            if (!small) return stop(it ? 'Lì non c\'è posto per ' + named(fresh, it, 'a') + '. Prova in un altro punto, o togli qualcosa.' : 'There is no room there for ' + named(fresh, it, 'a') + '. Try another place, or take something away.');
-            return stop(it ? cap(named(fresh, it, 'a')) + ' di quella misura non ci sta. Può starci più ' + end(small, it, 'piccol') + ': ' + whereSays(small, it) + '.' : 'No room for ' + named(fresh, it, 'a') + ' of that size. A smaller one fits: ' + whereSays(small, it) + '.',
-              done.concat([Object.assign({}, st, { size: small.size, spot: [small.x, small.y], count: 1 })], rest));
-          }
+          if (!put) return full(i);
           s.things.push(put); touched[put.id] = true;
           says.push((it ? 'Ho aggiunto ' : 'I added ') + named(put, it, twin(s, put) ? 'other' : 'a') + ', ' + whereSays(put, it) + (sizeSays(put, it) ? ', ' + sizeSays(put, it) : '') + '.');
         }

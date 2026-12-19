@@ -48,6 +48,14 @@ eq(PICS.filter(p => !A.outline(p)), [], 'pictures that do not load');
   eq([z.said, at('knight'), at('dragon'), at('castle_tower')], ['Il drago ora è in basso a destra. Il cavaliere ora è in basso a sinistra. Il resto non è cambiato.', 'bottom left', 'bottom right', 'bottom'], 'the two swapped');
 }
 
+{
+  // the live site, 2026-12-19: one star too many, and the moon was refused with it
+  const s = A.create({ things: [{ picture: 'castle_tower', size: 'large' }, { picture: 'dragon', place: 'top right' }, { picture: 'knight', place: 'left' }], language: 'it' }).scene;
+  const r = A.change(s, [{ do: 'add', picture: 'moon', place: 'top', count: 1 }, { do: 'add', picture: 'star', count: 3 }]);
+  ok(r.refused && r.offer && /^Sulla tavola stanno al massimo sei cose.* Posso aggiungere una luna .*, una stella .*, un'altra stella .*\. Resterebbe fuori una stella\. Non ho cambiato nulla\. Vuoi che faccia così\?$/.test(r.said), 'a moon and three stars: ' + r.said);
+  if (r.offer) { const z = A.change(s, r.offer); eq([z.refused, z.scene.things.length], [false, 6], 'the moon and two stars'); }
+}
+
 // ── Many boards ──────────────────────────────────────────────────────────────
 let seed = 7;
 const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * k); };
