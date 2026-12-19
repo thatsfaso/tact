@@ -9,7 +9,7 @@ import path from 'node:path';
 import { loadCore, ROOT } from '../tests/load-core.mjs';
 import { draw, ink, png } from './raster.mjs';
 
-const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'pages', 'request', 'memory', 'labels', 'cards', 'sheet', 'files']);
+const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'pages', 'request', 'memory', 'labels', 'cards', 'sheet', 'art', 'story', 'mind', 'files']);
 export const { TACT, core } = w;
 const { SHAPE_PATHS } = core, WORDS = TACT.memory.WORDS, FACTS = TACT.cards.FACTS, DOC = TACT.doc;
 
@@ -117,6 +117,29 @@ export async function makeSheet({ text, title, on, language, grade }) {
   return finish(r.doc, []);
 }
 
+// A tactile picture. things: [{ picture, place, size, on, row }]. The answer
+// keeps the board (scene), so changeArt can go on from it.
+async function art(scene, said, extra, grade) {
+  const made = await finish(TACT.art.doc(scene, grade), extra), l = TACT.art.line(scene, grade);
+  if (l.cells > l.max) refuse(`title and author take ${l.cells} braille cells, at most ${l.max}`);
+  return { ...made, scene, said, board: scene.things.map(t => ({ thing: t.id, picture: t.picture, place: TACT.art.placeOf(t), size_mm: Math.round(t.size), row: t.row })) };
+}
+export async function makeArt({ things, title, author, language, grade }) {
+  const lang = lang2(language), g = await braille(lang, grade);
+  if (!(things || []).length) refuse('things is empty: say what is in the picture');
+  things.forEach(t => { picture(t.picture); if (t.on) picture(t.on); });
+  await TACT.art.load(things.map(t => t.picture));
+  const r = TACT.art.create({ things, title, author, language: lang });
+  return art(r.scene, r.said, [], g);
+}
+export async function changeArt(made, steps) {
+  if (!made.scene) refuse('this is not a tactile picture');
+  await TACT.art.load(steps.filter(s => s.picture).map(s => picture(s.picture)));
+  const r = TACT.art.change(made.scene, steps.map(({ thing, ...s }) => ({ ...s, id: thing })));
+  if (r.refused) refuse(r.said + (r.offer ? ' Steps that fit: ' + JSON.stringify(r.offer.map(({ id, ...s }) => ({ ...s, thing: id }))) : ''));
+  return art(r.scene, r.said, [], made.doc.braille_grade);
+}
+
 // ── Looking at it, weighing it, saving it ────────────────────────────────────
 function volume(stl) {
   const dv = new DataView(stl), n = dv.getUint32(80, true); let v = 0;
@@ -139,7 +162,7 @@ export function summary(made) {
   const { doc, notes } = made, c = cost(made);
   return { title: doc.title, kind: doc.module, language: doc.language, braille_grade: doc.braille_grade,
     pieces: doc.pages.map((p, i) => ({ piece: i + 1, size_mm: p.size_mm, text: [...p.elements, ...(p.back ? p.back.elements : [])].filter(e => e.type === 'braille' && e.text).map(e => e.text), picture: (p.elements.find(e => e.type === 'shape') || {}).shape || null })),
-    cost: c, notes };
+    ...(made.said ? { said: made.said, board: made.board } : {}), cost: c, notes };
 }
 export function preview({ doc, reliefs }, piece = 1, face = 'front') {
   const p = doc.pages[piece - 1];

@@ -5,6 +5,7 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 ## Unreleased
 
 ### Added
+- **Tactile pictures made by speaking.** "A picture with a boat on the sea and the moon" becomes a raised board of up to six things. Then you change it in your own words, "the moon larger, on the left", until you decide it is finished. Tact says what is on the board and where, measured on the board itself.
 - Stories also come as a PDF for swell paper.
 - Tact from the command line and as tools for a model, in `tools/`.
 
@@ -15,7 +16,8 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - **Signs are written in braille.** `%`, `+`, `=`, `&`, `@`, `€`, `°`, `×` and others were left as blank spaces, so a label "cocoa 70%" read "cocoa 70". Italian follows the published Italian code, English follows UEB.
 - A character that has no braille, such as an emoji, still leaves a blank space, and now the page says which one it is.
 - English passages in capitals are marked correctly when a number or a sign stands between the words.
-- "1/2 litre" and "C++" in a list of labels are no longer split in two.
+- The raised letters on labels and cards now include `% ° / & + = € , : ( ) ! ? "`, and the curly apostrophe that phones write.
+- "1/2 litre", "C++", "1,5 kg", "8:30", "CD/DVD" and "D3+K2" in a list of labels are no longer split in two.
 - The tactile checks no longer report a story's picture as too close to its text.
 
 ## 2026-12-19

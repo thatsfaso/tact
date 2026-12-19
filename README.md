@@ -28,6 +28,7 @@ Tact exists to close exactly that gap: an idea, spoken out loud, becomes a physi
 | *a memory game with fruit* | pairs of 70 × 70 mm cards, same picture and word, smooth on the back |
 | *labels for salt, pepper and lemons* | a label for each word, in raised letters and braille, with slots for an elastic band |
 | *collectible cards of forest animals* | 70 × 100 mm cards, picture and name in front, facts in braille on the back |
+| *a picture with a boat on the sea and the moon* | a 150 × 150 mm tactile picture, which you go on changing by speaking: *the moon larger, on the left* |
 
 There is no menu to choose from: the sentence decides.
 

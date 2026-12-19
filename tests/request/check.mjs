@@ -48,6 +48,12 @@ const CASES = [
   ['etichette per cacao 70%, latte 1/2 litro, farina 00', 'it', { kind: 'labels', items: ['cacao 70%', 'latte 1/2 litro', 'farina 00'] }],
   ['etichette: sale/pepe, caffè + zucchero', 'it', { kind: 'labels', items: ['sale', 'pepe', 'caffè', 'zucchero'] }],
   ['labels for R&B, C++, rock', 'en', { kind: 'labels', items: ['R&B', 'C++', 'rock'] }],
+  ['etichette per farina 1,5 kg, zucchero 0,5 kg e sale', 'it', { kind: 'labels', items: ['farina 1,5 kg', 'zucchero 0,5 kg', 'sale'] }],
+  ['etichette per forno 180 °C, ore 8:30, CD/DVD', 'it', { kind: 'labels', items: ['forno 180 °C', 'ore 8:30', 'CD/DVD'] }],
+  ['etichette: vitamina D3+K2, 5 €', 'it', { kind: 'labels', items: ['vitamina D3+K2', '5 €'] }],
+  ['labels for 1.5 lb flour, 1,000 pieces, buttons', 'en', { kind: 'labels', items: ['1.5 lb flour', '1,000 pieces', 'buttons'] }],
+  ['etichette 1,2,3', 'it', { kind: 'labels', items: ['1', '2', '3'] }],
+  ['etichette sale/pepe/olio', 'it', { kind: 'labels', items: ['sale', 'pepe', 'olio'] }],
   ['etichette', 'it', { kind: 'labels', missing: ['items'] }],
   ['labels for spices', 'en', { kind: 'labels', topic: 'spices', missing: ['items'] }],
   ['labels for salt, pepper and sugar', 'en', { kind: 'labels', items: ['salt', 'pepper', 'sugar'] }],
@@ -169,6 +175,11 @@ groups.forEach((g, li) => Object.entries(g).forEach(([kind, list]) => {
   }
 }));
 console.log(`${ex === exTotal ? 'ok  ' : 'FAIL'} text box examples: ${ex}/${exTotal}`);
+
+for (const [typed, want] of [['sale, pepe;olio\nfarina 1,5 kg\n\n', 'sale|pepe|olio|farina 1,5 kg'], ['1,2,3', '1|2|3'], ['latte 0,5\nore 8:30', 'latte 0,5|ore 8:30']]) {
+  const got = TACT.request.list(typed).join('|');
+  if (got !== want) fail(`typed list ${JSON.stringify(typed)} read as ${got}`);
+}
 
 if (failures) { console.log(`\n${failures} failure(s).`); process.exit(1); }
 console.log('\nEvery sentence is read as the module it asks for.');

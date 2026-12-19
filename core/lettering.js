@@ -67,18 +67,44 @@
     '-': [3.6, [[[0, 4.6], [3.6, 4.6]]]],
     "'": [0, [[[0, 10], [0, 7.4]]]],
     '.': [0, [[[0, 0], [0, 0.01]]]],
-    ' ': [3.6, []]
+    ' ': [3.6, []],
+    // Signs. The rings of % and ° stay open at label size: 1.1 mm inside.
+    '%': [12, [arc(1.9, 8.1, 1.9, 1.9, 0, 360, 20), [[3.6, 0], [8.4, 10]], arc(10.1, 1.9, 1.9, 1.9, 0, 360, 20)]],
+    '°': [3.8, [arc(1.9, 8.1, 1.9, 1.9, 0, 360, 20)]],
+    '/': [4.6, [[[0, 0], [4.6, 10]]]],
+    '&': [7.4, [join([[7.4, 0], [1.5, 6.5]], arc(3.1, 7.8, 2.2, 2.2, 215, -35), [[1.2, 4.2]], arc(2.9, 2.6, 2.9, 2.6, 145, 320), [[7.2, 4]])]],
+    '+': [6, [[[0, 4.6], [6, 4.6]], [[3, 1.6], [3, 7.6]]]],
+    '=': [6, [[[0, 6.4], [6, 6.4]], [[0, 2.8], [6, 2.8]]]],
+    '€': [7.6, [arc(4.6, 5, 3.6, 5, 48, 312), [[0, 6.6], [5, 6.6]], [[0, 3.4], [5, 3.4]]]],
+    ',': [0.7, [[[0.7, 0.9], [0, -0.7]]]],
+    ':': [0, [[[0, 0.6], [0, 0.61]], [[0, 5.4], [0, 5.41]]]],
+    '(': [2.2, [arc(5.2, 5, 5.2, 6, 125, 235)]],
+    ')': [2.2, [arc(-3, 5, 5.2, 6, 55, -55)]],
+    '!': [0, [[[0, 10], [0, 3.8]], [[0, 0], [0, 0.01]]]],
+    '?': [5.2, [join(arc(2.6, 7.4, 2.6, 2.6, 165, -50), [[2.6, 3.8]]), [[2.6, 0], [2.6, 0.01]]]],
+    '"': [2.8, [[[0, 10], [0, 7.4]], [[2.8, 10], [2.8, 7.4]]]]
   };
+  // What phones and word processors write in place of the plain sign.
+  [['’', "'"], ['‘', "'"], ['“', '"'], ['”', '"'], ['–', '-'], ['º', '°']].forEach(function (a) { G[a[0]] = G[a[1]]; });
   // Accented capitals (Italian): the letter and a short stroke above it.
   var GRAVE = [[-1, 13.2], [1, 11.8]], ACUTE = [[-1, 11.8], [1, 13.2]];
   [['À', 'A', GRAVE], ['È', 'E', GRAVE], ['É', 'E', ACUTE], ['Ì', 'I', GRAVE], ['Ò', 'O', GRAVE], ['Ù', 'U', GRAVE]].forEach(function (a) {
-    var base = G[a[1]], mid = base[0] / 2;
-    G[a[0]] = [base[0], base[1].concat([a[2].map(function (p) { return [p[0] + mid, p[1]]; })])];
+    var base = G[a[1]], w = Math.max(base[0], 2), mid = w / 2, dx = mid - base[0] / 2;   // I is narrower than its accent
+    G[a[0]] = [w, base[1].map(function (pl) { return pl.map(function (p) { return [p[0] + dx, p[1]]; }); }).concat([a[2].map(function (p) { return [p[0] + mid, p[1]]; })])];
   });
 
   var STROKE = 0.18;       // stroke width, as a fraction of the cap height
   var GAP = 0.2;           // space between letters, fraction of the cap height
   var HEIGHT_MM = 0.5;     // relief; the braille dots rise 0.85 mm
+
+  // How far above and below the baseline the strokes of a text go, in units.
+  function reach(s) {
+    var low = 0, top = 10;
+    for (var i = 0; i < s.length; i++) (G[s[i]] || G[' '])[1].forEach(function (pl) {
+      pl.forEach(function (p) { low = Math.min(low, p[1]); top = Math.max(top, p[1]); });
+    });
+    return [low, top];
+  }
 
   function upper(text) { return String(text).toLocaleUpperCase('it'); }
   function supported(ch) { return !!G[ch]; }
@@ -99,7 +125,7 @@
   function layout(text, x, y, cap, align) {
     var s = upper(text), k = cap / 10, sw = STROKE * cap, w = measure(s, cap);
     var left = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
-    var pen = left + sw / 2, lines = [];
+    var pen = left + sw / 2, lines = [], r = reach(s);
     for (var i = 0; i < s.length; i++) {
       var g = G[s[i]] || G[' '];
       g[1].forEach(function (pl) {
@@ -107,13 +133,13 @@
       });
       pen += g[0] * k + sw + GAP * cap;
     }
-    return { lines: lines, width: sw, box: [left, y - (s.indexOf('Q') >= 0 ? 0.04 * cap + sw / 2 : sw / 2), left + w, y + (/[ÀÈÉÌÒÙ]/.test(s) ? 1.32 : 1) * cap + sw / 2] };
+    return { lines: lines, width: sw, box: [left, y + r[0] * k - sw / 2, left + w, y + r[1] * k + sw / 2] };
   }
 
   // The largest cap height, up to cap, whose letters (accents included) rise
   // no more than room mm above the baseline.
   function fitCap(text, cap, room) {
-    var top = (/[ÀÈÉÌÒÙ]/.test(upper(text)) ? 1.32 : 1) + STROKE / 2;
+    var top = reach(upper(text))[1] / 10 + STROKE / 2;
     return Math.min(cap, room / top);
   }
 

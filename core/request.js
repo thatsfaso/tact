@@ -46,7 +46,10 @@
     { kind: 'memory', sure: true, lang: 'en', re: /^\s*(?:(?:a|the)\s+)?memory\b|\bplay\s+(?:a\s+)?memory\b/ },
     { kind: 'labels', sure: true, re: /(?:\b(?:delle|le|some|the|my)\s+)?\b(?:un'|una\s+|an?\s+)?(?:etichett[ae]|cartellin[io]|targhett[ae]|etichettare|etichettarmi|labels?)\b/ },
     { kind: 'cards', sure: true, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\b(?:carte|cartine)\s+(?:da\s+)?collezion\w*|\bfigurin[ae]\b|\b(?:collectible|collector|collectable|trading)\s+cards?\b)/ },
-    { kind: 'cards', sure: false, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\bcarte\s+(?:da\s+gioco\s+)?(?=(?:dei|degli|delle|del|della|dello|di|sui|sugli|sulle|sul|sullo|sulla|con|stile|tipo|a\s+tema|riguardo|riguardanti)\b)|\bcards(?=\s+(?:of|about|with|on)\b|\s*[.!]?\s*$))/ }
+    { kind: 'cards', sure: false, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\bcarte\s+(?:da\s+gioco\s+)?(?=(?:dei|degli|delle|del|della|dello|di|sui|sugli|sulle|sul|sullo|sulla|con|stile|tipo|a\s+tema|riguardo|riguardanti)\b)|\bcards(?=\s+(?:of|about|with|on)\b|\s*[.!]?\s*$))/ },
+    // A picture to touch, when it is said what is in it.
+    { kind: 'art', sure: true, lang: 'it', re: /(?:\b(?:un|il)\s+)?\b(?:quadro|disegno|dipinto|quadretto|disegnino)(?:\s+(?:tattile|in\s+rilievo|da\s+toccare))?(?=\s+(?:con|di|del|dello|della|dell'|dei|degli|delle|d'|in\s+cui|dove)\b|\s*[:.!]?\s*$)|^\s*(?:mi\s+)?disegna(?:mi|re)?\b/ },
+    { kind: 'art', sure: true, lang: 'en', re: /(?:\b(?:a|the)\s+)?\b(?:tactile\s+)?(?:drawing|painting|picture|artwork)(?:\s+to\s+touch)?(?=\s+(?:of|with|where)\b|\s*[:.!]?\s*$)|^\s*draw(?:\s+me)?\b/ }
   ];
 
   var NUMBERS = { due: 2, tre: 3, quattro: 4, cinque: 5, sei: 6, sette: 7, otto: 8, nove: 9, dieci: 10, undici: 11, dodici: 12,
@@ -65,7 +68,7 @@
   JOIN.forEach(function (w) { JOIN_SET[w] = true; });
 
   function trimJoins(s) {
-    var words = s.replace(/[.!?¿¡"“”«»()|]/g, ' ').replace(/\b(dell|dall|nell|sull|all|l|un)'/gi, '$1 ').split(/\s+/).filter(Boolean);
+    var words = s.replace(/\.(?!\d)|[!?¿¡"“”«»()|]/g, ' ').replace(/\b(dell|dall|nell|sull|all|l|un)'/gi, '$1 ').split(/\s+/).filter(Boolean);
     var bare = function (w) { return plain(w).replace(/[,:;]+$/, ''); };
     while (words.length && JOIN_SET[bare(words[0])]) words.shift();
     while (words.length && JOIN_SET[bare(words[words.length - 1])]) words.pop();
@@ -142,11 +145,13 @@
     s = s.replace(/(^|[\s|,])(?:quell[aeo]|quelli|the ones?|those)\s+(?=(?:del|dello|della|dei|degli|delle|di|per|con|for|of|with)\b)/gi, '$1');   // "quella del sale"
     s = s.replace(/(?:^|\s)(?:un'altra|una|uno|one|another)\s+(?:per|con|for|with)\s/gi, ', ');   // "una per il sale una per il pepe"
     s = s.replace(/(\S+)\s*\|\s*/g, function (_, w) { return LINK.test(bareWord(w)) ? w + ' ' : w + ', '; });
-    // "1/2 litro", "3+4" and "C++" are one thing, not a list.
-    s = s.replace(/(\d)\/(?=\d)/g, '$1\u0001').replace(/\+\+/g, '\u0002').replace(/(\d)\+(?=\d)/g, '$1\u0003');
+    // "1/2 litro", "CD/DVD", "3+4", "D3+K2", "C++" and "1,5 kg" are one thing,
+    // not a list; "1,2,3" is a list.
+    s = s.replace(/(\d|\b[A-Z0-9]{1,4})\/(?=\d|[A-Z0-9]{1,4}\b)/g, '$1\u0001').replace(/\+\+/g, '\u0002').replace(/(\d)\+(?=[A-Z]?\d)/g, '$1\u0003')
+      .replace(/(^|[^\d,])(\d+),(\d+)(?=\s*(?!(?:e|ed|and|o|or)\b)[a-z%€°$£])/gi, '$1$2\u0004$3');
     var commas = /[,;\/+]/.test(s), out = [];
     s.split(/\s*(?:,|;|\/|\be\b(?!')|\bed\b|\band\b|\+)\s*/i).forEach(function (part) {
-      part = trimAsks(part.replace(/\u0001/g, '/').replace(/\u0002/g, '++').replace(/\u0003/g, '+'));
+      part = trimAsks(part.replace(/\u0001/g, '/').replace(/\u0002/g, '++').replace(/\u0003/g, '+').replace(/\u0004/g, ','));
       if (!trimJoins(part)) return;
       if (commas && trimJoins(part).split(' ').length <= 4 && !/\s(?:il|lo|la|i|gli|le|the)\s/i.test(' ' + trimJoins(part) + ' ')) {
         // written with commas: trusted, except for things it knows side by side
@@ -155,6 +160,12 @@
       } else out = out.concat(splitRun(part, state));
     });
     return out.filter(Boolean);
+  }
+  // A list written by hand, one thing a line or with commas: "farina 1,5" is
+  // one thing, "1,2,3" is three.
+  function list(s) {
+    return String(s).replace(/(^|[^\d,])(\d+),(\d+)(?![\d,])/g, '$1$2\u0004$3').split(/[\n,;]+/)
+      .map(function (w) { return w.replace(/\u0004/g, ',').trim(); }).filter(Boolean);
   }
   // "da cucina per il sale, pepe e limoni" → topic "cucina", the rest is the
   // list. Returns null when the words do not start with a place.
@@ -231,7 +242,7 @@
 
     var pre = trimAsks(rest.slice(0, start), true), post = rest.slice(start);
     if (out.kind === 'labels') {
-      var state = { unsure: false }, colon = post.indexOf(':'), preTopic = trimJoins(pre);
+      var state = { unsure: false }, colon = post.replace(/(\d):(?=\d)/g, '$1.').indexOf(':'), preTopic = trimJoins(pre);
       if (colon >= 0) {
         out.topic = trimJoins(trimAsks(post.slice(0, colon))) || preTopic;
         out.items = splitItems(post.slice(colon + 1), state);
@@ -256,11 +267,12 @@
       if (!out.items.length) out.missing.push('items');
     } else {
       out.topic = trimJoins(pre + ' ' + trimAsks(post.replace(/\|/g, ' ')));
+      if (out.kind === 'art') { out.about = pre + ' ' + post; out.topic = ''; out.count = null; return out; }
       if (!out.topic) out.missing.push('topic');
     }
     return out;
   }
 
   window.TACT = window.TACT || {};
-  window.TACT.request = { read: read, plain: plain };
+  window.TACT.request = { list: list, read: read, plain: plain };
 })();

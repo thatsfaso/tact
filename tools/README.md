@@ -9,6 +9,7 @@ node tools/tact.mjs labels "sale, pepe, limoni" --title cucina
 node tools/tact.mjs memory frutta
 node tools/tact.mjs cards "forest animals" --lang en
 node tools/tact.mjs story my-story.txt --title "the hedgehog" --lang en --picture hedgehog
+node tools/tact.mjs art "a boat on the sea with the moon" --title "night sea" --lang en
 node tools/tact.mjs sheet recipe.txt --lang en
 node tools/tact.mjs pictures sport
 ```
@@ -48,7 +49,8 @@ Then ask in your own words: "three cards about musical instruments for a six yea
 | Tool | What it does |
 |---|---|
 | `find_pictures` | searches the library, in Italian or English |
-| `make_story`, `make_labels`, `make_memory`, `make_cards`, `make_sheet` | lay out the piece, check it, say what it costs and what did not fit |
+| `make_story`, `make_labels`, `make_memory`, `make_cards`, `make_sheet`, `make_art` | lay out the piece, check it, say what it costs and what did not fit |
+| `change_art` | changes a tactile picture and says in words what is where; the rest does not move |
 | `preview` | a picture of a piece, front or back |
 | `save` | writes the files |
 

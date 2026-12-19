@@ -207,6 +207,18 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rejected:** A whole recipe in plastic as the usual choice (over five hours for 14 lines). Code in six-dot braille: an indentation or a sign read wrongly changes the program, and eight-dot braille needs its own study. New pictures from video frames: a separate work.
 **Still open:** Real, long, edited videos; links; what blind cooks and programmers find useful.
 
+### D034 - Tactile pictures: the person decides, Tact measures
+**Decision:** `core/art.js` arranges pictures of the library on a 150 x 150 mm board and changes them as the person asks, by voice or in writing.
+- At most six things, at least 4 mm apart, none in the hollow of another. No braille inside the picture: title and name go on one line at the bottom.
+- Only what is named changes. The rest keeps its place exactly, so a hand that already knows the board is not lost.
+- A request that does not fit changes nothing. Tact says so and offers what would fit; the person says yes or asks for something else.
+- A model reads the sentence and answers with steps ("size, thing 2, bigger"). It never places anything and never describes the board: the words are written from the measured geometry.
+- Something with no picture in the library is named as missing, never replaced.
+
+**Rationale:** A person who cannot see the preview has only two ways to know what the board looks like, touching it and being told. So what is told must be true, and a change nobody asked for would be found out only after hours of printing.
+**Rejected:** Pictures drawn by a model from text: they would need the same checks as the library, one by one. Shrinking things in silence to make them fit.
+**Still open:** Whether 4 mm and six things are right under the fingers; nobody has touched a board yet. Boards in more than one height.
+
 ---
 
 ## Resolved (were pending)

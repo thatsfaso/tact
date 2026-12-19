@@ -33,7 +33,8 @@ const ascii = (cells) => cells.map(c => { let b = 0; c.forEach(d => { b |= 1 << 
 
 const SETS = [
   ['it', 1, ['sale', 'pepe', 'origano', 'peperoncino', 'noce moscata', 'caffè', 'tè', 'Lucia', 'vitamina C 500',
-    'farina di grano tenero tipo zero integrale biologica macinata a pietra', 'sì']],
+    'farina di grano tenero tipo zero integrale biologica macinata a pietra', 'sì',
+    'cacao 70%', 'forno 180 °C', 'olio & aceto', 'CD/DVD', 'farina 1,5 kg', 'D3+K2', 'caffè (decaffeinato)', 'ore 8:30', 'L’uva', '5 €']],
   ['en', 1, ['salt', 'pepper', 'oregano', 'Grandma\'s jam', 'coffee 2024', 'rice', 'the yellow box with the old letters and photographs']],
   ['en', 2, ['salt', 'the sugar', 'chilli flakes', 'Grandma\'s jam']],
 ];
@@ -116,8 +117,27 @@ const kitchen = LAB.fromRequest(REQ.read('labels for the kitchen', 'en'));
 if (kitchen.ok || !kitchen.suggest.includes('flour')) fail('kitchen labels have nothing to offer');
 const books = LAB.fromRequest(REQ.read('etichette per i libri', 'it'));
 if (books.ok || books.suggest.length) fail('books: should ask, with nothing to offer');
-const amp = LAB.build({ items: ['sale & pepe'], language: 'it' });
-if (!DOC.check(amp.doc).some(p => p.code === 'print_char')) fail('"&" in print is not reported');
+const at = LAB.build({ items: ['sale @ pepe'], language: 'it' });
+if (!DOC.check(at.doc).some(p => p.code === 'print_char')) fail('"@" in print is not reported');
+// Every raised letter and sign: inside the box the checks use, with room
+// between its strokes for a 0.4 mm nozzle to leave them apart.
+const LET = TACT.lettering, CAP = 5.5;
+for (const ch of 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÈÉÌÒÙ0123456789-\'.%°/&+=€,:()!?"’‘“”–º') {
+  if (!LET.supported(ch)) { fail(`no raised ${ch}`); continue; }
+  const l = LET.layout(ch, 0, 0, CAP, 'left'), pts = l.lines.flat(), r = l.width / 2;
+  const box = [Math.min(...pts.map(p => p[0])) - r, Math.min(...pts.map(p => p[1])) - r, Math.max(...pts.map(p => p[0])) + r, Math.max(...pts.map(p => p[1])) + r];
+  if (box.some((v, i) => (i < 2 ? l.box[i] - v : v - l.box[i]) > 0.06)) fail(`raised ${ch} goes out of its box`);
+}
+const apart = (a, b) => {
+  let m = Infinity;
+  const walk = (l) => l.flatMap((p, i) => i ? Array.from({ length: 40 }, (_, k) => [l[i - 1][0] + (p[0] - l[i - 1][0]) * k / 40, l[i - 1][1] + (p[1] - l[i - 1][1]) * k / 40]) : [p]);
+  for (const p of walk(a)) for (const q of walk(b)) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1]));
+  return m;
+};
+for (const ch of '%=!?:"') {
+  const l = LET.layout(ch, 0, 0, CAP, 'left');
+  l.lines.forEach((a, i) => l.lines.slice(i + 1).forEach(b => { const g = apart(a, b) - l.width; if (g < 0.5) fail(`raised ${ch}: strokes ${g.toFixed(2)} mm apart`); }));
+}
 console.log(`${failures === before ? 'ok  ' : 'FAIL'} sentences to labels, topics that ask, signs without a raised letter`);
 
 if (failures) { console.log(`\n${failures} failure(s).`); process.exit(1); }

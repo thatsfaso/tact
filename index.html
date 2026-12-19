@@ -533,17 +533,18 @@
 <script src="core/braille.js?v=3f45cf3b"></script>
 <script src="core/story.js?v=d1b1491a"></script>
 <script src="core/print.js?v=3b4419d2"></script>
-<script src="core/lettering.js?v=72a5cb22"></script>
+<script src="core/lettering.js?v=135e3213"></script>
 <script src="core/outline.js?v=df997732"></script>
 <script src="core/tactdoc.js?v=e4a9b172"></script>
 <script src="core/pictures.js?v=ff9c19c2"></script>
 <script src="core/pages.js?v=096f6d5e"></script>
-<script src="core/request.js?v=3bea9aa9"></script>
+<script src="core/request.js?v=3e1fe424"></script>
 <script src="core/listen.js?v=10e1bdf3"></script>
 <script src="core/memory.js?v=4d959560"></script>
 <script src="core/labels.js?v=b109f7f8"></script>
 <script src="core/cards.js?v=b9fa12ba"></script>
-<script src="core/mind.js?v=8d061b61"></script>
+<script src="core/art.js?v=a31ef18f"></script>
+<script src="core/mind.js?v=451db65c"></script>
 <script src="core/files.js?v=87ade073"></script>
 
 
@@ -657,7 +658,7 @@ const COPY = {
       labels: ["labels for spices", "labels for books", "labels for the kitchen", "labels: salt, pepper", "labels for the toy boxes", "labels for tea, coffee and sugar", "labels for the bathroom", "labels for school folders"],
       cards: ["forest animal cards", "cards about fruit", "cards about insects", "cards about music", "cards about sport", "farm animal cards", "cards about magic", "collectible cards of sea animals"],
     },
-    make: { idle: "Create", story: "Make my story", memory: "Make the game", labels: "Make the labels", cards: "Make the cards" },
+    make: { idle: "Create", story: "Make my story", memory: "Make the game", labels: "Make the labels", cards: "Make the cards", art: "Make the picture" },
     pieces: {
       title:   { memory: "Your memory game", labels: "Your labels", cards: "Your cards" },
       ready:   { memory: "Your memory game is ready.", labels: "Your labels are ready.", cards: "Your cards are ready." },
@@ -677,6 +678,20 @@ const COPY = {
       byModel: "The facts on these cards were written by artificial intelligence: check them before printing.",
       noModel: "The artificial intelligence did not answer, so I read your sentence with simple rules. Check that it is what you wanted.",
       failed: "Something went wrong and nothing was made. Your words are still in the box: try again.",
+    },
+    art: {
+      title: "Your tactile picture",
+      ask: "What shall I change?", hint: "the moon larger", send: "Change", speak: "Say the change", stop: "Finish speaking",
+      working: "One moment…", again: "Hear it again", undo: "Back to the one before", accept: "Do it that way",
+      undone: "I went back to the one before.", noUndo: "There is no picture before this one.",
+      name: "Title", author: "Made by", private: "The name stays on your computer.",
+      tooLong: (n, max) => `Title and name take ${n} braille cells, and the line holds ${max}. Shorten them to download.`,
+      lacking: (list) => `I have no picture for ${list}.`,
+      unchanged: "I changed nothing.",
+      nothing: (list) => `I have no picture for ${list}, so there is nothing to put on the board yet. Try with other things.`,
+      empty: "What should be in the picture? For example: a picture with a boat and the moon.",
+      rules: "The artificial intelligence did not answer, so I read your words with simple rules.",
+      failed: "Something went wrong, and nothing has changed. Try again.",
     },
     ask: {
       memory: "What should the memory game be about?", cards: "What should the cards be about?", labels: "Which words go on the labels?",
@@ -736,6 +751,8 @@ const COPY = {
             a: "Ask for \"labels for\" followed by the words you need. Each label has the word in raised letters and in braille, plus two slots for an elastic band so it holds on a jar without glue." },
           { q: "Collectible cards",
             a: "Ask for \"collectible cards of\" and a theme. Each card is 70 by 100 mm, with a big raised picture and the name on the front, and facts in braille with the card number on the back." },
+          { q: "Tactile picture",
+            a: "Ask for \"a picture with\" and what goes in it, such as a boat on the sea and the moon. Tact tells you in words what is on the board and where. Then say what to change, as many times as you like: \"the moon larger\", \"take away the waves\", \"go back\". Nothing else moves." },
         ]},
         { name: "Printing", items: [
           { q: "How do I print the page?",
@@ -763,7 +780,7 @@ const COPY = {
         ]},
       ],
     },
-    inputLabel: "Describe what you want to make: a story, a memory game, labels or collectible cards",
+    inputLabel: "Describe what you want to make: a story, a memory game, labels, collectible cards or a tactile picture",
     useIdea: "Use this idea:",
     resultRegion: "Your finished story",
     ready: "Your story is ready.",
@@ -795,7 +812,7 @@ const COPY = {
       labels: ["etichette da cucina", "etichette per i libri", "etichette per le spezie", "etichette: sale, pepe", "etichette per le scatole dei giochi", "etichette per tè, caffè e zucchero", "etichette per il bagno", "etichette per i quaderni"],
       cards: ["carte degli animali", "carte della frutta", "carte sugli insetti", "carte sulla musica", "carte sullo sport", "carte della fattoria", "carte delle fiabe", "carte da collezione degli animali del mare"],
     },
-    make: { idle: "Crea", story: "Crea la storia", memory: "Crea il memory", labels: "Crea le etichette", cards: "Crea le carte" },
+    make: { idle: "Crea", story: "Crea la storia", memory: "Crea il memory", labels: "Crea le etichette", cards: "Crea le carte", art: "Crea il quadro" },
     pieces: {
       title:   { memory: "Il tuo memory", labels: "Le tue etichette", cards: "Le tue carte" },
       ready:   { memory: "Il tuo memory è pronto.", labels: "Le tue etichette sono pronte.", cards: "Le tue carte sono pronte." },
@@ -815,6 +832,20 @@ const COPY = {
       byModel: "Alcune informazioni sulle carte le ha scritte l'intelligenza artificiale: controllale prima di stampare.",
       noModel: "L'intelligenza artificiale non ha risposto, quindi ho letto la frase con regole semplici. Controlla che sia quello che volevi.",
       failed: "Qualcosa è andato storto e non ho creato niente. Le tue parole sono ancora nella casella: riprova.",
+    },
+    art: {
+      title: "Il tuo quadro tattile",
+      ask: "Che cosa cambio?", hint: "la luna più grande", send: "Cambia", speak: "Di' la modifica", stop: "Ho finito di parlare",
+      working: "Un momento…", again: "Riascolta", undo: "Torna a quello di prima", accept: "Fai così",
+      undone: "Sono tornato a quello di prima.", noUndo: "Non c'è un quadro prima di questo.",
+      name: "Titolo", author: "Creato da", private: "Il nome resta sul tuo computer.",
+      tooLong: (n, max) => `Titolo e nome occupano ${n} celle braille, e la riga ne tiene ${max}. Accorciali per scaricare.`,
+      lacking: (list) => `Non ho la figura per ${list}.`,
+      unchanged: "Non ho cambiato nulla.",
+      nothing: (list) => `Non ho la figura per ${list}, quindi non c'è ancora niente da mettere nel quadro. Prova con altre cose.`,
+      empty: "Che cosa metto nel quadro? Per esempio: un quadro con una barca e la luna.",
+      rules: "L'intelligenza artificiale non ha risposto, quindi ho letto le parole con regole semplici.",
+      failed: "Qualcosa è andato storto, e non è cambiato niente. Riprova.",
     },
     ask: {
       memory: "Di cosa faccio il memory?", cards: "Di cosa faccio le carte?", labels: "Quali parole scrivo sulle etichette?",
@@ -874,6 +905,8 @@ const COPY = {
             a: "Chiedi \"etichette per\" seguito dalle parole che ti servono. Ogni etichetta ha la parola in lettere in rilievo e in braille, e due fessure per un elastico così sta su un barattolo senza colla." },
           { q: "Carte da collezione",
             a: "Chiedi \"carte da collezione\" e un tema. Ogni carta misura 70 per 100 mm, con una grande immagine in rilievo e il nome davanti, e curiosità in braille con il numero della carta sul retro." },
+          { q: "Quadro tattile",
+            a: "Chiedi \"un quadro con\" e quello che vuoi metterci, per esempio una barca sul mare e la luna. Tact ti dice a parole che cosa c'è e dove. Poi di' che cosa cambiare, quante volte vuoi: \"la luna più grande\", \"togli le onde\", \"torna a quello di prima\". Il resto non si muove." },
         ]},
         { name: "Stampa", items: [
           { q: "Come stampo la pagina?",
@@ -901,7 +934,7 @@ const COPY = {
         ]},
       ],
     },
-    inputLabel: "Descrivi cosa vuoi creare: una storia, un memory, etichette o carte da collezione",
+    inputLabel: "Descrivi cosa vuoi creare: una storia, un memory, etichette, carte da collezione o un quadro tattile",
     useIdea: "Usa questa idea:",
     resultRegion: "La tua storia finita",
     ready: "La tua storia è pronta.",
@@ -1659,6 +1692,158 @@ function PiecesResult({ job, t, onAgain, onChange, onStory }) {
   );
 }
 
+// A tactile picture, changed by speaking or writing until the person says it is
+// finished. What it contains is always told in words measured on the board
+// (core/art.js): a person who cannot see it can trust them.
+function ArtResult({ first, t, grade, onAgain, onStory }) {
+  const A = window.TACT.art, a = t.art, p = t.pieces;
+  const [now, setNow] = useState(first);                 // { scene, reliefs, said, offer }
+  const [past, setPast] = useState([]);
+  const [words, setWords] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [ear, setEar] = useState(null);
+  const earRef = useRef(null), headingRef = useRef(null), runRef = useRef(0), toldRules = useRef(first.noModel);
+  useEffect(() => {
+    if (headingRef.current) headingRef.current.focus({ preventScroll: true });
+    return () => { runRef.current++; if (earRef.current) earRef.current.cancel(); window.speechSynthesis && window.speechSynthesis.cancel(); };
+  }, []);
+  const scene = now.scene, lang = scene.language;
+  const doc = useMemo(() => A.doc(scene, grade), [scene, grade]);
+  const line = A.line(scene, grade), long = line.cells > line.max;
+  const noBraille = window.TACT.doc.withoutBraille(doc);
+
+  const show = async (next, said, offer, step) => {
+    const reliefs = next.things === scene.things ? now.reliefs : await window.TACT.doc.resolveReliefs(A.doc(next, grade));
+    if (step) setPast(h => [...h, { scene, reliefs: now.reliefs }]);
+    setNow({ scene: next, reliefs, said, offer: offer || null });
+  };
+  const apply = async (steps, before) => {
+    await A.load(steps.filter(s => s.picture).map(s => s.picture));
+    const r = A.change(scene, steps);
+    window.SFX && window.SFX.play(r.refused ? "tap" : "ready");
+    await show(r.scene, [before, r.said].filter(Boolean).join(" "), r.offer, !r.refused);
+  };
+  const undo = () => {
+    if (!past.length) { setNow(n => ({ ...n, said: a.noUndo, offer: null })); return; }
+    const back = past[past.length - 1];
+    window.SFX && window.SFX.play("tap");
+    setPast(past.slice(0, -1));
+    // the title and the name written meanwhile are kept
+    const was = { ...back.scene, author: scene.author, title: back.scene.things === scene.things ? back.scene.title : scene.title };
+    setNow({ scene: was, reliefs: back.reliefs, said: a.undone + " " + A.describe(was), offer: null });
+  };
+  const change = async (said, spoken) => {
+    said = (said || "").trim();
+    if (!said || busy) return;
+    const run = ++runRef.current, plain = window.TACT.request.plain(said).replace(/[.,!]+/g, "").trim();
+    if (now.offer && /^(?:si|si grazie|ok|okay|va bene|certo|fai cosi|yes|yes please|sure|do it|do it that way)$/.test(plain)) { setWords(""); apply(now.offer); return; }
+    const rules = A.read(spoken || said, scene, lang);
+    if (rules.length && rules[0].do === "undo") { setWords(""); undo(); return; }
+    setBusy(true);
+    try {
+      let steps = rules, before = "";
+      try {
+        const m = await window.TACT.mind.change(spoken || said, scene);
+        steps = m.steps;
+        if (m.lacking.length) before = a.lacking(m.lacking.join(", "));
+      } catch (err) {
+        console.warn("[TACT] no model read the change, using the rules:", err && err.message);
+        // said once, and again when the words were not understood
+        if (!steps.length || !toldRules.current) before = a.rules;
+        toldRules.current = true;
+      }
+      if (run !== runRef.current) return;
+      setWords("");
+      if (steps.some(s => s.do === "undo")) undo();
+      else if (!steps.length && before && before !== a.rules) setNow(n => ({ ...n, said: before + " " + a.unchanged, offer: null }));
+      else await apply(steps, before);
+    } catch (err) {
+      console.error("[TACT] change failed:", err);
+      setNow(n => ({ ...n, said: a.failed, offer: null }));
+    } finally { setBusy(false); }
+  };
+  const listen = () => {
+    if (earRef.current) { earRef.current.stop(); return; }
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    const say = (said) => setNow(n => ({ ...n, said }));
+    if (!window.TACT.listen.available()) { say(t.noVoice); return; }
+    const over = () => { earRef.current = null; setEar(null); };
+    try {
+      window.SFX && window.SFX.play("listenStart");
+      setEar("on");
+      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onEnd: ({ text, spoken, reason }) => {
+        over(); window.SFX && window.SFX.play("listenEnd");
+        if (text) change(text, spoken); else say(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
+      } });
+    } catch (err) { over(); say(t.voiceFailed); }
+  };
+  const aloud = () => {
+    const s = window.speechSynthesis; if (!s) return;
+    s.cancel();
+    const u = new SpeechSynthesisUtterance(A.describe(scene)); u.lang = lang === "it" ? "it-IT" : "en-US"; s.speak(u);
+  };
+  const save = (what) => { window.SFX && window.SFX.play("download"); window.TACT.files.save(window.TACT.files[what](doc, now.reliefs)); };
+  const field = (key, label) => (
+    <label className="flex-1 min-w-[130px] flex flex-col gap-1 text-[13px]" style={{ color: "var(--muted)" }}>{label}
+      <input type="text" value={scene[key]} maxLength={40} autoComplete="off" onChange={(e) => { const v = e.target.value; setNow(n => ({ ...n, scene: { ...n.scene, [key]: v } })); }}
+        aria-describedby={key === "author" ? "art-private" : undefined}
+        className="focus-ring w-full rounded-xl px-3 py-2 text-[16px] outline-none" style={{ color: "var(--ink)", background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }} />
+    </label>
+  );
+  return (
+    <main aria-label={a.title} className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
+      <div className="w-full max-w-[1100px] my-auto grid grid-cols-12 gap-10 items-center max-md:grid-cols-1 max-md:gap-7">
+        {/* Decorative for assistive tech: the words beside it say what it shows. */}
+        <div className="col-span-7 rise max-md:col-span-1" aria-hidden="true">
+          <div className="mx-auto" style={{ maxWidth: 520, opacity: busy ? 0.55 : 1, transition: "opacity 200ms" }}><Piece job={{ doc, reliefs: now.reliefs }} index={0} /></div>
+        </div>
+        <div className="col-span-5 flex flex-col gap-5 rise-slow max-md:col-span-1">
+          <h1 ref={headingRef} tabIndex={-1} className="mono text-[13px] tracking-[0.18em] uppercase outline-none" style={{ color: "var(--muted)", fontWeight: "inherit" }}>{a.title}</h1>
+          <p role="status" aria-live="polite" lang={lang} className="serif text-[25px] leading-[1.32] max-md:text-[21px]" style={{ letterSpacing: "-0.005em" }}>{busy ? a.working : now.said}</p>
+
+          {now.offer && !busy && <button className="btn focus-ring self-start" onClick={() => { const box = document.getElementById("art-change"); if (box) box.focus(); apply(now.offer); }}>{a.accept}</button>}
+
+          <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); change(words); }}>
+            <label htmlFor="art-change" className="text-[15px]" style={{ color: "var(--ink)" }}>{a.ask}</label>
+            <div className="flex items-center gap-2 px-2 py-2 rounded-full" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}>
+              <button type="button" onClick={listen} disabled={busy} aria-label={ear ? a.stop : a.speak} aria-pressed={!!ear} className="focus-ring shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
+                style={{ background: ear ? "var(--ink)" : "transparent", color: ear ? "#fafaf7" : "var(--ink)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}>
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
+              </button>
+              <input id="art-change" type="text" value={ear ? "" : words} placeholder={ear ? t.listening : a.hint} onChange={(e) => setWords(e.target.value)} autoComplete="off"
+                className="art-change flex-1 min-w-0 bg-transparent outline-none px-2 py-2 text-[16px]" style={{ color: "var(--ink)" }} />
+              <button type="submit" disabled={!words.trim() || busy} className="btn shrink-0" style={{ padding: "10px 18px", opacity: words.trim() && !busy ? 1 : 0.4 }}>{a.send}</button>
+            </div>
+          </form>
+
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {[past.length > 0 && [a.undo, undo], window.speechSynthesis && [a.again, aloud]].filter(Boolean).map(([label, act]) => (
+              <button key={label} onClick={act} disabled={busy} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-3">{field("title", a.name)}{field("author", a.author)}</div>
+          <p id="art-private" className="text-[13px] -mt-3" style={{ color: "var(--muted)" }}>{a.private}</p>
+          {(long || noBraille.length > 0) && <p role="status" className="text-[15px] px-4 py-3 rounded-xl" style={{ background: "rgba(10,10,12,0.06)", color: "var(--ink)" }}>
+            {[long && a.tooLong(line.cells, line.max), noBraille.length > 0 && t.noBraille(noBraille.join(" "))].filter(Boolean).join(" ")}</p>}
+
+          <div className="flex flex-col items-start gap-3 max-md:items-stretch">
+            {[["stl", p.stl, ""], ["pdf", p.pdf, p.pdfHint], ["brf", p.brf, t.downloadBrailleHint]].filter(([k]) => k !== "brf" || line.cells).map(([k, label, hint]) => (
+              <button key={k} className={"btn focus-ring" + (k === "stl" ? "" : " btn-ghost")} title={hint || undefined} disabled={long || busy || !scene.things.length} style={{ opacity: long || busy || !scene.things.length ? 0.4 : 1 }} onClick={() => save(k)}>{DOWNLOAD_ICON}{label}</button>
+            ))}
+          </div>
+          <p className="text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>{p.print(1, 1)}</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-1">
+            {[[p.again, onAgain], [p.asStory, onStory]].map(([label, act]) => (
+              <button key={label} onClick={act} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 // One question, only when something is missing: the words of the labels, or a
 // theme there are pictures for. ask: { req, reason, options, words, suggested }.
 function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
@@ -1666,7 +1851,7 @@ function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
   const [words, setWords] = useState((ask.words || []).join("\n"));
   const headingRef = useRef(null);
   useEffect(() => { if (headingRef.current) headingRef.current.focus(); }, []);
-  const list = words.split(/[\n,;]+/).map(w => w.trim()).filter(Boolean);
+  const list = window.TACT.request.list(words);
   return (
     <main className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
       <div className="w-full max-w-[620px] my-auto flex flex-col items-center gap-6 text-center rise">
@@ -1977,6 +2162,7 @@ function App() {
     if (run !== runRef.current) return;
     if (req.missing.includes("idea")) { setVoiceNote(t.noIdea); setPhase("idle"); return; }
     if (req.kind === "story") { doSubmit(q); return; }
+    if (req.kind === "art") { makeArt(req); return; }
     // Words that had to be guessed, or that nobody said, are shown before they
     // become an object.
     if (req.unsure) askFor(req, { reason: "unsure" }, req.items);
@@ -1986,6 +2172,31 @@ function App() {
   const askFor = (req, r, words) => {
     setAsk({ req, reason: r.reason, options: r.themes || r.series || [], words: words || r.suggest || [], suggested: !words && !!(r.suggest || []).length, noModel: req.noModel });
     setPhase("ask");
+  };
+  // A tactile picture: the first proposal. From here on ArtResult changes it.
+  const [art, setArt] = useState(null);
+  const makeArt = async (req) => {
+    const run = ++runRef.current, gone = () => run !== runRef.current, A = window.TACT.art, a = t.art;
+    const back = (said) => { setVoiceNote(said); setPhase("idle"); };
+    const things = req.things || A.things(req.about || req.text, req.language), lacking = (req.lacking || []).join(", ");
+    if (!things.length) { back(lacking ? a.nothing(lacking) : a.empty); return; }
+    setLoadingMsg(t.pieces.preparing); setLoadingProgress(null); setPhase("loading");
+    try {
+      let g = 1;
+      if (req.language === "en" && grade === 2) { try { await window.TACT.loadGrade2(); g = 2; } catch (e) { /* uncontracted */ } }
+      await A.load(things.map(x => x.picture));
+      const r = A.create({ things, title: req.topic, language: req.language });
+      if (!r.scene.things.length) throw new Error("no picture loaded");
+      if (A.line(r.scene, g).cells > A.line(r.scene, g).max) r.scene.title = "";
+      const reliefs = await window.TACT.doc.resolveReliefs(A.doc(r.scene, g));
+      if (gone()) return;
+      window.SFX && window.SFX.play("ready");
+      setArt({ key: run, grade: g, first: { scene: r.scene, reliefs, offer: null, noModel: !!req.noModel, said: [req.noModel && a.rules, lacking && a.lacking(lacking), r.said].filter(Boolean).join(" ") } });
+      setPhase("art");
+    } catch (err) {
+      console.error("[TACT] picture failed:", err);
+      if (!gone()) back(t.pieces.failed);
+    }
   };
   const makePieces = async (req) => {
     const p = t.pieces, run = ++runRef.current, gone = () => run !== runRef.current;
@@ -2040,7 +2251,7 @@ function App() {
     runRef.current++;
     if (srRef.current) { srRef.current.cancel(); srRef.current = null; }
     window.SFX && window.SFX.play("tap");
-    setPages(null); setJob(null); setAsk(null); setText(""); setPhase("idle");
+    setPages(null); setJob(null); setAsk(null); setArt(null); setText(""); setPhase("idle");
     setLoadingMsg(""); setLoadingProgress(null);
   };
 
@@ -2131,6 +2342,7 @@ function App() {
       {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} onCancel={backToSentence} />}
       {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote} />}
       {phase === "pieces" && job && <PiecesResult key={job.doc.title + job.doc.pages.length} job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)} />}
+      {phase === "art" && art && <ArtResult key={art.key} first={art.first} grade={art.grade} t={t} onAgain={reset} onStory={() => doSubmit(text)} />}
       {phase === "ask" && ask && <AskMissing key={ask.reason + ask.req.kind} ask={ask} t={t} onAgain={reset} onStory={() => doSubmit(text)}
         onWords={(items) => makePieces({ ...ask.req, items, noModel: false })} onTopic={(topic) => makePieces({ ...ask.req, topic, cards: null, none: false, few: 0, noModel: false })} />}
     </div>

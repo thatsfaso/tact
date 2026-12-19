@@ -42,7 +42,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, `memory`, `labels`, `cards`, `sheet` (with `on`: `card` or `paper`), and later `exhibit`, `art` |
+| `module` | `story`, `memory`, `labels`, `cards`, `sheet` (with `on`: `card` or `paper`), `art`, and later `exhibit` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |
@@ -108,7 +108,7 @@ The SVG is drawn at the size of the element, without stretching it, and its edge
 { "type": "print", "text": "mela", "x_mm": 35, "y_mm": 23, "cap_mm": 5.5, "align": "center" }
 ```
 
-`x_mm`, `y_mm`: the anchor on the baseline; `cap_mm`: height of a capital; the stroke is 18% of it and rises 0.5 mm. On swell paper the strokes are black and swell like the braille.
+`x_mm`, `y_mm`: the anchor on the baseline; `cap_mm`: height of a capital; the stroke is 18% of it and rises 0.5 mm. It draws A to Z, the Italian accented capitals, the digits, and `- ' . , : ! ? " ( ) / & + = % ° €`; for any other sign `check` reports `print_char`. On swell paper the strokes are black and swell like the braille.
 
 **Relief blocks**, raised rectangles given directly (a picture traced from a photo or drawn by a module):
 

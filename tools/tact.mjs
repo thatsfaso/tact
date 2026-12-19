@@ -4,6 +4,7 @@
 //   node tools/tact.mjs labels "sale, pepe, limoni" --title cucina
 //   node tools/tact.mjs memory frutta            cards "animali del bosco" --lang it
 //   node tools/tact.mjs story storia.txt --title "il riccio" --picture hedgehog
+//   node tools/tact.mjs art "una barca sul mare con la luna" --title mare
 //   node tools/tact.mjs sheet recipe.txt         braille for paper; --card for a plastic card
 //   node tools/tact.mjs video recipe.mp4         plain texts to check, then "sheet"
 //   node tools/tact.mjs pictures sport
@@ -18,7 +19,7 @@ const argv = process.argv.slice(2), opt = {}, rest = [];
 for (let i = 0; i < argv.length; i++) { if (argv[i] === '--preview' || argv[i] === '--card') opt[argv[i].slice(2)] = true; else if (argv[i].startsWith('--')) opt[argv[i].slice(2)] = argv[++i]; else rest.push(argv[i]); }
 const [what, ...words] = rest, arg = words.join(' '), language = opt.lang || 'it', grade = Number(opt.grade || 1);
 let out = path.resolve(opt.out || 'tact-files');
-const usage = () => { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 13).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(what ? 1 : 0); };
+const usage = () => { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 14).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(what ? 1 : 0); };
 
 // A theme Tact knows ("frutta"), as the page's own rules find it.
 function theme(kind) {
@@ -55,11 +56,12 @@ try {
   if (!arg) usage();
   if (what === 'video') { await video(); process.exit(0); }
   const made = what === 'labels' ? await M.makeLabels({ items: arg.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean), language, grade, title: opt.title })
-    : what === 'memory' ? await M.makeMemory(theme('memory')) : what === 'cards' ? await M.makeCards(theme('cards'))
+    : what === 'memory' ? await M.makeMemory(theme('memory')) : what === 'cards' ? await M.makeCards(theme('cards')) : what === 'art' ? await M.makeArt({ things: M.TACT.art.things(arg, language), title: opt.title || '', author: opt.author, language, grade })
     : what === 'sheet' ? await sheet() : what === 'story' ? await M.makeStory({ text: existsSync(arg) ? readFileSync(arg, 'utf8') : arg, language, grade, title: opt.title, picture: opt.picture }) : usage();
   const s = M.summary(made), c = s.cost;
   console.log(c.plates ? `${s.title}: ${c.pieces} piece(s), ${c.plates} plate(s), about ${c.grams} g and ${c.hours_3d} h on a slow 3D printer, or ${c.swell_sheets} swell-paper sheet(s)`
     : `${s.title}: ${c.braille_lines} lines of braille for an embosser or a braille display, or ${c.swell_sheets} swell-paper sheet(s)`);
+  if (s.said) console.log('  ' + s.said);
   s.notes.forEach(n => console.log('  note: ' + n));
   M.save(made, opt.formats && opt.formats.split(','), out).forEach(f => console.log('  ' + path.relative('.', f)));
   if (opt.preview) { mkdirSync(out, { recursive: true }); made.doc.pages.forEach((p, i) => (p.back ? ['front', 'back'] : ['front']).forEach(face => writeFileSync(path.join(out, `${M.TACT.files.slug(s.title)}-${i + 1}${face === 'back' ? '-back' : ''}.png`), M.preview(made, i + 1, face)))); }

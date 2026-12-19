@@ -8,24 +8,41 @@
 // Nothing from the model is trusted as it is: pictures must be in the library,
 // words must fit the card, and facts already written in core/cards.js win.
 //
+// change(text, scene) asks what to change on a tactile picture (core/art.js)
+// and answers { steps, lacking } with the things of that scene.
+//
 // Plain script, no build. toRequest runs in Node (tests/understand).
 (function () {
   var T = window.TACT;
   var WAIT = 15000;
 
-  function understand(text, lang) {
+  function ask(body) {
     if (!T.cloudEndpoint) return Promise.reject(new Error('cloud-disabled'));
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, WAIT);
     return fetch(T.cloudEndpoint + '/understand', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-      body: JSON.stringify({ text: text, lang: lang, pictures: Object.keys(SHAPE_PATHS) })
+      body: JSON.stringify(Object.assign({ pictures: Object.keys(SHAPE_PATHS) }, body))
     }).then(function (r) {
       if (!r.ok) throw new Error('understand-http-' + r.status);
       return r.json();
     }).then(function (d) {
-      if (!d || !d.answer || !d.answer.kind) throw new Error('understand-empty');
+      if (!d || !d.answer) throw new Error('understand-empty');
       return d.answer;
     }).finally(function () { clearTimeout(timer); });
+  }
+  function understand(text, lang) {
+    return ask({ text: text, lang: lang, art: true }).then(function (a) { if (!a.kind) throw new Error('understand-empty'); return a; });
+  }
+  function change(text, scene) {
+    var board = scene.things.map(function (t) { return { picture: t.picture, place: T.art.placeOf(t), size: t.size < 34 ? 'small' : t.size < 58 ? 'medium' : 'large', row: t.row }; });
+    return ask({ text: text, lang: scene.language, board: board }).then(function (a) {
+      if (!Array.isArray(a.steps)) throw new Error('change-empty');       // a service that does not know boards yet
+      return { lacking: a.lacking || [], steps: a.steps.map(function (s) {
+        var t = s.n && scene.things[s.n - 1], o = Object.assign({}, s);
+        delete o.n; if (t) o.id = t.id;
+        return o;
+      }) };
+    });
   }
 
   // rules: what core/request.js read in the same sentence.
@@ -38,6 +55,11 @@
       if (rules.kind === 'story') { req.kind = 'story'; req.missing = ['idea']; return req; }
       rules.unsure = rules.items.length > 0;
       return rules;
+    }
+    if (a.kind === 'art') {
+      req.things = (a.things || []).filter(function (c) { return SHAPE_PATHS[c.picture]; });
+      req.lacking = a.lacking || [];
+      return req;
     }
     if (a.kind === 'labels') {
       req.items = (a.labels || []).slice();
@@ -60,5 +82,5 @@
     return req;
   }
 
-  T.mind = { understand: understand, toRequest: toRequest };
+  T.mind = { understand: understand, change: change, toRequest: toRequest };
 })();
