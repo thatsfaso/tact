@@ -6,7 +6,7 @@
 //   node tests/understand/live.mjs http://localhost:8080 http://localhost:8788      (a Worker on this computer)
 import { loadCore } from '../load-core.mjs';
 
-const origin = process.argv[2] || 'http://localhost:8080', service = process.argv[3];
+const origin = process.argv[2] || 'https://tactbraille.com', service = process.argv[3];
 const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'request', 'memory', 'labels', 'cards', 'story', 'mind']);
 const { TACT } = w, pictures = Object.keys(w.core.SHAPE_PATHS);
 // [sentence, language, kind, what must be true of the answer]
@@ -19,7 +19,7 @@ const ASK = [
   ['creami una storia rigaurdo un gatto sulal luna', 'it', 'story', () => true],
   ['un orso che colleziona etichette', 'it', 'story', () => true],
   ['asdf lkj qwe', 'it', 'unclear', () => true],
-  ['un memory dei calciatori', 'it', 'memory', a => a.cards.length <= 2],
+  ['un memory dei calciatori', 'it', 'memory', a => a.cards.length >= 4 && a.cards.every(c => /^(ball|goal|jersey|whistle|trophy|medal|sneaker|person_\w+)$/.test(c.picture))],
   ['some cards to learn farm animals', 'en', 'cards', a => a.language === 'en' && a.cards.length >= 5 && !a.cards.some(c => c.facts.some(f => /(^| )(ha|fa|è|il|la|di|dà|un|una)( |$)/.test(f)))],
 ];
 let bad = 0;
