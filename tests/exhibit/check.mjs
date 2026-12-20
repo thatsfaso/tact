@@ -49,6 +49,12 @@ for (const [look, f] of Object.entries(LOOKS)) for (const sw of [1.4, 2.4, 4.5])
   if (r.tight[0]) ok(r.tight[0].x < 60 && r.tight[0].y < 60, `lines too close, at ${JSON.stringify(r.tight[0])}`);
   eq(X.shapes(X.read(sheet(art(3, '<path d="M34 150 H70 M34 161 H70"/>')), N, N), false).tight.length, 0, 'lines far enough');
 }
+{
+  // a dot 1 mm from a line: apart as drawn, one thing when the lines are wider
+  const d = X.read(sheet(art(1.6, '<path d="M60 150 H60.1" stroke-width="5" stroke-linecap="round"/><path d="M40 144.8 H80"/>')), N, N);
+  eq([X.shapes(d, false).joined, X.shapes(d, true).joined], [false, true], 'lines that touch once they are wider');
+  eq(X.shapes(X.read(sheet(art(1.6)), N, N), true).joined, false, 'lines that stay apart');
+}
 eq(X.read(new Float32Array(N * N).fill(240), N, N).reason, 'empty', 'an empty sheet');
 eq(X.read(new Float32Array(N * N).map(() => 225 + rnd() * 20), N, N).ok ? 'read' : 'refused', 'refused', 'a sheet with only grain');
 eq(X.read(new Float32Array(N * N).map((_, k) => (k % N > 80 && k % N < 620 && k > 80 * N && k < 620 * N ? 30 : 245)), N, N).reason, 'full', 'a dark picture');

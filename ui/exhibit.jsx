@@ -74,6 +74,7 @@ function ExhibitMaker({ lang, t, grade, onBack }) {
   if (made) {
     const mm = (v) => v.toLocaleString(lang, { maximumFractionDigits: 1 });
     if (made.line_mm < X.LINE - 0.4) warnings.push(e.thin(mm(made.line_mm)));
+    if (made.joined) warnings.push(e.joined);
     if (made.tight.length) warnings.push(e.tight([...new Set(made.tight.slice(0, 4).map(s => window.TACT.art.where(s, lang)))].join(", ")));
   }
   if (piece && !piece.ok && piece.reason === "too_long") warnings.push(e.long(piece.lines, piece.max));

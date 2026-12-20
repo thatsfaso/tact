@@ -178,12 +178,22 @@
     });
     return list.sort(function (a, b) { return b.area - a.area; });
   }
+  // Fewer separate lines, or fewer closed shapes, than before.
+  function changed(a, b) {
+    var count = function (d) {
+      var n = [0, 0], f = framed(d, 2), w = f.w, size = w * f.h;
+      groups(mask(size, function (i) { return f.ink[i] >= 128; }), w, f.h, function () { n[0]++; });
+      groups(mask(size, function (i) { return f.ink[i] < 128; }), w, f.h, function (part, k) { if (k * f.step * f.step > 0.5) n[1]++; });
+      return n;
+    }, x = count(a), y = count(b);
+    return y[0] < x[0] || y[1] < x[1];
+  }
   // thick: the lines as wide as a finger needs (LINE), when they are thinner.
-  // → { shapes, line_mm, tight: [...] }
+  // → { shapes, line_mm, tight: [...], joined }   joined: wider, some lines now touch
   function shapes(d, thick) {
     var more = thick && d.line_mm < LINE ? LINE - d.line_mm : 0, use = more ? widen(d, more) : d;
     var list = T.outline.trace(use.ink, use.w, use.h, { x: (W - use.w * use.step) / 2, y: (W - use.h * use.step) / 2, step: use.step, level: 128, tolerance: 0.05 });
-    return { shapes: list, line_mm: d.line_mm + more, tight: tight(use) };
+    return { shapes: list, line_mm: d.line_mm + more, tight: tight(use), joined: use !== d && changed(d, use) };
   }
 
   // ── The caption ────────────────────────────────────────────────────────────
