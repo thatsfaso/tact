@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<title>Tact Art - pictures you can touch, made by speaking</title>
+<meta name="description" content="Describe a picture in your own words, hear what is on it and where, and change it until it is yours. Tact Art raises it for a 3D printer or swell paper. Free, open source, Italian and English." />
+<meta name="author" content="Iliano Fasolino" />
+<link rel="canonical" href="https://tactbraille.com/art" />
+
+<!-- The mark is a single Braille cell. Google wants a square icon at a multiple
+     of 48px, so the PNGs are there alongside the scalable version. -->
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0c" />
+<meta property="og:image" content="https://tactbraille.com/assets/favicon-192.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Tact" />
+<meta property="og:title" content="Tact Art - pictures you can touch, made by speaking" />
+<meta property="og:description" content="Describe a picture in your own words, hear what is on it and where, and change it until it is yours. Tact Art raises it for a 3D printer or swell paper. Free, open source, Italian and English." />
+<meta property="og:url" content="https://tactbraille.com/art" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // "compact" = narrow OR short. A phone held sideways is wider than the md
+  // breakpoint but only ~390px tall, so width alone would hand it the desktop
+  // layout, which centres everything in a non-scrolling screen and clips it.
+  // Scrolling and vertical spacing key off this; purely width-dependent
+  // choices (stacked columns, short language labels) stay on max-md.
+  // Defined as a custom variant, NOT as a `raw` screen: adding a raw screen
+  // makes Tailwind silently drop every max-* variant (max-md stopped working).
+  tailwind.config = { plugins: [function ({ addVariant }) {
+    addVariant('compact', '@media (max-width: 767px), (max-height: 640px)');
+  }] };
+</script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui/tact.css?v=828026d1" />
+</head>
+<body>
+<canvas id="chrome-bg" aria-hidden="true"></canvas>
+<div class="grain"></div>
+<div id="root" class="relative" style="z-index:2;"></div>
+<script>
+  // Opened from the disk the browser refuses to load the parts of the page: say how to open it.
+  if (location.protocol === "file:") document.getElementById("root").innerHTML = '<p class="serif" style="max-width:640px;margin:18vh auto;padding:0 24px;font-size:24px;line-height:1.5">To use Tact from your computer, open a terminal in this folder, run <span class="mono" style="font-size:17px">python3 -m http.server 8080</span> and go to <span class="mono" style="font-size:17px">localhost:8080</span></p>';
+</script>
+
+<script src="ui/sound.js?v=6a647cc9"></script>
+<script src="ui/background.js?v=e8dadd12"></script>
+
+<!-- The same core as the first page: plain scripts, no build. -->
+<script src="core/braille.js?v=3f45cf3b"></script>
+<script src="core/story.js?v=d1b1491a"></script>
+<script src="core/print.js?v=3b4419d2"></script>
+<script src="core/lettering.js?v=135e3213"></script>
+<script src="core/outline.js?v=df997732"></script>
+<script src="core/tactdoc.js?v=e4a9b172"></script>
+<script src="core/pictures.js?v=ff9c19c2"></script>
+<script src="core/request.js?v=3e1fe424"></script>
+<script src="core/listen.js?v=10e1bdf3"></script>
+<script src="core/memory.js?v=4d959560"></script>
+<script src="core/labels.js?v=b109f7f8"></script>
+<script src="core/cards.js?v=b9fa12ba"></script>
+<script src="core/art.js?v=80f5c059"></script>
+<script src="core/exhibit.js?v=961d6673"></script>
+<script src="core/mind.js?v=70e16e00"></script>
+<script src="core/files.js?v=87ade073"></script>
+
+<script src="ui/copy.js?v=5c26626d"></script>
+<script type="text/babel" src="ui/parts.jsx?v=1d7f645c"></script>
+<script type="text/babel" src="ui/exhibit.jsx?v=ffa3d4b9"></script>
+<script type="text/babel" src="ui/art.jsx?v=b61dfa16"></script>
+<script type="text/babel">
+ReactDOM.createRoot(document.getElementById("root")).render(<ArtApp />);
+</script>
+</body>
+</html>

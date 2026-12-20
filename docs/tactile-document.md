@@ -42,7 +42,7 @@ Millimetres, origin at the bottom left of the page, y up, as in `docs/page-forma
 | Field | Meaning |
 |---|---|
 | `version` | format version, 1 |
-| `module` | `story`, `memory`, `labels`, `cards`, `sheet` (with `on`: `card` or `paper`), `art`, and later `exhibit` |
+| `module` | `story`, `memory`, `labels`, `cards`, `sheet` (with `on`: `card` or `paper`), `art`, `exhibit` |
 | `language` | `it` or `en` |
 | `braille_grade` | 1 (uncontracted) or 2 (contracted English, liblouis) |
 | `title` | short name, printed in light grey in the PDF footer |

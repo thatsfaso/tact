@@ -2,11 +2,11 @@
 // colours, fonts, text sizes, outside hosts, motion, and which files changed.
 // The rest (keyboard, screen reader, how it looks) is checked by a person.
 //
-//   node tests/design/check.mjs                 index.html and about.html
+//   node tests/design/check.mjs                 the pages and ui/
 //   node tests/design/check.mjs --changed       also: only interface files changed since HEAD
 //   node tests/design/check.mjs page.html ...   other files
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { ROOT } from '../load-core.mjs';
@@ -14,7 +14,7 @@ import { ROOT } from '../load-core.mjs';
 const args = process.argv.slice(2);
 const changed = args.includes('--changed');
 const files = args.filter(a => !a.startsWith('--'));
-if (!files.length) files.push('index.html', 'about.html');
+if (!files.length) files.push('index.html', 'art.html', 'about.html', ...readdirSync(path.join(ROOT, 'ui')).map(f => 'ui/' + f));
 
 const HEX = new Set(['#0a0a0c', '#1a1a1e', '#fafaf7', '#f4f2ec', '#fdfcf7', '#f3efe5', '#2a2a2e', '#08080a', '#fff', '#ffffff', '#000', '#000000']);
 const RGB = new Set(['10,10,12', '250,250,247', '255,255,255', '0,0,0']);
@@ -27,7 +27,7 @@ const TAILWIND_HUES = /\b(?:text|bg|border|ring|from|to|via|fill|stroke|outline|
 const MIN_PX = 9;        // what the page has today; new text: 13 px (docs/design-rules.md)
 const SMALL_PX = 13;
 // files an interface change may touch
-const UI_FILES = [/^index\.html$/, /^about\.html$/, /^assets\//, /^shapes\//];
+const UI_FILES = [/^index\.html$/, /^art\.html$/, /^about\.html$/, /^ui\//, /^assets\//, /^shapes\//];
 
 const problems = [];
 let lineOf = () => 0;
@@ -86,7 +86,7 @@ if (changed) {
   const out = execFileSync('git', ['status', '--porcelain', '--untracked-files=all'], { cwd: ROOT, encoding: 'utf8' });
   const touched = out.split('\n').filter(Boolean).map(l => l.slice(3).replace(/^"|"$/g, ''))
     .filter(f => !f.startsWith('paper/') && !f.startsWith('print-tests/') && !f.startsWith('.agents/'));
-  for (const f of touched) if (!UI_FILES.some(r => r.test(f))) problems.push(`${f}  changed, but an interface change may only touch index.html, about.html, assets/ and shapes/`);
+  for (const f of touched) if (!UI_FILES.some(r => r.test(f))) problems.push(`${f}  changed, but an interface change may only touch the pages, ui/, assets/ and shapes/`);
 }
 
 const small = Object.entries(smallCounts).map(([f, n]) => `${f} ${n}`).join(', ');

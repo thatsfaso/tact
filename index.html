@@ -85,448 +85,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0a0a0c;
-    --ink-soft: #1a1a1e;
-    --paper: #fafaf7;
-    --paper-warm: #f4f2ec;
-    --hairline: rgba(10, 10, 12, 0.08);
-    --hairline-strong: rgba(10, 10, 12, 0.14);
-    /* Both pass WCAG AA (4.5:1) on the paper background. They were 0.55 and
-       0.35, which left small labels and the help section titles at about
-       2.4:1, too faint for low-vision readers. */
-    --muted: rgba(10, 10, 12, 0.66);
-    --muted-soft: rgba(10, 10, 12, 0.6);
-  }
-  html, body, #root {
-    height: 100%;
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Geist", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow: hidden;
-  }
-  .serif { font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif; font-weight: 400; }
-  .mono { font-family: "Geist Mono", "JetBrains Mono", "SF Mono", ui-monospace, monospace; }
-
-  #chrome-bg {
-    position: fixed; inset: 0;
-    width: 100vw; height: 100vh;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 1;
-  }
-  .grain {
-    position: fixed; inset: 0; z-index: 1; pointer-events: none;
-    opacity: 0.35;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.06  0 0 0 0 0.06  0 0 0 0 0.07  0 0 0 0.42 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    mix-blend-mode: multiply;
-  }
-
-  .focus-ring:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 4px;
-    border-radius: 8px;
-  }
-
-  @keyframes drift {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-  .drift { animation: drift 60s linear infinite; }
-
-  @keyframes mic-pulse {
-    0%, 100% { transform: scale(1); opacity: 0.55; }
-    50% { transform: scale(1.6); opacity: 0; }
-  }
-  .mic-pulse::before, .mic-pulse::after {
-    content: ""; position: absolute; inset: 0; border-radius: 999px;
-    border: 1.5px solid rgba(10,10,12,0.4);
-    animation: mic-pulse 2.4s ease-out infinite;
-  }
-  .mic-pulse::after { animation-delay: 1.2s; }
-
-  @keyframes wave {
-    0%, 100% { transform: scaleY(0.35); }
-    50%      { transform: scaleY(1); }
-  }
-  .wbar { animation: wave 1.1s ease-in-out infinite; transform-origin: center; }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .rise { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  @keyframes rise-slow {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .rise-slow { animation: rise-slow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-
-  /* The ideas in the text box: the old one floats up and fades, the new one
-     comes up letter by letter, like dots rising from the page. */
-  @keyframes idea-in  { from { opacity: 0; transform: translateY(0.75em); } to { opacity: 1; transform: none; } }
-  @keyframes idea-out { to { opacity: 0; transform: translateY(-0.75em); } }
-  .idea > span { display: inline-block; white-space: pre; animation: idea-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-  .idea-out { animation: idea-out 0.35s ease-in both; }
-
-  /* Readers who ask their system for less motion get the page at once, still. */
-  @media (prefers-reduced-motion: reduce) {
-    .rise, .rise-slow, .drift, .wbar, .idea > span { animation: none; }
-    .idea-out { display: none; }
-    .mic-pulse::before, .mic-pulse::after { display: none; }
-  }
-
-  .btn {
-    position: relative;
-    display: inline-flex; align-items: center; justify-content: center;
-    white-space: nowrap; /* a label split over three lines reads as broken on phones */
-    gap: 10px;
-    padding: 14px 22px;
-    border-radius: 999px;
-    background: var(--ink);
-    color: var(--paper);
-    font-weight: 500;
-    font-size: 15px;
-    letter-spacing: -0.005em;
-    transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.2s ease;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.18) inset, 0 6px 22px rgba(10,10,12,0.18);
-    cursor: pointer;
-    user-select: none;
-  }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 1px 0 rgba(255,255,255,0.22) inset, 0 14px 36px rgba(10,10,12,0.22); }
-  .btn:active { transform: translateY(0); }
-  .btn-ghost {
-    background: transparent;
-    color: var(--ink);
-    box-shadow: 0 0 0 1px var(--hairline-strong) inset;
-  }
-  .btn-ghost:hover { background: rgba(10,10,12,0.04); }
-
-  .card {
-    background: rgba(250,250,247,0.82);
-    backdrop-filter: blur(14px) saturate(1.1);
-    -webkit-backdrop-filter: blur(14px) saturate(1.1);
-    border-radius: 22px;
-    box-shadow: 0 0 0 1px var(--hairline) inset, 0 30px 80px -30px rgba(10,10,12,0.18);
-  }
-
-  .bd {
-    width: 7px; height: 7px; border-radius: 999px;
-    background: radial-gradient(circle at 30% 30%, #2a2a2e, #08080a 70%);
-    box-shadow: 0 1px 1.5px rgba(255,255,255,0.4) inset, 0 1px 2px rgba(0,0,0,0.18);
-  }
-  .bd.off { background: transparent; box-shadow: 0 0 0 1px rgba(10,10,12,0.06) inset; }
-
-  .nice-scroll::-webkit-scrollbar { width: 6px; }
-  .nice-scroll::-webkit-scrollbar-thumb { background: rgba(10,10,12,0.18); border-radius: 999px; }
-
-  @keyframes float-soft {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
-  }
-  .float-soft { animation: float-soft 8s ease-in-out infinite; }
-</style>
+<link rel="stylesheet" href="ui/tact.css?v=828026d1" />
 </head>
 <body>
 <canvas id="chrome-bg" aria-hidden="true"></canvas>
 <div class="grain"></div>
 <div id="root" class="relative" style="z-index:2;"></div>
-
-<!-- ─── Sound system ─────────────────────────────────────────────────────── -->
 <script>
-(function () {
-  let ctx = null;
-  let master = null;
-  let enabled = (function() {
-    try { return localStorage.getItem("tact-sound") !== "off"; }
-    catch (e) { return true; }
-  })();
-
-  function ensure() {
-    if (ctx) return ctx;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return null;
-    ctx = new AC();
-    master = ctx.createGain();
-    master.gain.value = 0.4;
-    master.connect(ctx.destination);
-    return ctx;
-  }
-
-  // iPhones route Web Audio through the ringer, so with the silent switch on
-  // every chime was muted. Declaring the page as "playback" (Safari 16.4+)
-  // makes it behave like a video instead. Older iOS gets the same result from
-  // one silent <audio> play inside a tap.
-  var SILENT_WAV = "data:audio/wav;base64,UklGRnQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YVAAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==";
-  var recording = false;
-  var silentPlayed = false;
-  function setSession(type) {
-    try { if (navigator.audioSession) navigator.audioSession.type = type; } catch (e) {}
-  }
-
-  function wake() {
-    var c = ensure();
-    if (!c) return;
-    if (!recording) setSession("playback");
-    if (!navigator.audioSession && !silentPlayed) {
-      silentPlayed = true;
-      try { var a = new Audio(SILENT_WAV); a.setAttribute("playsinline", ""); a.play().catch(function() { silentPlayed = false; }); } catch (e) {}
-    }
-    // Safari can also leave the context "interrupted" (after the mic, a call,
-    // or switching apps), not only "suspended".
-    if (c.state !== "running") c.resume().catch(function() {});
-  }
-
-  // Safari only unlocks audio on the end of a tap (touchend/click), never on
-  // touchstart, so listen to both ends of the gesture.
-  ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"].forEach(function(ev) {
-    window.addEventListener(ev, wake, { once: false, passive: true });
-  });
-  document.addEventListener("visibilitychange", function() {
-    if (document.visibilityState === "visible" && ctx && ctx.state !== "running") ctx.resume().catch(function() {});
-  });
-
-  function envelope(node, t0, attack, hold, release, peak) {
-    peak = peak || 1;
-    node.gain.cancelScheduledValues(t0);
-    node.gain.setValueAtTime(0.0001, t0);
-    node.gain.exponentialRampToValueAtTime(peak, t0 + attack);
-    node.gain.setValueAtTime(peak, t0 + attack + hold);
-    node.gain.exponentialRampToValueAtTime(0.0001, t0 + attack + hold + release);
-  }
-
-  function chime(freqs, opts) {
-    opts = opts || {};
-    var gain = opts.gain !== undefined ? opts.gain : 0.5;
-    var attack = opts.attack !== undefined ? opts.attack : 0.01;
-    var hold = opts.hold !== undefined ? opts.hold : 0.04;
-    var release = opts.release !== undefined ? opts.release : 0.5;
-    var detune = opts.detune || 0;
-    if (!enabled) return;
-    var c = ensure(); if (!c) return;
-    var t = c.currentTime;
-    var out = c.createGain();
-    out.gain.value = gain;
-    var lpf = c.createBiquadFilter();
-    lpf.type = "lowpass";
-    lpf.frequency.value = 4800;
-    lpf.Q.value = 0.4;
-    out.connect(lpf);
-    lpf.connect(master);
-    freqs.forEach(function(f, i) {
-      var o = c.createOscillator();
-      o.type = "sine";
-      o.frequency.value = f;
-      o.detune.value = detune + (i - freqs.length / 2) * 1.5;
-      var g = c.createGain();
-      g.gain.value = 0;
-      o.connect(g);
-      g.connect(out);
-      envelope(g, t, attack, hold, release, 1 / freqs.length);
-      o.start(t);
-      o.stop(t + attack + hold + release + 0.05);
-    });
-  }
-
-  function noiseBurst(opts) {
-    opts = opts || {};
-    var duration = opts.duration !== undefined ? opts.duration : 0.2;
-    var gain = opts.gain !== undefined ? opts.gain : 0.15;
-    var freq = opts.freq !== undefined ? opts.freq : 2000;
-    var q = opts.q !== undefined ? opts.q : 1.2;
-    var type = opts.type || "bandpass";
-    if (!enabled) return;
-    var c = ensure(); if (!c) return;
-    var t = c.currentTime;
-    var len = Math.max(1, Math.floor(c.sampleRate * duration));
-    var buf = c.createBuffer(1, len, c.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-    var src = c.createBufferSource();
-    src.buffer = buf;
-    var f = c.createBiquadFilter();
-    f.type = type;
-    f.frequency.value = freq;
-    f.Q.value = q;
-    var g = c.createGain();
-    g.gain.value = 0;
-    src.connect(f);
-    f.connect(g);
-    g.connect(master);
-    envelope(g, t, 0.005, 0.02, duration, gain);
-    src.start(t);
-    src.stop(t + duration + 0.05);
-  }
-
-  function startPad() {
-    if (!enabled) return null;
-    var c = ensure(); if (!c) return null;
-    var t = c.currentTime;
-    var g = c.createGain();
-    g.gain.value = 0;
-    var lpf = c.createBiquadFilter();
-    lpf.type = "lowpass";
-    lpf.frequency.value = 1200;
-    g.connect(lpf);
-    lpf.connect(master);
-    var o1 = c.createOscillator();
-    o1.type = "sine"; o1.frequency.value = 220; o1.detune.value = -4;
-    var o2 = c.createOscillator();
-    o2.type = "sine"; o2.frequency.value = 330; o2.detune.value = +5;
-    var o3 = c.createOscillator();
-    o3.type = "sine"; o3.frequency.value = 165; o3.detune.value = +2;
-    var tremolo = c.createOscillator();
-    tremolo.frequency.value = 0.18;
-    var tremGain = c.createGain();
-    tremGain.gain.value = 0.06;
-    tremolo.connect(tremGain);
-    tremGain.connect(g.gain);
-    [o1, o2, o3].forEach(function(o) { o.connect(g); });
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.18, t + 1.2);
-    o1.start(t); o2.start(t); o3.start(t); tremolo.start(t);
-    return {
-      stop: function() {
-        var now = c.currentTime;
-        g.gain.cancelScheduledValues(now);
-        g.gain.setValueAtTime(g.gain.value, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
-        [o1, o2, o3, tremolo].forEach(function(o) { o.stop(now + 0.7); });
-      }
-    };
-  }
-
-  var sounds = {
-    tap:        function() { chime([880, 1320], { gain: 0.18, attack: 0.005, hold: 0.02, release: 0.18 }); },
-    hover:      function() { chime([1760], { gain: 0.05, attack: 0.005, hold: 0.01, release: 0.12 }); },
-    listenStart: function() {
-      chime([523, 659], { gain: 0.28, attack: 0.01, hold: 0.05, release: 0.45 });
-      setTimeout(function() { chime([784, 988], { gain: 0.22, attack: 0.01, hold: 0.04, release: 0.5 }); }, 110);
-    },
-    listenEnd: function() {
-      chime([987], { gain: 0.22, attack: 0.01, hold: 0.04, release: 0.3 });
-      setTimeout(function() { chime([659.25, 783.99], { gain: 0.24, attack: 0.01, hold: 0.05, release: 0.6 }); }, 130);
-    },
-    ready: function() {
-      chime([220], { gain: 0.10, attack: 0.04, hold: 0.06, release: 0.5 });
-      setTimeout(function() { chime([277, 329.6], { gain: 0.12, attack: 0.04, hold: 0.07, release: 0.7 }); }, 110);
-      setTimeout(function() { chime([440, 554], { gain: 0.10, attack: 0.04, hold: 0.07, release: 0.85 }); }, 280);
-    },
-    pageTurn: function() {
-      chime([240], { gain: 0.32, attack: 0.001, hold: 0.005, release: 0.18 });
-    },
-    download: function() {
-      noiseBurst({ duration: 0.04, gain: 0.32, freq: 280, q: 6, type: "bandpass" });
-      setTimeout(function() { chime([180], { gain: 0.18, attack: 0.001, hold: 0.005, release: 0.12 }); }, 8);
-    },
-    startLoader: function() {
-      if (!enabled) return null;
-      var alive = true;
-      var tick = function() {
-        if (!alive || !enabled) return;
-        chime([110], { gain: 0.12, attack: 0.005, hold: 0.04, release: 0.35 });
-        setTimeout(function() { if (alive && enabled) chime([138], { gain: 0.08, attack: 0.005, hold: 0.03, release: 0.3 }); }, 140);
-      };
-      tick();
-      var id = setInterval(tick, 1400);
-      return { stop: function() { alive = false; clearInterval(id); } };
-    },
-    toggle: function() { chime([1175], { gain: 0.16, attack: 0.005, hold: 0.02, release: 0.18 }); },
-    type:   function() { noiseBurst({ duration: 0.025, gain: 0.06, freq: 3200, q: 8, type: "bandpass" }); },
-    startPad: startPad,
-  };
-
-  window.SFX = {
-    play: function(name) {
-      if (ctx && ctx.state !== "running") ctx.resume().catch(function() {});
-      if (sounds[name]) sounds[name]();
-    },
-    // The microphone cannot run under a "playback" session, so hand the
-    // session back to Safari while listening and take it again afterwards.
-    recording: function(on) {
-      recording = !!on;
-      setSession(on ? "auto" : "playback");
-    },
-    startPad: function() { return sounds.startPad(); },
-    startLoader: function() { return sounds.startLoader(); },
-    isEnabled: function() { return enabled; },
-    setEnabled: function(v) {
-      enabled = !!v;
-      try { localStorage.setItem("tact-sound", v ? "on" : "off"); } catch (e) {}
-    },
-  };
-})();
+  // Opened from the disk the browser refuses to load the parts of the page: say how to open it.
+  if (location.protocol === "file:") document.getElementById("root").innerHTML = '<p class="serif" style="max-width:640px;margin:18vh auto;padding:0 24px;font-size:24px;line-height:1.5">To use Tact from your computer, open a terminal in this folder, run <span class="mono" style="font-size:17px">python3 -m http.server 8080</span> and go to <span class="mono" style="font-size:17px">localhost:8080</span></p>';
 </script>
 
-<!-- ─── Liquid chrome WebGL background ──────────────────────────────────── -->
-<script>
-(function () {
-  var canvas = document.getElementById("chrome-bg");
-  if (!canvas) return;
-  var gl = canvas.getContext("webgl", { antialias: true, premultipliedAlpha: false });
-  if (!gl) return;
 
-  var vert = "\n    attribute vec2 a_pos;\n    void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }\n  ";
-  var frag = "\n    precision highp float;\n    uniform vec2  u_res;\n    uniform float u_time;\n    uniform vec2  u_mouse;\n\n    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n    float noise(vec2 p){\n      vec2 i = floor(p), f = fract(p);\n      float a = hash(i);\n      float b = hash(i + vec2(1.0,0.0));\n      float c = hash(i + vec2(0.0,1.0));\n      float d = hash(i + vec2(1.0,1.0));\n      vec2 u = f*f*(3.0-2.0*f);\n      return mix(a,b,u.x) + (c-a)*u.y*(1.0-u.x) + (d-b)*u.x*u.y;\n    }\n    float fbm(vec2 p){\n      float v = 0.0; float a = 0.5;\n      for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.02; a *= 0.5; }\n      return v;\n    }\n\n    void main(){\n      vec2 uv = (gl_FragCoord.xy - 0.5*u_res) / min(u_res.x, u_res.y);\n      vec2 p = uv * 1.4;\n      float t = u_time * 0.06;\n\n      vec2 m = (u_mouse - 0.5*u_res)/min(u_res.x,u_res.y);\n      vec2 q = p + 0.18*vec2(fbm(p + t), fbm(p - t + 3.1));\n      vec2 r = q + 0.22*vec2(fbm(q + 1.7*m + t*1.3), fbm(q + 4.2 - t));\n\n      float f = fbm(r * 1.2 + t*0.5);\n\n      float ridge = sin( (r.x*2.4 + r.y*1.1) * 3.14159 + f*5.0 + t*1.2 );\n      ridge = 0.5 + 0.5 * ridge;\n      ridge = pow(ridge, 1.8);\n\n      vec3 ivory  = vec3(0.972, 0.964, 0.945);\n      vec3 bone   = vec3(0.918, 0.906, 0.879);\n      vec3 pearl  = vec3(0.835, 0.835, 0.842);\n      vec3 ink    = vec3(0.760, 0.748, 0.735);\n\n      vec3 col = mix(ivory, bone, smoothstep(0.15, 0.85, f));\n      col = mix(col, pearl, ridge*0.55);\n      col = mix(col, ink, smoothstep(0.7, 1.05, ridge*0.9 + f*0.4) * 0.35);\n\n      col += 0.012 * sin(vec3(0.0, 0.6, 1.2) + t*1.4 + f*3.0);\n\n      float v = smoothstep(1.25, 0.35, length(uv*vec2(1.0, 0.95)));\n      col *= mix(0.9, 1.0, v);\n\n      gl_FragColor = vec4(col, 1.0);\n    }\n  ";
-
-  function compile(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
-    return s;
-  }
-  var prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vert));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
-  gl.linkProgram(prog);
-  gl.useProgram(prog);
-
-  var buf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
-  var a_pos = gl.getAttribLocation(prog, "a_pos");
-  gl.enableVertexAttribArray(a_pos);
-  gl.vertexAttribPointer(a_pos, 2, gl.FLOAT, false, 0, 0);
-
-  var u_res   = gl.getUniformLocation(prog, "u_res");
-  var u_time  = gl.getUniformLocation(prog, "u_time");
-  var u_mouse = gl.getUniformLocation(prog, "u_mouse");
-
-  var mouse = [window.innerWidth * 0.5, window.innerHeight * 0.5];
-  var target = mouse.slice();
-  window.addEventListener("pointermove", function(e) {
-    target = [e.clientX, window.innerHeight - e.clientY];
-  });
-
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width  = Math.floor(window.innerWidth  * dpr);
-    canvas.height = Math.floor(window.innerHeight * dpr);
-    canvas.style.width  = window.innerWidth  + "px";
-    canvas.style.height = window.innerHeight + "px";
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  var start = performance.now();
-  function frame() {
-    mouse[0] += (target[0] - mouse[0]) * 0.05;
-    mouse[1] += (target[1] - mouse[1]) * 0.05;
-    gl.uniform2f(u_res,   canvas.width, canvas.height);
-    gl.uniform1f(u_time,  (performance.now() - start) / 1000);
-    gl.uniform2f(u_mouse, mouse[0] * (window.devicePixelRatio || 1), mouse[1] * (window.devicePixelRatio || 1));
-    gl.drawArrays(gl.TRIANGLES, 0, 6);
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
-</script>
+<script src="ui/sound.js?v=6a647cc9"></script>
+<script src="ui/background.js?v=e8dadd12"></script>
 
 <!-- ─── Tact core: braille, story service, print geometry, pictures, pages ─── -->
 <!-- Plain scripts, no build. The same files run in the tests (tests/). -->
@@ -543,15 +115,15 @@
 <script src="core/memory.js?v=4d959560"></script>
 <script src="core/labels.js?v=b109f7f8"></script>
 <script src="core/cards.js?v=b9fa12ba"></script>
-<script src="core/art.js?v=15de621a"></script>
+<script src="core/art.js?v=80f5c059"></script>
 <script src="core/mind.js?v=70e16e00"></script>
 <script src="core/files.js?v=87ade073"></script>
 
 
 <!-- ─── React app ────────────────────────────────────────────────────────── -->
+<script src="ui/copy.js?v=5c26626d"></script>
+<script type="text/babel" src="ui/parts.jsx?v=1d7f645c"></script>
 <script type="text/babel">
-const { useState, useEffect, useRef, useMemo } = React;
-
 // ─── Demo pages (shown when WebGPU/LLM unavailable) ──────────────────────────
 const DEMO_PAGES = {
   en: [
@@ -580,369 +152,6 @@ const DEMO_PAGES = {
         elements: [{ shape: "moon", scale: 1.3, position: "center", mirror: false },
                    { shape: "flower_simple", scale: 0.7, position: "left", mirror: false }] } },
   ],
-};
-
-// ─── Blob loader ─────────────────────────────────────────────────────────────
-function BlobLoader({ size = 220 }) {
-  const [t, setT] = useState(0);
-  const raf = useRef(0);
-  useEffect(() => {
-    let start = performance.now();
-    const tick = () => { setT((performance.now() - start) / 1000); raf.current = requestAnimationFrame(tick); };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
-  }, []);
-
-  const N = 9, cx = 100, cy = 100, baseR = 56;
-  const pts = [];
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * Math.PI * 2;
-    const wob = Math.sin(t * 0.9 + i * 1.7) * 6 + Math.sin(t * 1.4 + i * 0.6) * 4 + Math.cos(t * 0.5 + i * 2.1) * 5;
-    pts.push([cx + Math.cos(a) * (baseR + wob), cy + Math.sin(a) * (baseR + wob)]);
-  }
-  const path = (() => {
-    const p = pts, n = p.length;
-    let d = `M ${p[0][0].toFixed(2)},${p[0][1].toFixed(2)} `;
-    for (let i = 0; i < n; i++) {
-      const p0 = p[(i-1+n)%n], p1 = p[i], p2 = p[(i+1)%n], p3 = p[(i+2)%n];
-      const c1x = p1[0]+(p2[0]-p0[0])/6, c1y = p1[1]+(p2[1]-p0[1])/6;
-      const c2x = p2[0]-(p3[0]-p1[0])/6, c2y = p2[1]-(p3[1]-p1[1])/6;
-      d += `C ${c1x.toFixed(2)},${c1y.toFixed(2)} ${c2x.toFixed(2)},${c2y.toFixed(2)} ${p2[0].toFixed(2)},${p2[1].toFixed(2)} `;
-    }
-    return d + "Z";
-  })();
-  const sat = (phase, dist, r) => {
-    const a = t * 0.6 + phase;
-    return { cx: cx+Math.cos(a)*dist+Math.sin(t*1.3+phase)*3, cy: cy+Math.sin(a)*dist+Math.cos(t*0.9+phase)*3, r: r+Math.sin(t*1.7+phase)*2 };
-  };
-  const s1 = sat(0, 44, 14), s2 = sat(2.1, 40, 11), s3 = sat(4.3, 48, 9);
-  return (
-    <svg width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
-      <defs>
-        <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" /><feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" /></filter>
-        <radialGradient id="blobFill" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#0a0a0c" /><stop offset="100%" stopColor="#0a0a0c" /></radialGradient>
-      </defs>
-      <g filter="url(#goo)">
-        <path d={path} fill="url(#blobFill)" />
-        <circle cx={s1.cx} cy={s1.cy} r={s1.r} fill="url(#blobFill)" />
-        <circle cx={s2.cx} cy={s2.cy} r={s2.r} fill="url(#blobFill)" />
-        <circle cx={s3.cx} cy={s3.cy} r={s3.r} fill="url(#blobFill)" />
-      </g>
-    </svg>
-  );
-}
-
-// ─── i18n ─────────────────────────────────────────────────────────────────────
-const COPY = {
-  en: {
-    eyebrow:    "Stories you can read with your fingers",
-    headline:   "Tell me a story…",
-    sub:        "Speak your idea. We'll write it, translate it to braille, and prepare a tactile page you can print at home.",
-    tap:        "Tap to speak",
-    noVoice:    "Voice input does not work in this browser. Type your idea in the box below.",
-    micBlocked: "The microphone is blocked for this site. Allow it in the browser, or type your idea in the box below.",
-    listening:  "Listening…",
-    oneMoment:  "One moment…",
-    reading:    "Reading your idea…",
-    notHeard:   "I did not hear anything. Tap and try again, or type in the box below.",
-    noIdea:     "I did not catch what to make. Say for example: labels for salt and pepper.",
-    voiceFailed: "Voice input stopped working. Check the connection, or type your idea in the box below.",
-    cancel:     "Go back",
-    bigModel:   "The story service did not answer, so a writing model is being downloaded to this device (up to 1.8 GB). It can take minutes: you can go back.",
-    stop:       "Tap to stop",
-    or:         "or type below",
-    // What the text box shows, one at a time. tests/request reads them all.
-    examples: {
-      story: ["a cat on the moon", "a paper boat", "a lost little robot", "a snail in a race", "a dragon with hiccups", "a whale that sings", "a shy ghost", "a fox in the snow", "a penguin on holiday", "a hungry cloud", "a lighthouse that is bored", "two friends and a kite", "a very tired knight", "a mouse who is a detective", "a pumpkin with big dreams", "an owl afraid of the dark"],
-      memory: ["a memory of fruit", "sea memory game", "a memory of music", "farm memory game", "Christmas memory game", "a memory of magic", "a memory about sport", "forest memory game", "a memory game with vehicles", "a memory game about school"],
-      labels: ["labels for spices", "labels for books", "labels for the kitchen", "labels: salt, pepper", "labels for the toy boxes", "labels for tea, coffee and sugar", "labels for the bathroom", "labels for school folders"],
-      cards: ["forest animal cards", "cards about fruit", "cards about insects", "cards about music", "cards about sport", "farm animal cards", "cards about magic", "collectible cards of sea animals"],
-    },
-    make: { idle: "Create", story: "Make my story", memory: "Make the game", labels: "Make the labels", cards: "Make the cards", art: "Make the picture" },
-    pieces: {
-      title:   { memory: "Your memory game", labels: "Your labels", cards: "Your cards" },
-      ready:   { memory: "Your memory game is ready.", labels: "Your labels are ready.", cards: "Your cards are ready." },
-      count:   { memory: (n) => `${n} pairs`, labels: (n) => n === 1 ? "1 label" : `${n} labels`, cards: (n) => n === 1 ? "1 card" : `${n} cards` },
-      card: "Card", prev: "Previous card", next: "Next card",
-      print: (n, plates) => `Prints standing up, 2 mm thick, with the brim on. ${n === 1 ? "One piece" : n + " pieces"} on ${plates === 1 ? "one plate" : plates + " plates"}.`,
-      stl: "Download for 3D printer", pdf: "Download for swell paper", brf: "Download braille",
-      pdfHint: "An A4 PDF for swell (microcapsule) paper, with lines to cut along",
-      change: { memory: "Change theme", labels: "Change the words", cards: "Change theme" },
-      again: "Make something else", asStory: "I wanted a story",
-      fewer: (n) => `There are ${n} pictures for this theme, so I made ${n}.`,
-      noPicture: "A picture did not load, so it is missing here and in the files. Check the connection and try again.",
-      noLetter: (list) => `No raised letter for ${list}: it is only in the braille.`,
-      small: (list) => `The raised letters are very small on: ${list}. The braille is full size.`,
-      problem: (list) => `Something does not fit well on: ${list}. Shorter words will help.`,
-      preparing: "Preparing the pictures…",
-      byModel: "The facts on these cards were written by artificial intelligence: check them before printing.",
-      noModel: "The artificial intelligence did not answer, so I read your sentence with simple rules. Check that it is what you wanted.",
-      failed: "Something went wrong and nothing was made. Your words are still in the box: try again.",
-    },
-    art: {
-      title: "Your tactile picture",
-      ask: "What shall I change?", hint: "the moon larger", send: "Change", speak: "Say the change", stop: "Finish speaking",
-      working: "One moment…", again: "Hear it again", undo: "Back to the one before", accept: "Do it that way",
-      undone: "I went back to the one before.", noUndo: "There is no picture before this one.",
-      name: "Title", author: "Made by", private: "The name stays on your computer.",
-      tooLong: (n, max) => `Title and name take ${n} braille cells, and the line holds ${max}. Shorten them to download.`,
-      lacking: (list) => `I have no picture for ${list}.`,
-      unchanged: "I changed nothing.",
-      nothing: (list) => `I have no picture for ${list}, so there is nothing to put on the board yet. Try with other things.`,
-      empty: "What should be in the picture? For example: a picture with a boat and the moon.",
-      rules: "The artificial intelligence did not answer, so I read your words with simple rules.",
-      failed: "Something went wrong, and nothing has changed. Try again.",
-    },
-    ask: {
-      memory: "What should the memory game be about?", cards: "What should the cards be about?", labels: "Which words go on the labels?",
-      unknown: (topic) => `I have no pictures for “${topic}” yet. These are the themes I can make:`,
-      few: (topic, n) => `For “${topic}” I have only ${n === 1 ? "one picture" : n + " pictures"}, not enough for a memory game. These are the themes I can make:`,
-      pick: "These are the themes I can make:",
-      words: "One on each line, or separated by commas.",
-      suggested: "Here is a list to start from. Change it as you like.",
-      check: "This is what I understood. Check it before I make them.",
-      wordsLabel: "Words for the labels",
-    },
-    gradeLabel: "Braille",
-    grade1:     "Uncontracted",
-    grade2:     "Contracted",
-    grade1Hint: "Grade 1: one cell per letter",
-    grade2Hint: "Grade 2 (UEB): with contractions",
-    noBraille: (list) => `There is no braille for ${list}: a blank space is left in its place. Write it in words.`,
-    grade2Failed: "Contracted braille could not load, so this story is in uncontracted braille.",
-    weaving:    "Weaving your story…",
-    generating: "Writing your story…",
-    modelDownloading: "Downloading AI model…",
-    modelCached: "Loading AI model (already on your device)…",
-    brailleTranslating: "Translating to braille…",
-    facts: [
-      "Braille was invented by Louis Braille when he was 15. Homework existed back then too.",
-      "Trained fingertips read braille at up to 125 words a minute. Speedy little readers!",
-      "A 3D printer builds your page layer by layer, like a very thin lasagna.",
-      "The dots on your page will be about as tall as two sheets of paper stacked up.",
-      "Cats can't read braille. They prefer to sit on it.",
-      "The very first braille books were huge, bigger than a pizza box.",
-      "Each of your fingertips has about 3,000 touch sensors. Tiny superheroes.",
-      "Astronauts' fingers puff up in space, which makes reading braille extra tricky.",
-      "An elephant's trunk is sensitive enough to pick up a single blade of grass. Great braille potential.",
-    ],
-    yourStory:  "Your story",
-    page:       "Page",
-    of:         "of",
-    download:   "Download print file",
-    downloadBraille: "Download braille",
-    downloadBrailleHint: "A .brf braille file to open in Duxbury or send to an embosser",
-    again:      "Tell another",
-    demoNotice: "AI writing off · your own words become real braille",
-    hints: ["a brave robot lost in the snow","the moon's secret garden","two friends and a paper boat","a bear who collects rainbows","a pirate cat sailing to the moon"],
-    footer: "Open source · No account · Works with any FDM 3D printer",
-    about: { short: "About", label: "About Tact: what it is and who it is for", more: "About the project: what Tact is, who it is for and who made it" },
-    help: {
-      button: "Help and printing guide",
-      title: "How to print, and how it works",
-      close: "Close",
-      groups: [
-        { name: "What you can make", items: [
-          { q: "Stories",
-            a: "Say an idea or type it in the box. Tact writes a short story and turns it into braille pages with a raised picture, ready to print." },
-          { q: "Memory game",
-            a: "Ask for \"a memory game with\" and a theme. Each pair has two 70 by 70 mm cards with the same raised picture and word in braille. The back is smooth so face-down cards feel the same, and a cut corner shows which way is up." },
-          { q: "Labels",
-            a: "Ask for \"labels for\" followed by the words you need. Each label has the word in raised letters and in braille, plus two slots for an elastic band so it holds on a jar without glue." },
-          { q: "Collectible cards",
-            a: "Ask for \"collectible cards of\" and a theme. Each card is 70 by 100 mm, with a big raised picture and the name on the front, and facts in braille with the card number on the back." },
-          { q: "Tactile picture",
-            a: "Ask for \"a picture with\" and what goes in it, such as a boat on the sea and the moon. Tact tells you in words what is on the board and where. Then say what to change, as many times as you like: \"the moon larger\", \"take away the waves\", \"go back\". Nothing else moves." },
-        ]},
-        { name: "Printing", items: [
-          { q: "How do I print the page?",
-            a: "Download the .stl file and open it in your printer's slicing program (Cura, PrusaSlicer, OrcaSlicer, or whatever came with the machine). The page is already standing on its bottom edge, the position that gives the roundest dots: do not lay it down. It is 2 mm thick and 150 mm tall, so turn on a brim of 8 mm and keep the bed clean. You do not need supports, and they would scar the dots, even if the program suggests them. The normal 0.2 mm layer and a 0.4 mm nozzle are fine. At a slow speed, about 40 mm per second, a page takes around five and a half hours and 58 grams of plastic." },
-          { q: "How do I print cards and labels?",
-            a: "The .stl file already has them standing on their bottom edge, up to eight on a plate: that way the dots come out rounder, and a card can have something to touch on both sides. Do not lay them down. Turn on the brim, because they are tall and only 2 mm thick, and print one or two before a whole plate. If you need more than one plate, you get a .zip with one file for each. Without a 3D printer there is the PDF for swell paper, and the braille file for an embosser." },
-          { q: "Which material should I use?",
-            a: "Start with PLA. It is cheap, it prints well on any machine, and it tells you whether your settings are right. Once that works, move to PETG, which stands up much better to small hands and does not soften on a warm day. TPU is soft and bends instead of snapping, but it is the hardest to print, even more so standing up, so leave it for last." },
-          { q: "What printer do I need?",
-            a: "Any FDM printer with a bed of at least 180 by 180 mm, which leaves room for the brim, and 150 mm of height. Cheap machines are fine: an Ender 3, a Kingroon KP3S, an Elegoo Neptune all work. Nothing special is required, no unusual nozzle and no particular bed." },
-          { q: "Is there a ready-made settings file?",
-            a: "Yes. The repository has a print-profiles folder with a profile for OrcaSlicer and Bambu Studio, one for PrusaSlicer and SuperSlicer, and one for Cura. Import it once and every page prints with the right settings, with no numbers to type in. It is at github.com/thatsfaso/tact in the print-profiles folder." },
-          { q: "I do not have a 3D printer",
-            a: "Many public libraries and fablabs have one and let people use it, often for free or close to it. Searching for \"fablab\" together with your town name usually finds them. There are also online printing services you can send the .stl file to, though the cost per page climbs a lot compared with printing it yourself." },
-        ]},
-        { name: "Reading the page", items: [
-          { q: "How is the page read?",
-            a: "When there is an illustration it sits in the top-right corner, like in a picture book: the first four lines are a little shorter to make room for it, and every line after that runs the full width. The story opens with a paragraph indent. You read left to right and top to bottom, the same as any text, and every line starts at the same left edge. Each page carries its number in braille at the right end of the last line, after a short gap, so the cards can be put back in order by touch." },
-          { q: "Uncontracted or contracted braille?",
-            a: "Uncontracted braille (Grade 1) spells every word letter by letter. Contracted braille (Grade 2) uses short forms for common words and letter groups, such as one cell for \"the\" or \"and\". Many children learn contractions from the start, others begin uncontracted, so for English you can choose under the text box. Contracted English follows Unified English Braille and is translated by liblouis, the same open translator used by braille software. Italian braille has only the uncontracted form." },
-        ]},
-        { name: "About", items: [
-          { q: "Who made this?",
-            a: "Tact was created and built by Iliano Fasolino, a Master's student in Computer Science at the University of Milan (Universit\u00e0 degli Studi di Milano). It started from a simple observation: a sighted child can ask for a story about anything and hold it that same evening, and a blind child cannot. All of the code is public and reusable under the MIT licence, at github.com/thatsfaso/tact." },
-        ]},
-      ],
-    },
-    inputLabel: "Describe what you want to make: a story, a memory game, labels, collectible cards or a tactile picture",
-    useIdea: "Use this idea:",
-    resultRegion: "Your finished story",
-    ready: "Your story is ready.",
-    pictureShows: "The picture shows:",
-    prevPage: "Previous page",
-    nextPage: "Next page",
-    goToPage: "Go to page",
-  },
-  it: {
-    eyebrow:    "Storie da leggere con le dita",
-    headline:   "Raccontami una storia…",
-    sub:        "Dimmi la tua idea. La scriviamo, la traduciamo in braille e prepariamo una pagina tattile da stampare a casa.",
-    tap:        "Tocca e parla",
-    noVoice:    "In questo browser la dettatura non funziona. Scrivi la tua idea nella casella qui sotto.",
-    micBlocked: "Il microfono è bloccato per questo sito. Consentilo nel browser, oppure scrivi la tua idea nella casella qui sotto.",
-    listening:  "Ti ascolto…",
-    oneMoment:  "Un attimo…",
-    reading:    "Leggo la tua idea…",
-    notHeard:   "Non ho sentito niente. Tocca e riprova, oppure scrivi nella casella qui sotto.",
-    noIdea:     "Non ho capito cosa creare. Di' per esempio: etichette per il sale e il pepe.",
-    voiceFailed: "La dettatura si è interrotta. Controlla la connessione, oppure scrivi la tua idea nella casella qui sotto.",
-    cancel:     "Torna indietro",
-    bigModel:   "Il servizio delle storie non ha risposto, quindi sto scaricando sul dispositivo un modello che scrive (fino a 1,8 GB). Può volerci qualche minuto: puoi tornare indietro.",
-    stop:       "Tocca per fermare",
-    or:         "oppure scrivi qui sotto",
-    examples: {
-      story: ["un gatto sulla luna", "una barca di carta", "un robot sperduto", "una lumaca in gara", "un drago col singhiozzo", "una balena che canta", "un fantasma timido", "una volpe nella neve", "un pinguino in vacanza", "una nuvola golosa", "un faro che si annoia", "due amici e un aquilone", "un cavaliere molto stanco", "un topo investigatore", "una zucca con un grande sogno", "un gufo che ha paura del buio"],
-      memory: ["un memory di frutta", "memory del mare", "un memory sulla musica", "memory della fattoria", "un memory di Natale", "un memory delle fiabe", "un memory sullo sport", "memory del bosco", "un memory sui mezzi di trasporto", "un memory sulla scuola"],
-      labels: ["etichette da cucina", "etichette per i libri", "etichette per le spezie", "etichette: sale, pepe", "etichette per le scatole dei giochi", "etichette per tè, caffè e zucchero", "etichette per il bagno", "etichette per i quaderni"],
-      cards: ["carte degli animali", "carte della frutta", "carte sugli insetti", "carte sulla musica", "carte sullo sport", "carte della fattoria", "carte delle fiabe", "carte da collezione degli animali del mare"],
-    },
-    make: { idle: "Crea", story: "Crea la storia", memory: "Crea il memory", labels: "Crea le etichette", cards: "Crea le carte", art: "Crea il quadro" },
-    pieces: {
-      title:   { memory: "Il tuo memory", labels: "Le tue etichette", cards: "Le tue carte" },
-      ready:   { memory: "Il tuo memory è pronto.", labels: "Le tue etichette sono pronte.", cards: "Le tue carte sono pronte." },
-      count:   { memory: (n) => `${n} coppie`, labels: (n) => n === 1 ? "1 etichetta" : `${n} etichette`, cards: (n) => n === 1 ? "1 carta" : `${n} carte` },
-      card: "Carta", prev: "Carta precedente", next: "Carta successiva",
-      print: (n, plates) => `Si stampa in piedi, spesso 2 mm, con il brim acceso. ${n === 1 ? "Un pezzo" : n + " pezzi"} su ${plates === 1 ? "una lastra" : plates + " lastre"}.`,
-      stl: "Scarica per la stampante 3D", pdf: "Scarica per carta a microcapsule", brf: "Scarica braille",
-      pdfHint: "Un PDF in A4 per carta a microcapsule, con le linee da ritagliare",
-      change: { memory: "Cambia tema", labels: "Cambia le parole", cards: "Cambia tema" },
-      again: "Crea altro", asStory: "Volevo una storia",
-      fewer: (n) => `Per questo tema ho ${n} figure, quindi ne ho fatte ${n}.`,
-      noPicture: "Una figura non si è caricata, quindi manca qui e nei file. Controlla la connessione e riprova.",
-      noLetter: (list) => `Non c'è la lettera in rilievo per ${list}: si trova solo nel braille.`,
-      small: (list) => `Le lettere in rilievo sono molto piccole su: ${list}. Il braille è a misura piena.`,
-      problem: (list) => `Qualcosa non ci sta bene su: ${list}. Con parole più corte si risolve.`,
-      preparing: "Preparo le figure…",
-      byModel: "Alcune informazioni sulle carte le ha scritte l'intelligenza artificiale: controllale prima di stampare.",
-      noModel: "L'intelligenza artificiale non ha risposto, quindi ho letto la frase con regole semplici. Controlla che sia quello che volevi.",
-      failed: "Qualcosa è andato storto e non ho creato niente. Le tue parole sono ancora nella casella: riprova.",
-    },
-    art: {
-      title: "Il tuo quadro tattile",
-      ask: "Che cosa cambio?", hint: "la luna più grande", send: "Cambia", speak: "Di' la modifica", stop: "Ho finito di parlare",
-      working: "Un momento…", again: "Riascolta", undo: "Torna a quello di prima", accept: "Fai così",
-      undone: "Sono tornato a quello di prima.", noUndo: "Non c'è un quadro prima di questo.",
-      name: "Titolo", author: "Creato da", private: "Il nome resta sul tuo computer.",
-      tooLong: (n, max) => `Titolo e nome occupano ${n} celle braille, e la riga ne tiene ${max}. Accorciali per scaricare.`,
-      lacking: (list) => `Non ho la figura per ${list}.`,
-      unchanged: "Non ho cambiato nulla.",
-      nothing: (list) => `Non ho la figura per ${list}, quindi non c'è ancora niente da mettere nel quadro. Prova con altre cose.`,
-      empty: "Che cosa metto nel quadro? Per esempio: un quadro con una barca e la luna.",
-      rules: "L'intelligenza artificiale non ha risposto, quindi ho letto le parole con regole semplici.",
-      failed: "Qualcosa è andato storto, e non è cambiato niente. Riprova.",
-    },
-    ask: {
-      memory: "Di cosa faccio il memory?", cards: "Di cosa faccio le carte?", labels: "Quali parole scrivo sulle etichette?",
-      unknown: (topic) => `Per “${topic}” non ho ancora le figure. Questi sono i temi che so fare:`,
-      few: (topic, n) => `Per “${topic}” ho solo ${n === 1 ? "una figura, e non basta" : n + " figure, e non bastano"} per un memory. Questi sono i temi che so fare:`,
-      pick: "Questi sono i temi che so fare:",
-      words: "Una per riga, oppure separate da virgole.",
-      suggested: "Ecco un elenco per cominciare. Cambialo come vuoi.",
-      check: "Ho capito così. Controlla prima che le crei.",
-      wordsLabel: "Parole per le etichette",
-    },
-    gradeLabel: "Braille",
-    grade1:     "Integrale",
-    grade2:     "Contratto",
-    grade1Hint: "Grado 1: una cella per lettera",
-    grade2Hint: "Grado 2 (UEB): con contrazioni",
-    noBraille: (list) => `Non c'è il braille per ${list}: al suo posto resta uno spazio vuoto. Scrivilo a parole.`,
-    grade2Failed: "Il braille contratto non si è caricato, quindi questa storia è in braille integrale.",
-    weaving:    "Sto creando la storia…",
-    generating: "Sto scrivendo la storia…",
-    modelDownloading: "Scarico il modello AI…",
-    modelCached: "Carico il modello AI (già sul tuo dispositivo)…",
-    brailleTranslating: "Traduco in braille…",
-    facts: [
-      "Il braille l'ha inventato Louis Braille a 15 anni. Sì, i compiti esistevano anche allora.",
-      "Le dita allenate leggono il braille fino a 125 parole al minuto. Una bella corsa!",
-      "La stampante 3D costruisce la pagina strato dopo strato, come una lasagna sottilissima.",
-      "I puntini della tua pagina saranno alti come due fogli di carta impilati.",
-      "I gatti non leggono il braille: preferiscono sedercisi sopra.",
-      "I primi libri in braille erano enormi, più grandi di una scatola della pizza.",
-      "Ogni tuo polpastrello ha circa 3.000 sensori del tatto. Piccoli supereroi.",
-      "Nello spazio le dita degli astronauti si gonfiano: leggere il braille diventa difficilissimo.",
-      "La proboscide di un elefante sente anche un filo d'erba. Un talento naturale per il braille.",
-    ],
-    yourStory:  "La tua storia",
-    page:       "Pagina",
-    of:         "di",
-    download:   "Scarica file di stampa",
-    downloadBraille: "Scarica braille",
-    downloadBrailleHint: "Un file braille .brf da aprire in Duxbury o inviare a un embosser",
-    again:      "Un'altra storia",
-    demoNotice: "Scrittura AI non attiva · le tue parole diventano braille reale",
-    hints: ["un robot coraggioso perso nella neve","il giardino segreto della luna","due amici e una barchetta di carta","un orso che colleziona arcobaleni","un gatto pirata che naviga verso la luna"],
-    footer: "Open source · Senza account · Funziona con ogni stampante FDM",
-    about: { short: "Il progetto", label: "Il progetto Tact: cos'è e per chi è", more: "Il progetto: cos'è Tact, per chi è e chi l'ha creato" },
-    help: {
-      button: "Aiuto e guida alla stampa",
-      title: "Come si stampa, e come funziona",
-      close: "Chiudi",
-      groups: [
-        { name: "Cosa puoi fare", items: [
-          { q: "Storie",
-            a: "Di' un'idea a voce o scrivila nella casella. Tact scrive una breve storia e la trasforma in pagine in braille con un'immagine in rilievo, pronte da stampare." },
-          { q: "Memory",
-            a: "Chiedi \"un memory con\" e un tema. Ogni coppia ha due tessere da 70 per 70 mm con la stessa immagine in rilievo e la parola in braille. Il retro è liscio così le tessere coperte si sentono uguali, e un angolo tagliato indica il verso giusto." },
-          { q: "Etichette",
-            a: "Chiedi \"etichette per\" seguito dalle parole che ti servono. Ogni etichetta ha la parola in lettere in rilievo e in braille, e due fessure per un elastico così sta su un barattolo senza colla." },
-          { q: "Carte da collezione",
-            a: "Chiedi \"carte da collezione\" e un tema. Ogni carta misura 70 per 100 mm, con una grande immagine in rilievo e il nome davanti, e curiosità in braille con il numero della carta sul retro." },
-          { q: "Quadro tattile",
-            a: "Chiedi \"un quadro con\" e quello che vuoi metterci, per esempio una barca sul mare e la luna. Tact ti dice a parole che cosa c'è e dove. Poi di' che cosa cambiare, quante volte vuoi: \"la luna più grande\", \"togli le onde\", \"torna a quello di prima\". Il resto non si muove." },
-        ]},
-        { name: "Stampa", items: [
-          { q: "Come stampo la pagina?",
-            a: "Scarica il file .stl e aprilo nel programma di slicing della tua stampante (Cura, PrusaSlicer, OrcaSlicer o quello fornito con la macchina). La pagina è già in piedi sul bordo più basso, la posizione che dà i puntini più rotondi: non coricarla. È spessa 2 mm e alta 150 mm, quindi attiva un brim di 8 mm e tieni pulito il piano. I supporti non servono, e rovinerebbero i puntini, anche se il programma li propone. Vanno bene lo strato normale da 0,2 mm e un ugello da 0,4 mm. A velocità bassa, circa 40 mm al secondo, una pagina richiede circa cinque ore e mezza e 58 grammi di plastica." },
-          { q: "Come stampo carte ed etichette?",
-            a: "Nel file .stl sono già in piedi sul bordo più basso, fino a otto per lastra: così i puntini vengono più rotondi e una carta può avere qualcosa da toccare su entrambi i lati. Non coricarle. Attiva il brim, perché sono alte e spesse solo 2 mm, e prova con una o due prima di riempire la lastra. Se serve più di una lastra ricevi un file .zip con un file per ciascuna. Senza stampante 3D c'è il PDF per la carta a microcapsule, e il file braille per l'embosser." },
-          { q: "Che materiale conviene usare?",
-            a: "Parti dal PLA. Costa poco, viene bene su qualsiasi macchina e ti dice se le impostazioni sono giuste. Quando funziona passa al PETG, che regge molto meglio le mani dei bambini e non si ammorbidisce in una giornata calda. Il TPU è morbido e si piega invece di spezzarsi, ma è il più difficile da stampare, ancora di più in piedi, quindi lascialo per ultimo." },
-          { q: "Che stampante serve?",
-            a: "Una qualsiasi stampante FDM con un piano di almeno 180 per 180 mm, così c'è posto per il brim, e 150 mm di altezza. Vanno benissimo le macchine economiche: una Ender 3, una Kingroon KP3S o una Elegoo Neptune fanno il loro lavoro. Non serve niente di speciale, né un ugello particolare né un piano fuori dal comune." },
-          { q: "Esiste un file di impostazioni già pronto?",
-            a: "Sì. Nel repository c'è una cartella print-profiles con un profilo per OrcaSlicer e Bambu Studio, uno per PrusaSlicer e SuperSlicer e uno per Cura. Lo importi una volta sola e ogni pagina esce con le impostazioni giuste, senza numeri da digitare. Si trova su github.com/thatsfaso/tact nella cartella print-profiles." },
-          { q: "Non ho una stampante 3D",
-            a: "Molte biblioteche comunali e i fablab ne hanno una e la mettono a disposizione, spesso gratis o quasi. Di solito basta cercare \"fablab\" insieme al nome della tua città. Esistono anche service di stampa online a cui mandare il file .stl, anche se il costo per pagina sale parecchio rispetto a stamparla da sé." },
-        ]},
-        { name: "Leggere la pagina", items: [
-          { q: "Come si legge la pagina?",
-            a: "Quando c'è un'illustrazione si trova nell'angolo in alto a destra, come in un libro illustrato: le prime quattro righe sono un po' più corte per farle posto, e tutte le altre arrivano fino in fondo alla riga. La storia comincia con un rientro di paragrafo. Si legge da sinistra a destra e dall'alto in basso, come un testo qualsiasi, e ogni riga parte dallo stesso margine sinistro. Ogni pagina ha il suo numero in braille alla fine dell'ultima riga, dopo un piccolo spazio, così le schede si rimettono in ordine anche solo con il tatto." },
-          { q: "Braille integrale o contratto?",
-            a: "Il braille integrale (Grado 1) scrive ogni parola lettera per lettera. Il braille contratto (Grado 2) usa forme brevi per parole e gruppi di lettere frequenti, per esempio una sola cella per \"the\" o \"and\". Esiste solo per l'inglese: molti bambini imparano le contrazioni fin dall'inizio, altri partono dall'integrale, quindi in inglese si può scegliere sotto la casella di testo. L'inglese contratto segue lo Unified English Braille ed è tradotto da liblouis, lo stesso traduttore aperto usato dai programmi braille. Il braille italiano ha solo la forma integrale." },
-        ]},
-        { name: "Il progetto", items: [
-          { q: "Chi l'ha realizzato?",
-            a: "Tact è ideato e sviluppato da Iliano Fasolino, studente di laurea magistrale in Informatica all'Università degli Studi di Milano. Nasce da una constatazione semplice: un bambino che vede può chiedere una storia su qualunque cosa e tenerla in mano la sera stessa, un bambino cieco no. Tutto il codice è pubblico e riutilizzabile con licenza MIT, su github.com/thatsfaso/tact." },
-        ]},
-      ],
-    },
-    inputLabel: "Descrivi cosa vuoi creare: una storia, un memory, etichette, carte da collezione o un quadro tattile",
-    useIdea: "Usa questa idea:",
-    resultRegion: "La tua storia finita",
-    ready: "La tua storia è pronta.",
-    pictureShows: "L'illustrazione mostra:",
-    prevPage: "Pagina precedente",
-    nextPage: "Pagina successiva",
-    goToPage: "Vai alla pagina",
-  },
 };
 
 // ─── Relief renderer ──────────────────────────────────────────────────────────
@@ -1044,249 +253,6 @@ function ShapeRenderer({ illustration }) {
   return <div style={{ width: '100%', height: '100%', display: 'flex' }}>{fallbackSvg}</div>;
 }
 
-// ─── Header ───────────────────────────────────────────────────────────────────
-function Header({ lang, setLang, sound, setSound, t, onHelp }) {
-  return (
-    <header className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 py-6 compact:px-4 compact:py-3 compact:bg-[rgba(250,250,247,0.92)] compact:backdrop-blur-md" style={{ zIndex: 6 }}>
-      <div className="flex items-center gap-3">
-        <div className="grid grid-cols-2 gap-[3px]" style={{ width: 18 }}>
-          <div className="bd"></div><div className="bd off"></div>
-          <div className="bd"></div><div className="bd"></div>
-          <div className="bd off"></div><div className="bd"></div>
-        </div>
-        <div className="serif text-[22px] leading-none" style={{ letterSpacing: "-0.01em" }}>Tact</div>
-        <div className="mono text-[10px] uppercase tracking-[0.22em] ml-1 max-md:hidden" style={{ color: "var(--muted-soft)" }}>prototype</div>
-      </div>
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => { const v = !sound; setSound(v); window.SFX.setEnabled(v); }}
-          className="focus-ring w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-          style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)", color: "var(--ink)" }}
-          aria-label={sound ? "Mute sounds" : "Unmute sounds"} aria-pressed={sound}
-        >
-          {sound ? (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>
-          ) : (
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
-          )}
-        </button>
-        {/* Text label where there is room; on a phone the header already holds
-            three controls, so it shrinks to an icon with the same name. */}
-        <a href={lang === "it" ? "about.html?lang=it" : "about.html"}
-          className="focus-ring h-9 rounded-full flex items-center justify-center gap-2 px-4 text-[13px] font-medium transition-colors max-md:w-9 max-md:px-0"
-          style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)", color: "var(--ink)", textDecoration: "none" }}
-          aria-label={t.about.label}>
-          <svg className="md:hidden" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg>
-          <span className="max-md:hidden" aria-hidden="true">{t.about.short}</span>
-        </a>
-        <button onClick={onHelp}
-          className="focus-ring w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-          style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)", color: "var(--ink)" }}
-          aria-label={t.help.button}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
-        </button>
-        <div className="flex items-center gap-1 rounded-full p-1" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)" }}>
-          {["en", "it"].map((l) => (
-            <button key={l} onClick={() => { setLang(l); window.SFX && window.SFX.play("toggle"); }}
-              className="focus-ring mono text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full transition-colors max-md:px-2.5"
-              style={{ background: lang === l ? "var(--ink)" : "transparent", color: lang === l ? "var(--paper)" : "var(--ink)" }}
-              aria-pressed={lang === l} aria-label={l === "en" ? "English" : "Italiano"}>
-              {/* Full names do not fit beside the other controls on a phone. */}
-              <span className="max-md:hidden">{l === "en" ? "English" : "Italiano"}</span>
-              <span className="md:hidden" aria-hidden="true">{l.toUpperCase()}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </header>
-  );
-}
-
-// ─── Help panel ───────────────────────────────────────────────────────────────
-// Built on native <details> elements: they are already operable by keyboard and
-// announced properly by screen readers, which matters more here than in most
-// places. Escape closes, focus moves into the panel on open and returns to the
-// button on close.
-function HelpPanel({ t, lang, onClose }) {
-  const boxRef = useRef(null);
-  // The parent passes a fresh onClose on every render; reading it through a
-  // ref keeps the effect below to one run per opening, so focus is not
-  // snatched back to the panel (or handed to the opener) on unrelated renders.
-  const closeRef = useRef(onClose);
-  closeRef.current = onClose;
-
-  useEffect(() => {
-    // Remember who opened the panel so focus can go back there on close; left
-    // on <body>, a screen-reader user lands at the top of the page, lost.
-    const opener = document.activeElement;
-    if (boxRef.current) boxRef.current.focus();
-    const onKey = (e) => {
-      if (e.key === "Escape") { closeRef.current(); return; }
-      // Keep Tab inside the modal: aria-modal tells screen readers, but the
-      // keyboard would otherwise walk out behind the panel.
-      if (e.key === "Tab" && boxRef.current) {
-        // Everything the browser itself would Tab to, <summary> included
-        // (the questions are <details>): a selector list missed them once.
-        const f = [...boxRef.current.querySelectorAll('*')]
-          .filter(el => el.tabIndex >= 0 && !el.disabled && el.offsetParent !== null);
-        if (!f.length) return;
-        const first = f[0], last = f[f.length - 1];
-        if (e.shiftKey && (document.activeElement === first || document.activeElement === boxRef.current)) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      if (opener && opener.focus && document.contains(opener)) opener.focus();
-    };
-  }, []);
-
-  return (
-    <div onClick={onClose}
-      style={{ position: "fixed", inset: 0, zIndex: 40, background: "rgba(10,10,12,0.35)",
-        backdropFilter: "blur(6px)", display: "flex", alignItems: "flex-start",
-        justifyContent: "center", padding: "6vh 24px", overflowY: "auto" }}>
-      <div role="dialog" aria-modal="true" aria-label={t.help.title}
-        ref={boxRef} tabIndex={-1}
-        onClick={(e) => e.stopPropagation()}
-        className="rise"
-        style={{ width: "100%", maxWidth: 640, background: "var(--paper)", borderRadius: 22,
-          boxShadow: "0 40px 90px -30px rgba(10,10,12,0.5)", padding: "32px 34px 26px",
-          outline: "none" }}>
-
-        <div className="flex items-start justify-between gap-6 mb-6">
-          <h2 className="serif" style={{ fontSize: 30, lineHeight: 1.15, letterSpacing: "-0.01em" }}>
-            {t.help.title}
-          </h2>
-          <button onClick={onClose} aria-label={t.help.close}
-            className="focus-ring w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-            style={{ background: "rgba(10,10,12,0.05)", color: "var(--ink)" }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              strokeWidth="1.8" strokeLinecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          </button>
-        </div>
-
-        {t.help.groups.map((g) => (
-          <section key={g.name} className="mb-6">
-            <h3 className="mono text-[10px] uppercase tracking-[0.22em] mb-3"
-              style={{ color: "var(--muted-soft)" }}>{g.name}</h3>
-            {g.items.map((it) => (
-              <details key={it.q}
-                style={{ borderTop: "1px solid var(--hairline)", padding: "12px 0" }}>
-                <summary className="focus-ring"
-                  style={{ cursor: "pointer", fontSize: 16, lineHeight: 1.4, listStyle: "none",
-                    display: "flex", justifyContent: "space-between", gap: 16, alignItems: "baseline" }}>
-                  <span>{it.q}</span>
-                  <span aria-hidden="true" className="mono text-[13px] shrink-0"
-                    style={{ color: "var(--muted-soft)" }}>+</span>
-                </summary>
-                <p style={{ marginTop: 10, fontSize: 15, lineHeight: 1.6, color: "var(--muted)" }}>
-                  {it.a}
-                </p>
-              </details>
-            ))}
-          </section>
-        ))}
-
-        {/* The full story of the project, for anyone who wants more than the
-            short "who made this" answer above. */}
-        <div className="pt-4" style={{ borderTop: "1px solid var(--hairline)" }}>
-          <a href={lang === "it" ? "about.html?lang=it" : "about.html"}
-            className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)" }}>
-            {t.about.more}
-          </a>
-          <p className="mono text-[10px] uppercase tracking-[0.18em] pt-4" style={{ color: "var(--muted-soft)" }}>
-            Tact · Iliano Fasolino · MIT
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ─── Mic button ───────────────────────────────────────────────────────────────
-function MicButton({ state, onClick, t }) {
-  const isListening = state === "listening";
-  return (
-    <button onClick={onClick} className="focus-ring relative inline-flex items-center justify-center"
-      aria-label={isListening ? t.stop : t.tap} aria-pressed={isListening}
-      style={{ width: 96, height: 96, borderRadius: 999, background: "var(--ink)", color: "var(--paper)",
-        boxShadow: isListening
-          ? "0 0 0 8px rgba(10,10,12,0.06), 0 0 0 18px rgba(10,10,12,0.04), 0 18px 50px -12px rgba(10,10,12,0.5)"
-          : "0 1px 0 rgba(255,255,255,0.18) inset, 0 18px 50px -16px rgba(10,10,12,0.4)",
-        transition: "box-shadow 0.4s ease", cursor: "pointer" }}>
-      {!isListening && <span className="mic-pulse absolute inset-0 rounded-full"></span>}
-      {!isListening ? (
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v3" />
-        </svg>
-      ) : (
-        <div className="flex items-end gap-[4px]" style={{ height: 28 }}>
-          {[0.1, 0.3, 0.5, 0.3, 0.1].map((d, i) => (
-            <span key={i} className="wbar" style={{ width: 4, height: "100%", borderRadius: 4, background: "var(--paper)", animationDelay: `${d}s` }} />
-          ))}
-        </div>
-      )}
-    </button>
-  );
-}
-
-// ─── Hint marquee ─────────────────────────────────────────────────────────────
-// The ideas turning in the empty text box. Stories take turns with games, labels
-// and cards, in a new order at every visit; an idea too long for this screen is
-// left out instead of being cut. Only to look at: the box has its own label.
-// Still while the reader is in the box, in a hidden tab, or wants less motion.
-const shuffled = (a) => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
-const textWidth = (() => { let c = null; return (s, font) => { c = c || document.createElement("canvas").getContext("2d"); c.font = font; return c.measureText(s).width; }; })();
-function turnIdeas(groups, fits) {
-  const left = {}, others = Object.keys(groups).filter(k => k !== "story"), out = [];
-  Object.keys(groups).forEach(k => { left[k] = groups[k].filter(fits); });
-  for (let i = 0; left.story.length || others.some(k => left[k].length); i++) {
-    if (left.story.length) out.push(left.story.shift());
-    const k = others[i % others.length];
-    if (left[k].length) out.push(left[k].shift());
-  }
-  return out;
-}
-function IdeaTicker({ ideas, paused }) {
-  const ref = useRef(null);
-  const groups = useMemo(() => { const g = {}; Object.keys(ideas).forEach(k => { g[k] = shuffled(ideas[k]); }); return g; }, [ideas]);
-  const [list, setList] = useState([]);
-  const [at, setAt] = useState({ n: 0, old: null });
-  useEffect(() => {
-    const fit = () => {
-      const el = ref.current; if (!el) return;
-      const st = getComputedStyle(el), room = el.clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight);
-      const next = turnIdeas(groups, s => textWidth(s, `${st.fontWeight} ${st.fontSize} ${st.fontFamily}`) <= room);
-      setList(was => was.join() === next.join() ? was : next);
-    };
-    setAt({ n: 0, old: null });
-    fit();
-    document.fonts && document.fonts.ready.then(fit);      // the width changes when the font arrives
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, [groups]);
-  useEffect(() => {
-    const less = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (paused || list.length < 2) return;
-    const id = setInterval(() => {
-      if (document.hidden || (less && less.matches)) return;
-      setAt(a => ({ n: a.n + 1, old: list[a.n % list.length] }));
-    }, 4000);
-    return () => clearInterval(id);
-  }, [paused, list]);
-  const idea = list[at.n % (list.length || 1)] || "";
-  return (
-    <div ref={ref} aria-hidden="true" className="absolute inset-0 flex items-center px-4 max-md:px-3 text-[15px] overflow-hidden pointer-events-none" style={{ color: "var(--muted)", whiteSpace: "pre" }}>
-      {at.old && <span key={"old" + at.n} className="idea-out absolute">{at.old}</span>}
-      <span key={at.n} className="idea">
-        {[...idea].map((ch, k) => <span key={k} style={{ animationDelay: `${(at.n ? 180 : 0) + k * 20}ms` }}>{ch}</span>)}
-      </span>
-    </div>
-  );
-}
-
 function HintMarquee({ hints, onPick, useIdeaLabel }) {
   // The list is doubled so the marquee can scroll seamlessly. Only the first
   // copy is real to assistive tech; the second is a visual clone, hidden from
@@ -1310,61 +276,6 @@ function HintMarquee({ hints, onPick, useIdeaLabel }) {
         })}
       </div>
     </div>
-  );
-}
-
-// ─── Loading screen ───────────────────────────────────────────────────────────
-function LoadingScreen({ msg, progress, t, onCancel }) {
-  // After 6 seconds of waiting, start rotating little fun facts to make the
-  // wait feel shorter (and teach something worth smiling about).
-  const [factIdx, setFactIdx] = useState(-1);
-  useEffect(() => {
-    let interval = null;
-    const kickoff = setTimeout(() => {
-      setFactIdx(Math.floor(Math.random() * t.facts.length));
-      interval = setInterval(() => {
-        setFactIdx(i => (i + 1) % t.facts.length);
-      }, 6000);
-    }, 6000);
-    return () => { clearTimeout(kickoff); if (interval) clearInterval(interval); };
-  }, [t]);
-
-  return (
-    <main className="absolute inset-0 flex flex-col items-center justify-center gap-10 compact:justify-start compact:overflow-y-auto compact:gap-6 compact:pt-20 compact:pb-8 compact:[&>*:first-child]:mt-auto compact:[&>*:last-child]:mb-auto" style={{ zIndex: 5 }}>
-      <BlobLoader size={240} />
-      <div className="flex flex-col items-center gap-4 rise" style={{ maxWidth: 400, width: '100%', padding: '0 32px' }}>
-        <div role="status" aria-live="polite" className="serif text-[28px] text-center" style={{ letterSpacing: "-0.01em" }}>
-          {msg || t.weaving}
-        </div>
-        {progress !== null ? (
-          <div style={{ width: '100%' }}>
-            <div style={{ height: 2, borderRadius: 2, background: 'rgba(10,10,12,0.1)', overflow: 'hidden' }}>
-              <div style={{ height: '100%', borderRadius: 2, background: 'var(--ink)',
-                width: Math.round((progress || 0) * 100) + '%', transition: 'width 0.4s ease' }} />
-            </div>
-            <div className="mono text-center mt-2 text-[11px] tracking-[0.18em]" style={{ color: 'var(--muted)' }}>
-              {Math.round((progress || 0) * 100)}%
-            </div>
-          </div>
-        ) : (
-          <div className="flex gap-2 mt-1">
-            {[0, 1, 2].map(i => (
-              <div key={i} style={{ width: 5, height: 5, borderRadius: '50%', background: 'rgba(10,10,12,0.35)',
-                animation: 'float-soft 1.2s ease-in-out infinite', animationDelay: i * 0.22 + 's' }} />
-            ))}
-          </div>
-        )}
-        {factIdx >= 0 && (
-          <div key={factIdx} className="rise text-center" aria-live="polite"
-            style={{ color: 'var(--muted)', fontSize: 15, lineHeight: 1.55, maxWidth: 360, minHeight: 48, marginTop: 8 }}>
-            {t.facts[factIdx]}
-          </div>
-        )}
-        {progress !== null && <p className="text-[14px] leading-[1.5] text-center" style={{ color: 'var(--muted)' }}>{t.bigModel}</p>}
-        {/* Never a screen with no way out. */}
-        <button onClick={onCancel} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: 'var(--ink)', minHeight: 44 }}>{t.cancel}</button>
-      </div>
-    </main>
   );
 }
 
@@ -1589,19 +500,6 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
 }
 
 // ─── Games, labels and cards ──────────────────────────────────────────────────
-// What the person asked for, when it is not a story: the pieces as they will be
-// printed, their words as text, and the files. job: { req, doc, reliefs, note }.
-const DOWNLOAD_ICON = <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>;
-const pieceName = (page) => (page.elements.find(e => e.type === "braille") || {}).text || "";
-
-function Piece({ job, index, face, style }) {
-  const svg = useMemo(() => window.TACT.doc.toSVG(job.doc, index, job.reliefs, { face })
-    .replace(/<svg ([^>]*?) width="[^"]*" height="[^"]*"/, '<svg $1 width="100%" style="display:block;height:auto"'), [job, index, face]);
-  // A shadow on the box, not a CSS filter: Safari draws filtered pieces at low
-  // resolution, and the pictures came out blurred.
-  return <div style={{ borderRadius: 10, boxShadow: "0 16px 26px -14px rgba(10,10,12,0.28)", ...style }} dangerouslySetInnerHTML={{ __html: svg }} />;
-}
-
 function PiecesResult({ job, t, onAgain, onChange, onStory }) {
   const { doc, req } = job, kind = doc.module, p = t.pieces;
   const [at, setAt] = useState(0);
@@ -1692,158 +590,6 @@ function PiecesResult({ job, t, onAgain, onChange, onStory }) {
   );
 }
 
-// A tactile picture, changed by speaking or writing until the person says it is
-// finished. What it contains is always told in words measured on the board
-// (core/art.js): a person who cannot see it can trust them.
-function ArtResult({ first, t, grade, onAgain, onStory }) {
-  const A = window.TACT.art, a = t.art, p = t.pieces;
-  const [now, setNow] = useState(first);                 // { scene, reliefs, said, offer }
-  const [past, setPast] = useState([]);
-  const [words, setWords] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [ear, setEar] = useState(null);
-  const earRef = useRef(null), headingRef = useRef(null), runRef = useRef(0), toldRules = useRef(first.noModel);
-  useEffect(() => {
-    if (headingRef.current) headingRef.current.focus({ preventScroll: true });
-    return () => { runRef.current++; if (earRef.current) earRef.current.cancel(); window.speechSynthesis && window.speechSynthesis.cancel(); };
-  }, []);
-  const scene = now.scene, lang = scene.language;
-  const doc = useMemo(() => A.doc(scene, grade), [scene, grade]);
-  const line = A.line(scene, grade), long = line.cells > line.max;
-  const noBraille = window.TACT.doc.withoutBraille(doc);
-
-  const show = async (next, said, offer, step) => {
-    const reliefs = next.things === scene.things ? now.reliefs : await window.TACT.doc.resolveReliefs(A.doc(next, grade));
-    if (step) setPast(h => [...h, { scene, reliefs: now.reliefs }]);
-    setNow({ scene: next, reliefs, said, offer: offer || null });
-  };
-  const apply = async (steps, before) => {
-    await A.load(steps.filter(s => s.picture).map(s => s.picture));
-    const r = A.change(scene, steps);
-    window.SFX && window.SFX.play(r.refused ? "tap" : "ready");
-    await show(r.scene, [before, r.said].filter(Boolean).join(" "), r.offer, !r.refused);
-  };
-  const undo = () => {
-    if (!past.length) { setNow(n => ({ ...n, said: a.noUndo, offer: null })); return; }
-    const back = past[past.length - 1];
-    window.SFX && window.SFX.play("tap");
-    setPast(past.slice(0, -1));
-    // the title and the name written meanwhile are kept
-    const was = { ...back.scene, author: scene.author, title: back.scene.things === scene.things ? back.scene.title : scene.title };
-    setNow({ scene: was, reliefs: back.reliefs, said: a.undone + " " + A.describe(was), offer: null });
-  };
-  const change = async (said, spoken) => {
-    said = (said || "").trim();
-    if (!said || busy) return;
-    const run = ++runRef.current, plain = window.TACT.request.plain(said).replace(/[.,!]+/g, "").trim();
-    if (now.offer && /^(?:si|si grazie|ok|okay|va bene|certo|fai cosi|yes|yes please|sure|do it|do it that way)$/.test(plain)) { setWords(""); apply(now.offer); return; }
-    const rules = A.read(spoken || said, scene, lang);
-    if (rules.length && rules[0].do === "undo") { setWords(""); undo(); return; }
-    setBusy(true);
-    try {
-      let steps = rules, before = "";
-      try {
-        const m = await window.TACT.mind.change(spoken || said, scene);
-        steps = m.steps;
-        if (m.lacking.length) before = a.lacking(m.lacking.join(", "));
-      } catch (err) {
-        console.warn("[TACT] no model read the change, using the rules:", err && err.message);
-        // said once, and again when the words were not understood
-        if (!steps.length || !toldRules.current) before = a.rules;
-        toldRules.current = true;
-      }
-      if (run !== runRef.current) return;
-      setWords("");
-      if (steps.some(s => s.do === "undo")) undo();
-      else if (!steps.length && before && before !== a.rules) setNow(n => ({ ...n, said: before + " " + a.unchanged, offer: null }));
-      else await apply(steps, before);
-    } catch (err) {
-      console.error("[TACT] change failed:", err);
-      setNow(n => ({ ...n, said: a.failed, offer: null }));
-    } finally { setBusy(false); }
-  };
-  const listen = () => {
-    if (earRef.current) { earRef.current.stop(); return; }
-    window.speechSynthesis && window.speechSynthesis.cancel();
-    const say = (said) => setNow(n => ({ ...n, said }));
-    if (!window.TACT.listen.available()) { say(t.noVoice); return; }
-    const over = () => { earRef.current = null; setEar(null); };
-    try {
-      window.SFX && window.SFX.play("listenStart");
-      setEar("on");
-      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onEnd: ({ text, spoken, reason }) => {
-        over(); window.SFX && window.SFX.play("listenEnd");
-        if (text) change(text, spoken); else say(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
-      } });
-    } catch (err) { over(); say(t.voiceFailed); }
-  };
-  const aloud = () => {
-    const s = window.speechSynthesis; if (!s) return;
-    s.cancel();
-    const u = new SpeechSynthesisUtterance(A.describe(scene)); u.lang = lang === "it" ? "it-IT" : "en-US"; s.speak(u);
-  };
-  const save = (what) => { window.SFX && window.SFX.play("download"); window.TACT.files.save(window.TACT.files[what](doc, now.reliefs)); };
-  const field = (key, label) => (
-    <label className="flex-1 min-w-[130px] flex flex-col gap-1 text-[13px]" style={{ color: "var(--muted)" }}>{label}
-      <input type="text" value={scene[key]} maxLength={40} autoComplete="off" onChange={(e) => { const v = e.target.value; setNow(n => ({ ...n, scene: { ...n.scene, [key]: v } })); }}
-        aria-describedby={key === "author" ? "art-private" : undefined}
-        className="focus-ring w-full rounded-xl px-3 py-2 text-[16px] outline-none" style={{ color: "var(--ink)", background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }} />
-    </label>
-  );
-  return (
-    <main aria-label={a.title} className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
-      <div className="w-full max-w-[1100px] my-auto grid grid-cols-12 gap-10 items-center max-md:grid-cols-1 max-md:gap-7">
-        {/* Decorative for assistive tech: the words beside it say what it shows. */}
-        <div className="col-span-7 rise max-md:col-span-1" aria-hidden="true">
-          <div className="mx-auto" style={{ maxWidth: 520, opacity: busy ? 0.55 : 1, transition: "opacity 200ms" }}><Piece job={{ doc, reliefs: now.reliefs }} index={0} /></div>
-        </div>
-        <div className="col-span-5 flex flex-col gap-5 rise-slow max-md:col-span-1">
-          <h1 ref={headingRef} tabIndex={-1} className="mono text-[13px] tracking-[0.18em] uppercase outline-none" style={{ color: "var(--muted)", fontWeight: "inherit" }}>{a.title}</h1>
-          <p role="status" aria-live="polite" lang={lang} className="serif text-[25px] leading-[1.32] max-md:text-[21px]" style={{ letterSpacing: "-0.005em" }}>{busy ? a.working : now.said}</p>
-
-          {now.offer && !busy && <button className="btn focus-ring self-start" onClick={() => { const box = document.getElementById("art-change"); if (box) box.focus(); apply(now.offer); }}>{a.accept}</button>}
-
-          <form className="flex flex-col gap-2" onSubmit={(e) => { e.preventDefault(); change(words); }}>
-            <label htmlFor="art-change" className="text-[15px]" style={{ color: "var(--ink)" }}>{a.ask}</label>
-            <div className="flex items-center gap-2 px-2 py-2 rounded-full" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}>
-              <button type="button" onClick={listen} disabled={busy} aria-label={ear ? a.stop : a.speak} aria-pressed={!!ear} className="focus-ring shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
-                style={{ background: ear ? "var(--ink)" : "transparent", color: ear ? "#fafaf7" : "var(--ink)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}>
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
-              </button>
-              <input id="art-change" type="text" value={ear ? "" : words} placeholder={ear ? t.listening : a.hint} onChange={(e) => setWords(e.target.value)} autoComplete="off"
-                className="art-change flex-1 min-w-0 bg-transparent outline-none px-2 py-2 text-[16px]" style={{ color: "var(--ink)" }} />
-              <button type="submit" disabled={!words.trim() || busy} className="btn shrink-0" style={{ padding: "10px 18px", opacity: words.trim() && !busy ? 1 : 0.4 }}>{a.send}</button>
-            </div>
-          </form>
-
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {[past.length > 0 && [a.undo, undo], window.speechSynthesis && [a.again, aloud]].filter(Boolean).map(([label, act]) => (
-              <button key={label} onClick={act} disabled={busy} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-3">{field("title", a.name)}{field("author", a.author)}</div>
-          <p id="art-private" className="text-[13px] -mt-3" style={{ color: "var(--muted)" }}>{a.private}</p>
-          {(long || noBraille.length > 0) && <p role="status" className="text-[15px] px-4 py-3 rounded-xl" style={{ background: "rgba(10,10,12,0.06)", color: "var(--ink)" }}>
-            {[long && a.tooLong(line.cells, line.max), noBraille.length > 0 && t.noBraille(noBraille.join(" "))].filter(Boolean).join(" ")}</p>}
-
-          <div className="flex flex-col items-start gap-3 max-md:items-stretch">
-            {[["stl", p.stl, ""], ["pdf", p.pdf, p.pdfHint], ["brf", p.brf, t.downloadBrailleHint]].filter(([k]) => k !== "brf" || line.cells).map(([k, label, hint]) => (
-              <button key={k} className={"btn focus-ring" + (k === "stl" ? "" : " btn-ghost")} title={hint || undefined} disabled={long || busy || !scene.things.length} style={{ opacity: long || busy || !scene.things.length ? 0.4 : 1 }} onClick={() => save(k)}>{DOWNLOAD_ICON}{label}</button>
-            ))}
-          </div>
-          <p className="text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>{p.print(1, 1)}</p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {[[p.again, onAgain], [p.asStory, onStory]].map(([label, act]) => (
-              <button key={label} onClick={act} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </main>
-  );
-}
-
 // One question, only when something is missing: the words of the labels, or a
 // theme there are pictures for. ask: { req, reason, options, words, suggested }.
 function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
@@ -1885,10 +631,7 @@ function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
 function App() {
   // about.html links back with ?lang=it so the app opens in the language the
   // visitor was already reading.
-  const [lang,  setLang]  = useState(() => {
-    try { return new URLSearchParams(location.search).get("lang") === "it" ? "it" : "en"; }
-    catch (e) { return "en"; }
-  });
+  const [lang,  setLang]  = useState(askedLang);
   // English can be printed contracted (UEB Grade 2). Remembered per browser.
   const [grade, setGrade] = useState(() => {
     try { return localStorage.getItem("tact-grade") === "2" ? 2 : 1; } catch (e) { return 1; }
@@ -2162,7 +905,7 @@ function App() {
     if (run !== runRef.current) return;
     if (req.missing.includes("idea")) { setVoiceNote(t.noIdea); setPhase("idle"); return; }
     if (req.kind === "story") { doSubmit(q); return; }
-    if (req.kind === "art") { makeArt(req); return; }
+    if (req.kind === "art") { goArt(req); return; }
     // Words that had to be guessed, or that nobody said, are shown before they
     // become an object.
     if (req.unsure) askFor(req, { reason: "unsure" }, req.items);
@@ -2173,30 +916,14 @@ function App() {
     setAsk({ req, reason: r.reason, options: r.themes || r.series || [], words: words || r.suggest || [], suggested: !words && !!(r.suggest || []).length, noModel: req.noModel });
     setPhase("ask");
   };
-  // A tactile picture: the first proposal. From here on ArtResult changes it.
-  const [art, setArt] = useState(null);
-  const makeArt = async (req) => {
-    const run = ++runRef.current, gone = () => run !== runRef.current, A = window.TACT.art, a = t.art;
-    const back = (said) => { setVoiceNote(said); setPhase("idle"); };
-    const things = req.things || A.things(req.about || req.text, req.language), lacking = (req.lacking || []).join(", ");
-    if (!things.length) { back(lacking ? a.nothing(lacking) : a.empty); return; }
-    setLoadingMsg(t.pieces.preparing); setLoadingProgress(null); setPhase("loading");
-    try {
-      let g = 1;
-      if (req.language === "en" && grade === 2) { try { await window.TACT.loadGrade2(); g = 2; } catch (e) { /* uncontracted */ } }
-      await A.load(things.map(x => x.picture));
-      const r = A.create({ things, title: req.topic, language: req.language });
-      if (!r.scene.things.length) throw new Error("no picture loaded");
-      if (A.line(r.scene, g).cells > A.line(r.scene, g).max) r.scene.title = "";
-      const reliefs = await window.TACT.doc.resolveReliefs(A.doc(r.scene, g));
-      if (gone()) return;
-      window.SFX && window.SFX.play("ready");
-      setArt({ key: run, grade: g, first: { scene: r.scene, reliefs, offer: null, noModel: !!req.noModel, said: [req.noModel && a.rules, lacking && a.lacking(lacking), r.said].filter(Boolean).join(" ") } });
-      setPhase("art");
-    } catch (err) {
-      console.error("[TACT] picture failed:", err);
-      if (!gone()) back(t.pieces.failed);
-    }
+  // A tactile picture is made on its own page (art.html), which gets what was
+  // understood here. If nothing can be drawn it is said here.
+  const goArt = (req) => {
+    const things = req.things || window.TACT.art.things(req.about || req.text, req.language), lacking = req.lacking || [];
+    if (!things.length) { setVoiceNote(lacking.length ? t.art.nothing(lacking.join(", ")) : t.art.empty); setPhase("idle"); return; }
+    pass.drop("board");
+    pass.put("art", { language: req.language, things, lacking, topic: req.topic || "", noModel: !!req.noModel, from: req.text });
+    location.href = pageHref("art", req.language);
   };
   const makePieces = async (req) => {
     const p = t.pieces, run = ++runRef.current, gone = () => run !== runRef.current;
@@ -2241,6 +968,15 @@ function App() {
       setPhase("idle");
     } finally { clearTimeout(slow); }
   };
+  // Coming from Tact Art: a sentence that is not a picture, or "I wanted a
+  // story". Coming back with the browser's arrow: no waiting screen left over.
+  useEffect(() => {
+    const said = pass.take("say");
+    if (said && said.text) { if (said.story) doSubmit(said.text); else submit(said.text); }
+    const shown = (e) => { if (e.persisted) setPhase(p => p === "loading" ? "idle" : p); };
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, []);
   const changePieces = () => {
     if (job.req.kind === "labels") askFor(job.req, { reason: "change" }, job.doc.pages.map(pieceName));
     else askFor(job.req, window.TACT[job.req.kind].build({ topic: "", language: job.req.language }));
@@ -2251,7 +987,7 @@ function App() {
     runRef.current++;
     if (srRef.current) { srRef.current.cancel(); srRef.current = null; }
     window.SFX && window.SFX.play("tap");
-    setPages(null); setJob(null); setAsk(null); setArt(null); setText(""); setPhase("idle");
+    setPages(null); setJob(null); setAsk(null); setText(""); setPhase("idle");
     setLoadingMsg(""); setLoadingProgress(null);
   };
 
@@ -2261,10 +997,10 @@ function App() {
       {helpOpen && <HelpPanel t={t} lang={lang} onClose={() => setHelpOpen(false)} />}
 
       {(phase === "idle" || phase === "listening") && (
-        <main className="absolute inset-0 flex flex-col items-center justify-center px-6 compact:justify-start compact:overflow-y-auto max-md:px-5 compact:pt-20 compact:pb-8">
-          {/* On a phone the page scrolls; my-auto centres the column when it fits
+        <main className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-20 pb-6 compact:pb-8">
+          {/* Where it does not fit the page scrolls; my-auto centres the column when it fits
               and lets it start at the top when it does not, instead of clipping. */}
-          <div className="flex flex-col items-center gap-7 max-w-[680px] w-full text-center compact:my-auto compact:gap-6">
+          <div className="flex flex-col items-center gap-7 max-w-[680px] w-full text-center my-auto compact:gap-6 [@media(min-width:768px)_and_(max-height:860px)]:gap-4">
 
             {!window.TACT.cloudEnabled && !window.TACT.webgpuSupported && (
               <div className="mono text-[10px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full"
@@ -2328,12 +1064,16 @@ function App() {
               )}
             </div>
 
-            <div className="w-full mt-2">
+            <p className="text-[16px] rise-slow" style={{ color: "var(--muted)" }}>
+              {t.artsy} <a href={pageHref("art", lang)} className="focus-ring underline underline-offset-4 inline-block py-2" style={{ color: "var(--ink)" }}>{t.tryArt}</a>
+            </p>
+
+            <div className="w-full">
               <HintMarquee hints={t.hints} useIdeaLabel={t.useIdea} onPick={(h) => { setText(h); inputRef.current && inputRef.current.focus(); }} />
             </div>
           </div>
 
-          <div className="mono text-[10px] tracking-[0.22em] uppercase absolute bottom-6 left-1/2 -translate-x-1/2 compact:static compact:translate-x-0 compact:mt-10 compact:text-center compact:tracking-[0.14em] compact:leading-relaxed" style={{ color: "var(--muted-soft)" }}>
+          <div className="mono text-[10px] tracking-[0.22em] uppercase mt-4 compact:mt-10 compact:text-center compact:tracking-[0.14em] compact:leading-relaxed" style={{ color: "var(--muted-soft)" }}>
             {t.footer}
           </div>
         </main>
@@ -2342,7 +1082,6 @@ function App() {
       {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} onCancel={backToSentence} />}
       {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote} />}
       {phase === "pieces" && job && <PiecesResult key={job.doc.title + job.doc.pages.length} job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)} />}
-      {phase === "art" && art && <ArtResult key={art.key} first={art.first} grade={art.grade} t={t} onAgain={reset} onStory={() => doSubmit(text)} />}
       {phase === "ask" && ask && <AskMissing key={ask.reason + ask.req.kind} ask={ask} t={t} onAgain={reset} onStory={() => doSubmit(text)}
         onWords={(items) => makePieces({ ...ask.req, items, noModel: false })} onTopic={(topic) => makePieces({ ...ask.req, topic, cards: null, none: false, few: 0, noModel: false })} />}
     </div>

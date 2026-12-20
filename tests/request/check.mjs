@@ -8,7 +8,7 @@
 // - Every story idea Tact has been tested with (tests/pictures/cases.json, the
 //   paper's evaluation) and every idea button of the page must stay a story:
 //   the main screen must not change for people who want a story.
-// - The ideas that turn in the text box (index.html) give the module they
+// - The ideas that turn in the text box (ui/copy.js) give the module they
 //   show, with a theme there are pictures for.
 
 import { readFileSync } from 'node:fs';
@@ -147,7 +147,7 @@ console.log(`${ok === CASES.length ? 'ok  ' : 'FAIL'} sentences: ${ok}/${CASES.l
 
 // Story ideas must stay stories.
 const cases = JSON.parse(readFileSync(path.join(ROOT, 'tests/pictures/cases.json'), 'utf8'));
-const html = readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = readFileSync(path.join(ROOT, 'ui/copy.js'), 'utf8');
 const hints = [...html.matchAll(/hints:\s*\[([^\]]*)\]/g)].flatMap(m => JSON.parse('[' + m[1] + ']'));
 const ideas = [...cases.ideas.map(r => [r[0], r[1]]), ...cases.stories.map(r => [r[0], r[1]]), ...hints.map(h => ['', h])];
 let stories = 0;

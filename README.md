@@ -30,6 +30,8 @@ Tact exists to close exactly that gap: an idea, spoken out loud, becomes a physi
 | *collectible cards of forest animals* | 70 × 100 mm cards, picture and name in front, facts in braille on the back |
 | *a picture with a boat on the sea and the moon* | a 150 × 150 mm tactile picture, which you go on changing by speaking: *the moon larger, on the left* |
 
+Pictures have a page of their own, [Tact Art](https://tactbraille.com/art). It also takes a line drawing you already have, a photo of the sheet is enough, and makes an exhibition piece: the drawing in relief, and a caption in raised letters and braille. The drawing is read in the browser and is not sent anywhere.
+
 There is no menu to choose from: the sentence decides.
 
 ---
@@ -105,7 +107,7 @@ The picture now sits in the top-right corner, the way a picture book sets an ill
 
 ## Try it now
 
-Open `index.html` in any modern desktop browser. Nothing to install, nothing to configure, no account, no server.
+Go to [tactbraille.com](https://tactbraille.com). Nothing to install, nothing to configure, no account. To run your own copy, open a terminal in this folder, run `python3 -m http.server 8080` and go to `localhost:8080`.
 
 1. Tap the microphone (or type) and say in one sentence what you would like, in Italian or English: a story, a memory game, labels or collectible cards.
 2. Tact writes the story, or prepares the cards and labels, translates everything to braille and picks the tactile pictures.
@@ -167,7 +169,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 
 | Layer | Technology | Why |
 |---|---|---|
-| Interface | One HTML page over a few plain scripts in `core/`, no build step | opens from disk, deploys as static files, nothing to compile; the tests run the same files |
+| Interface | Two HTML pages that share the parts in `ui/`, over a few plain scripts in `core/`, no build step | deploys as static files, nothing to compile; the tests run the same files |
 | Speech input | Browser speech recognition | native, free, no key |
 | Understanding the sentence | The same hosted models, asked for a short checked list, then fixed rules | a person speaks as they like, and it still works when the cloud does not |
 | Story generation | Several hosted models raced behind a key-holding proxy, then an in-browser model over WebGPU, then the reader's own words | a second or two on any device, and still works when the cloud does not |

@@ -219,6 +219,22 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rejected:** Pictures drawn by a model from text: they would need the same checks as the library, one by one. Shrinking things in silence to make them fit.
 **Still open:** Whether 4 mm and six things are right under the fingers; nobody has touched a board yet. Boards in more than one height.
 
+### D035 - Tact Art, a page of its own
+**Decision:** Tactile pictures and exhibition pieces live on `art.html` (tactbraille.com/art). The first page gets one line that leads there, and a sentence that asks for a picture still works on it and opens the new page. The two pages share the parts in `ui/`; what was said passes between them in the tab (`sessionStorage`), never in the address. The board is kept in the tab too, so a reload does not lose it.
+**Rationale:** A story is asked for and downloaded, a picture is changed many times, and an exhibition piece starts from a file. On one page they would have needed buttons, and the first page has to stay "speak or write and it works".
+**Cost:** the shared parts are loaded as separate files, so the page no longer opens from the disk without a small local server. Opened that way, it says how.
+
+### D036 - Exhibition pieces: the drawing is measured, not corrected
+**Decision:** `core/exhibit.js` reads a line drawing in the browser (file, scan or photo), evens out the light, and raises its lines on a 150 x 150 mm board with no braille on it. The caption is a second piece: title and author in raised capitals and in braille, then one sentence that says where things are, written by a person.
+- The width of the lines and the space between them are measured in mm at print size. Under about 2 mm, or with less than 3 mm between two lines, Tact says so. Lines become 2.5 mm wide only if the person asks.
+- A picture with too much dark is refused: it is not a line drawing.
+- No file is made until someone states that the author agrees to the copy and to showing it.
+- The drawing is never sent anywhere.
+
+**Rationale:** The work belongs to its author: a program that joins or moves lines makes another drawing. But an unreadable relief does not serve the author either, so the measures are told.
+**Rejected:** Letting a model turn photos and paintings into line drawings, or describe the work: both are decisions for a person, and would send the drawing to a service.
+**Still open:** Whether 2.5 and 3 mm are right for a drawing explored for the first time; no one has touched one yet. Works larger than one board.
+
 ---
 
 ## Resolved (were pending)

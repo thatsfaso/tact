@@ -11,6 +11,9 @@
 //   - the plain rules, for when no model answers, in Italian and English;
 //   - answers of a model, good and bad, through the service and the page.
 import { TACT as T, core } from '../../tools/make.mjs';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { ROOT } from '../load-core.mjs';
 import { checkSTL } from '../stl.mjs';
 import { clean, cleanBoard, cleanChange, changePrompt, systemPrompt } from '../../worker/understand.js';
 
@@ -123,6 +126,20 @@ ok(/ an owl.* another owl/.test(A.describe(A.create({ things: [{ picture: 'owl' 
   ok(Buffer.from(DOC.toSwellPDF(d, reliefs)).toString('latin1').startsWith('%PDF'), 'PDF');
   ok(/^BOSCO1/.test(DOC.toBRF(d).trim()), 'BRF: ' + DOC.toBRF(d));
   eq(d.pages[0].elements.filter(e => e.type === 'braille').map(e => e.text), ['bosco, Lea'], 'title and name');
+}
+
+// ── The ideas that turn in the box of Tact Art ───────────────────────────────
+{
+  const copy = readFileSync(path.join(ROOT, 'ui/copy.js'), 'utf8'), lists = [...copy.matchAll(/ideas:\s*(\[[^\]]*\])/g)].map(m => JSON.parse(m[1]));
+  eq(lists.map(l => l.length >= 8), [true, true], 'ideas in two languages');
+  lists.forEach((l, i) => l.forEach(s => {
+    const lang = i ? 'it' : 'en', q = T.request.read((i ? 'un quadro con ' : 'a picture with ') + s, lang), r = A.create({ things: A.things(q.about, lang), language: lang });
+    ok(q.kind === 'art' && r.scene.things.length >= 2 && !r.left_out.length, `idea "${s}": ${r.said}`);
+  }));
+  // a board kept in the tab comes back the same, and nothing else gets in
+  const s = A.create({ things: [{ picture: 'fox' }, { picture: 'moon' }], language: 'it', title: 'notte' }).scene, kept = JSON.parse(JSON.stringify(s));
+  eq(await A.restore(kept), JSON.parse(JSON.stringify({ language: 'it', title: 'notte', author: '', things: s.things })), 'a board after a reload');
+  eq(await A.restore({ things: [{ picture: 'x"><script>', size: 40, x: 1, y: 1 }] }).catch(e => e.message), 'nothing to restore', 'a board that is not one');
 }
 
 // ── The plain rules ──────────────────────────────────────────────────────────

@@ -1,6 +1,6 @@
 # Design rules
 
-The interface of Tact follows a few fixed rules. They are read from the page as it is (`index.html`), not invented for it. Anyone who changes the interface follows them, people and coding agents alike, and `tests/design/check.mjs` checks the ones a program can check.
+The interface of Tact follows a few fixed rules. They are read from the pages as they are (`index.html`, `art.html` and the parts they share in `ui/`), not invented for it. Anyone who changes the interface follows them, people and coding agents alike, and `tests/design/check.mjs` checks the ones a program can check.
 
 ## The idea
 
@@ -11,7 +11,7 @@ The interface of Tact follows a few fixed rules. They are read from the page as 
 
 ## Colours
 
-Only these, as named in the `:root` of `index.html`:
+Only these, as named in the `:root` of `ui/tact.css`:
 
 | Name | Value | Use |
 |---|---|---|

@@ -172,6 +172,17 @@
     return null;
   }
 
+  // A board kept from before: its things are checked, not trusted.
+  function restore(scene) {
+    var list = (scene.things || []).filter(function (t) { return SHAPE_PATHS[t.picture] && t.size >= SMALLEST - 1 && t.size <= LARGEST + 1 && isFinite(t.x) && isFinite(t.y); }).slice(0, MAX);
+    return load(list.map(function (t) { return t.picture; })).then(function () {
+      list = list.filter(function (t) { return OUT[t.picture]; });
+      if (!list.length) throw new Error('nothing to restore');
+      return { language: scene.language === 'it' ? 'it' : 'en', title: String(scene.title || ''), author: String(scene.author || ''),
+        things: list.map(function (t) { last = Math.max(last, t.id || 0); return { id: t.id, picture: t.picture, row: !!t.row && !!ROWS[t.picture], size: t.size, x: t.x, y: t.y }; }) };
+    });
+  }
+
   // ── Where things are, in words ─────────────────────────────────────────────
   function placeOf(t) {
     var r = t.y > 102 ? 'top' : t.y < 66 ? 'bottom' : '', c = t.row ? '' : t.x < 57 ? 'left' : t.x > 93 ? 'right' : '';
@@ -467,6 +478,6 @@
     return steps;
   }
 
-  T.art = { load: load, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
-    MAX: MAX, GAP: GAP, PLACES: Object.keys(PLACES), SIZES: Object.keys(SIZES), BY: Object.keys(BY), ROWS: Object.keys(ROWS), name: function (t, lang) { return word(t, lang === 'it'); }, outline: function (p) { return OUT[p]; } };
+  T.art = { load: load, restore: restore, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
+    MAX: MAX, GAP: GAP, PLACES: Object.keys(PLACES), SIZES: Object.keys(SIZES), BY: Object.keys(BY), ROWS: Object.keys(ROWS), where: function (p, lang) { return WHERE[placeOf(p)][lang === 'it' ? 0 : 1]; }, name: function (t, lang) { return word(t, lang === 'it'); }, outline: function (p) { return OUT[p]; } };
 })();
