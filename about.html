@@ -430,7 +430,7 @@
       if (v != null) el.textContent = v;
     });
     // Carry the language back to the app so it opens in the same one.
-    document.querySelectorAll("[data-href=home]").forEach(function (a) { a.href = lang === "it" ? "./?lang=it" : "./"; });
+    document.querySelectorAll("[data-href=home]").forEach(function (a) { a.href = "./?lang=" + lang; });
     document.querySelectorAll(".pill button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
     var url = new URL(location.href);
     if (lang === "it") url.searchParams.set("lang", "it"); else url.searchParams.delete("lang");
@@ -439,9 +439,12 @@
   }
 
   document.querySelectorAll(".pill button").forEach(function (b) {
-    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); try { localStorage.setItem("tact-lang", b.getAttribute("data-lang")); } catch (e) { /* not kept */ } });
   });
   var q = new URLSearchParams(location.search).get("lang");
+  // the address, else the last choice, else the browser (as in ui/parts.jsx)
+  if (q !== "it" && q !== "en") { try { q = localStorage.getItem("tact-lang"); } catch (e) { /* none */ } }
+  if (q !== "it" && q !== "en") q = (navigator.language || "").slice(0, 2).toLowerCase();
   setLang(q === "it" ? "it" : "en");
 })();
 </script>

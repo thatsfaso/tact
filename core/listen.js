@@ -14,7 +14,8 @@
 // The pauses are kept as "|" in `spoken`: in a list of labels a pause is a
 // comma (core/request.js). `text` is the same sentence without them.
 //
-//   var ear = TACT.listen.start({ lang: 'it-IT', onEnd: function (r) { ... } });
+//   var ear = TACT.listen.start({ lang: 'it-IT', onEnd: function (r) { ... }, onHear: function (text) { ... } });
+//     onHear, if given, gets the sentence so far, for a page that shows it
 //   ear.stop();
 //   r = { text, spoken, reason: 'stopped' | 'silence' | 'blocked' | 'failed' }
 //
@@ -67,6 +68,7 @@
         if (over || mine !== sr) return;
         now = [];
         for (var i = 0; i < e.results.length; i++) { now.push(e.results[i][0].transcript); lastFinal = e.results[i].isFinal; }
+        if (opts.onHear) opts.onHear(join(before.concat(now)).text);
       };
       mine.onerror = function (e) {
         var what = e && e.error;

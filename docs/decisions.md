@@ -209,13 +209,15 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 
 ### D034 - Tactile pictures: the person decides, Tact measures
 **Decision:** `core/art.js` arranges pictures of the library on a 150 x 150 mm board and changes them as the person asks, by voice or in writing.
-- At most six things, at least 4 mm apart, none in the hollow of another. No braille inside the picture: title and name go on one line at the bottom.
-- Only what is named changes. The rest keeps its place exactly, so a hand that already knows the board is not lost.
+- The picture is composed as a scene: the sea or the grass at the bottom from side to side, the sky at the top, the rest on one line in between, with sizes that make sense next to each other; who is on a boat is in the boat (an open hull used only here). Places and sizes a model adds without being told are ignored.
+- At most six things, at least 4 mm apart (3 mm between a thing and what it stands on), none in the hollow of another. No braille inside the picture: title and name go on one line at the bottom.
+- Only what is named changes. The rest keeps its place exactly, so a hand that already knows the board is not lost. When something new does not fit beside it, as a sea under a boat, the scene is laid out again and Tact says so and describes it all.
 - A request that does not fit changes nothing. Tact says so and offers what would fit; the person says yes or asks for something else.
 - A model reads the sentence and answers with steps ("size, thing 2, bigger"). It never places anything and never describes the board: the words are written from the measured geometry.
 - Something with no picture in the library is named as missing, never replaced.
 
 **Rationale:** A person who cannot see the preview has only two ways to know what the board looks like, touching it and being told. So what is told must be true, and a change nobody asked for would be found out only after hours of printing.
+**Changed on 2026-12-20:** the first version looked for the nearest free spot, and asked before adding anything that did not fit. The author asked for a fox on a boat, then for the sea, the moon and the stars, and got waves beside the boat and a star as large as the fox.
 **Rejected:** Pictures drawn by a model from text: they would need the same checks as the library, one by one. Shrinking things in silence to make them fit.
 **Still open:** Whether 4 mm and six things are right under the fingers; nobody has touched a board yet. Boards in more than one height.
 

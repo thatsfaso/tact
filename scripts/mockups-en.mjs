@@ -124,15 +124,14 @@ const clean = (made, name) => made.notes.forEach(n => console.log(`  ${name}: ${
 }
 // ── Tactile art ──────────────────────────────────────────────────────────────
 {
-  await A.load(['fox', 'tree_simple', 'moon', 'star']);
-  const one = A.create({ language: 'en', title: 'night fox', author: 'Anna', things: [{ picture: 'tree_simple', place: 'right', size: 'large' }, { picture: 'fox', place: 'left', size: 'medium' }, { picture: 'moon', place: 'top left', size: 'small' }] });
-  const id = (p) => one.scene.things.find(t => t.picture === p).id;
-  const two = A.change(one.scene, [{ do: 'size', id: id('moon'), by: 'much_bigger' }, { do: 'add', picture: 'star', place: 'top', count: 1 }]);
-  const ask = A.change(two.scene, [{ do: 'move', id: id('fox'), to: 'right' }]), three = ask.offer ? A.change(two.scene, ask.offer) : ask;
+  await A.load(['fox', 'boat_small', 'wave', 'moon', 'star']);
+  const one = A.create({ language: 'en', title: 'fox at sea', author: 'Anna', things: A.things('a fox on a boat', 'en').map(t => ({ ...t, ...(/boat/.test(t.picture) ? { picture: 'boat_small' } : {}), ...(t.on ? { on: 'boat_small' } : {}) })) });
+  const two = A.change(one.scene, [{ do: 'add', picture: 'wave', row: true }, { do: 'add', picture: 'moon' }, { do: 'add', picture: 'star', some: true }]);
+  const three = A.change(two.scene, [{ do: 'size', id: two.scene.things.find(t => t.picture === 'moon').id, by: 'much_bigger' }]);
   if (two.refused || three.refused) console.log('  art: ' + two.said + ' / ' + three.said);
   const k = 0.53, w = 150 * k, gap = (W - 2 * L - 3 * w) / 2, xs = [0, 1, 2].map(i => L + i * (w + gap));
-  const said = [['“A fox by a tree, at night,', 'with the moon.”'], ['“The moon much larger.', 'And a star.”'], ['“The fox on the right.”', '“Yes.”']];
-  const told = [one.said, two.said, ask.said.replace(/ I changed nothing\./, '') + ' … ' + three.said];
+  const said = [['“A fox on a boat.”', ''], ['“At sea, under a sky with', 'the moon and the stars.”'], ['“The moon much larger.”', '']];
+  const told = [one.said, two.said, three.said];
   let b = head('Tactile art', 'A picture made by speaking. Tact says what is on it and where. It is finished when the person says so.');
   let low = 0; const boards = [];
   for (const [i, s] of [one.scene, two.scene, three.scene].entries()) { const d = A.doc(s), r = await DOC.resolveReliefs(d); DOC.check(d, r).forEach(p => console.log('  art: ' + p.text)); boards.push({ doc: d, reliefs: r }); }
@@ -140,10 +139,10 @@ const clean = (made, name) => made.notes.forEach(n => console.log(`  ${name}: ${
     b += label(xs[i], 40, ['First', 'Then', 'Then'][i]); const q = bubble(xs[i], 43, w, 'You say', said[i], true); b += q.svg + piece(d, 0, xs[i], 43 + q.h + 4, k);
     const r = bubble(xs[i], 43 + q.h + 8 + w, w, 'Tact says', wrap(told[i], 37), false); b += r.svg; low = Math.max(low, 43 + q.h + 8 + w + r.h);
   });
-  b += rules(L, low + 12, ['Only what is named changes. The rest does not move, so a hand that knows the board is not lost.', 'Things stay 4 mm apart: the finger feels where one ends. Six of them at most.'], 62);
-  b += rules(L + 132, low + 12, ['If something does not fit, nothing changes: Tact says so and asks.', 'What Tact says is measured on the board, so it can be trusted by someone who cannot see it.', 'Title and name are in braille, at the bottom left.'], 62);
-  const p = prints(low + 48, boards[2], 'One board, 150 by 150 mm, seen from above. It prints standing up, like a page of a story.'); b += p.svg;
-  save('art', 'Tact: tactile art made by speaking', 'Three versions of one raised picture, a fox and a tree at night, changed by voice.', p.end + 22, b);
+  b += rules(L, low + 12, ['The sea is at the bottom, the sky at the top, and who is on a boat is in the boat.', 'Only what is named changes. The rest does not move, so a hand that knows the board is not lost.', 'Things stay 4 mm apart: the finger feels where one ends. Six of them at most.'], 62);
+  b += rules(L + 132, low + 12, ['When something new needs room, Tact lays the picture out again, and says so.', 'What Tact says is measured on the board, so it can be trusted by someone who cannot see it.', 'Title and name are in braille, at the bottom left.'], 62);
+  const p = prints(low + 56, boards[2], 'One board, 150 by 150 mm, seen from above. It prints standing up, like a page of a story.'); b += p.svg;
+  save('art', 'Tact: tactile art made by speaking', 'Three versions of one raised picture, a fox on a boat, then at sea under the moon and the stars, changed by voice.', p.end + 22, b);
   console.log('  art says:\n    ' + told.join('\n    '));
 }
 // ── Exhibition ───────────────────────────────────────────────────────────────

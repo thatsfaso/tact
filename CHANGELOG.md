@@ -15,6 +15,9 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - **From a video to braille, on your own computer** (`tools/`, first version): a recipe becomes a full braille sheet and a card with the amounts, a programming tutorial becomes a file with the code and a braille sheet with the explanation. A person checks the texts before anything is made.
 
 ### Fixed
+- **Tact Art composes a scene**: the sea at the bottom, the sky at the top, things on one line in between, who is on a boat in the boat. Before, new things went to the nearest free spot.
+- Tact Art: "Hear it again" reads the words on the screen, and while you speak the box shows what is heard.
+- The pages open in the language of the browser, or in the last one chosen. The microphone listens in that language: an address without a language used to open, and to listen, in English.
 - **Signs are written in braille.** `%`, `+`, `=`, `&`, `@`, `€`, `°`, `×` and others were left as blank spaces, so a label "cocoa 70%" read "cocoa 70". Italian follows the published Italian code, English follows UEB.
 - A character that has no braille, such as an emoji, still leaves a blank space, and now the page says which one it is.
 - English passages in capitals are marked correctly when a number or a sign stands between the words.

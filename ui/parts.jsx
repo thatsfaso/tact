@@ -8,8 +8,17 @@ const { useState, useEffect, useRef, useMemo } = React;
 // A small local server does not know the short address. What was said goes from
 // one page to the other in this tab only (sessionStorage), never in the address.
 const HERE = /^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-const pageHref = (page, lang) => (page === "art" ? (HERE ? "art.html" : "art") : HERE ? "index.html" : "./") + (lang === "it" ? "?lang=it" : "");
-const askedLang = () => { try { return new URLSearchParams(location.search).get("lang") === "it" ? "it" : "en"; } catch (e) { return "en"; } };
+const pageHref = (page, lang) => (page === "art" ? (HERE ? "art.html" : "art") : HERE ? "index.html" : "./") + "?lang=" + (lang === "it" ? "it" : "en");
+// The language: the one in the address, else the last one chosen, else the
+// browser's. It is also the language the microphone listens in.
+const askedLang = () => {
+  let asked = null, kept = null;
+  try { asked = new URLSearchParams(location.search).get("lang"); } catch (e) { /* none */ }
+  try { kept = localStorage.getItem("tact-lang"); } catch (e) { /* none */ }
+  const l = [asked, kept, (navigator.language || "").slice(0, 2).toLowerCase()].find(x => x === "it" || x === "en");
+  return l || "en";
+};
+const keepLang = (l) => { try { localStorage.setItem("tact-lang", l); } catch (e) { /* not kept */ } };
 const pass = {
   put: (key, value) => { try { sessionStorage.setItem("tact-" + key, JSON.stringify(value)); return true; } catch (e) { return false; } },
   get: (key) => { try { return JSON.parse(sessionStorage.getItem("tact-" + key)); } catch (e) { return null; } },
@@ -96,7 +105,7 @@ function Header({ lang, setLang, sound, setSound, t, onHelp, art }) {
         </button>
         {/* Text label where there is room; on a phone the header already holds
             three controls, so it shrinks to an icon with the same name. */}
-        <a href={lang === "it" ? "about.html?lang=it" : "about.html"}
+        <a href={"about.html?lang=" + lang}
           className="focus-ring h-9 rounded-full flex items-center justify-center gap-2 px-4 text-[13px] font-medium transition-colors max-md:w-9 max-md:px-0"
           style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)", color: "var(--ink)", textDecoration: "none" }}
           aria-label={t.about.label}>
@@ -111,7 +120,7 @@ function Header({ lang, setLang, sound, setSound, t, onHelp, art }) {
         </button>
         <div className="flex items-center gap-1 rounded-full p-1" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)" }}>
           {["en", "it"].map((l) => (
-            <button key={l} onClick={() => { setLang(l); window.SFX && window.SFX.play("toggle"); }}
+            <button key={l} onClick={() => { setLang(l); keepLang(l); window.SFX && window.SFX.play("toggle"); }}
               className="focus-ring mono text-[11px] uppercase tracking-[0.18em] px-3 py-1.5 rounded-full transition-colors max-md:px-2.5"
               style={{ background: lang === l ? "var(--ink)" : "transparent", color: lang === l ? "var(--paper)" : "var(--ink)" }}
               aria-pressed={lang === l} aria-label={l === "en" ? "English" : "Italiano"}>
@@ -216,7 +225,7 @@ function HelpPanel({ t, lang, onClose }) {
         {/* The full story of the project, for anyone who wants more than the
             short "who made this" answer above. */}
         <div className="pt-4" style={{ borderTop: "1px solid var(--hairline)" }}>
-          <a href={lang === "it" ? "about.html?lang=it" : "about.html"}
+          <a href={"about.html?lang=" + lang}
             className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)" }}>
             {t.about.more}
           </a>

@@ -12,6 +12,7 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
   const [words, setWords] = useState("");
   const [busy, setBusy] = useState(false);
   const [ear, setEar] = useState(null);
+  const [heard, setHeard] = useState("");               // the words, as the browser hears them
   const earRef = useRef(null), headingRef = useRef(null), runRef = useRef(0), toldRules = useRef(first.noModel);
   useEffect(() => {
     if (headingRef.current) headingRef.current.focus({ preventScroll: true });
@@ -85,7 +86,8 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
       window.SFX && window.SFX.play("listenStart");
       window.SFX && window.SFX.recording(true);
       setEar("on");
-      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onEnd: ({ text, spoken, reason }) => {
+      setHeard("");
+      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onHear: setHeard, onEnd: ({ text, spoken, reason }) => {
         over(); window.SFX && window.SFX.play("listenEnd");
         if (text) change(text, spoken); else say(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
       } });
@@ -94,7 +96,7 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
   const aloud = () => {
     const s = window.speechSynthesis; if (!s) return;
     s.cancel();
-    const u = new SpeechSynthesisUtterance(A.describe(scene)); u.lang = lang === "it" ? "it-IT" : "en-US"; s.speak(u);
+    const u = new SpeechSynthesisUtterance(now.said); u.lang = lang === "it" ? "it-IT" : "en-US"; s.speak(u);
   };
   const save = (what) => { window.SFX && window.SFX.play("download"); window.TACT.files.save(window.TACT.files[what](doc, now.reliefs)); };
   const field = (key, label) => (
@@ -124,7 +126,7 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
                 style={{ background: ear ? "var(--ink)" : "transparent", color: ear ? "#fafaf7" : "var(--ink)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></svg>
               </button>
-              <input id="art-change" type="text" value={ear ? "" : words} placeholder={ear ? t.listening : a.hint} onChange={(e) => setWords(e.target.value)} autoComplete="off"
+              <input id="art-change" type="text" value={ear ? heard : words} readOnly={!!ear} placeholder={ear ? t.listening : a.hint} onChange={(e) => setWords(e.target.value)} autoComplete="off"
                 className="art-change flex-1 min-w-0 bg-transparent outline-none px-2 py-2 text-[16px]" style={{ color: "var(--ink)" }} />
               <button type="submit" disabled={!words.trim() || busy} className="btn shrink-0" style={{ padding: "10px 18px", opacity: words.trim() && !busy ? 1 : 0.4 }}>{a.send}</button>
             </div>
@@ -264,7 +266,7 @@ function ArtApp() {
     setNote(""); setText(""); play("listenStart"); setPhase("listening");
     try {
       window.SFX && window.SFX.recording(true);
-      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onEnd: ({ text: said, spoken, reason }) => {
+      earRef.current = window.TACT.listen.start({ lang: lang === "it" ? "it-IT" : "en-US", onHear: setText, onEnd: ({ text: said, spoken, reason }) => {
         over();
         if (reason !== "stopped") play("listenEnd");
         if (said) { submit(said, spoken); return; }
@@ -304,8 +306,8 @@ function ArtApp() {
               <form className="w-full flex items-center gap-2 px-2 py-2 rounded-full rise-slow" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline-strong) inset" }}
                 onSubmit={(e) => { e.preventDefault(); submit(text); }}>
                 <div className="relative flex-1 min-w-0">
-                  {!text && <IdeaTicker ideas={{ story: a.ideas }} paused={focused} />}
-                  <input ref={inputRef} type="text" value={text} maxLength={300} onChange={(e) => setText(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+                  {!text && !on && <IdeaTicker ideas={{ story: a.ideas }} paused={focused} />}
+                  <input ref={inputRef} type="text" value={text} readOnly={on} maxLength={300} onChange={(e) => setText(e.target.value)} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
                     aria-label={a.inputLabel} className="relative w-full bg-transparent outline-none px-4 py-2 text-[16px] max-md:px-3" style={{ color: "var(--ink)" }} />
                 </div>
                 <button type="submit" disabled={!text.trim()} className="btn shrink-0" style={{ padding: "10px 18px", opacity: text.trim() ? 1 : 0.4 }}>{a.create}</button>

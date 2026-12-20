@@ -34,25 +34,58 @@
     return ask({ text: text, lang: lang, art: true }).then(function (a) { if (!a.kind) throw new Error('understand-empty'); return a; });
   }
   function change(text, scene) {
-    var board = scene.things.map(function (t) { return { picture: t.picture, place: T.art.placeOf(t), size: t.size < 34 ? 'small' : t.size < 58 ? 'medium' : 'large', row: t.row }; });
+    var board = scene.things.map(function (t) { return { picture: SHAPE_PATHS[t.picture] ? t.picture : 'boat_small', place: T.art.placeOf(t), size: t.size < 34 ? 'small' : t.size < 58 ? 'medium' : 'large', row: t.row, on: t.on ? scene.things.findIndex(function (o) { return o.id === t.on; }) + 1 : undefined }; });
     return ask({ text: text, lang: scene.language, board: board }).then(function (a) {
       if (!Array.isArray(a.steps)) throw new Error('change-empty');       // a service that does not know boards yet
       return toSteps(a, scene, text);
     });
   }
-  // The model's steps, held to the words that were said. Models fill in places
-  // and sizes nobody asked for, and take "a sinistra" for "più a sinistra".
+  // What a model fills in without being told, places and sizes above all, is
+  // left out: core/art.js composes better than a guess. "Le stelle", with no
+  // number, are some stars.
+  function heldTo(o, p, lang) {
+    var place = String(o.place || ''), side = /\b(?:sinistra|destra|left|right|centro|center|centre|middle|mezzo)\b/.test(p), level = /\b(?:alto|basso|cima|fondo|top|bottom)\b/.test(p);
+    if (!side) place = place.replace(/left|right|center/, ''); if (!level) place = place.replace(/top|bottom/, '');
+    o.place = place.trim() || undefined;
+    if (!/\b(?:grand\w*|piccol\w*|enorm\w*|medi[ao]|minuscol\w*|big\w*|small\w*|large\w*|huge|tiny|little|medium)\b/.test(p)) o.size = undefined;
+    var many = T.art.pictures(p, lang).filter(function (f) { return f.picture === o.picture && f.many && f.count < 2; })[0];
+    if (many && !o.row) { o.some = true; o.count = 1; }
+    if (o.picture === 'wave') o.row = true;
+    return o;
+  }
+  // The model's steps, held to the words that were said: models also take "a
+  // sinistra" for "più a sinistra".
   function toSteps(a, scene, text) {
-    var p = T.request.plain(text), where = T.art.placeIn(p) || /\b(?:dove|posto|vicino|accanto|where|place|next|near|instead|invece)\b/.test(p);
-    var size = /\b(?:grand\w*|piccol\w*|enorm\w*|medi[ao]|big\w*|small\w*|large\w*|huge|tiny|little|medium)\b/.test(p);
-    var TO = { left: 'left', right: 'right', up: 'top', down: 'bottom' };
-    return { lacking: a.lacking || [], steps: a.steps.map(function (s) {
-      var t = s.n && scene.things[s.n - 1], o = Object.assign({}, s);
-      delete o.n; if (t) o.id = t.id;
-      if (o.do === 'add') { if (!where) { delete o.place; delete o.on; } if (!size) delete o.size; }
+    var p = T.request.plain(text).replace(/\|/g, ','), TO = { left: 'left', right: 'right', up: 'top', down: 'bottom' }, lacking = a.lacking || [], seen = {};
+    var sized = /\b(?:piu|meno|grand\w*|piccol\w*|enorm\w*|ingrandi\w*|rimpicciol\w*|big\w*|small\w*|large\w*|huge|tiny|shrink|enlarge|grow|size|doppio|meta|half|double|twice)\b/.test(p);
+    var steps = a.steps.map(function (s) {
+      var t = s.n && scene.things[s.n - 1], b = s.base && scene.things[s.base - 1], o = Object.assign({}, s);
+      delete o.n; if (t) o.id = t.id; if (b) o.base = b.id;
+      if (o.do === 'add') heldTo(o, p, scene.language);
       if (o.do === 'move' && o.by && !T.art.nudge(p)) { o.to = TO[o.by]; delete o.by; delete o.bit; }
       return o;
-    }) };
+    }).filter(function (o) {
+      if (o.do === 'size' && !sized) return false;
+      // "le stelle" answered as three stars one by one
+      if (o.do === 'add' && o.some) { if (seen[o.picture]) return false; seen[o.picture] = true; }
+      return true;
+    });
+    // Models can count wrong and take away the fox for a star. When the sentence
+    // names things of the board, only those are touched.
+    var it = scene.language, called = function (t) { return T.art.name(t, 'it'); };
+    var named = T.art.pictures(p, it).map(called), onBoard = scene.things.filter(function (t) { return named.indexOf(called(t)) >= 0 || named.indexOf(called({ picture: t.picture })) >= 0; });
+    if (onBoard.length && !/\b(?:quell[oaie]|quest[oaie]|tutt[oaie]|rest[oa]|altr[oaie]|ultim[oa]|cos[ae]|that|those|this|these|one|ones|all|everything|rest|other|last|thing|things)\b/.test(p)) {
+      var used = {};
+      steps = steps.filter(function (o) {
+        if (!/^(?:remove|size|move)$/.test(o.do) || onBoard.some(function (t) { return t.id === o.id; })) return true;
+        var right = onBoard.filter(function (t) { return !used[o.do + t.id] && !steps.some(function (x) { return x !== o && x.do === o.do && x.id === t.id; }); }).pop();
+        if (!right) return false;
+        used[o.do + right.id] = true; o.id = right.id;
+        return true;
+      });
+    }
+    if (!steps.length && !lacking.length) steps = T.art.read(text, scene, scene.language);
+    return { lacking: lacking, steps: steps };
   }
 
   // rules: what core/request.js read in the same sentence.
@@ -71,6 +104,8 @@
       if (!/\b(?:quadr\w*|disegn\w*|dipin\w*|pittur\w*|immagin[ei]|figur[ae]|scen[ae]|tavol[ae]|oper[ae]|arte|artistic\w*|ritratt\w*|paesaggi\w*|draw\w*|paint\w*|pictures?|images?|scenes?|art|artworks?|sketch\w*|portraits?|landscapes?|boards?)\b/.test(T.request.plain(rules.text))) { req.kind = 'story'; req.topic = ''; return req; }
       req.things = (a.things || []).filter(function (c) { return SHAPE_PATHS[c.picture]; });
       req.lacking = a.lacking || [];
+      var plain = T.request.plain(rules.text).replace(/\|/g, ','), seen = {};
+      req.things = req.things.map(function (c) { return heldTo(Object.assign({}, c), plain, lang); }).filter(function (c) { if (!c.some) return true; if (seen[c.picture]) return false; return (seen[c.picture] = true); });
       // Something has no picture: what nobody named is the model's stand-in for it.
       if (req.lacking.length) {
         var gone = req.lacking.map(T.request.plain).join(' ').split(' '), name = T.request.plain(req.topic).split(/[^a-z0-9]+/);

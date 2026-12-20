@@ -32,7 +32,7 @@
   var STEP = { left: [-1, 0], right: [1, 0], up: [0, 1], down: [0, -1] };
 
   // ── Words ──────────────────────────────────────────────────────────────────
-  var EXTRA = { cat_standing: ['gatto', 'cat'], dog_sitting: ['cane', 'dog'], bird_perched: ['uccello', 'bird'], boat_small: ['barca', 'boat'],
+  var EXTRA = { cat_standing: ['gatto', 'cat'], dog_sitting: ['cane', 'dog'], bird_perched: ['uccello', 'bird'], boat_small: ['barca', 'boat'], boat_open: ['barca', 'boat'],
     person_standing: ['persona', 'person'], person_child: ['bambino', 'child'], person_waving: ['persona', 'person'], snowflake: ['fiocco di neve', 'snowflake'] };
   // Things that make sense in a row from side to side.
   var ROWS = { wave: ['onde', 'waves', 'f'], tree_simple: ['alberi', 'trees', 'm'], flower_simple: ['fiori', 'flowers', 'm'], mountain: ['montagne', 'mountains', 'f'],
@@ -65,15 +65,20 @@
     'left': ['a sinistra, a metà altezza', 'on the left, halfway up'], 'center': ['al centro', 'in the centre'], 'right': ['a destra, a metà altezza', 'on the right, halfway up'],
     'bottom left': ['in basso a sinistra', 'bottom left'], 'bottom': ['in basso al centro', 'bottom centre'], 'bottom right': ['in basso a destra', 'bottom right'] };
   var HEIGHT = { top: ['in alto', 'at the top'], center: ['a metà altezza', 'halfway up'], bottom: ['in basso', 'at the bottom'] };
+  var COUNTS = [['', '', 'due', 'tre', 'quattro', 'cinque', 'sei'], ['', '', 'two', 'three', 'four', 'five', 'six']];
   var NUM = [['', 'Una cosa', 'Due cose', 'Tre cose', 'Quattro cose', 'Cinque cose', 'Sei cose'], ['', 'One thing', 'Two things', 'Three things', 'Four things', 'Five things', 'Six things']];
 
   // ── Outlines ───────────────────────────────────────────────────────────────
   // Every picture once, centred on 0,0 with its longest side 1.
   var OUT = {};
+  // A picture only this module uses: a boat with someone in it has no cabin.
+  var OWN = { boat_open: 'art/boat_open' };
+  function srcOf(p) { var f = SHAPE_PATHS[p] || OWN[p]; return f ? 'shapes/' + f + '.svg' : null; }
   function load(pictures) {
-    var need = pictures.filter(function (p, i) { return SHAPE_PATHS[p] && !OUT[p] && pictures.indexOf(p) === i; });
+    if (pictures.some(function (p) { return /^boat_/.test(p); })) pictures = pictures.concat('boat_open');
+    var need = pictures.filter(function (p, i) { return srcOf(p) && !OUT[p] && pictures.indexOf(p) === i; });
     if (!need.length) return Promise.resolve();
-    var d = { pages: need.map(function (p) { return { elements: [{ type: 'shape', src: 'shapes/' + SHAPE_PATHS[p] + '.svg', x_mm: 0, y_mm: 0, w_mm: 60, h_mm: 60 }] }; }) };
+    var d = { pages: need.map(function (p) { return { elements: [{ type: 'shape', src: srcOf(p), x_mm: 0, y_mm: 0, w_mm: 60, h_mm: 60 }] }; }) };
     return T.doc.resolveReliefs(d).then(function (reliefs) {
       need.forEach(function (p, i) {
         var s = reliefs[i + ':0'];
@@ -117,8 +122,8 @@
   }
   function half(t) { var o = OUT[t.picture]; return [t.row ? (ZONE[2] - ZONE[0]) / 2 : o.w * t.size / 2, o.h * t.size / 2]; }
   // Cells of 1 mm where nothing else may go.
-  function blocked(things) {
-    var m = new Uint8Array(W * W), R = GAP + 0.9, disc = [];
+  function blocked(things, gap) {
+    var m = new Uint8Array(W * W), R = (gap || GAP) + 0.9, disc = [];
     for (var dx = -5; dx <= 5; dx++) for (var dy = -5; dy <= 5; dy++) if (dx * dx + dy * dy <= R * R) disc.push([dx, dy]);
     things.forEach(function (t) {
       copies(t).forEach(function (cx) {
@@ -174,12 +179,13 @@
 
   // A board kept from before: its things are checked, not trusted.
   function restore(scene) {
-    var list = (scene.things || []).filter(function (t) { return SHAPE_PATHS[t.picture] && t.size >= SMALLEST - 1 && t.size <= LARGEST + 1 && isFinite(t.x) && isFinite(t.y); }).slice(0, MAX);
+    var list = (scene.things || []).filter(function (t) { return srcOf(t.picture) && t.size >= SMALLEST - 1 && t.size <= LARGEST + 1 && isFinite(t.x) && isFinite(t.y); }).slice(0, MAX);
     return load(list.map(function (t) { return t.picture; })).then(function () {
       list = list.filter(function (t) { return OUT[t.picture]; });
       if (!list.length) throw new Error('nothing to restore');
       return { language: scene.language === 'it' ? 'it' : 'en', title: String(scene.title || ''), author: String(scene.author || ''),
-        things: list.map(function (t) { last = Math.max(last, t.id || 0); return { id: t.id, picture: t.picture, row: !!t.row && !!ROWS[t.picture], size: t.size, x: t.x, y: t.y }; }) };
+        things: list.map(function (t) { last = Math.max(last, t.id || 0); return { id: t.id, picture: t.picture, row: !!t.row && !!ROWS[t.picture], size: t.size, x: t.x, y: t.y,
+          k: t.k > 0.1 && t.k < 10 ? t.k : 1, on: list.some(function (o) { return o.id === t.on && o !== t; }) ? t.on : null, col: /^(?:left|center|right)$/.test(t.col) ? t.col : null, band: /^(?:top|bottom)$/.test(t.band) ? t.band : null }; }) };
     });
   }
 
@@ -201,7 +207,8 @@
   function describe(scene) {
     var it = scene.language === 'it', seen = {}, n = scene.things.length;
     if (!n) return it ? 'La tavola è vuota.' : 'The board is empty.';
-    var order = { top: 0, '': 1, bottom: 2 }, list = scene.things.slice().sort(function (a, b) {
+    var up = function (t) { return scene.things.filter(function (o) { return o.on === t.id; }); };
+    var order = { top: 0, '': 1, bottom: 2 }, list = scene.things.filter(function (t) { return !t.on; }).sort(function (a, b) {
       var ra = placeOf(a).split(' ')[0], rb = placeOf(b).split(' ')[0]; ra = ra in order ? ra : ''; rb = rb in order ? rb : '';
       return order[ra] - order[rb] || a.x - b.x;
     });
@@ -209,184 +216,369 @@
       var w = word(t, true), kind = !twin(scene, t) ? '' : seen[w] ? 'other' : 'a', s = sizeSays(t, it);
       seen[w] = true;
       var where = whereSays(t, it);
-      return cap(t.row ? where.replace(/,.*$/, '') + ' ' + named(t, it, kind) + where.replace(/^[^,]*/, '') : where.replace(/,.*$/, '') + (/,/.test(where) ? where.slice(where.indexOf(',')) + ',' : '') + ' ' + named(t, it, kind)) + (s ? ', ' + s : '') + '.';
+      return cap(t.row ? where.replace(/,.*$/, '') + ' ' + named(t, it, kind) + where.replace(/^[^,]*/, '') : where.replace(/,.*$/, '') + (/,/.test(where) ? where.slice(where.indexOf(',')) + ',' : '') + ' ' + named(t, it, kind)) + (s ? ', ' + s : '') +
+        (up(t).length ? (it ? ', con sopra ' : ', with ') + up(t).map(function (o) { return call(scene, o, it); }).join(it ? ' e ' : ' and ') + (it ? '' : ' on it') : '') + '.';
     }).join(' ');
   }
 
-  // ── Making and changing ────────────────────────────────────────────────────
-  var last = 0;
-  function thing(a) {
-    var row = !!a.row && !!ROWS[a.picture];
-    var s = typeof a.size === 'number' ? a.size : SIZES[a.size] || SIZES.medium;
-    return { id: ++last, picture: a.picture, row: row, size: Math.max(SMALLEST, Math.min(LARGEST, row ? Math.min(s, 41) : s)), x: 75, y: 84 };
-  }
+  // ── A scene ────────────────────────────────────────────────────────────────
+  // What a person means by a picture: the sea or the grass at the bottom, from
+  // side to side; the moon, the stars and the clouds at the top; the rest in
+  // between, standing on the same line, each with a size that makes sense next
+  // to the others; who is on a boat, in the boat.
   var SKY = /^(?:moon|sun|star|cloud|bird_flying|airplane|rainbow|kite|snowflake|balloon|rocket|butterfly|bee)$/;
-  // ground: in a first picture, what is not in the sky stands on one line, the
-  // sea or the ground, as a person expects ("una casa e due alberi").
-  function target(a, t, things, ground) {
-    var on = a.on && things.filter(function (o) { return o.picture === a.on; })[0], at = PLACES[a.place] || null;
-    if (on) return [at ? at[0] : on.row ? W / 2 : on.x, on.y + half(on)[1] + GAP + 1 + half(t)[1]];
-    if (!at && !t.row && ground && SKY.test(t.picture)) at = PLACES[things.some(function (o) { return SKY.test(o.picture) && !o.row; }) ? 'top left' : 'top right'];
-    at = at || (t.row ? PLACES.bottom : PLACES.center);
-    if (ground && !t.row && at[1] === 84 && !SKY.test(t.picture)) {
-      var floor = things.filter(function (o) { return o.row && o.y < 66; })[0];
-      return [at[0], (floor ? floor.y + half(floor)[1] + GAP + 1 : 32) + half(t)[1]];
+  // Sizes next to each other, 1 for an animal or a person.
+  var NATURAL = {};
+  [[1.5, 'castle_tower lighthouse mountain bridge whale'], [1.3, 'house_simple tree_simple boat_sailboat boat_small boat_open train_simple airplane dinosaur elephant dragon rainbow rocket'],
+    [1.15, 'car_simple bicycle goal piano harp horse unicorn deer cow lion bear'], [0.9, 'moon sun cloud knight witch fairy umbrella'],
+    [0.8, 'cat_sitting cat_standing rabbit owl penguin swan monkey balloon kite person_child fish turtle'], [0.65, 'star flower_simple bird_flying bird_perched duck hedgehog squirrel frog pumpkin teddy_bear mushroom snowflake treasure_chest lantern backpack'],
+    [0.55, 'bee ladybug butterfly snail mouse apple pear banana cherries grapes strawberry lemon key heart ball book bell candle crown gift music_note leaf']]
+    .forEach(function (g) { g[1].split(' ').forEach(function (p) { NATURAL[p] = g[0]; }); });
+  function natural(t) { return (NATURAL[t.picture] || 1) * (t.k || 1); }
+  function clampSize(v) { return Math.max(SMALLEST, Math.min(LARGEST, v)); }
+  function inSky(t) { return t.band === 'top' || (SKY.test(t.picture) && !t.on && t.band !== 'bottom'); }
+  function crewOf(things, t) { return things.filter(function (o) { return o.on === t.id; }); }
+
+  // `t` let down on `base` until 3 mm are left: near enough to be on it, far
+  // enough for the finger to tell them apart.
+  var ON_GAP = 3;
+  function drop(t, base, x) {
+    var mask = blocked([base], ON_GAP), pts = inkOf(t.picture, t.size), h = half(t)[1], top = Math.min(base.y + half(base)[1] + h + 6, 200), good = null;
+    for (var y = top; y > base.y; y -= 0.5) {
+      var hit = pts.some(function (p) { var px = Math.round(x + p[0]), py = Math.round(y + p[1]); return px >= 0 && px < W && py >= 0 && py < W && mask[py * W + px]; });
+      if (hit) break;
+      good = y;
     }
-    return at;
+    return good === null ? null : Object.assign({}, t, { x: x, y: good });
   }
-  // things: [{ picture, place, size, row, on }]. Sizes here are Tact's own
-  // first proposal, so they shrink to fit; what finds no room is named.
+  function manned(base) { return /^boat_/.test(base.picture) && OUT.boat_open ? Object.assign({}, base, { picture: 'boat_open' }) : base; }
+
+  // Every thing of a scene in its place, or null when six things are too many
+  // for the room. The order from left to right of what is already there is kept.
+  function compose(all) {
+    var floors = all.filter(function (t) { return t.row && !inSky(t); }), lines = all.filter(function (t) { return t.row && inSky(t); });
+    var isBase = function (id) { return all.some(function (o) { return o.id === id && !o.row && !inSky(o) && !o.on; }); };
+    var sky = all.filter(function (t) { return !t.row && inSky(t); }), ground = all.filter(function (t) { return !t.row && !inSky(t) && !(t.on && isBase(t.on)); });
+    // Nothing but sky: the largest light takes the middle, the others stay above it.
+    if (!ground.length && sky.length > 1) { var main = sky.slice().sort(function (a, b) { return natural(b) - natural(a); })[0]; sky.splice(sky.indexOf(main), 1); ground.push(main); }
+    var only = !ground.length;
+    var side = { left: -1, center: 0, right: 1 }, order = function (list) {
+      var l = list.slice(), n = l.length;
+      if (l.every(function (t) { return t.seat == null && !t.col; })) {
+        // new ones: the first in the middle of three, the largest light at the right
+        if (sky.indexOf(l[0]) >= 0) l.sort(function (a, b) { return natural(a) - natural(b); });
+        else if (n > 2) l.splice(Math.floor(n / 2), 0, l.shift());
+        return l;
+      }
+      var at = function (t) { return t.col ? 75 + 45 * side[t.col] : t.seat != null ? t.seat : 76; };
+      return l.map(function (t, i) { return [at(t), i, t]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+    };
+    var spread = function (list, widths, from, to) {      // middles, with the same air everywhere
+      var air = (to - from - widths.reduce(function (a, b) { return a + b; }, 0)) / (list.length + 1), x = from + air;
+      // one light alone leaves the middle to what stands below
+      if (list.length === 1 && list === lone && !list[0].col && list[0].seat == null) return [to - widths[0] / 2 - 14];
+      if (list.length === 1 && !list[0].col && list[0].seat != null) return [Math.max(from + widths[0] / 2, Math.min(to - widths[0] / 2, list[0].seat))];
+      if (list.length === 1 && list[0].col) return [list[0].col === 'left' ? from + widths[0] / 2 + 4 : list[0].col === 'right' ? to - widths[0] / 2 - 4 : (from + to) / 2];
+      return widths.map(function (w) { var m = x + w / 2; x += w + air; return m; });
+    };
+    var lone = null;
+    for (var f = 1; f > 0.3; f -= 0.05) {
+      var out = layout(f);
+      if (out) return all.map(function (t) { return out.filter(function (o) { return o.id === t.id; })[0]; });
+    }
+    return null;
+
+    function layout(f) {
+      var placed = [], y = ZONE[1], high = ZONE[3], at = function (t, size, x, yy) { var c = Object.assign({}, t, { size: size, x: x, y: yy }); delete c.seat; return c; };
+      for (var i = 0; i < floors.length; i++) {
+        var size = Math.max(SMALLEST, Math.min(41, (floors[i].picture === 'wave' ? 41 : 40 * (NATURAL[floors[i].picture] || 1)) * (floors[i].k || 1) * (floors.length > 1 ? Math.max(f, 0.7) : 1))), h = OUT[floors[i].picture].h * size;
+        placed.push(at(floors[i], size, 75, y + h / 2)); y += h + GAP + 1;
+      }
+      if (!floors.length && all.length > 1) y = 30;
+      lines.forEach(function (t) { var size = clampSize(26 * (t.k || 1)), h = OUT[t.picture].h * size; placed.push(at(t, size, 75, high - h / 2)); high -= h + GAP + 1; });
+      // the sky
+      var lights = order(sky), unit = only ? [100, 62, 46, 40, 36, 32][Math.min(5, lights.length - 1)] : 35 * Math.max(f, 0.7);
+      var sizes = lights.map(function (t) { return only ? clampSize(unit * (t.k || 1) * Math.max(f, 0.5)) : clampSize(unit * natural(t)); }), wide = lights.map(function (t, i) { return OUT[t.picture].w * sizes[i]; });
+      var sum = wide.reduce(function (a, b) { return a + b; }, 0), low = high;
+      if (lights.length) {
+        if (sum + 6 * (lights.length - 1) > ZONE[2] - ZONE[0]) return null;
+        lone = only ? null : lights;
+        var xs = spread(lights, wide, ZONE[0], ZONE[2]), tall = lights.map(function (t, i) { return OUT[t.picture].h * sizes[i]; });
+        for (i = 0; i < lights.length; i++) {
+          var yy = only ? (y + high) / 2 : high - tall[i] / 2 - (lights.length > 2 && i % 2 ? 7 : 0), spot = settle(at(lights[i], sizes[i], xs[i], yy), placed, xs[i], yy, 20);
+          if (!spot) return null;
+          placed.push(spot); low = Math.min(low, spot.y - tall[i] / 2);
+        }
+      }
+      // what stands
+      if (ground.length) {
+        var line = order(ground), n = line.length, room = (lights.length || lines.length ? low - 5 : high) - y;
+        var start = [lights.length || floors.length ? 78 : 92, 60, 46, 38, 33, 30][Math.min(5, n - 1)] * f;
+        var groups = line.map(function (t) {
+          var crew = crewOf(all, t), base = crew.length ? manned(t) : t, size = clampSize(start * (n === 1 ? (crew.length ? 1.25 : Math.max(0.8, Math.min(1.15, natural(t) / (t.k || 1))) * (t.k || 1)) : natural(base) * (crew.length ? 1.15 : 1)));
+          var b = at(base, size, 0, 0), list = [b], w = OUT[base.picture].w * size, each = w * 0.6 / Math.max(1, crew.length);
+          for (var j = 0; j < crew.length; j++) {
+            var rs = clampSize(Math.min(each, size * 0.55) * Math.max(0.75, Math.min(1.3, natural(crew[j])))), x = (j - (crew.length - 1) / 2) * (w * 0.62 / crew.length);
+            var moved = Object.assign({}, b, { x: 75, y: 60 }), r = drop(at(crew[j], rs, 0, 0), moved, 75 + x);
+            if (!r) return null;
+            list.push(Object.assign(r, { x: r.x - 75, y: r.y - 60 }));
+          }
+          var l = 0, rr = 0, d = 0, u = 0;
+          list.forEach(function (m) { var hh = half(m); l = Math.min(l, m.x - hh[0]); rr = Math.max(rr, m.x + hh[0]); d = Math.min(d, m.y - hh[1]); u = Math.max(u, m.y + hh[1]); });
+          return { list: list, w: rr - l, shift: -(l + rr) / 2, h: u - d, down: -d, col: t.col };
+        });
+        if (groups.some(function (g) { return !g || g.h > room; })) return null;
+        var widths = groups.map(function (g) { return g.w; }), total = widths.reduce(function (a, b) { return a + b; }, 0);
+        if (total + 7 * (n - 1) > ZONE[2] - ZONE[0]) return null;
+        var mids = spread(groups, widths, ZONE[0], ZONE[2]);
+        // one thing alone, or with only the sky above it, does not sit on the braille
+        var lift = floors.length ? 0 : all.length === 1 ? Math.max(0, (room - groups[0].h) / 2) : Math.min(10, (room - Math.max.apply(null, groups.map(function (g) { return g.h; }))) / 3);
+        for (i = 0; i < n; i++) {
+          var g = groups[i], put = g.list.map(function (m) { return Object.assign({}, m, { x: mids[i] + g.shift + m.x, y: y + lift + g.down + m.y }); }), mask = blocked(placed);
+          if (!put.every(function (m) { return free(m, mask) && !nested(m, placed); })) return null;
+          placed = placed.concat(put);
+        }
+      }
+      return placed;
+    }
+  }
+
+  // ── Making and changing ────────────────────────────────────────────────────
+  var last = 0, GROW = { small: 0.7, medium: 1, large: 1.3, huge: 1.6 };
+  function thing(a) {
+    var row = !!a.row && !!ROWS[a.picture], p = String(a.place || '');
+    return { id: ++last, picture: a.picture, row: row, size: SIZES.medium, x: 75, y: 84, k: GROW[a.size] || 1, on: null,
+      col: row ? null : /left/.test(p) ? 'left' : /right/.test(p) ? 'right' : p === 'center' ? 'center' : null, band: /top/.test(p) ? 'top' : /bottom/.test(p) ? 'bottom' : null };
+  }
+  // Things named by their picture ("on": "boat_small") become things by number.
+  function settleOn(t, on, things) {
+    var base = on && things.filter(function (o) { return o !== t && !o.row && (o.picture === on || word(o, true) === word({ picture: on }, true)); })[0];
+    if (base && !base.on && !t.row) { t.on = base.id; t.band = null; }
+  }
+  // things: [{ picture, place, size, row, on, some }]. What finds no room is named.
   function create(a) {
-    var it = a.language === 'it', scene = { language: it ? 'it' : 'en', title: a.title || '', author: a.author || '', things: [] }, out = [];
-    var asked = (a.things || []).filter(function (x) { return OUT[x.picture]; }), n = asked.length;
-    var list = asked.slice(0, MAX).map(function (x, i) {
-      var size = x.size || (n === 1 ? 'huge' : SKY.test(x.picture) && !x.row ? 30 : n === 2 ? 'large' : i === 0 ? 52 : 'medium');
-      return { a: x, t: thing(Object.assign({}, x, { size: size })), i: i };
-    });
-    // What stands on the ground shares its width, so it can stay on one line.
-    var stand = list.filter(function (x) { return n > 1 && !x.t.row && !x.a.on && !SKY.test(x.t.picture) && !/top|bottom/.test(x.a.place || ''); });
-    var wide = stand.reduce(function (sum, x) { return sum + OUT[x.t.picture].w * x.t.size; }, 0), room = ZONE[2] - ZONE[0] - 4 - (GAP + 3) * (stand.length - 1);
-    // two of them share the middle
-    if (stand.length === 2) stand.forEach(function (x, i) { if (!x.a.place) x.side = i ? 106 : 44; });
-    stand.forEach(function (x) { x.level = true; if (wide > room) x.t.size = Math.max(SMALLEST, x.t.size * room / wide); });
-    list.sort(function (p, q) { return (q.t.row - p.t.row) || ((p.a.on ? 1 : 0) - (q.a.on ? 1 : 0)) || q.t.size - p.t.size || p.i - q.i; }).forEach(function (x) {
-      var to = target(x.a, x.t, scene.things, n > 1);
-      if (x.side) to = [x.side, to[1]];
-      var t = shrink(x.t, scene.things, to[0], to[1], x.level ? 70 : 30, x.t.size * 0.6, x.level) || shrink(x.t, scene.things, to[0], to[1], 200);
-      if (t) scene.things.push(t); else out.push(x.t);
-    });
-    asked.slice(MAX).forEach(function (x) { out.push(thing(x)); });
+    var it = a.language === 'it', scene = { language: it ? 'it' : 'en', title: a.title || '', author: a.author || '', things: [] }, out = [], asked = [];
+    (a.things || []).filter(function (x) { return OUT[x.picture]; }).forEach(function (x) { asked.push({ a: x, t: thing(x) }); });
+    // "le stelle": some, as many as there is room for, at most three
+    asked.slice().forEach(function (x) { for (var n = 1; x.a.some && n < 3 && asked.length < MAX; n++) asked.push({ a: { picture: x.a.picture }, t: thing({ picture: x.a.picture, size: x.a.size }) }); });
+    out = asked.splice(MAX).map(function (x) { return x.t; });
+    asked.forEach(function (x) { settleOn(x.t, x.a.on, asked.map(function (y) { return y.t; })); });
+    var list = asked.map(function (x) { return x.t; }), made = null;
+    while (list.length && !(made = compose(list))) { var gone = list.pop(); out.unshift(gone); list.forEach(function (t) { if (t.on === gone.id) t.on = null; }); }
+    scene.things = made || [];
     var said = describe(scene);
     if (out.length) said += ' ' + (it ? 'Non c\'era posto per ' : 'There was no room for ') + out.map(function (t) { return named(t, it, 'a'); }).join(', ') + '.';
     return { scene: scene, said: said, left_out: out.map(function (t) { return t.picture; }) };
   }
 
-  // An offer is a list of steps too, with the exact spot found (spot: [x, y]).
-  // steps: [{ do: 'add', picture, place, size, row, on, count } | { do: 'remove', id } |
-  //   { do: 'size', id, by | to } | { do: 'move', id, to | by, bit } | { do: 'title', text }]
-  // Two things in each other's place, each with its own size, or null.
+  // Two things in each other's place: the things of the board after, or null.
+  // Each keeps its size if it can; if not the others make room.
   function swapped(a, b, things) {
-    if (!a || !b || a.row || b.row) return null;
-    var rest = things.filter(function (o) { return o !== a && o !== b; });
+    if (!a || !b || a === b || a.row || b.row || a.on || b.on || inSky(a) !== inSky(b)) return null;
+    var rest = things.filter(function (o) { return o !== a && o !== b; }), free2 = !crewOf(things, a).length && !crewOf(things, b).length;
     // standing things keep standing: the foot goes where the other's foot was
-    var na = settle(a, rest, b.x, b.y - half(b)[1] + half(a)[1], 30, true), nb = na && settle(b, rest.concat([na]), a.x, a.y - half(a)[1] + half(b)[1], 30, true);
-    return nb ? [na, nb] : null;
+    var na = free2 && settle(a, rest, b.x, b.y - half(b)[1] + half(a)[1], 30, true), nb = na && settle(b, rest.concat([na]), a.x, a.y - half(a)[1] + half(b)[1], 30, true);
+    var level = function (n, o) { return Math.abs(n.y - half(n)[1] - o.y + half(o)[1]) < 4; };
+    if (nb && level(na, b) && level(nb, a)) return things.map(function (o) { return o === a ? Object.assign(na, { col: null }) : o === b ? Object.assign(nb, { col: null }) : o; });
+    return compose(things.map(function (o) { return Object.assign({}, o, { seat: o === a ? b.x : o === b ? a.x : o.x }, o === a || o === b ? { col: null } : {}); }));
   }
-  function change(scene, steps, trial) {
-    var it = scene.language === 'it', s = Object.assign({}, scene, { things: scene.things.slice() }), says = [], touched = {}, snug = {};
+  // A thing with a new size or place, with what stands on it: the list of what
+  // changes, or null. The free spot nearest to (x, y), at most `far` mm away.
+  function refit(things, t, size, x, y, far, moves) {
+    var crew = crewOf(things, t), rest = things.filter(function (o) { return o !== t && crew.indexOf(o) < 0; }), big = Object.assign({}, t, { size: size });
+    var base = t.on && !moves && things.filter(function (o) { return o.id === t.on; })[0];
+    if (base) {
+      var down = drop(big, base, t.x), others = rest.filter(function (o) { return o !== base; });
+      return down && free(down, blocked(others)) && !nested(down, others) ? [down] : null;
+    }
+    if (moves) big.on = null;
+    if (!crew.length) { var one = settle(big, rest, x, y, far); return one && [one]; }
+    var still = crew.map(function (c) { return drop(c, Object.assign({}, big, { x: 75, y: 60 }), 75 + c.x - t.x); }), mask = blocked(rest);
+    if (still.some(function (c) { return !c; })) return null;
+    for (var d = 0; d <= far; d += 2) for (var k = 0, n = d ? Math.max(8, Math.round(d * 2)) : 1; k < n; k++) {
+      var dx = x + d * Math.cos(2 * Math.PI * k / n), dy = y + d * Math.sin(2 * Math.PI * k / n);
+      var put = [Object.assign({}, big, { x: dx, y: dy })].concat(still.map(function (c) { return Object.assign({}, c, { x: c.x - 75 + dx, y: c.y - 60 + dy }); }));
+      if (put.every(function (m) { return free(m, mask) && !nested(m, rest); })) return put;
+    }
+    return null;
+  }
+  function largest(things, t, size, x, y, far, moves, least) {
+    for (var s = size; s >= least; s -= 2) { var l = refit(things, t, s, x, y, far, moves); if (l) return l; }
+    return null;
+  }
+
+  // An offer is a list of steps too, with the exact spot found (spot: [x, y]).
+  // steps: [{ do: 'add', picture, place, size, row, on, count, some } | { do: 'remove', id } |
+  //   { do: 'size', id, by | to } | { do: 'move', id, to | by, bit } | { do: 'on', id, base } |
+  //   { do: 'swap', id, with } | { do: 'title', text }]
+  function change(scene, steps) {
+    var it = scene.language === 'it', s = Object.assign({}, scene, { things: scene.things.slice() }), says = [], snug = {}, fresh = [], again = false, moved = false;
     var stop = function (said, offer) { return { scene: scene, said: said + ' ' + (it ? 'Non ho cambiato nulla.' : 'I changed nothing.') + (offer ? (it ? ' Vuoi che faccia così?' : ' Shall I do it that way?') : ''), offer: offer || null, refused: true }; };
     var find = function (id) { return s.things.filter(function (t) { return t.id === id; })[0]; };
-    // Something to add has no room where it was asked: what can be done instead,
-    // with every new thing in a spot that is really free, and what is left out.
-    var full = function (from) {
-      var there = begun.slice(), plan = steps.slice(0, from), out = [];
-      var can = there.filter(function (t) { return !scene.things.some(function (o) { return o.id === t.id; }); });
-      steps.slice(from).forEach(function (st) {
-        if (st.do !== 'add') { plan.push(st); return; }
-        for (var n = 0; n < Math.max(1, Math.min(MAX, st.count || 1)); n++) {
-          var fresh = OUT[st.picture] && thing(st), to = fresh && target(st, fresh, there, true), put = null;
-          if (!fresh) continue;
-          if (!st.size) fresh.size = fresh.row ? 41 : SIZES.small;
-          if (there.length < MAX) put = settle(fresh, there, to[0], to[1], 200) || shrink(fresh, there, to[0], to[1], 200);
-          if (!put) { out.push(fresh); continue; }
-          there.push(put); can.push(put);
-          plan.push(Object.assign({}, st, { size: put.size, spot: [put.x, put.y], count: 1 }));
-        }
+    var update = function (list) { s.things = s.things.map(function (o) { return list.filter(function (n) { return n.id === o.id; })[0] || o; }); };
+    var unclear = it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.';
+    // "le onde, la luna e due stelle"
+    var list = function (l) {
+      var names = [];
+      l.forEach(function (t, i) {
+        var same = l.filter(function (o) { return o.picture === t.picture && o.row === t.row; }).length;
+        if (l.slice(0, i).some(function (o) { return o.picture === t.picture && o.row === t.row; })) return;
+        if (same > 1 && ROWS[t.picture]) names.push(COUNTS[it ? 0 : 1][same] + ' ' + ROWS[t.picture][it ? 0 : 1]);
+        else for (var n = 0; n < same; n++) names.push(named(t, it, n ? 'other' : twin(s, t) ? 'a' : t.row || SKY.test(t.picture) ? '' : 'a'));
       });
-      var list = function (l, more) { return l.map(function (t, i) { return named(t, it, l.slice(0, i).some(function (o) { return o.picture === t.picture; }) ? 'other' : 'a') + (more ? ' ' + whereSays(t, it) : ''); }).join(', '); };
-      var six = it ? 'Sulla tavola stanno al massimo sei cose, di più si confondono sotto le dita.' : 'The board holds six things at most, more get confused under the fingers.';
-      if (!can.length || trial || change(scene, plan, true).refused) return stop(there.length >= MAX ? six + (it ? ' Togline una, poi aggiungi ' : ' Take one away, then add ') + list(out.slice(0, 1)) + '.' :
-        (it ? 'Non c\'è posto per ' : 'There is no room for ') + list(out.length ? out : can) + (it ? '. Togli prima qualcosa.' : '. Take something away first.'));
-      return stop((out.length && there.length >= MAX ? six : it ? 'Così non ci sta.' : 'It does not fit that way.') + (it ? ' Posso aggiungere ' : ' I can add ') + list(can, true) + '.' +
-        (out.length ? (it ? ' Resterebbe fuori ' : ' Left out would be ') + list(out) + '.' : ''), plan);
+      return names.length > 1 ? names.slice(0, -1).join(', ') + (it ? ' e ' : ' and ') + names[names.length - 1] : names[0];
     };
-    if (!steps.length) return stop(it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.');
+    if (!steps.length) return stop(unclear);
     for (var i = 0; i < steps.length; i++) {
-      var st = steps[i], t = find(st.id), rest = steps.slice(i + 1), done = steps.slice(0, i), begun = s.things.slice();
+      var st = steps[i], t = find(st.id), done = steps.slice(0, i), rest = steps.slice(i + 1);
       if (st.do === 'title') { s.title = String(st.text || '').trim(); says.push(it ? 'Il titolo ora è «' + s.title + '».' : 'The title is now “' + s.title + '”.'); continue; }
       if (st.do === 'add') {
-        for (var n = 0; n < Math.max(1, Math.min(MAX, st.count || 1)); n++) {
-          if (!OUT[st.picture]) return stop(it ? 'Non ho questa figura.' : 'I do not have this picture.');
-          var fresh = thing(st);
-          if (s.things.length >= MAX) return full(i);
-          if (!st.size) fresh.size = fresh.row ? 41 : s.things.length ? SIZES.small : SIZES.large;
-          var to = st.spot || target(st, fresh, s.things), open = !st.spot && !st.place && !st.on;
-          // Without a place: somewhere in the upper part with air around it.
-          var tries = open && !fresh.row ? ['top', 'top right', 'top left', 'right', 'left', 'center', 'bottom right', 'bottom left', 'bottom'].map(function (k) { return PLACES[k]; }) : [to], put = null;
-          for (var k = 0; k < tries.length && !put; k++) put = settle(fresh, s.things, tries[k][0], tries[k][1], open ? 22 : st.count > 1 ? 45 : 30);
-          if (!put) return full(i);
-          s.things.push(put); touched[put.id] = true;
-          says.push((it ? 'Ho aggiunto ' : 'I added ') + named(put, it, twin(s, put) ? 'other' : 'a') + ', ' + whereSays(put, it) + (sizeSays(put, it) ? ', ' + sizeSays(put, it) : '') + '.');
+        if (!OUT[st.picture]) return stop(it ? 'Non ho questa figura.' : 'I do not have this picture.');
+        // removals asked for in the same breath make room first
+        var going = rest.filter(function (r) { return r.do === 'remove'; }).length, space = MAX - s.things.length + going;
+        var want = Math.max(1, Math.min(MAX, st.some ? Math.min(3, Math.max(1, space)) : st.count || 1));
+        if (want > space) {
+          var one = thing(st), six = it ? 'Sulla tavola stanno al massimo sei cose, di più si confondono sotto le dita.' : 'The board holds six things at most, more get confused under the fingers.';
+          if (space < 1) return stop(six + (it ? ' Togline una, poi aggiungi ' : ' Take one away, then add ') + named(one, it, 'a') + '.');
+          var can = []; while (can.length < space) can.push(one);
+          return stop(six + (it ? ' Posso aggiungere ' : ' I can add ') + list(fresh.concat(can)) + '.' + (it ? ' Resterebbe fuori ' : ' Left out would be ') + named(one, it, 'a') + (want - space > 1 ? (it ? ' e altro' : ' and more') : '') + '.', done.concat([Object.assign({}, st, { count: space, some: false })], rest.filter(function (r) { return r.do !== 'add'; })));
         }
+        for (var n = 0; n < want; n++) { var f = thing(st); settleOn(f, st.on, s.things); fresh.push(f); s.things.push(f); }
         continue;
       }
       if (!t) return stop(it ? 'Non trovo sulla tavola quello che dici.' : 'I cannot find that on the board.');
-      var others = s.things.filter(function (o) { return o !== t; }), name = call(s, t, it);
-      if (st.do === 'remove') { s.things = others; says.push((it ? 'Ho tolto ' : 'I took away ') + name + '.'); continue; }
+      var name = call(s, t, it);
+      if (st.do === 'remove') {
+        s.things = s.things.filter(function (o) { return o !== t; });
+        // who stood on it comes down
+        crewOf(scene.things, t).forEach(function (c) { var o = find(c.id); if (o) { update([Object.assign({}, o, { on: null })]); again = true; } });
+        says.push((it ? 'Ho tolto ' : 'I took away ') + name + '.'); continue;
+      }
+      if (st.do === 'on') {
+        var base = find(st.base);
+        if (!base || base === t || base.row || base.on || t.row) return stop(unclear);
+        update([Object.assign({}, t, { on: base.id, col: null, band: null })]); again = true; continue;
+      }
       if (st.do === 'swap') {
         var pair = swapped(t, find(st.with), s.things);
         if (!pair) return stop(it ? 'Non riesco a scambiarli.' : 'I cannot swap them.');
-        s.things = s.things.map(function (o) { return o.id === pair[0].id ? pair[0] : o.id === pair[1].id ? pair[1] : o; });
-        continue;
+        update(pair); continue;
       }
-      if (st.do !== 'size' && st.do !== 'move') return stop(it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.');
+      if (st.do !== 'size' && st.do !== 'move') return stop(unclear);
       // "più grande e a sinistra" is one change: the new size is tried in the
       // new place, not in the old one.
-      var size = t.size, goal = [t.x, t.y], far = 30, moves = false, sizes = false, vague = false, grows = 0;
+      var size = t.size, goal = [t.x, t.y], far = 30, moves = false, sizes = false, vague = false, grows = 0, col = t.col, band = t.band;
       for (; i < steps.length && steps[i].id === t.id && (steps[i].do === 'size' || steps[i].do === 'move'); i++) {
-        var one = steps[i];
-        if (one.do === 'size') { grows = SIZES[one.to] || (typeof one.to === 'number' ? one.to : size * (BY[one.by] || 1)); size = Math.max(SMALLEST, Math.min(t.row ? 41 : LARGEST, grows)); sizes = true; vague = !!one.by; }
+        var one2 = steps[i];
+        if (one2.do === 'size') { grows = SIZES[one2.to] || (typeof one2.to === 'number' ? one2.to : size * (BY[one2.by] || 1)); size = Math.max(SMALLEST, Math.min(t.row ? 41 : LARGEST, grows)); sizes = true; vague = !!one2.by; }
         else {
-          if (one.spot) { goal = one.spot; far = 1; moves = true; continue; }
-          var pl = PLACES[one.to], d = STEP[one.by] || [0, 0];
+          if (one2.spot) { goal = one2.spot; far = 1; moves = true; continue; }
+          var pl = PLACES[one2.to], d = STEP[one2.by] || [0, 0];
           // "a sinistra" keeps the height, "in alto" keeps the side
-          if (pl) goal = [/^(?:top|bottom)$/.test(one.to) ? goal[0] : pl[0], /^(?:left|right)$/.test(one.to) ? goal[1] : pl[1]];
-          else goal = [goal[0] + d[0] * (one.bit ? 14 : 30), goal[1] + d[1] * (one.bit ? 14 : 26)];
-          far = one.bit ? 8 : 26; moves = true;
+          if (pl) goal = [/^(?:top|bottom)$/.test(one2.to) ? goal[0] : pl[0], /^(?:left|right)$/.test(one2.to) ? goal[1] : pl[1]];
+          else goal = [goal[0] + d[0] * (one2.bit ? 14 : 30), goal[1] + d[1] * (one2.bit ? 14 : 26)];
+          far = one2.bit ? 8 : 26; moves = true;
+          col = null; band = goal[1] > 102 ? 'top' : goal[1] < 66 ? 'bottom' : null;
         }
       }
       i--; rest = steps.slice(i + 1);
-      if (sizes && !moves && Math.abs(size - t.size) < 1) return stop(cap(name) + (it ? (gender(t).many ? ' sono' : ' è') + (grows > t.size ? ' già alla misura massima.' : ' già alla misura minima che si riconosce con le dita.') : grows > t.size ? ' is already as large as it can be.' : ' is already as small as fingers can recognise.'));
-      var big = Object.assign({}, t, { size: size }), next = settle(big, others, goal[0], goal[1], far);
-      var same = moves && Math.abs(size - t.size) < 1, went = next && Math.sqrt(Math.pow(next.x - t.x, 2) + Math.pow(next.y - t.y, 2));
-      if (same && next && went < 4) return stop(cap(name) + (it ? (gender(t).many ? ' sono già lì.' : ' è già lì.') : ' is already there.'));
+      // what stands stays on its line, smaller or larger
+      if (sizes && !moves && !inSky(t) && !t.on) goal[1] += (size - t.size) * OUT[t.picture].h / 2;
+      var many = gender(t).many;
+      if (sizes && !moves && Math.abs(size - t.size) < 1) return stop(cap(name) + (it ? (many ? ' sono' : ' è') + (grows > t.size ? ' già alla misura massima.' : ' già alla misura minima che si riconosce con le dita.') : grows > t.size ? ' is already as large as it can be.' : ' is already as small as fingers can recognise.'));
+      var next = refit(s.things, t, size, goal[0], goal[1], far, moves), went = next && Math.sqrt(Math.pow(next[0].x - t.x, 2) + Math.pow(next[0].y - t.y, 2));
+      // What stands does not jump into the air to grow: the others make room.
+      if (sizes && !moves && size > t.size && !inSky(t) && !t.on && !t.row && (!next || Math.abs(next[0].y - goal[1]) > 4)) {
+        var wider = compose(s.things.map(function (o) { return Object.assign({}, o, { seat: o.x }, o === t ? { k: (t.k || 1) * size / t.size } : {}); })), mine = wider && wider.filter(function (o) { return o.id === t.id; })[0];
+        if (mine && mine.size > t.size * 1.1) {
+          update(wider); moved = true;
+          says.push(cap(name) + (it ? (many ? ' ora sono ' : ' ora è ') + (mine.size < t.size * 1.2 ? 'un po\' ' : '') + 'più ' + (many ? 'grandi' : 'grande') : (many ? ' are now ' : ' is now ') + 'larger') + '.');
+          continue;
+        }
+      }
+      if (moves && Math.abs(size - t.size) < 1 && next && went < 4) return stop(cap(name) + (it ? (many ? ' sono già lì.' : ' è già lì.') : ' is already there.'));
       if (!next) {
-        var fit = shrink(big, others, goal[0], goal[1], far, moves ? SMALLEST : t.size * 1.08);
-        // "molto più grande" is no exact size: nearly that much is done, and said.
-        if (fit && vague && size > t.size * 1.1 && fit.size > Math.max(t.size * 1.1, size * 0.85)) { next = fit; snug[t.id] = true; }
-        var there = !fit && moves && others.filter(function (o) { return !o.row && Math.sqrt(Math.pow(o.x - goal[0], 2) + Math.pow(o.y - goal[1], 2)) < 34; }).sort(function (a, b) {
+        var fit = largest(s.things, t, size, goal[0], goal[1], far, moves, moves ? SMALLEST : t.size * 1.08);
+        // "più grande" is no exact size: as much as fits is done, and said.
+        if (fit && vague && size > t.size * 1.1 && fit[0].size > t.size * 1.1) { next = fit; snug[t.id] = true; }
+        var there = !fit && moves && s.things.filter(function (o) { return o !== t && !o.row && Math.sqrt(Math.pow(o.x - goal[0], 2) + Math.pow(o.y - goal[1], 2)) < 34; }).sort(function (a, b) {
           return Math.pow(a.x - goal[0], 2) + Math.pow(a.y - goal[1], 2) - Math.pow(b.x - goal[0], 2) - Math.pow(b.y - goal[1], 2); })[0];
-        if (there && !t.row && swapped(t, there, s.things)) return stop((it ? 'Lì ' + (gender(there).many ? 'ci sono ' : 'c\'è ') : 'In that place is ') + call(s, there, it) + (it ? '. Posso scambiarli di posto.' : '. I can swap them.'),
+        if (there && swapped(t, there, s.things)) return stop((it ? 'Lì ' + (gender(there).many ? 'ci sono ' : 'c\'è ') : 'In that place is ') + call(s, there, it) + (it ? '. Posso scambiarli di posto.' : '. I can swap them.'),
           done.concat([{ do: 'swap', id: t.id, with: there.id }], rest));
         if (!fit) return stop(moves ? (it ? 'Lì non c\'è posto per ' + name + '. Sposta o togli prima quello che c\'è.' : 'There is no room there for ' + name + '. Move or take away what is there first.')
           : (it ? 'Non c\'è posto per ingrandire ' + name + '. Sposta o togli prima qualcosa vicino.' : 'There is no room to make ' + name + ' larger. Move or take away something near it first.'));
         if (!next) {
-          var pct = Math.round(100 * (fit.size / t.size - 1));
+          var pct = Math.round(100 * (fit[0].size / t.size - 1));
           var could = pct > 1 ? (it ? 'al massimo può crescere di ' + pct + ' per cento.' : 'at most it can grow by ' + pct + ' percent.') : pct < -1 ? (it ? 'ci sta se diventa più ' + end(t, it, 'piccol') + '.' : 'it fits if it gets smaller.') : (it ? 'ci sta se resta della misura di adesso.' : 'it fits if it keeps its present size.');
           return stop((it ? cap(name) + ' di questa misura non ci sta' + (moves ? ' lì' : '') + ': ' : cap(name) + ' does not fit ' + (moves ? 'there ' : '') + 'at this size: ') + could,
-            done.concat([{ do: 'size', id: t.id, to: fit.size }, { do: 'move', id: t.id, spot: [fit.x, fit.y] }], rest));
+            done.concat([{ do: 'size', id: t.id, to: fit[0].size }].concat(moves ? [{ do: 'move', id: t.id, spot: [fit[0].x, fit[0].y] }] : []), rest));
         }
       }
-      s.things[s.things.indexOf(t)] = next; touched[next.id] = true;
+      next[0] = Object.assign({}, next[0], { k: (t.k || 1) * next[0].size / t.size, col: col, band: band });
+      update(next);
     }
+
+    // New things: in their place if it is free and nothing else has to move,
+    // otherwise the whole scene is laid out again, and said.
+    if (fresh.length || again) {
+      var quiet = again ? null : beside(s.things, fresh);
+      if (quiet) update(quiet);
+      else {
+        var made = compose(s.things.map(function (t) { return fresh.indexOf(t) >= 0 ? t : Object.assign({}, t, { seat: t.x }); }));
+        if (!made) return stop(it ? 'Non riesco a farci stare tutto. Togli prima qualcosa.' : 'I cannot make it all fit. Take something away first.');
+        update(made); moved = true;
+      }
+    }
+    if (moved) {
+      if (fresh.length) says.unshift((it ? 'Ho aggiunto ' : 'I added ') + list(fresh) + '.');
+      var old = s.things.filter(function (t) { return scene.things.some(function (o) { return o.id === t.id; }); });
+      if (old.length) says.push(it ? (fresh.length ? 'Per farci stare tutto bene ho ricomposto il quadro.' : 'Ho ricomposto il quadro.') : (fresh.length ? 'To fit it all in I laid the picture out again.' : 'I laid the picture out again.'));
+      return { scene: s, said: says.concat(describe(s)).join(' '), refused: false, offer: null };
+    }
+    fresh.map(function (t) { return find(t.id); }).sort(function (a, b) { return a.x - b.x; }).forEach(function (t, i, all) { says.push((it ? 'Ho aggiunto ' : 'I added ') + named(t, it, all.slice(0, i).concat(scene.things).some(function (o) { return o.picture === t.picture; }) ? 'other' : 'a') + ', ' + whereSays(t, it) + (sizeSays(t, it) ? ', ' + sizeSays(t, it) : '') + '.'); });
     // One sentence for each thing that was already there and is now different.
+    var differ = 0;
     s.things.forEach(function (t) {
       var was = scene.things.filter(function (o) { return o.id === t.id; })[0];
       if (!was || was === t) return;
       var name = call(s, t, it), k = t.size / was.size, g = gender(t), by = '';
       if (Math.abs(k - 1) > 0.01) {
-        by = it ? 'più ' + (k > 1 ? (g.many ? 'grandi' : 'grande') : end(t, it, 'piccol')) + (k > 1.6 ? ', quasi il doppio' : k < 0.62 ? ', circa la metà' : '') :
-          (k > 1 ? 'larger' : 'smaller') + (k > 1.6 ? ', almost twice the size' : k < 0.62 ? ', about half the size' : '');
+        by = (k > 1 && k < 1.2 ? (it ? 'un po\' ' : 'a little ') : '') + (it ? 'più ' + (k > 1 ? (g.many ? 'grandi' : 'grande') : end(t, it, 'piccol')) + (k > 1.6 ? ', quasi il doppio' : k < 0.62 ? ', circa la metà' : '') :
+          (k > 1 ? 'larger' : 'smaller') + (k > 1.6 ? ', almost twice the size' : k < 0.62 ? ', about half the size' : ''));
         if (snug[t.id]) by += it ? ', quanto ci sta' : ', as much as fits';
       }
       var shift = Math.sqrt(Math.pow(t.x - was.x, 2) + Math.pow(t.y - was.y, 2)) > 3, where = shift || !by ? whereSays(t, it) : '';
+      if (!by && !shift) return;
+      differ++;
+      // who stands on something goes where that goes
+      if (t.on && t.on === was.on && !by) return;
+      if (t.on && t.on === was.on) where = '';
       var same = where && placeOf(t) === placeOf(was) && !by, dx = t.x - was.x, dy = t.y - was.y;
       if (same) where = it ? 'un po\' più ' + (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'a destra' : 'a sinistra') : dy > 0 ? 'in alto' : 'in basso') : 'a little further ' + (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : dy > 0 ? 'up' : 'down');
-      says.push(cap(name) + (it ? (g.many ? ' ora sono ' : ' ora è ') : t.row || MANY.test(word(t, false)) ? ' are now ' : ' is now ') + [where, by].filter(Boolean).join(', ') + '.');
+      var crew = crewOf(s.things, t), along = shift && crew.length ? (it ? ', con ' : ', with ') + crew.map(function (c) { return call(s, c, it); }).join(it ? ' e ' : ' and ') : '';
+      says.push(cap(name) + (it ? (g.many ? ' ora sono ' : ' ora è ') : t.row || MANY.test(word(t, false)) ? ' are now ' : ' is now ') + [where, by].filter(Boolean).join(', ') + along + '.');
     });
-    var left = s.things.filter(function (t) { return scene.things.indexOf(t) >= 0; }).length;
+    var left = s.things.filter(function (t) { return scene.things.some(function (o) { return o.id === t.id; }); }).length - differ;
     if (left) says.push(it ? 'Il resto non è cambiato.' : 'The rest has not changed.');
     return { scene: s, said: says.join(' '), refused: false, offer: null };
+  }
+  // The new things where a person expects them, when nothing else has to move:
+  // the sky at the top, the rest on the line where the others stand. Null otherwise.
+  function beside(all, fresh) {
+    var here = all.filter(function (t) { return fresh.indexOf(t) < 0; }), out = [];
+    if (!here.length || fresh.some(function (t) { return t.row || t.on; })) return null;
+    var stand = here.filter(function (t) { return !t.row && !inSky(t) && !t.on; }), alike = stand.length ? stand : here.filter(function (t) { return !t.row; });
+    if (!alike.length) return null;
+    var unit = alike.reduce(function (a, t) { return a + t.size / natural(t); }, 0) / alike.length, foot = Math.min.apply(null, alike.map(function (t) { return t.y - half(t)[1]; }));
+    for (var i = 0; i < fresh.length; i++) {
+      var t = fresh[i], up = inSky(t), size = clampSize(up ? 35 * natural(t) : Math.min(unit, 70) * natural(t)), big = Object.assign({}, t, { size: size }), h = half(big), spot = null, now = here.concat(out);
+      var xs = t.col ? [{ left: 30, center: 75, right: 112 }[t.col]] : up ? [112, 34, 73] : [112, 34, 75];
+      var y = up ? ZONE[3] - h[1] : t.band === 'bottom' || stand.length ? foot + h[1] : 84;
+      for (var k = 0; k < xs.length && !spot; k++) { var c = settle(big, now, xs[k], y, up ? 13 : 16, true); if (c && (up ? c.y > 102 : Math.abs(c.y - y) < 5)) spot = c; }
+      if (!spot) return null;
+      out.push(spot);
+    }
+    return out;
   }
 
   // ── The board as a tactile document ────────────────────────────────────────
@@ -402,7 +594,7 @@
       var o = OUT[t.picture], w = o.w * t.size, h = o.h * t.size;
       copies(t).forEach(function (cx) {
         // 0.1 mm of margin: resolveReliefs draws a hair inside its box
-        els.push({ type: 'shape', shape: t.picture, thing: t.id, src: 'shapes/' + SHAPE_PATHS[t.picture] + '.svg', x_mm: cx - w / 2 - 0.1, y_mm: t.y - h / 2 - 0.1, w_mm: w + 0.2, h_mm: h + 0.2 });
+        els.push({ type: 'shape', shape: t.picture, thing: t.id, src: srcOf(t.picture), x_mm: cx - w / 2 - 0.1, y_mm: t.y - h / 2 - 0.1, w_mm: w + 0.2, h_mm: h + 0.2 });
       });
     });
     if (text) els.push({ type: 'braille', role: 'label', text: text, x_mm: TEXT.x, y_mm: TEXT.y, line_widths: [TEXT.cells] });
@@ -431,20 +623,20 @@
     return found;
   }
   function placeIn(p) {
-    var r = /\b(?:in alto|in cima|sopra|top|above)\b/.test(p) ? 'top' : /\b(?:in basso|in fondo|sotto|bottom|below)\b/.test(p) ? 'bottom' : '';
+    var r = /\b(?:in alto|in cima|top)\b/.test(p) ? 'top' : /\b(?:in basso|in fondo|bottom)\b/.test(p) ? 'bottom' : '';
     var c = /\b(?:sinistra|left)\b/.test(p) ? 'left' : /\b(?:destra|right)\b/.test(p) ? 'right' : '';
     return (r && c ? r + ' ' + c : r || c) || (/\b(?:al centro|in mezzo|cent(?:er|re)|middle)\b/.test(p) ? 'center' : '');
   }
   // "più a destra" is a shift from where it is, "a destra" is a place.
   function nudge(p) { return /\b(?:piu|un po'?|poco|further|more|a (?:little|bit)|slightly)\s+(?:a |in |verso |to the )*(?:destra|sinistra|alto|basso|su|giu|left|right|up|down)\b/.test(p); }
+  var ONTO = /\b(?:su|sul|sullo|sulla|sulle|sui|sopra|in|nel|nella|dentro|on|onto|inside)\b/;
   // A first sentence: what to put on the board.
   function things(text, lang) {
     var p = T.request.plain(text), found = pictures(text, lang), out = [];
     found.forEach(function (f, i) {
       var next = found[i + 1], between = next ? p.slice(f.at, next.at) : '', tail = p.slice(f.at, next ? next.at : p.length);
-      var x = { picture: f.picture, place: placeIn(tail), row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star') };
-      if (next && !x.place && /\b(?:su|sul|sullo|sulla|sulle|sui|sopra|on|over)\b/.test(between)) x.on = next.picture;
-      if (!x.place && /^(?:moon|sun|star|cloud|bird_flying|airplane|rainbow|kite|snowflake)$/.test(f.picture)) { x.place = found.length > 1 ? (f.picture === 'star' ? 'top left' : 'top right') : ''; if (found.length > 1) x.size = 'small'; }
+      var x = { picture: f.picture, place: placeIn(tail), row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined };
+      if (next && ONTO.test(between)) x.on = next.picture;
       for (var k = 0; k < (x.row ? 1 : f.count); k++) out.push(Object.assign({}, x));
     });
     return out;
@@ -460,9 +652,12 @@
       var here = pictures(part, lang), add = /\b(?:aggiung\w*|mettici|metti (?:un|uno|una|due|tre|anche)\b|add|put (?:a|an|two|three|some)\b)/.test(part);
       var old = here.map(function (f) { return scene.things.filter(function (t) { return t.picture === f.picture || word(t, true) === word({ picture: f.picture }, true); }).pop(); }).filter(Boolean)[0];
       if (add && here.length) {
-        here.forEach(function (f) { steps.push({ do: 'add', picture: f.picture, place: placeIn(part), count: f.count, row: f.picture === 'wave' || (f.many && f.count < 2), size: /\b(?:grand\w+|big|large)\b/.test(part) ? 'large' : undefined }); });
+        here.forEach(function (f) { steps.push({ do: 'add', picture: f.picture, place: placeIn(part), count: f.count, row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined, size: /\b(?:grand\w+|big|large)\b/.test(part) ? 'large' : undefined }); });
         cur = null; return;
       }
+      // "metti la volpe sulla barca", both on the board
+      var pair = here.map(function (f) { return [f, scene.things.filter(function (t) { return word(t, true) === word({ picture: f.picture }, true); })[0]]; }).filter(function (x) { return x[1]; });
+      if (pair.length > 1 && ONTO.test(part.slice(pair[0][0].at, pair[1][0].at))) { steps.push({ do: 'on', id: pair[0][1].id, base: pair[1][1].id }); cur = null; return; }
       if (old) cur = old.id; else if (here.length) { cur = null; return; }
       if (cur === null) return;
       if (/\b(?:togli\w*|leva\w*|rimuovi\w*|cancella\w*|elimina\w*|remove|delete|take (?:away|off|out)|without)\b/.test(part)) { steps.push({ do: 'remove', id: cur }); cur = null; return; }
@@ -474,6 +669,11 @@
         var more = nudge(part);
         steps.push(dir && more ? { do: 'move', id: cur, by: dir, bit: bit } : { do: 'move', id: cur, to: at });
       }
+    });
+    // Nothing understood, but things that are not there yet are named: "un
+    // pinguino", "il tutto sotto un cielo con la luna e le stelle".
+    if (!steps.length) pictures(p, lang).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
+      steps.push({ do: 'add', picture: f.picture, place: '', count: f.count, row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined });
     });
     return steps;
   }

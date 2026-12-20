@@ -29,16 +29,16 @@ eq(PICS.filter(p => !A.outline(p)), [], 'pictures that do not load');
   const first = T.request.read('un quadro con una barca sul mare, di notte, con la luna', 'it');
   eq(first.kind, 'art', 'a picture is asked for');
   let r = A.create({ things: A.things(first.about, 'it'), language: 'it', title: 'mare di notte', author: 'Anna' });
-  eq(r.said, "Tre cose. In alto a destra la luna, piccola. Al centro la barca. In basso le onde, da un lato all'altro.", 'first proposal');
+  eq(r.said, "Tre cose. In alto a destra la luna, piccola. Al centro la barca, grande. In basso le onde, da un lato all'altro.", 'first proposal');
   let s = r.scene;
   const say = (t) => { r = A.change(s, A.read(t, s, 'it')); s = r.scene; return r.said; };
   eq(say('La luna molto più grande, e spostala a sinistra'), 'La luna ora è in alto a sinistra, più grande, quasi il doppio. Il resto non è cambiato.', 'larger and moved');
   eq(say('aggiungi due stelle'), "Ho aggiunto una stella, in alto al centro, piccola. Ho aggiunto un'altra stella, in alto a destra, piccola. Il resto non è cambiato.", 'two stars');
   eq(say('togli le onde'), 'Ho tolto le onde. Il resto non è cambiato.', 'taken away');
-  eq(A.describe(s), "Quattro cose. In alto a sinistra la luna. In alto al centro una stella, piccola. In alto a destra un'altra stella, piccola. Al centro la barca.", 'what is there');
-  ok(/^La barca ora è .*più grande.*, quanto ci sta\./.test(say('la barca molto più grande')), 'nearly as large as asked: ' + r.said);
-  const before = JSON.stringify(s);
-  ok(/Non ho cambiato nulla/.test(say('la barca enorme, molto più grande')) && JSON.stringify(s) === before, 'a boat too large is refused and nothing moves');
+  eq(A.describe(s), "Quattro cose. In alto a sinistra la luna. In alto al centro una stella, piccola. In alto a destra un'altra stella, piccola. Al centro la barca, grande.", 'what is there');
+  ok(/^La barca ora è .*più grande/.test(say('la barca molto più grande')), 'larger: ' + r.said);
+  for (let k = 0; k < 4 && !r.refused; k++) say('la barca molto più grande');
+  ok(r.refused && /Non ho cambiato nulla/.test(r.said), 'a boat cannot grow for ever: ' + r.said);
   eq(say('gratta la pancia al coccodrillo'), 'Non ho capito che cosa cambiare. Non ho cambiato nulla.', 'nonsense');
   eq(A.line(s).cells, T.doc.translate('mare di notte, Anna', 'it', 1).length, 'title and name in braille');
 }
@@ -48,21 +48,18 @@ eq(PICS.filter(p => !A.outline(p)), [], 'pictures that do not load');
   const r = A.change(s, [{ do: 'move', id: knight.id, to: 'bottom left' }]);
   eq([r.refused, r.said], [true, "Lì c'è il drago. Posso scambiarli di posto. Non ho cambiato nulla. Vuoi che faccia così?"], 'a place that is taken');
   const z = A.change(s, r.offer), at = (p) => A.placeOf(z.scene.things.find(t => t.picture === p));
-  eq([z.said, at('knight'), at('dragon'), at('castle_tower')], ['Il drago ora è in basso a destra. Il cavaliere ora è in basso a sinistra. Il resto non è cambiato.', 'bottom left', 'bottom right', 'bottom'], 'the two swapped');
+  eq([z.said.replace(/^.*?(Il drago)/, '$1'), at('knight'), at('dragon'), at('castle_tower')], ['Il drago ora è in basso a destra. Il cavaliere ora è in basso a sinistra.', 'bottom left', 'bottom right', 'center'], 'the two swapped');
 }
 
 {
   // the live site, 2026-12-19: one star too many, and the moon was refused with it
   const s = A.create({ things: [{ picture: 'castle_tower', size: 'large' }, { picture: 'dragon', place: 'top right' }, { picture: 'knight', place: 'left' }], language: 'it' }).scene;
   const r = A.change(s, [{ do: 'add', picture: 'moon', place: 'top', count: 1 }, { do: 'add', picture: 'star', count: 3 }]);
-  ok(r.refused && r.offer && /^Sulla tavola stanno al massimo sei cose.* Posso aggiungere una luna .*, una stella .*, un'altra stella .*\. Resterebbe fuori una stella\. Non ho cambiato nulla\. Vuoi che faccia così\?$/.test(r.said), 'a moon and three stars: ' + r.said);
+  ok(r.refused && r.offer && /^Sulla tavola stanno al massimo sei cose.* Posso aggiungere la luna e due stelle\. Resterebbe fuori una stella\. Non ho cambiato nulla\. Vuoi che faccia così\?$/.test(r.said), 'a moon and three stars: ' + r.said);
   if (r.offer) { const z = A.change(s, r.offer); eq([z.refused, z.scene.things.length], [false, 6], 'the moon and two stars'); }
 }
 
-// ── Many boards ──────────────────────────────────────────────────────────────
-let seed = 7;
-const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * k); };
-const pick = (l) => l[rnd(l.length)];
+// ── Measuring ────────────────────────────────────────────────────────────────
 // The ink of a thing in mm: rings, and the copies of a row.
 async function inks(scene) {
   const d = A.doc(scene), reliefs = await DOC.resolveReliefs(d), by = new Map();
@@ -79,14 +76,64 @@ function apart(a, b) {
   for (const p of P) for (const q of Q) { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2; if (d < m) m = d; }
   return Math.sqrt(m);
 }
-let boards = 0, refused = 0, offers = 0, closest = Infinity;
+let boards = 0, refused = 0, offers = 0, closest = Infinity, together = Infinity;
+const onto = (scene, x, y) => { const [a, b] = [x.t, y.t].map(i => scene.things[i]); return a.on === b.id || b.on === a.id; };
 async function measure(scene, what) {
   boards++;
-  const { d, reliefs, by } = await inks(scene), pieces = [...by.values()].flatMap((copies, t) => copies.map(c => ({ t, c })));
+  const { d, reliefs, by } = await inks(scene), pieces = scene.things.map(t => by.get(t.id)).flatMap((copies, t) => copies.map(c => ({ t, c })));
   DOC.check(d, reliefs).forEach(p => ok(p.code === 'overflow', `${what}: ${p.text}`));
-  pieces.forEach((x, i) => pieces.slice(i + 1).forEach(y => { const g = apart(x.c, y.c); closest = Math.min(closest, g); ok(g >= A.GAP - 0.15, `${what}: things ${g.toFixed(2)} mm apart`); }));
+  pieces.forEach((x, i) => pieces.slice(i + 1).forEach(y => { const g = apart(x.c, y.c); const near = onto(scene, x, y); if (near) together = Math.min(together, g); else closest = Math.min(closest, g); ok(g >= (near ? 3 : A.GAP) - 0.2, `${what}: things ${g.toFixed(2)} mm apart`); }));
   return { d, reliefs };
 }
+
+// ── A scene makes sense ──────────────────────────────────────────────────────
+// The sea at the bottom from side to side, the sky at the top, the rest on one
+// line in between, who is on a boat in the boat.
+const foot = (t) => t.y - A.outline(t.picture).h * t.size / 2, head = (t) => t.y + A.outline(t.picture).h * t.size / 2;
+function sensible(scene, what) {
+  const T1 = scene.things, sea = T1.find(t => t.picture === 'wave'), sky = T1.filter(t => /^(moon|star|sun|cloud)$/.test(t.picture)), stand = T1.filter(t => !t.on && !t.row && !sky.includes(t)), up = T1.filter(t => t.on);
+  if (sea) ok(sea.row && foot(sea) < 30 && T1.every(t => t === sea || foot(t) > head(sea) + 2.5), what + ': the sea is not under everything');
+  if (stand.length) sky.forEach(t => ok(foot(t) > Math.max(...stand.map(x => x.y)) && t.y > 100, `${what}: ${t.picture} is not in the sky`));
+  ok(Math.max(...stand.map(foot), -1e9) - Math.min(...stand.map(foot), 1e9) < 1.5 || stand.length < 2, what + ': things stand on different lines');
+  up.forEach(t => { const b = T1.find(x => x.id === t.on); ok(t.y > b.y && Math.abs(t.x - b.x) < A.outline(b.picture).w * b.size / 2 && t.size < b.size, `${what}: ${t.picture} is not on the ${b.picture}`); });
+}
+{
+  // what the author of Tact asked for on 2026-12-20, and what the model answered
+  const ask = (text, a) => T.mind.toRequest(a, T.request.read(text, 'it'));
+  const req = ask('un quadro con una volpe su una barca', { kind: 'art', language: 'it', title: 'volpe in barca', things: [{ picture: 'fox', place: 'center', size: 'medium', on: 'boat_small' }, { picture: 'boat_small', place: 'bottom', size: 'medium' }], lacking: [] });
+  const one = A.create({ things: req.things, language: 'it', title: req.topic }), s = one.scene;
+  eq(one.said, 'Due cose. In basso al centro la barca, grande, con sopra la volpe.', 'a fox on a boat');
+  sensible(s, 'a fox on a boat');
+  const said = 'la barca deve stare a mare e il tutto sotto un cielo con luna e stelle';
+  const steps = T.mind.toSteps({ steps: [{ do: 'add', picture: 'wave', place: 'bottom', size: 'medium', row: true, count: 1 }, { do: 'add', picture: 'moon', place: 'top', size: 'medium', count: 1 }, { do: 'add', picture: 'star', place: 'top', size: 'small', count: 3 }], lacking: [] }, s, said).steps;
+  for (const [how, st] of [['the model', steps], ['the plain rules', A.read(said, s, 'it')]]) {
+    const r = A.change(s, st);
+    eq([r.refused, r.scene.things.map(t => t.picture).sort()], [false, ['boat_open', 'fox', 'moon', 'star', 'star', 'wave']], `the sea and the sky, ${how}`);
+    ok(r.said.startsWith('Ho aggiunto le onde, la luna e due stelle. Per farci stare tutto bene ho ricomposto il quadro. Sei cose.'), `the sea and the sky, ${how}: ${r.said}`);
+    sensible(r.scene, `the sea and the sky, ${how}`);
+    const small = A.change(r.scene, A.read('la barca più piccola', r.scene, 'it'));
+    sensible(small.scene, 'a smaller boat, on the sea'); await measure(small.scene, 'a smaller boat');
+    await measure(r.scene, 'the sea and the sky');
+  }
+  for (const t of ['una volpe su una barca in mare, sotto un cielo con la luna e le stelle', 'un faro sul mare con due nuvole', 'una casa con tre alberi e il sole', 'un gatto su una casa con la luna', 'un castello, un drago, un cavaliere e le stelle', 'una barca sul mare e un faro', 'un orso sotto un albero, con il sole', 'una strega e un mago con la luna']) {
+    const r = A.create({ things: A.things(t, 'it'), language: 'it' }); ok(!r.left_out.length, `${t}: ${r.said}`); sensible(r.scene, t); await measure(r.scene, t);
+  }
+  {
+    // the model counted wrong: "togli una stella" came back as "remove the fox"
+    const b = A.create({ things: [{ picture: 'fox' }, { picture: 'star' }, { picture: 'star' }, { picture: 'moon' }], language: 'it' }).scene, pic = (id) => (b.things.find(t => t.id === id) || {}).picture;
+    const held = (text, list) => T.mind.toSteps({ steps: list }, b, text).steps.map(x => [x.do, pic(x.id) || x.picture]);
+    eq(held('togli una stella e metti un faro a destra', [{ do: 'remove', n: 1 }, { do: 'add', picture: 'lighthouse', place: 'right', count: 1 }]), [['remove', 'star'], ['add', 'lighthouse']], 'the fox taken away for a star');
+    eq(held('la volpe più grande e spostala a sinistra', [{ do: 'size', n: 1, by: 'bigger' }, { do: 'move', n: 1, to: 'left' }]), [['size', 'fox'], ['move', 'fox']], 'the thing that was named');
+    eq(held('togli quella a destra, e la volpe più grande', [{ do: 'remove', n: 4 }, { do: 'size', n: 1, by: 'bigger' }]), [['remove', 'moon'], ['size', 'fox']], 'a thing pointed at');
+    eq(held('togli tutte le stelle', [{ do: 'remove', n: 2 }, { do: 'remove', n: 3 }]), [['remove', 'star'], ['remove', 'star']], 'all the stars');
+  }
+  eq(A.read('metti la volpe sulla barca', A.create({ things: [{ picture: 'fox' }, { picture: 'boat_small' }], language: 'it' }).scene, 'it')[0].do, 'on', 'onto the boat');
+}
+
+// ── Many boards ──────────────────────────────────────────────────────────────
+let seed = 7;
+const rnd = (k) => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * k); };
+const pick = (l) => l[rnd(l.length)];
 const PLAIN = ['house_simple', 'tree_simple', 'cat_sitting', 'boat_sailboat', 'moon', 'star', 'sun', 'cloud', 'fish', 'castle_tower', 'dragon', 'flower_simple', 'whale', 'rainbow', 'key', 'sword', 'snake', 'bicycle'];
 for (let b = 0; b < 26; b++) {
   const lang = b % 2 ? 'en' : 'it', many = 1 + rnd(6);
@@ -103,7 +150,7 @@ for (let b = 0; b < 26; b++) {
     const r = A.change(s, [step]), what = `board ${b} ${JSON.stringify(step)}`;
     ok(r.said && !/undefined|NaN|\bnull\b/.test(r.said), `${what}: says "${r.said}"`);
     const now = new Map(r.scene.things.map(x => [x.id, x]));
-    s.things.filter(x => x.id !== step.id).forEach(x => ok(now.get(x.id) === x, `${what}: something nobody named has changed`));
+    if (!/ricomposto|laid the picture/.test(r.said)) s.things.filter(x => x.id !== step.id && x.on !== step.id).forEach(x => ok(now.get(x.id) === x, `${what}: something nobody named has changed`));
     if (r.refused) {
       refused++;
       ok(r.scene === s, `${what}: refused, but the board is another`);
@@ -112,7 +159,7 @@ for (let b = 0; b < 26; b++) {
     } else { await measure(r.scene, what); s = r.scene; }
   }
 }
-console.log(`${failures ? 'FAIL' : 'ok  '} ${boards} boards, closest things ${closest.toFixed(2)} mm apart, ${refused} requests refused, ${offers} with an offer that works`);
+console.log(`${failures ? 'FAIL' : 'ok  '} ${boards} boards, closest things ${closest.toFixed(2)} mm apart (${together.toFixed(2)} for one on the other), ${refused} requests refused, ${offers} with an offer that works`);
 
 // ── Words and files ──────────────────────────────────────────────────────────
 const WANT = { moon: 'la luna', backpack: 'lo zaino', tree_simple: "l'albero", ghost: 'il fantasma', key: 'la chiave', fox: 'la volpe', mirror: 'lo specchio', scissors: 'le forbici', star: 'la stella', bee: "l'ape", car_simple: "l'auto", pineapple: "l'ananas", castle_tower: 'il castello', squirrel: 'lo scoiattolo', cherries: 'le ciliegie' };
