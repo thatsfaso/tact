@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Tact, everything it makes</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;700&family=Geist+Mono&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#fafaf7}section{max-width:1200px;margin:0 auto 48px}section svg{width:100%;height:auto;display:block}</style>
+</head><body>
+<section id="memory"></section><section id="labels"></section><section id="cards"></section><section id="art"></section><section id="exhibit"></section>
+<script>
+for (const s of document.querySelectorAll('section')) fetch(s.id + '.svg').then(r => r.text()).then(t => { s.innerHTML = t; });
+</script>
+</body></html>
