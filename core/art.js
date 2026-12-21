@@ -759,7 +759,7 @@
     found.forEach(function (f, i) {
       var next = found[i + 1], between = next ? p.slice(f.at, next.at) : '', tail = p.slice(f.at, next ? next.at : p.length);
       var a = asThing(f), x = { picture: f.picture, place: f.scene ? '' : placeIn(tail), row: a.row, some: a.some };
-      if (next && !next.scene && ONTO.test(between)) x.on = next.picture;
+      if (next && !next.scene && ONTO.test(between) && !(inSky(x) && /\b(?:sopra|over|above)\b/.test(between))) x.on = next.picture;   // "la luna sopra la casa" is in the sky
       for (var k = 0; k < (x.row ? 1 : f.count); k++) out.push(Object.assign({}, x));
     });
     return withSea(out, text);

@@ -176,6 +176,13 @@
         var said = T.art.pictures(rules.text, lang).map(function (f) { return T.art.name(f, lang); });
         req.things = req.things.filter(function (c) { return c.own || said.indexOf(T.art.name(c, lang)) >= 0 || said.indexOf(T.art.name({ picture: c.picture }, lang)) >= 0; });
       }
+      // Who stands on what is in the sentence: "un pirata su una nave e un
+      // pappagallo" has no parrot on the pirate.
+      var pairs = T.art.things(rules.about || rules.text, lang).filter(function (f) { return f.on; }), call = function (p) { return T.art.name({ picture: p }, lang); };
+      req.things = req.things.map(function (c) {
+        var pair = pairs.filter(function (f) { return call(f.picture) === call(c.picture); })[0], base = pair && req.things.filter(function (o) { return call(o.picture) === call(pair.on); })[0];
+        return Object.assign({}, c, { on: base ? base.picture : c.on === 'wave' ? 'wave' : undefined });
+      });
       req.things = T.art.withSea(req.things, rules.about || rules.text);
       return req;
     }

@@ -245,6 +245,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rationale:** On a page where anything can be asked for, a library is felt through what it lacks. The author asked for a giraffe near a tree under the moon and got the tree and the moon.
 - Names of two words are one thing ("stella marina", "cavallo a dondolo").
 - When a model draws something else in place of a picture the library has (a person for a pirate), the picture that was named is used. A thing the model leaves out without saying so is named as missing.
+- Who stands on what is read in the sentence, not taken from the model, which put a parrot on a pirate.
 - Only pictures that can be the subject of a story choose the picture of a story page.
 - A model gets the whole list, sorted by kind, only when it has to choose for a theme (games and cards). Otherwise it gets the common pictures and those the sentence names: with the whole list every time, the free allowance ran out after three requests and the answers were slower.
 

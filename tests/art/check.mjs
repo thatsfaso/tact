@@ -271,6 +271,11 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
     ['un quadro con un pirata su una nave e un pappagallo', [{ picture: 'pirate' }, { picture: 'parrot' }], [], 'parrot pirate ship wave'], ['un quadro con un gatto senza la luna', [{ picture: 'cat_sitting' }], [], 'cat_sitting'],
     ['un quadro con un polpo e un sottomarino', [{ picture: 'whale' }, { picture: 'boat_sailboat' }], ['polpo', 'sottomarino'], 'octopus submarine'], ['un quadro con un vecchio veliero', [{ picture: 'boat_small' }], [], 'boat_small wave']])
     eq(way(text, list, lacking).things.map(t => t.picture).sort().join(' '), want, `"${text}", drawn as something else`);
+  // Who stands on what: the sentence decides (what a model answered on 2026-12-21).
+  const ons = (text, list, lang) => way(text, list, [], lang).things.filter(t => t.on && t.on !== 'wave').map(t => t.picture + '>' + t.on).join(' ');
+  for (const [text, list, want, lang] of [['un quadro con un pirata su una nave e un pappagallo', [{ picture: 'pirate' }, { picture: 'ship' }, { picture: 'parrot', on: 'pirate' }], 'pirate>ship'], ['un quadro con una volpe su una barca', [{ picture: 'fox' }, { picture: 'boat_small' }], 'fox>boat_small'],
+    ['un quadro con una giraffa e un albero', [{ picture: 'giraffe', on: 'tree_simple' }, { picture: 'tree_simple' }], ''], ['un quadro con la luna sopra una casa e un gatto', [{ picture: 'moon' }, { picture: 'house_simple' }, { picture: 'cat_sitting', on: 'house_simple' }], ''],
+    ['a picture of an owl sitting on the roof of a barn', [{ picture: 'owl', on: 'barn' }, { picture: 'barn' }], 'owl>barn', 'en']]) eq(ons(text, list, lang), want, `on, "${text}"`);
   // and in a first sentence
   for (const [text, lang, lacking, want] of [['un quadro con una barca sul mare sotto un cielo stellato', 'it', ['mare', 'cielo stellato'], 'boat_sailboat star wave'], ['un quadro con una volpe nel bosco di notte', 'it', ['bosco', 'notte'], 'fox moon star tree_simple tree_simple'],
     ['a picture with a boat on a lake at night', 'en', ['lake', 'night'], 'boat_sailboat moon star wave'], ['un disegno con un drago nel cielo', 'it', ['cielo'], 'dragon moon star']]) {
