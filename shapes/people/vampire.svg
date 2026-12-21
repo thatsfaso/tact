@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: vampire | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="40" r="28" fill="#000000"/>
+<path d="M 74,34 Q 76,8 100,10 Q 124,8 126,34 L 100,24 Z" fill="#000000"/>
+<path d="M 100,72 L 142,46 L 150,80 Q 184,120 190,186 L 164,168 L 146,190 L 124,170 L 100,190 L 76,170 L 54,190 L 36,168 L 10,186 Q 16,120 50,80 L 58,46 Z" fill="#000000"/>
+<circle cx="90" cy="42" r="7" fill="#ffffff"/>
+<circle cx="112" cy="42" r="7" fill="#ffffff"/>
+<path d="M 92,92 L 108,92 L 112,148 L 88,148 Z" fill="#ffffff"/>
+</svg>

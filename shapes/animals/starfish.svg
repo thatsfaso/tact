@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: starfish | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,6 Q 114,8 118,64 Q 176,58 192,72 Q 194,86 138,112 Q 162,164 150,184 Q 132,188 100,142 Q 68,188 50,184 Q 38,164 62,112 Q 6,86 8,72 Q 24,58 82,64 Q 86,8 100,6 Z" fill="#000000"/>
+<circle cx="100" cy="98" r="8" fill="#ffffff"/>
+<circle cx="100" cy="62" r="7" fill="#ffffff"/>
+<circle cx="134" cy="88" r="7" fill="#ffffff"/>
+<circle cx="122" cy="128" r="7" fill="#ffffff"/>
+<circle cx="78" cy="128" r="7" fill="#ffffff"/>
+<circle cx="66" cy="88" r="7" fill="#ffffff"/>
+</svg>

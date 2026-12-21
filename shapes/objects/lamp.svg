@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: lamp | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 66,8 L 134,8 L 172,98 L 28,98 Z" fill="#000000"/>
+<rect x="92" y="96" width="16" height="74" rx="0" fill="#000000"/>
+<ellipse cx="100" cy="178" rx="50" ry="14" fill="#000000"/>
+</svg>

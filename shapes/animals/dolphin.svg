@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: dolphin | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 26,166 Q 20,84 88,58 Q 134,42 166,74 Q 196,82 198,98 Q 174,106 154,102 Q 94,108 62,160 Z" fill="#000000"/>
+<path d="M 92,62 Q 96,28 72,18 Q 118,24 128,56 Z" fill="#000000"/>
+<path d="M 24,152 Q 2,166 4,192 Q 34,182 46,168 Q 66,186 92,180 Q 78,150 54,146 Z" fill="#000000"/>
+<path d="M 124,96 Q 126,126 106,142 Q 100,118 102,102 Z" fill="#000000"/>
+<circle cx="156" cy="82" r="7" fill="#ffffff"/>
+</svg>

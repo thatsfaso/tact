@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: treehouse | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="48" cy="52" r="36" fill="#000000"/>
+<circle cx="100" cy="34" r="34" fill="#000000"/>
+<circle cx="152" cy="52" r="36" fill="#000000"/>
+<rect x="88" y="100" width="24" height="92" rx="3" fill="#000000"/>
+<path d="M 100,58 L 148,92 L 52,92 Z" fill="#000000"/>
+<rect x="60" y="88" width="80" height="54" rx="0" fill="#000000"/>
+<rect x="88" y="104" width="24" height="38" rx="2" fill="#ffffff"/>
+<path d="M 44,96 L 100,54 L 156,96" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="138" width="112" height="14" rx="3" fill="#000000"/>
+<path d="M 134,150 L 134,192" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 162,150 L 162,192" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 134,166 L 162,166" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 134,184 L 162,184" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

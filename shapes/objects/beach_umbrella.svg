@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: beach_umbrella | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 6,92 Q 16,10 100,8 Q 184,10 194,92 Q 162,76 148,92 Q 124,76 100,92 Q 76,76 52,92 Q 38,76 6,92 Z" fill="#000000"/>
+<rect x="93" y="86" width="14" height="102" rx="0" fill="#000000"/>
+<path d="M 30,196 Q 100,160 170,196 Z" fill="#000000"/>
+<path d="M 100,18 L 66,76" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,18 L 134,76" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

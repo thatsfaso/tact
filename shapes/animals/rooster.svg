@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: rooster | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 56,84 Q 78,104 100,92 L 124,46 L 156,52 L 154,108 Q 136,150 98,148 Q 58,144 56,84 Z" fill="#000000"/>
+<circle cx="142" cy="48" r="21" fill="#000000"/>
+<path d="M 158,42 L 188,54 L 158,62 Z" fill="#000000"/>
+<path d="M 120,34 L 118,8 L 132,22 L 142,4 L 150,22 L 166,12 L 160,36 Z" fill="#000000"/>
+<ellipse cx="160" cy="78" rx="8" ry="14" fill="#000000"/>
+<path d="M 66,108 Q 26,104 14,140" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64,94 Q 28,72 8,100" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 70,86 Q 52,38 20,56" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88,144 L 86,184 L 104,184" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118,142 L 118,184 L 136,184" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

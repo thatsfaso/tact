@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: sofa | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="34" y="38" width="132" height="70" rx="16" fill="#000000"/>
+<rect x="4" y="78" width="38" height="76" rx="16" fill="#000000"/>
+<rect x="158" y="78" width="38" height="76" rx="16" fill="#000000"/>
+<rect x="30" y="118" width="140" height="38" rx="4" fill="#000000"/>
+<rect x="22" y="150" width="16" height="24" rx="4" fill="#000000"/>
+<rect x="162" y="150" width="16" height="24" rx="4" fill="#000000"/>
+<path d="M 100,46 L 100,148" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 48,112 L 152,112" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

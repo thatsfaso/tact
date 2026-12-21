@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bull | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 20,86 Q 60,74 96,58 Q 130,36 152,64 L 156,118 Q 130,136 100,126 L 28,126 Q 14,110 20,86 Z" fill="#000000"/>
+<ellipse cx="162" cy="96" rx="24" ry="29" fill="#000000" transform="rotate(-12 162 96)"/>
+<path d="M 146,70 Q 134,42 154,30" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 172,70 Q 192,58 186,34" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="28" y="114" width="16" height="56" rx="5" fill="#000000"/>
+<rect x="56" y="114" width="16" height="56" rx="5" fill="#000000"/>
+<rect x="104" y="114" width="16" height="56" rx="5" fill="#000000"/>
+<rect x="132" y="112" width="16" height="58" rx="5" fill="#000000"/>
+<path d="M 20,92 Q 4,112 10,144" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

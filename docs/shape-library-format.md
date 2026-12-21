@@ -79,7 +79,7 @@ Every SVG must include this comment block as the second line (after `<svg ...>`)
 
 ## `index.json` Schema
 
-`shapes/index.json` is the machine-readable catalogue. The app itself reads the list in `core/pictures.js` (`SHAPE_PATHS`), so a new shape goes in both.
+`shapes/index.json` is the machine-readable catalogue. The app itself reads the list in `core/pictures.js` (`SHAPE_PATHS`, `MORE_PICTURES`), so a new shape goes in both.
 
 ### Top-level structure
 
@@ -129,18 +129,20 @@ Every SVG must include this comment block as the second line (after `<svg ...>`)
 | `vehicles` | Boats, cars, planes, trains, rockets, bikes |
 | `nature` | Trees, flowers, sun, moon, stars, clouds, mountains, water, rainbow, snowflake |
 | `buildings` | Houses, castles, lighthouses, towers, bridges |
-| `people` | Human & fairy-tale figures — princess, king, queen, witch, wizard, fairy, mermaid, knight, ghost |
-| `food` | Fruit |
+| `people` | Human & fairy-tale figures, trades, parts of the body — princess, king, queen, witch, wizard, fairy, mermaid, knight, ghost |
+| `food` | Fruit, vegetables, bread, sweets, dishes |
 | `sport` | Equipment and prizes: racket, goal, whistle, trophy |
 | `school` | Pencil, scissors, ruler, backpack, globe, clock |
 | `music` | Instruments, microphone, note |
 | `objects` | Hats, books, crowns, food, tools, toys, magic wand, sword, lantern, gift… |
 
-### Current catalogue (132 shapes)
+### Current catalogue (431 shapes)
 
 The library shipped with TACT is **hand-crafted filled silhouettes** (quality bar: the cat). It was expanded from a study of the most-cited subjects in children's fairy/bedtime stories. `shapes/index.json` is authoritative; `shapes/{category}/{name}.svg` are the files.
 
-**Shape selection (browser):** the illustration for a page is chosen from the story text by `pickShapeFromText` in `core/pictures.js`, using **whole-word** keyword matching (a keyword must equal a full word — so "mare"/sea never matches "re"/king) with comprehensive Italian + English lists (singular, plural, common diminutives) for every shape. Unmatched text falls back to `star`. Fruit, sport, school and music have no story keywords: they are for games and cards.
+**Shape selection (browser):** the illustration for a page is chosen from the story text by `pickShapeFromText` in `core/pictures.js`, using **whole-word** keyword matching (a keyword must equal a full word — so "mare"/sea never matches "re"/king) with comprehensive Italian + English lists (singular, plural, common diminutives) for every shape. Unmatched text falls back to `star`. Pictures that a story would call by chance ("he opened the door") have no story keywords: they are for tactile pictures, games and cards.
+
+**Adding a picture:** one line in `MORE_PICTURES` in `core/pictures.js` holds its folder, its words in Italian and English with plurals (the first is its name, two words are fine), its size next to an animal or a person, and `'story'` if its words may choose the picture of a story page. `node tests/pictures/check.mjs` checks that every word asks for one picture only.
 
 **Note:** every shape in the library is hand-crafted. The early parametric generator has been removed from the repository — edit the SVGs directly.
 
@@ -148,7 +150,7 @@ The library shipped with TACT is **hand-crafted filled silhouettes** (quality ba
 
 ## Can it be recognised?
 
-In December 2026 all 132 drawings were shown, numbered and without names, to a vision model that was asked what each one looked like. The ones it took for something else (a child read as a monkey, a ruler as a comb, a goal as a fence) were redrawn and shown again, mixed with others. It is worth doing for every new shape: it costs a minute and catches drawings that only their author understands. It says how a drawing looks, not how it feels: only a blind reader with the print in hand can say that.
+In December 2026 the 132 drawings of the library at that time were shown, numbered and without names, to a vision model that was asked what each one looked like. The ones it took for something else (a child read as a monkey, a ruler as a comb, a goal as a fence) were redrawn and shown again, mixed with others. It is worth doing for every new shape: it costs a minute and catches drawings that only their author understands. It says how a drawing looks, not how it feels: only a blind reader with the print in hand can say that.
 
 ---
 
@@ -168,7 +170,7 @@ Before opening a GitHub PR to add a shape, verify all of the following:
 - [ ] Checked in the result preview, which shows the printed relief bitmap: nothing thin, nothing merged
 - [ ] Total path node count ≤ 400
 - [ ] Comment metadata line present as second line of SVG
-- [ ] `index.json` entry added with all required fields, and the shape added to `SHAPE_PATHS` in `core/pictures.js`
+- [ ] `index.json` entry added with all required fields, and the shape added to `MORE_PICTURES` in `core/pictures.js`
 - [ ] Someone who has not been told what it is says what it is
 - [ ] Source is CC0, URL provided, or drawn by hand for Tact
 - [ ] Printed a test STL at 100mm size on a budget FDM (or verified with a tactile graphics expert)

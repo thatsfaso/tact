@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: lollipop | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="62" r="56" fill="#000000"/>
+<path d="M 100,62 Q 114,46 98,34 Q 66,34 68,64 Q 74,98 108,94 Q 128,90 132,72" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="93" y="112" width="14" height="84" rx="6" fill="#000000"/>
+</svg>

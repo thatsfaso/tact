@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: astronaut | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="48" r="42" fill="#000000"/>
+<rect x="74" y="32" width="52" height="34" rx="16" fill="#ffffff"/>
+<rect x="58" y="82" width="84" height="66" rx="20" fill="#000000"/>
+<rect x="40" y="88" width="22" height="58" rx="11" fill="#000000" transform="rotate(14 51 117)"/>
+<rect x="138" y="88" width="22" height="58" rx="11" fill="#000000" transform="rotate(-14 149 117)"/>
+<rect x="64" y="136" width="30" height="58" rx="10" fill="#000000"/>
+<rect x="106" y="136" width="30" height="58" rx="10" fill="#000000"/>
+<rect x="84" y="104" width="32" height="22" rx="4" fill="#ffffff"/>
+</svg>

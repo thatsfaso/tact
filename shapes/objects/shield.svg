@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: shield | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,6 Q 134,30 180,30 Q 186,148 100,196 Q 14,148 20,30 Q 66,30 100,6 Z" fill="#000000"/>
+<rect x="92" y="48" width="16" height="112" rx="3" fill="#ffffff"/>
+<rect x="46" y="80" width="108" height="16" rx="3" fill="#ffffff"/>
+</svg>

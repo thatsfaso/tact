@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: dragonfly | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="28" r="17" fill="#000000"/>
+<ellipse cx="100" cy="58" rx="15" ry="24" fill="#000000"/>
+<rect x="93" y="70" width="14" height="124" rx="7" fill="#000000"/>
+<ellipse cx="50" cy="48" rx="48" ry="12" fill="#000000" transform="rotate(8 50 48)"/>
+<ellipse cx="150" cy="48" rx="48" ry="12" fill="#000000" transform="rotate(-8 150 48)"/>
+<ellipse cx="54" cy="82" rx="46" ry="12" fill="#000000" transform="rotate(-14 54 82)"/>
+<ellipse cx="146" cy="82" rx="46" ry="12" fill="#000000" transform="rotate(14 146 82)"/>
+</svg>

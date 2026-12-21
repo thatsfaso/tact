@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: kangaroo | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="92" cy="112" rx="32" ry="46" fill="#000000" transform="rotate(22 92 112)"/>
+<path d="M 104,88 L 128,40 L 150,52 L 128,110 Z" fill="#000000"/>
+<ellipse cx="152" cy="46" rx="25" ry="14" fill="#000000" transform="rotate(22 152 46)"/>
+<ellipse cx="132" cy="20" rx="8" ry="20" fill="#000000" transform="rotate(-8 132 20)"/>
+<ellipse cx="150" cy="20" rx="7" ry="18" fill="#000000" transform="rotate(14 150 20)"/>
+<path d="M 78,140 Q 46,176 2,168 Q 40,150 62,112 Z" fill="#000000"/>
+<path d="M 98,146 L 92,178 L 134,180" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122,98 L 146,112 L 152,102" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

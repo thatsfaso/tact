@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: earth | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="100" r="88" fill="#000000"/>
+<path d="M 40,60 Q 66,28 96,30 L 104,54 L 84,72 L 88,94 L 62,98 Z" fill="#ffffff"/>
+<path d="M 116,96 Q 146,76 170,96 Q 166,136 140,152 L 124,130 Z" fill="#ffffff"/>
+<path d="M 60,128 L 90,122 L 100,150 L 88,170 Q 68,160 60,128 Z" fill="#ffffff"/>
+<path d="M 128,40 Q 150,46 162,66 L 138,68 Z" fill="#ffffff"/>
+</svg>

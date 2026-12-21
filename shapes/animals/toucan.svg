@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: toucan | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 96,50 Q 82,20 54,28 Q 30,40 32,92 Q 38,140 72,142 L 56,190 L 78,194 L 100,136 Q 118,96 96,50 Z" fill="#000000"/>
+<path d="M 82,24 Q 150,4 192,52 L 188,78 Q 150,52 88,66 Z" fill="#000000"/>
+<circle cx="66" cy="50" r="9" fill="#ffffff"/>
+<path d="M 58,82 Q 50,110 70,124" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="8" y="140" width="140" height="14" rx="7" fill="#000000"/>
+</svg>

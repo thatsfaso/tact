@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: screwdriver | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="76" y="4" width="48" height="86" rx="14" fill="#000000"/>
+<rect x="90" y="86" width="20" height="14" rx="0" fill="#000000"/>
+<rect x="93" y="96" width="14" height="80" rx="0" fill="#000000"/>
+<path d="M 84,168 L 116,168 L 110,196 L 90,196 Z" fill="#000000"/>
+<path d="M 91,20 L 91,74" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 109,20 L 109,74" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

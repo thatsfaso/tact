@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: trex | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 2,96 Q 50,120 76,90 Q 96,64 104,38 Q 112,10 150,12 Q 192,14 196,40 L 160,46 L 192,58 L 186,70 L 144,70 Q 138,104 120,130 L 60,136 Q 24,130 2,96 Z" fill="#000000"/>
+<circle cx="138" cy="32" r="7" fill="#ffffff"/>
+<path d="M 130,88 L 152,96 L 154,110" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 82,126 L 72,154 L 80,184 L 98,184" fill="none" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 114,120 L 122,154 L 118,184 L 138,184" fill="none" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: pizza | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 14,42 Q 100,4 186,42 L 178,60 Q 100,28 22,60 Z" fill="#000000"/>
+<path d="M 26,74 Q 100,44 174,74 L 100,196 Z" fill="#000000"/>
+<circle cx="78" cy="88" r="11" fill="#ffffff"/>
+<circle cx="124" cy="92" r="11" fill="#ffffff"/>
+<circle cx="100" cy="130" r="11" fill="#ffffff"/>
+</svg>

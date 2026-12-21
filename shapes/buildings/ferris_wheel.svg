@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ferris_wheel | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="88" r="78" fill="#000000"/>
+<circle cx="100" cy="88" r="64" fill="#ffffff"/>
+<path d="M 100,14 L 100,162" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 26,88 L 174,88" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 48,36 L 152,140" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 152,36 L 48,140" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="88" r="14" fill="#000000"/>
+<circle cx="100" cy="14" r="12" fill="#000000"/>
+<circle cx="100" cy="162" r="12" fill="#000000"/>
+<circle cx="26" cy="88" r="12" fill="#000000"/>
+<circle cx="174" cy="88" r="12" fill="#000000"/>
+<circle cx="48" cy="36" r="12" fill="#000000"/>
+<circle cx="152" cy="36" r="12" fill="#000000"/>
+<circle cx="48" cy="140" r="12" fill="#000000"/>
+<circle cx="152" cy="140" r="12" fill="#000000"/>
+<path d="M 100,88 L 60,194" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,88 L 140,194" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40,194 L 160,194" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

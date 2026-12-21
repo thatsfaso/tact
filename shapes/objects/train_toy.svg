@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: train_toy | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="24" y="74" width="74" height="72" rx="5" fill="#000000"/>
+<rect x="84" y="38" width="62" height="108" rx="5" fill="#000000"/>
+<rect x="98" y="54" width="34" height="32" rx="3" fill="#ffffff"/>
+<rect x="42" y="36" width="22" height="42" rx="4" fill="#000000"/>
+<rect x="34" y="26" width="38" height="14" rx="4" fill="#000000"/>
+<path d="M 26,146 L 4,166 L 26,166 Z" fill="#000000"/>
+<circle cx="50" cy="154" r="22" fill="#000000"/>
+<circle cx="118" cy="154" r="22" fill="#000000"/>
+<circle cx="50" cy="154" r="7" fill="#ffffff"/>
+<circle cx="118" cy="154" r="7" fill="#ffffff"/>
+<rect x="144" y="118" width="52" height="14" rx="3" fill="#000000"/>
+</svg>

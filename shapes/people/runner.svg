@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: runner | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="132" cy="26" r="20" fill="#000000"/>
+<path d="M 116,62 L 92,110" fill="none" stroke="#000000" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122,62 L 148,90 L 172,78" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104,58 L 66,66 L 54,96" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 98,114 L 132,132 L 128,172 L 150,178" fill="none" stroke="#000000" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88,114 L 64,146 L 22,142" fill="none" stroke="#000000" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

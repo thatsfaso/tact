@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: skull | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,6 Q 184,8 184,88 Q 182,124 150,138 L 150,184 L 50,184 L 50,138 Q 18,124 16,88 Q 16,8 100,6 Z" fill="#000000"/>
+<circle cx="66" cy="86" r="21" fill="#ffffff"/>
+<circle cx="134" cy="86" r="21" fill="#ffffff"/>
+<path d="M 100,108 L 114,132 L 86,132 Z" fill="#ffffff"/>
+<path d="M 82,156 L 82,184" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118,156 L 118,184" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

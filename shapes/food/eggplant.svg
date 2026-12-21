@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: eggplant | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 120,48 Q 158,52 156,92 Q 158,188 88,192 Q 26,186 38,128 Q 48,92 82,78 Q 94,48 120,48 Z" fill="#000000"/>
+<path d="M 104,42 L 150,30 L 164,72 L 136,62 L 118,78 L 112,58 Z" fill="#000000"/>
+<path d="M 132,42 L 146,10" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

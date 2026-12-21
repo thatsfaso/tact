@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: eagle | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,66 L 122,44 Q 160,18 198,40 L 186,56 L 192,68 L 176,76 L 178,90 L 158,92 L 154,106 L 122,110 L 128,160 L 100,176 L 72,160 L 78,110 L 46,106 L 42,92 L 22,90 L 24,76 L 8,68 L 14,56 L 2,40 Q 40,18 78,44 Z" fill="#000000"/>
+<circle cx="100" cy="50" r="17" fill="#000000"/>
+<path d="M 108,36 L 132,46 L 114,60 Z" fill="#000000"/>
+</svg>

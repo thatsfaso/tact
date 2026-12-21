@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ladder | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="44" y="4" width="16" height="192" rx="6" fill="#000000"/>
+<rect x="140" y="4" width="16" height="192" rx="6" fill="#000000"/>
+<rect x="50" y="26" width="100" height="14" rx="0" fill="#000000"/>
+<rect x="50" y="62" width="100" height="14" rx="0" fill="#000000"/>
+<rect x="50" y="98" width="100" height="14" rx="0" fill="#000000"/>
+<rect x="50" y="134" width="100" height="14" rx="0" fill="#000000"/>
+<rect x="50" y="170" width="100" height="14" rx="0" fill="#000000"/>
+</svg>

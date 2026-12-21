@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: turkey | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 84,130 L 10,122 Q 2,104 14,94 Q 6,74 24,66 Q 24,44 46,44 Q 54,22 74,30 Q 92,16 104,34 Q 116,40 112,60 Z" fill="#000000"/>
+<path d="M 34,96 L 60,108" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 50,64 L 70,90" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 84,48 L 88,82" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="98" cy="122" rx="48" ry="38" fill="#000000"/>
+<path d="M 116,112 Q 132,86 124,56 L 146,52 Q 156,96 140,126 Z" fill="#000000"/>
+<circle cx="138" cy="50" r="17" fill="#000000"/>
+<path d="M 150,42 L 180,54 L 150,62 Z" fill="#000000"/>
+<ellipse cx="156" cy="76" rx="8" ry="14" fill="#000000"/>
+<path d="M 84,154 L 82,186 L 100,186" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 112,154 L 112,186 L 130,186" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

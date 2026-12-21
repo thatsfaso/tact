@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: colosseum | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 8,86 L 60,60 L 60,44 L 152,30 L 192,58 L 192,176 L 8,176 Z" fill="#000000"/>
+<path d="M 26,176 L 26,142 Q 37,126 48,142 L 48,176 Z" fill="#ffffff"/>
+<path d="M 66,176 L 66,142 Q 77,126 88,142 L 88,176 Z" fill="#ffffff"/>
+<path d="M 106,176 L 106,142 Q 117,126 128,142 L 128,176 Z" fill="#ffffff"/>
+<path d="M 146,176 L 146,142 Q 157,126 168,142 L 168,176 Z" fill="#ffffff"/>
+<rect x="74" y="74" width="18" height="30" rx="9" fill="#ffffff"/>
+<rect x="112" y="68" width="18" height="34" rx="9" fill="#ffffff"/>
+<rect x="150" y="66" width="18" height="36" rx="9" fill="#ffffff"/>
+</svg>

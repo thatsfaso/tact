@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: alien | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 80,30 L 64,6" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 120,30 L 136,6" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="62" cy="8" r="9" fill="#000000"/>
+<circle cx="138" cy="8" r="9" fill="#000000"/>
+<path d="M 100,20 Q 168,24 156,72 Q 142,112 100,120 Q 58,112 44,72 Q 32,24 100,20 Z" fill="#000000"/>
+<ellipse cx="76" cy="68" rx="10" ry="19" fill="#ffffff" transform="rotate(-28 76 68)"/>
+<ellipse cx="124" cy="68" rx="10" ry="19" fill="#ffffff" transform="rotate(28 124 68)"/>
+<ellipse cx="100" cy="144" rx="24" ry="30" fill="#000000"/>
+<path d="M 82,132 L 48,158" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118,132 L 152,158" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90,164 L 82,192 L 68,192" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 110,164 L 118,192 L 132,192" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

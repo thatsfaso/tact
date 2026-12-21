@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: fried_egg | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 46,54 Q 74,8 118,32 Q 158,24 170,66 Q 200,96 176,136 Q 160,182 110,168 Q 60,192 34,150 Q 2,112 30,88 Q 28,66 46,54 Z" fill="#000000"/>
+<circle cx="98" cy="100" r="42" fill="#ffffff"/>
+<circle cx="98" cy="100" r="27" fill="#000000"/>
+</svg>

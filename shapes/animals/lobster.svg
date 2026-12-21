@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: lobster | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="100" cy="86" rx="24" ry="34" fill="#000000"/>
+<rect x="82" y="110" width="36" height="18" rx="8" fill="#000000"/>
+<rect x="84" y="124" width="32" height="18" rx="8" fill="#000000"/>
+<rect x="86" y="138" width="28" height="18" rx="8" fill="#000000"/>
+<path d="M 100,148 L 128,190 L 100,182 L 72,190 Z" fill="#000000"/>
+<path d="M 84,66 L 56,52" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116,66 L 144,52" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,60 Q 24,60 30,18 L 46,34 L 58,8 Q 82,38 60,60 Z" fill="#000000"/>
+<path d="M 140,60 Q 176,60 170,18 L 154,34 L 142,8 Q 118,38 140,60 Z" fill="#000000"/>
+<path d="M 80,86 L 44,84" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 80,102 L 46,116" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 120,86 L 156,84" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 120,102 L 154,116" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

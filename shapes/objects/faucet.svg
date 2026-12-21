@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: faucet | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="6" y="78" width="34" height="52" rx="5" fill="#000000"/>
+<path d="M 36,86 L 120,86 Q 164,88 166,138 L 130,138 Q 128,122 112,122 L 36,122 Z" fill="#000000"/>
+<rect x="78" y="48" width="16" height="42" rx="0" fill="#000000"/>
+<rect x="48" y="34" width="76" height="18" rx="8" fill="#000000"/>
+<path d="M 148,152 Q 166,176 148,192 Q 130,176 148,152 Z" fill="#000000"/>
+</svg>

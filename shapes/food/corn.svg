@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: corn | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,4 Q 132,28 134,100 L 128,168 L 72,168 L 66,100 Q 68,28 100,4 Z" fill="#000000"/>
+<path d="M 90,30 L 90,96" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 110,30 L 110,96" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,196 Q 44,176 26,84 Q 80,112 100,168 Z" fill="#000000"/>
+<path d="M 100,196 Q 156,176 174,84 Q 120,112 100,168 Z" fill="#000000"/>
+</svg>

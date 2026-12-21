@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bed | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="4" y="34" width="18" height="142" rx="5" fill="#000000"/>
+<rect x="178" y="82" width="18" height="94" rx="5" fill="#000000"/>
+<rect x="14" y="112" width="172" height="38" rx="4" fill="#000000"/>
+<path d="M 30,104 L 30,78 Q 30,68 44,68 L 74,68 Q 86,68 86,82 L 86,104 Z" fill="#000000"/>
+<path d="M 98,104 L 98,84 Q 100,76 114,76 L 170,88 L 170,104 Z" fill="#000000"/>
+</svg>

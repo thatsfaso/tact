@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: sandcastle | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 4,186 Q 20,150 52,150 L 148,150 Q 180,150 196,186 Z" fill="#000000"/>
+<path d="M 30,156 L 36,74 L 52,74 L 52,88 L 66,88 L 66,74 L 80,74 L 84,156 Z" fill="#000000"/>
+<path d="M 116,156 L 120,74 L 134,74 L 134,88 L 148,88 L 148,74 L 164,74 L 170,156 Z" fill="#000000"/>
+<rect x="74" y="106" width="52" height="50" rx="0" fill="#000000"/>
+<path d="M 100,106 L 100,40" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,34 L 140,48 L 100,62 Z" fill="#000000"/>
+<path d="M 88,156 L 88,136 Q 100,122 112,136 L 112,156 Z" fill="#ffffff"/>
+</svg>

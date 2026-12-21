@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: peacock | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,150 L 6,110 Q 2,54 44,28 Q 100,-12 156,28 Q 198,54 194,110 Z" fill="#000000"/>
+<circle cx="32" cy="88" r="9" fill="#ffffff"/>
+<circle cx="56" cy="50" r="9" fill="#ffffff"/>
+<circle cx="100" cy="32" r="9" fill="#ffffff"/>
+<circle cx="144" cy="50" r="9" fill="#ffffff"/>
+<circle cx="168" cy="88" r="9" fill="#ffffff"/>
+<path d="M 74,142 Q 70,100 88,84 L 88,68 Q 100,54 112,68 L 112,84 Q 130,100 126,142" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,72 Q 112,72 110,92 Q 128,140 112,168 L 88,168 Q 72,140 90,92 Q 88,72 100,72 Z" fill="#000000"/>
+<path d="M 92,164 L 90,192 L 78,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 108,164 L 110,192 L 122,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: eye | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 2,100 Q 46,36 100,36 Q 154,36 198,100 Q 154,164 100,164 Q 46,164 2,100 Z" fill="#000000"/>
+<circle cx="100" cy="100" r="44" fill="#ffffff"/>
+<circle cx="100" cy="100" r="26" fill="#000000"/>
+</svg>

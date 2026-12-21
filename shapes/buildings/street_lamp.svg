@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: street_lamp | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 76,18 L 124,18 L 138,72 L 62,72 Z" fill="#000000"/>
+<path d="M 70,20 L 100,0 L 130,20 Z" fill="#000000"/>
+<path d="M 86,32 L 114,32 L 120,60 L 80,60 Z" fill="#ffffff"/>
+<rect x="92" y="70" width="16" height="114" rx="0" fill="#000000"/>
+<rect x="74" y="92" width="52" height="13" rx="5" fill="#000000"/>
+<path d="M 68,194 L 80,168 L 120,168 L 132,194 Z" fill="#000000"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: telescope | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 20,84 L 146,18 L 168,60 L 36,116 Z" fill="#000000"/>
+<rect x="152" y="6" width="24" height="56" rx="5" fill="#000000" transform="rotate(-26 164 34)"/>
+<rect x="6" y="92" width="24" height="24" rx="4" fill="#000000" transform="rotate(-24 18 104)"/>
+<path d="M 96,86 L 96,130" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96,122 L 50,192" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96,122 L 142,192" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96,122 L 96,190" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

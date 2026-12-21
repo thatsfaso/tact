@@ -10,7 +10,7 @@ import path from 'node:path';
 import { loadCore, ROOT } from '../load-core.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const { SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText } = loadCore(['pictures']).core;
+const { SHAPE_PATHS, SHAPE_KEYWORDS, MORE_PICTURES, PICTURE_WORDS, pickShapeFromText } = loadCore(['pictures']).core;
 
 let failures = 0;
 const fail = (msg) => { failures++; console.log('FAIL ' + msg); };
@@ -27,6 +27,29 @@ for (const lang of ['it', 'en']) {
     }
   }
   console.log(`ok   ${lang}: ${Object.keys(owner).length} words, ${Object.keys(SHAPE_KEYWORDS[lang]).length} shapes`);
+}
+
+// The library: the list of the app, the catalogue and the files are the same
+// pictures, each file keeps to the few things the drawing engine knows, and a
+// word asks for one picture only, also outside stories.
+{
+  const index = JSON.parse(readFileSync(path.join(ROOT, 'shapes/index.json'), 'utf8')).shapes, listed = new Map(index.map(s => [s.name, s]));
+  for (const [id, file] of Object.entries(SHAPE_PATHS)) {
+    if (!listed.has(id)) { fail(`${id} is not in shapes/index.json`); continue; }
+    if (listed.get(id).file !== file + '.svg') fail(`${id}: index.json says ${listed.get(id).file}`);
+    const svg = readFileSync(path.join(ROOT, 'shapes', file + '.svg'), 'utf8');
+    if (!/^<svg xmlns="[^"]+" viewBox="0 0 200 200">/.test(svg)) fail(`${id}: viewBox`);
+    for (const [, tag] of svg.matchAll(/<([a-z]+)/g)) if (!/^(?:svg|path|rect|circle|ellipse|g)$/.test(tag)) fail(`${id}: <${tag}>`);
+    if ((svg.match(/fill="#(?!000000|ffffff)/g) || []).length) fail(`${id}: a colour`);
+    if ((svg.match(/<(?:path|rect|circle|ellipse)/g) || []).length > 32) fail(`${id}: too many pieces`);
+  }
+  if (listed.size !== Object.keys(SHAPE_PATHS).length) fail(`index.json has ${listed.size} pictures, the app ${Object.keys(SHAPE_PATHS).length}`);
+  for (const lang of ['it', 'en']) {
+    const owner = {}, add = (w, id) => { if (owner[w] && owner[w] !== id && w !== 'rosa') fail(`${lang}: "${w}" asks for both ${owner[w]} and ${id}`); owner[w] = id; };
+    for (const [id, words] of Object.entries(SHAPE_KEYWORDS[lang])) words.forEach(w => add(w, id));
+    for (const [id, words] of Object.entries(PICTURE_WORDS[lang])) { if (!words.length || !words[0]) fail(`${lang}: ${id} has no name`); words.forEach(w => add(w, id)); }
+  }
+  console.log(`ok   ${listed.size} pictures, ${Object.keys(MORE_PICTURES).length} of them with their words beside the drawing`);
 }
 
 const cases = JSON.parse(readFileSync(path.join(HERE, 'cases.json'), 'utf8'));

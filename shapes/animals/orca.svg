@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: orca | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 16,110 Q 62,56 128,62 Q 192,68 194,108 Q 178,142 118,144 Q 58,146 16,110 Z" fill="#000000"/>
+<path d="M 84,72 L 88,10 L 122,66 Z" fill="#000000"/>
+<path d="M 34,110 L 0,78 L 8,112 L 0,146 Z" fill="#000000"/>
+<path d="M 106,136 L 96,184 L 138,138 Z" fill="#000000"/>
+<ellipse cx="156" cy="88" rx="15" ry="8" fill="#ffffff" transform="rotate(14 156 88)"/>
+<path d="M 190,116 Q 150,140 98,130 Q 140,112 190,116 Z" fill="#ffffff"/>
+</svg>

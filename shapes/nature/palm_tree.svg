@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: palm_tree | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 92,190 Q 118,130 104,62" fill="none" stroke="#000000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104,60 Q 128,16 178,40 Q 146,42 104,66 Z" fill="#000000"/>
+<path d="M 104,58 Q 150,58 170,104 Q 142,78 102,72 Z" fill="#000000"/>
+<path d="M 106,58 Q 70,14 24,38 Q 62,42 102,68 Z" fill="#000000"/>
+<path d="M 106,58 Q 50,62 34,108 Q 68,80 108,72 Z" fill="#000000"/>
+<path d="M 98,56 Q 96,20 126,2 Q 118,30 114,58 Z" fill="#000000"/>
+<circle cx="90" cy="80" r="11" fill="#000000"/>
+<circle cx="114" cy="84" r="11" fill="#000000"/>
+<rect x="54" y="182" width="84" height="12" rx="6" fill="#000000"/>
+</svg>

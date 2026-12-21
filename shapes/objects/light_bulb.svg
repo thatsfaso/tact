@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: light_bulb | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,4 Q 168,8 168,74 Q 166,106 136,132 L 134,146 L 66,146 L 64,132 Q 34,106 32,74 Q 32,8 100,4 Z" fill="#000000"/>
+<rect x="66" y="154" width="68" height="14" rx="6" fill="#000000"/>
+<rect x="76" y="176" width="48" height="16" rx="7" fill="#000000"/>
+<path d="M 78,72 L 90,88 L 100,72 L 110,88 L 122,72" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: chestnut | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,18 Q 118,44 158,66 Q 194,96 180,136 Q 158,172 100,172 Q 42,172 20,136 Q 6,96 42,66 Q 82,44 100,18 Z" fill="#000000"/>
+<path d="M 30,128 Q 100,160 170,128" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

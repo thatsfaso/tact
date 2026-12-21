@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: acorn | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 42,88 L 158,88 Q 156,156 100,194 Q 44,156 42,88 Z" fill="#000000"/>
+<path d="M 24,80 Q 26,32 100,30 Q 174,32 176,80 Q 176,92 164,92 L 36,92 Q 24,92 24,80 Z" fill="#000000"/>
+<path d="M 44,98 L 156,98" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,34 Q 98,16 112,8" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

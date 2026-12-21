@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: truck | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="2" y="38" width="122" height="100" rx="8" fill="#000000"/>
+<path d="M 132,64 L 168,64 L 196,102 L 196,138 L 132,138 Z" fill="#000000"/>
+<path d="M 146,78 L 164,78 L 178,100 L 146,100 Z" fill="#ffffff"/>
+<rect x="110" y="122" width="40" height="16" rx="0" fill="#000000"/>
+<circle cx="40" cy="146" r="22" fill="#000000"/>
+<circle cx="90" cy="146" r="22" fill="#000000"/>
+<circle cx="164" cy="146" r="22" fill="#000000"/>
+<circle cx="40" cy="146" r="8" fill="#ffffff"/>
+<circle cx="90" cy="146" r="8" fill="#ffffff"/>
+<circle cx="164" cy="146" r="8" fill="#ffffff"/>
+</svg>

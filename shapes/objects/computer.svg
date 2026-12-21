@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: computer | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="28" y="28" width="144" height="106" rx="10" fill="#000000"/>
+<rect x="44" y="44" width="112" height="74" rx="4" fill="#ffffff"/>
+<path d="M 24,146 L 176,146 L 198,174 L 2,174 Z" fill="#000000"/>
+</svg>

@@ -216,7 +216,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 - A model reads the sentence and answers with steps ("size, thing 2, bigger"). It never places anything and never describes the board: the words are written from the measured geometry.
 - Something with no picture in the library is named as missing, never replaced.
 - Nothing is added that was not asked for, with one exception chosen by the author: a boat comes with the sea, unless it stands on something or among things on land. Tact says that it put it there and how to take it away.
-- Whether a picture is missing is decided by the library, not by the model. Words for a place or an hour are drawn with the pictures there are: the sea is the waves, a sky the moon and some stars (by day the sun and a cloud), a wood two trees, a meadow a row of flowers.
+- Whether a picture is missing is decided by the library, not by the model. Words for a place or an hour are drawn with the pictures there are: the sea is the waves, a sky the moon and some stars (by day the sun and a cloud), a wood two trees, a meadow the grass, a garden a row of flowers.
 
 **Rationale:** A person who cannot see the preview has only two ways to know what the board looks like, touching it and being told. So what is told must be true, and a change nobody asked for would be found out only after hours of printing.
 **Changed on 2026-12-20:** the first version looked for the nearest free spot, and asked before adding anything that did not fit. The author asked for a fox on a boat, then for the sea, the moon and the stars, and got waves beside the boat and a star as large as the fox.
@@ -240,11 +240,21 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rejected:** Letting a model turn photos and paintings into line drawings, or describe the work: both are decisions for a person, and would send the drawing to a service.
 **Still open:** Whether 2.5 and 3 mm are right for a drawing explored for the first time; no one has touched one yet. Works larger than one board.
 
+### D037 - 431 pictures
+**Decision:** The library grows from 132 to 431 pictures, drawn by hand in the same style: animals, people and trades, parts of the body, nature, buildings, vehicles, food, everyday objects. Each brings its own words, its plurals and its natural size (`MORE_PICTURES` in `core/pictures.js`).
+**Rationale:** On a page where anything can be asked for, a library is felt through what it lacks. The author asked for a giraffe near a tree under the moon and got the tree and the moon.
+- Names of two words are one thing ("stella marina", "cavallo a dondolo").
+- When a model draws something else in place of a picture the library has (a person for a pirate), the picture that was named is used. A thing the model leaves out without saying so is named as missing.
+- Only pictures that can be the subject of a story choose the picture of a story page.
+
+**Rejected:** Icon sets with a free licence: their lines and gaps are made for the eye, and each would need redrawing. Pictures drawn on the spot by a model (D034).
+**Still open:** The check by someone who does not know the names (D030) has not been done on the new pictures, nor has anyone touched them.
+
 ---
 
 ## Resolved (were pending)
 
-- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (132 shapes, D030).
+- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (431 shapes, D030 and D037).
 - **P002 — Page format specification:** DONE. `docs/page-format-spec.md` v4.1 (picture in the top-right corner, see D023).
 - **P003 — STL geometry specification:** DONE. `docs/stl-geometry-spec.md`; implemented in `core/print.js`.
 
@@ -255,7 +265,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 The whole pipeline (STT → generate → Braille → layout → STL) is implemented **in the browser** (`index.html` and `core/`), not as Python modules. The original Python-CLI order below is now optional/secondary future scope.
 
 1. ✅ `docs/shape-library-format.md`, `docs/page-format-spec.md`, `docs/stl-geometry-spec.md`
-2. ✅ `shapes/index.json` + shape library (132 SVGs)
+2. ✅ `shapes/index.json` + shape library (431 SVGs)
 3. ✅ Braille translation (Grade 1 in the page, D026; optional Grade 2, D025)
 4. ✅ STL generator (browser JS, binary)
 5. ✅ Layout engine (browser JS, `window.TACT_LAYOUT`, D023)

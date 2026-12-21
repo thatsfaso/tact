@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: chick | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="88" cy="126" r="48" fill="#000000"/>
+<circle cx="122" cy="70" r="36" fill="#000000"/>
+<path d="M 152,60 L 186,74 L 152,86 Z" fill="#000000"/>
+<path d="M 48,112 L 18,92 L 44,140 Z" fill="#000000"/>
+<circle cx="128" cy="62" r="8" fill="#ffffff"/>
+<path d="M 70,124 Q 86,144 104,126" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 74,168 L 72,192 L 88,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 106,168 L 106,192 L 122,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

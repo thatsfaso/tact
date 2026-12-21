@@ -1,6 +1,6 @@
 {
  "version": "2.0",
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "notes": "Shape SVGs live at shapes/{category}/{name}.svg. Since v2 every shape is a filled tactile silhouette in a flat view; see docs/shape-library-format.md, 'Tactile rules'.",
  "shapes": [
   {
@@ -2376,6 +2376,4978 @@
    "description": "Filled tactile silhouette of a xylophone, flat view. Holes and grooves at least 3 mm, strokes at least 2.5 mm at print size.",
    "natural_width_mm": 45,
    "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "giraffe",
+   "file": "animals/giraffe.svg",
+   "category": "animals",
+   "tags": [
+    "giraffe",
+    "giraffes",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: giraffe. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "zebra",
+   "file": "animals/zebra.svg",
+   "category": "animals",
+   "tags": [
+    "zebra",
+    "zebras",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: zebra. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 43,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tiger",
+   "file": "animals/tiger.svg",
+   "category": "animals",
+   "tags": [
+    "tiger",
+    "tigers",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: tiger. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "leopard",
+   "file": "animals/leopard.svg",
+   "category": "animals",
+   "tags": [
+    "leopard",
+    "leopards",
+    "cheetah",
+    "cheetahs",
+    "jaguar",
+    "panther",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: leopard. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 35,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rhino",
+   "file": "animals/rhino.svg",
+   "category": "animals",
+   "tags": [
+    "rhino",
+    "rhinos",
+    "rhinoceros",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: rhino. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 32,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hippo",
+   "file": "animals/hippo.svg",
+   "category": "animals",
+   "tags": [
+    "hippo",
+    "hippos",
+    "hippopotamus",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: hippo. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 31,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "crocodile",
+   "file": "animals/crocodile.svg",
+   "category": "animals",
+   "tags": [
+    "crocodile",
+    "crocodiles",
+    "alligator",
+    "alligators",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: crocodile. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 24,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "kangaroo",
+   "file": "animals/kangaroo.svg",
+   "category": "animals",
+   "tags": [
+    "kangaroo",
+    "kangaroos",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: kangaroo. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "koala",
+   "file": "animals/koala.svg",
+   "category": "animals",
+   "tags": [
+    "koala",
+    "koalas",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: koala. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "panda",
+   "file": "animals/panda.svg",
+   "category": "animals",
+   "tags": [
+    "panda",
+    "pandas",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: panda. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "camel",
+   "file": "animals/camel.svg",
+   "category": "animals",
+   "tags": [
+    "camel",
+    "camels",
+    "dromedary",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: camel. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 43,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "goat",
+   "file": "animals/goat.svg",
+   "category": "animals",
+   "tags": [
+    "goat",
+    "goats",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: goat. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "donkey",
+   "file": "animals/donkey.svg",
+   "category": "animals",
+   "tags": [
+    "donkey",
+    "donkeys",
+    "mule",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: donkey. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hen",
+   "file": "animals/hen.svg",
+   "category": "animals",
+   "tags": [
+    "hen",
+    "hens",
+    "chicken",
+    "chickens",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: hen. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rooster",
+   "file": "animals/rooster.svg",
+   "category": "animals",
+   "tags": [
+    "rooster",
+    "roosters",
+    "cockerel",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: rooster. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chick",
+   "file": "animals/chick.svg",
+   "category": "animals",
+   "tags": [
+    "chick",
+    "chicks",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: chick. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "turkey",
+   "file": "animals/turkey.svg",
+   "category": "animals",
+   "tags": [
+    "turkey",
+    "turkeys",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: turkey. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "parrot",
+   "file": "animals/parrot.svg",
+   "category": "animals",
+   "tags": [
+    "parrot",
+    "parrots",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: parrot. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "eagle",
+   "file": "animals/eagle.svg",
+   "category": "animals",
+   "tags": [
+    "eagle",
+    "eagles",
+    "hawk",
+    "falcon",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: eagle. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 37,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "flamingo",
+   "file": "animals/flamingo.svg",
+   "category": "animals",
+   "tags": [
+    "flamingo",
+    "flamingos",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: flamingo. Flat view, drawn by hand.",
+   "natural_width_mm": 41,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "peacock",
+   "file": "animals/peacock.svg",
+   "category": "animals",
+   "tags": [
+    "peacock",
+    "peacocks",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: peacock. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ostrich",
+   "file": "animals/ostrich.svg",
+   "category": "animals",
+   "tags": [
+    "ostrich",
+    "ostriches",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: ostrich. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "stork",
+   "file": "animals/stork.svg",
+   "category": "animals",
+   "tags": [
+    "stork",
+    "storks",
+    "heron",
+    "crane",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: stork. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pelican",
+   "file": "animals/pelican.svg",
+   "category": "animals",
+   "tags": [
+    "pelican",
+    "pelicans",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: pelican. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "toucan",
+   "file": "animals/toucan.svg",
+   "category": "animals",
+   "tags": [
+    "toucan",
+    "toucans",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: toucan. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "crow",
+   "file": "animals/crow.svg",
+   "category": "animals",
+   "tags": [
+    "crow",
+    "crows",
+    "raven",
+    "blackbird",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: crow. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bat",
+   "file": "animals/bat.svg",
+   "category": "animals",
+   "tags": [
+    "bat",
+    "bats",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: bat. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 32,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "dolphin",
+   "file": "animals/dolphin.svg",
+   "category": "animals",
+   "tags": [
+    "dolphin",
+    "dolphins",
+    "porpoise",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: dolphin. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "shark",
+   "file": "animals/shark.svg",
+   "category": "animals",
+   "tags": [
+    "shark",
+    "sharks",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: shark. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "orca",
+   "file": "animals/orca.svg",
+   "category": "animals",
+   "tags": [
+    "orca",
+    "orcas",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: orca. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 44,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "octopus",
+   "file": "animals/octopus.svg",
+   "category": "animals",
+   "tags": [
+    "octopus",
+    "animals",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: octopus. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "squid",
+   "file": "animals/squid.svg",
+   "category": "animals",
+   "tags": [
+    "squid",
+    "animals",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: squid. Flat view, drawn by hand.",
+   "natural_width_mm": 32,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "crab",
+   "file": "animals/crab.svg",
+   "category": "animals",
+   "tags": [
+    "crab",
+    "crabs",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: crab. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lobster",
+   "file": "animals/lobster.svg",
+   "category": "animals",
+   "tags": [
+    "lobster",
+    "lobsters",
+    "shrimp",
+    "prawn",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: lobster. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "seahorse",
+   "file": "animals/seahorse.svg",
+   "category": "animals",
+   "tags": [
+    "seahorse",
+    "seahorses",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: seahorse. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "starfish",
+   "file": "animals/starfish.svg",
+   "category": "animals",
+   "tags": [
+    "starfish",
+    "sea",
+    "star",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: starfish. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "jellyfish",
+   "file": "animals/jellyfish.svg",
+   "category": "animals",
+   "tags": [
+    "jellyfish",
+    "animals",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: jellyfish. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "seal",
+   "file": "animals/seal.svg",
+   "category": "animals",
+   "tags": [
+    "seal",
+    "seals",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: seal. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 44,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "shell",
+   "file": "animals/shell.svg",
+   "category": "animals",
+   "tags": [
+    "shell",
+    "shells",
+    "seashell",
+    "seashells",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: shell. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ant",
+   "file": "animals/ant.svg",
+   "category": "animals",
+   "tags": [
+    "ant",
+    "ants",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: ant. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "spider",
+   "file": "animals/spider.svg",
+   "category": "animals",
+   "tags": [
+    "spider",
+    "spiders",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: spider. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "dragonfly",
+   "file": "animals/dragonfly.svg",
+   "category": "animals",
+   "tags": [
+    "dragonfly",
+    "dragonflies",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: dragonfly. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "caterpillar",
+   "file": "animals/caterpillar.svg",
+   "category": "animals",
+   "tags": [
+    "caterpillar",
+    "caterpillars",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: caterpillar. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "grasshopper",
+   "file": "animals/grasshopper.svg",
+   "category": "animals",
+   "tags": [
+    "grasshopper",
+    "grasshoppers",
+    "cricket",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: grasshopper. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lizard",
+   "file": "animals/lizard.svg",
+   "category": "animals",
+   "tags": [
+    "lizard",
+    "lizards",
+    "gecko",
+    "iguana",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: lizard. Flat view, drawn by hand.",
+   "natural_width_mm": 41,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "beaver",
+   "file": "animals/beaver.svg",
+   "category": "animals",
+   "tags": [
+    "beaver",
+    "beavers",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: beaver. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hamster",
+   "file": "animals/hamster.svg",
+   "category": "animals",
+   "tags": [
+    "hamster",
+    "hamsters",
+    "guinea",
+    "pig",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: hamster. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bull",
+   "file": "animals/bull.svg",
+   "category": "animals",
+   "tags": [
+    "bull",
+    "bulls",
+    "ox",
+    "bison",
+    "buffalo",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: bull. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "llama",
+   "file": "animals/llama.svg",
+   "category": "animals",
+   "tags": [
+    "llama",
+    "llamas",
+    "alpaca",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: llama. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "trex",
+   "file": "animals/trex.svg",
+   "category": "animals",
+   "tags": [
+    "t-rex",
+    "tyrannosaurus",
+    "trex",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: t-rex. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "mammoth",
+   "file": "animals/mammoth.svg",
+   "category": "animals",
+   "tags": [
+    "mammoth",
+    "mammoths",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: mammoth. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "astronaut",
+   "file": "people/astronaut.svg",
+   "category": "people",
+   "tags": [
+    "astronaut",
+    "astronauts",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: astronaut. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pirate",
+   "file": "people/pirate.svg",
+   "category": "people",
+   "tags": [
+    "pirate",
+    "pirates",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: pirate. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "clown",
+   "file": "people/clown.svg",
+   "category": "people",
+   "tags": [
+    "clown",
+    "clowns",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: clown. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ballerina",
+   "file": "people/ballerina.svg",
+   "category": "people",
+   "tags": [
+    "ballerina",
+    "ballerinas",
+    "ballet",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: ballerina. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "baby",
+   "file": "people/baby.svg",
+   "category": "people",
+   "tags": [
+    "baby",
+    "babies",
+    "newborn",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: baby. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "woman",
+   "file": "people/woman.svg",
+   "category": "people",
+   "tags": [
+    "woman",
+    "women",
+    "lady",
+    "mum",
+    "mom",
+    "mother",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: woman. Flat view, drawn by hand.",
+   "natural_width_mm": 32,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "man",
+   "file": "people/man.svg",
+   "category": "people",
+   "tags": [
+    "man",
+    "men",
+    "dad",
+    "father",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: man. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "grandma",
+   "file": "people/grandma.svg",
+   "category": "people",
+   "tags": [
+    "grandma",
+    "grandmother",
+    "granny",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: grandma. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "grandpa",
+   "file": "people/grandpa.svg",
+   "category": "people",
+   "tags": [
+    "grandpa",
+    "grandfather",
+    "granddad",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: grandpa. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "angel",
+   "file": "people/angel.svg",
+   "category": "people",
+   "tags": [
+    "angel",
+    "angels",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: angel. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "santa",
+   "file": "people/santa.svg",
+   "category": "people",
+   "tags": [
+    "santa",
+    "claus",
+    "father",
+    "christmas",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: santa claus. Flat view, drawn by hand.",
+   "natural_width_mm": 37,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "snowman",
+   "file": "people/snowman.svg",
+   "category": "people",
+   "tags": [
+    "snowman",
+    "snowmen",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: snowman. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "vampire",
+   "file": "people/vampire.svg",
+   "category": "people",
+   "tags": [
+    "vampire",
+    "vampires",
+    "dracula",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: vampire. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "alien",
+   "file": "people/alien.svg",
+   "category": "people",
+   "tags": [
+    "alien",
+    "aliens",
+    "martian",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: alien. Flat view, drawn by hand.",
+   "natural_width_mm": 29,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "skeleton",
+   "file": "people/skeleton.svg",
+   "category": "people",
+   "tags": [
+    "skeleton",
+    "skeletons",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: skeleton. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cowboy",
+   "file": "people/cowboy.svg",
+   "category": "people",
+   "tags": [
+    "cowboy",
+    "cowboys",
+    "sheriff",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: cowboy. Flat view, drawn by hand.",
+   "natural_width_mm": 37,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "firefighter",
+   "file": "people/firefighter.svg",
+   "category": "people",
+   "tags": [
+    "firefighter",
+    "firefighters",
+    "fireman",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: firefighter. Flat view, drawn by hand.",
+   "natural_width_mm": 44,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "doctor",
+   "file": "people/doctor.svg",
+   "category": "people",
+   "tags": [
+    "doctor",
+    "doctors",
+    "nurse",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: doctor. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chef",
+   "file": "people/chef.svg",
+   "category": "people",
+   "tags": [
+    "cook",
+    "chef",
+    "baker",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: cook. Flat view, drawn by hand.",
+   "natural_width_mm": 37,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "footballer",
+   "file": "people/footballer.svg",
+   "category": "people",
+   "tags": [
+    "footballer",
+    "soccer",
+    "player",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: footballer. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "runner",
+   "file": "people/runner.svg",
+   "category": "people",
+   "tags": [
+    "runner",
+    "runners",
+    "running",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: runner. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "swimmer",
+   "file": "people/swimmer.svg",
+   "category": "people",
+   "tags": [
+    "swimmer",
+    "swimmers",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: swimmer. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 41,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "skier",
+   "file": "people/skier.svg",
+   "category": "people",
+   "tags": [
+    "skier",
+    "skiers",
+    "skiing",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: skier. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "dancers",
+   "file": "people/dancers.svg",
+   "category": "people",
+   "tags": [
+    "dancers",
+    "dancing",
+    "couple",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: dancers. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "scarecrow",
+   "file": "people/scarecrow.svg",
+   "category": "people",
+   "tags": [
+    "scarecrow",
+    "scarecrows",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: scarecrow. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "superhero",
+   "file": "people/superhero.svg",
+   "category": "people",
+   "tags": [
+    "superhero",
+    "superheroes",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: superhero. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "elf",
+   "file": "people/elf.svg",
+   "category": "people",
+   "tags": [
+    "elf",
+    "elves",
+    "gnome",
+    "gnomes",
+    "dwarf",
+    "dwarves",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: elf. Flat view, drawn by hand.",
+   "natural_width_mm": 32,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "monster",
+   "file": "people/monster.svg",
+   "category": "people",
+   "tags": [
+    "monster",
+    "monsters",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: monster. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bus",
+   "file": "vehicles/bus.svg",
+   "category": "vehicles",
+   "tags": [
+    "bus",
+    "buses",
+    "coach",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: bus. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "truck",
+   "file": "vehicles/truck.svg",
+   "category": "vehicles",
+   "tags": [
+    "truck",
+    "trucks",
+    "lorry",
+    "van",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: truck. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 34,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tractor",
+   "file": "vehicles/tractor.svg",
+   "category": "vehicles",
+   "tags": [
+    "tractor",
+    "tractors",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: tractor. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "motorcycle",
+   "file": "vehicles/motorcycle.svg",
+   "category": "vehicles",
+   "tags": [
+    "motorcycle",
+    "motorbike",
+    "moped",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: motorcycle. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 34,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "scooter",
+   "file": "vehicles/scooter.svg",
+   "category": "vehicles",
+   "tags": [
+    "scooter",
+    "scooters",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: scooter. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "helicopter",
+   "file": "vehicles/helicopter.svg",
+   "category": "vehicles",
+   "tags": [
+    "helicopter",
+    "helicopters",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: helicopter. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hot_air_balloon",
+   "file": "vehicles/hot_air_balloon.svg",
+   "category": "vehicles",
+   "tags": [
+    "hot",
+    "air",
+    "balloon",
+    "balloons",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: hot air balloon. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ambulance",
+   "file": "vehicles/ambulance.svg",
+   "category": "vehicles",
+   "tags": [
+    "ambulance",
+    "ambulances",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: ambulance. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fire_truck",
+   "file": "vehicles/fire_truck.svg",
+   "category": "vehicles",
+   "tags": [
+    "fire",
+    "truck",
+    "engine",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: fire truck. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 41,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "police_car",
+   "file": "vehicles/police_car.svg",
+   "category": "vehicles",
+   "tags": [
+    "police",
+    "car",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: police car. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ship",
+   "file": "vehicles/ship.svg",
+   "category": "vehicles",
+   "tags": [
+    "ship",
+    "ships",
+    "ferry",
+    "cruise",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: ship. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pirate_ship",
+   "file": "vehicles/pirate_ship.svg",
+   "category": "vehicles",
+   "tags": [
+    "pirate",
+    "ship",
+    "galleon",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: pirate ship. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "submarine",
+   "file": "vehicles/submarine.svg",
+   "category": "vehicles",
+   "tags": [
+    "submarine",
+    "submarines",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: submarine. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 39,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "canoe",
+   "file": "vehicles/canoe.svg",
+   "category": "vehicles",
+   "tags": [
+    "canoe",
+    "kayak",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: canoe. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ufo",
+   "file": "vehicles/ufo.svg",
+   "category": "vehicles",
+   "tags": [
+    "ufo",
+    "flying",
+    "saucer",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: ufo. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "satellite",
+   "file": "vehicles/satellite.svg",
+   "category": "vehicles",
+   "tags": [
+    "satellite",
+    "satellites",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: satellite. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "excavator",
+   "file": "vehicles/excavator.svg",
+   "category": "vehicles",
+   "tags": [
+    "excavator",
+    "digger",
+    "bulldozer",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: excavator. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "stroller",
+   "file": "vehicles/stroller.svg",
+   "category": "vehicles",
+   "tags": [
+    "stroller",
+    "pram",
+    "pushchair",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: stroller. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sled",
+   "file": "vehicles/sled.svg",
+   "category": "vehicles",
+   "tags": [
+    "sled",
+    "sleigh",
+    "sledge",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: sled. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 28,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "skateboard",
+   "file": "vehicles/skateboard.svg",
+   "category": "vehicles",
+   "tags": [
+    "skateboard",
+    "skateboards",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: skateboard. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 23,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "carriage",
+   "file": "vehicles/carriage.svg",
+   "category": "vehicles",
+   "tags": [
+    "carriage",
+    "coach",
+    "horses",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: carriage. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "parachute",
+   "file": "vehicles/parachute.svg",
+   "category": "vehicles",
+   "tags": [
+    "parachute",
+    "parachutes",
+    "skydiver",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: parachute. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "wheelchair",
+   "file": "vehicles/wheelchair.svg",
+   "category": "vehicles",
+   "tags": [
+    "wheelchair",
+    "wheelchairs",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: wheelchair. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cable_car",
+   "file": "vehicles/cable_car.svg",
+   "category": "vehicles",
+   "tags": [
+    "cable",
+    "car",
+    "gondola",
+    "lift",
+    "vehicles"
+   ],
+   "description": "Filled tactile silhouette of: cable car. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "palm_tree",
+   "file": "nature/palm_tree.svg",
+   "category": "nature",
+   "tags": [
+    "palm",
+    "palms",
+    "tree",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: palm. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pine_tree",
+   "file": "nature/pine_tree.svg",
+   "category": "nature",
+   "tags": [
+    "pine",
+    "pines",
+    "tree",
+    "fir",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: pine. Flat view, drawn by hand.",
+   "natural_width_mm": 41,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "christmas_tree",
+   "file": "nature/christmas_tree.svg",
+   "category": "nature",
+   "tags": [
+    "christmas",
+    "tree",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: christmas tree. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cactus",
+   "file": "nature/cactus.svg",
+   "category": "nature",
+   "tags": [
+    "cactus",
+    "cacti",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: cactus. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rose",
+   "file": "nature/rose.svg",
+   "category": "nature",
+   "tags": [
+    "rose",
+    "roses",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: rose. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tulip",
+   "file": "nature/tulip.svg",
+   "category": "nature",
+   "tags": [
+    "tulip",
+    "tulips",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: tulip. Flat view, drawn by hand.",
+   "natural_width_mm": 32,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sunflower",
+   "file": "nature/sunflower.svg",
+   "category": "nature",
+   "tags": [
+    "sunflower",
+    "sunflowers",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: sunflower. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "clover",
+   "file": "nature/clover.svg",
+   "category": "nature",
+   "tags": [
+    "clover",
+    "shamrock",
+    "four-leaf",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: clover. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bush",
+   "file": "nature/bush.svg",
+   "category": "nature",
+   "tags": [
+    "bush",
+    "bushes",
+    "hedge",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: bush. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 30,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "volcano",
+   "file": "nature/volcano.svg",
+   "category": "nature",
+   "tags": [
+    "volcano",
+    "volcanoes",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: volcano. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "island",
+   "file": "nature/island.svg",
+   "category": "nature",
+   "tags": [
+    "island",
+    "islands",
+    "desert",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: island. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 44,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "planet",
+   "file": "nature/planet.svg",
+   "category": "nature",
+   "tags": [
+    "planet",
+    "planets",
+    "saturn",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: planet. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 29,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "earth",
+   "file": "nature/earth.svg",
+   "category": "nature",
+   "tags": [
+    "earth",
+    "world",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: earth. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "comet",
+   "file": "nature/comet.svg",
+   "category": "nature",
+   "tags": [
+    "comet",
+    "comets",
+    "shooting",
+    "star",
+    "meteor",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: comet. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lightning",
+   "file": "nature/lightning.svg",
+   "category": "nature",
+   "tags": [
+    "lightning",
+    "thunderbolt",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: lightning. Flat view, drawn by hand.",
+   "natural_width_mm": 33,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "raindrop",
+   "file": "nature/raindrop.svg",
+   "category": "nature",
+   "tags": [
+    "raindrop",
+    "raindrops",
+    "teardrop",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: raindrop. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rain",
+   "file": "nature/rain.svg",
+   "category": "nature",
+   "tags": [
+    "rain",
+    "rainy",
+    "raining",
+    "storm",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: rain. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tornado",
+   "file": "nature/tornado.svg",
+   "category": "nature",
+   "tags": [
+    "tornado",
+    "hurricane",
+    "whirlwind",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: tornado. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fire",
+   "file": "nature/fire.svg",
+   "category": "nature",
+   "tags": [
+    "fire",
+    "flame",
+    "flames",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: fire. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "campfire",
+   "file": "nature/campfire.svg",
+   "category": "nature",
+   "tags": [
+    "campfire",
+    "bonfire",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: campfire. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "waterfall",
+   "file": "nature/waterfall.svg",
+   "category": "nature",
+   "tags": [
+    "waterfall",
+    "waterfalls",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: waterfall. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 44,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rock",
+   "file": "nature/rock.svg",
+   "category": "nature",
+   "tags": [
+    "rock",
+    "rocks",
+    "stone",
+    "stones",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: rock. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 31,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "iceberg",
+   "file": "nature/iceberg.svg",
+   "category": "nature",
+   "tags": [
+    "iceberg",
+    "icebergs",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: iceberg. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "grass",
+   "file": "nature/grass.svg",
+   "category": "nature",
+   "tags": [
+    "grass",
+    "nature",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: grass. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "acorn",
+   "file": "nature/acorn.svg",
+   "category": "nature",
+   "tags": [
+    "acorn",
+    "acorns",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: acorn. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "coral",
+   "file": "nature/coral.svg",
+   "category": "nature",
+   "tags": [
+    "coral",
+    "corals",
+    "seaweed",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: coral. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "nest",
+   "file": "nature/nest.svg",
+   "category": "nature",
+   "tags": [
+    "nest",
+    "nests",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: nest. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "spider_web",
+   "file": "nature/spider_web.svg",
+   "category": "nature",
+   "tags": [
+    "spider",
+    "web",
+    "cobweb",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: spider web. Flat view, drawn by hand.",
+   "natural_width_mm": 44,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "church",
+   "file": "buildings/church.svg",
+   "category": "buildings",
+   "tags": [
+    "church",
+    "churches",
+    "chapel",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: church. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "skyscraper",
+   "file": "buildings/skyscraper.svg",
+   "category": "buildings",
+   "tags": [
+    "skyscraper",
+    "skyscrapers",
+    "tower",
+    "block",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: skyscraper. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tent",
+   "file": "buildings/tent.svg",
+   "category": "buildings",
+   "tags": [
+    "tent",
+    "tents",
+    "camping",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: tent. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "teepee",
+   "file": "buildings/teepee.svg",
+   "category": "buildings",
+   "tags": [
+    "teepee",
+    "tepee",
+    "wigwam",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: teepee. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "windmill",
+   "file": "buildings/windmill.svg",
+   "category": "buildings",
+   "tags": [
+    "windmill",
+    "windmills",
+    "mill",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: windmill. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pyramid",
+   "file": "buildings/pyramid.svg",
+   "category": "buildings",
+   "tags": [
+    "pyramid",
+    "pyramids",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: pyramid. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 41,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "eiffel_tower",
+   "file": "buildings/eiffel_tower.svg",
+   "category": "buildings",
+   "tags": [
+    "eiffel",
+    "tower",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: eiffel tower. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "leaning_tower",
+   "file": "buildings/leaning_tower.svg",
+   "category": "buildings",
+   "tags": [
+    "leaning",
+    "tower",
+    "pisa",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: leaning tower. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "colosseum",
+   "file": "buildings/colosseum.svg",
+   "category": "buildings",
+   "tags": [
+    "colosseum",
+    "arena",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: colosseum. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "barn",
+   "file": "buildings/barn.svg",
+   "category": "buildings",
+   "tags": [
+    "barn",
+    "stable",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: barn. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "well",
+   "file": "buildings/well.svg",
+   "category": "buildings",
+   "tags": [
+    "well",
+    "wells",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: well. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fountain",
+   "file": "buildings/fountain.svg",
+   "category": "buildings",
+   "tags": [
+    "fountain",
+    "fountains",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: fountain. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "igloo",
+   "file": "buildings/igloo.svg",
+   "category": "buildings",
+   "tags": [
+    "igloo",
+    "igloos",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: igloo. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 32,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "factory",
+   "file": "buildings/factory.svg",
+   "category": "buildings",
+   "tags": [
+    "factory",
+    "factories",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: factory. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "temple",
+   "file": "buildings/temple.svg",
+   "category": "buildings",
+   "tags": [
+    "temple",
+    "temples",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: temple. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fence",
+   "file": "buildings/fence.svg",
+   "category": "buildings",
+   "tags": [
+    "fence",
+    "fences",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: fence. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sandcastle",
+   "file": "buildings/sandcastle.svg",
+   "category": "buildings",
+   "tags": [
+    "sandcastle",
+    "sandcastles",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: sandcastle. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 40,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "traffic_light",
+   "file": "buildings/traffic_light.svg",
+   "category": "buildings",
+   "tags": [
+    "traffic",
+    "light",
+    "lights",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: traffic light. Flat view, drawn by hand.",
+   "natural_width_mm": 19,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "street_lamp",
+   "file": "buildings/street_lamp.svg",
+   "category": "buildings",
+   "tags": [
+    "street",
+    "lamp",
+    "streetlight",
+    "lamppost",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: street lamp. Flat view, drawn by hand.",
+   "natural_width_mm": 20,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bench",
+   "file": "buildings/bench.svg",
+   "category": "buildings",
+   "tags": [
+    "bench",
+    "benches",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: bench. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 30,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ferris_wheel",
+   "file": "buildings/ferris_wheel.svg",
+   "category": "buildings",
+   "tags": [
+    "ferris",
+    "wheel",
+    "big",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: ferris wheel. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "carousel",
+   "file": "buildings/carousel.svg",
+   "category": "buildings",
+   "tags": [
+    "carousel",
+    "merry-go-round",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: carousel. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "slide",
+   "file": "buildings/slide.svg",
+   "category": "buildings",
+   "tags": [
+    "slide",
+    "slides",
+    "playground",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: slide. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "swing",
+   "file": "buildings/swing.svg",
+   "category": "buildings",
+   "tags": [
+    "swing",
+    "swings",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: swing. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "door",
+   "file": "buildings/door.svg",
+   "category": "buildings",
+   "tags": [
+    "door",
+    "doors",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: door. Flat view, drawn by hand.",
+   "natural_width_mm": 30,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "window",
+   "file": "buildings/window.svg",
+   "category": "buildings",
+   "tags": [
+    "window",
+    "windows",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: window. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "stairs",
+   "file": "buildings/stairs.svg",
+   "category": "buildings",
+   "tags": [
+    "stairs",
+    "steps",
+    "staircase",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: stairs. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "treehouse",
+   "file": "buildings/treehouse.svg",
+   "category": "buildings",
+   "tags": [
+    "treehouse",
+    "tree",
+    "house",
+    "buildings"
+   ],
+   "description": "Filled tactile silhouette of: treehouse. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bread",
+   "file": "food/bread.svg",
+   "category": "food",
+   "tags": [
+    "bread",
+    "loaf",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: bread. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 24,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cheese",
+   "file": "food/cheese.svg",
+   "category": "food",
+   "tags": [
+    "cheese",
+    "food",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: cheese. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pizza",
+   "file": "food/pizza.svg",
+   "category": "food",
+   "tags": [
+    "pizza",
+    "pizzas",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: pizza. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ice_cream",
+   "file": "food/ice_cream.svg",
+   "category": "food",
+   "tags": [
+    "ice",
+    "cream",
+    "creams",
+    "cone",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: ice cream. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cake",
+   "file": "food/cake.svg",
+   "category": "food",
+   "tags": [
+    "cake",
+    "cakes",
+    "birthday",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: cake. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cupcake",
+   "file": "food/cupcake.svg",
+   "category": "food",
+   "tags": [
+    "cupcake",
+    "muffin",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: cupcake. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "candy",
+   "file": "food/candy.svg",
+   "category": "food",
+   "tags": [
+    "candy",
+    "candies",
+    "sweet",
+    "sweets",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: candy. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 26,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lollipop",
+   "file": "food/lollipop.svg",
+   "category": "food",
+   "tags": [
+    "lollipop",
+    "lollipops",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: lollipop. Flat view, drawn by hand.",
+   "natural_width_mm": 29,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "donut",
+   "file": "food/donut.svg",
+   "category": "food",
+   "tags": [
+    "donut",
+    "donuts",
+    "doughnut",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: donut. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cookie",
+   "file": "food/cookie.svg",
+   "category": "food",
+   "tags": [
+    "cookie",
+    "cookies",
+    "biscuit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: cookie. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "egg",
+   "file": "food/egg.svg",
+   "category": "food",
+   "tags": [
+    "egg",
+    "eggs",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: egg. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fried_egg",
+   "file": "food/fried_egg.svg",
+   "category": "food",
+   "tags": [
+    "fried",
+    "egg",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: fried egg. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "milk",
+   "file": "food/milk.svg",
+   "category": "food",
+   "tags": [
+    "milk",
+    "food",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: milk. Flat view, drawn by hand.",
+   "natural_width_mm": 30,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "carrot",
+   "file": "food/carrot.svg",
+   "category": "food",
+   "tags": [
+    "carrot",
+    "carrots",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: carrot. Flat view, drawn by hand.",
+   "natural_width_mm": 24,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tomato",
+   "file": "food/tomato.svg",
+   "category": "food",
+   "tags": [
+    "tomato",
+    "tomatoes",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: tomato. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "corn",
+   "file": "food/corn.svg",
+   "category": "food",
+   "tags": [
+    "corn",
+    "maize",
+    "cob",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: corn. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pepper",
+   "file": "food/pepper.svg",
+   "category": "food",
+   "tags": [
+    "pepper",
+    "bell",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: pepper. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chili",
+   "file": "food/chili.svg",
+   "category": "food",
+   "tags": [
+    "chili",
+    "chilli",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: chili. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "eggplant",
+   "file": "food/eggplant.svg",
+   "category": "food",
+   "tags": [
+    "eggplant",
+    "aubergine",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: eggplant. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "onion",
+   "file": "food/onion.svg",
+   "category": "food",
+   "tags": [
+    "onion",
+    "onions",
+    "garlic",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: onion. Flat view, drawn by hand.",
+   "natural_width_mm": 41,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "broccoli",
+   "file": "food/broccoli.svg",
+   "category": "food",
+   "tags": [
+    "broccoli",
+    "cauliflower",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: broccoli. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "potato",
+   "file": "food/potato.svg",
+   "category": "food",
+   "tags": [
+    "potato",
+    "potatoes",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: potato. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 39,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "peas",
+   "file": "food/peas.svg",
+   "category": "food",
+   "tags": [
+    "pea",
+    "peas",
+    "bean",
+    "beans",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: pea. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 26,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "peach",
+   "file": "food/peach.svg",
+   "category": "food",
+   "tags": [
+    "peach",
+    "peaches",
+    "apricot",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: peach. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "orange",
+   "file": "food/orange.svg",
+   "category": "food",
+   "tags": [
+    "orange",
+    "oranges",
+    "tangerine",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: orange. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "kiwi",
+   "file": "food/kiwi.svg",
+   "category": "food",
+   "tags": [
+    "kiwi",
+    "fruit",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: kiwi. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "avocado",
+   "file": "food/avocado.svg",
+   "category": "food",
+   "tags": [
+    "avocado",
+    "avocados",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: avocado. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "coconut",
+   "file": "food/coconut.svg",
+   "category": "food",
+   "tags": [
+    "coconut",
+    "food",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: coconut. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chestnut",
+   "file": "food/chestnut.svg",
+   "category": "food",
+   "tags": [
+    "chestnut",
+    "chestnuts",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: chestnut. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sandwich",
+   "file": "food/sandwich.svg",
+   "category": "food",
+   "tags": [
+    "sandwich",
+    "sandwiches",
+    "toast",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: sandwich. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hamburger",
+   "file": "food/hamburger.svg",
+   "category": "food",
+   "tags": [
+    "hamburger",
+    "burger",
+    "burgers",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: hamburger. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 45,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hot_dog",
+   "file": "food/hot_dog.svg",
+   "category": "food",
+   "tags": [
+    "hot",
+    "dog",
+    "sausage",
+    "sausages",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: hot dog. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 29,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fries",
+   "file": "food/fries.svg",
+   "category": "food",
+   "tags": [
+    "fries",
+    "chips",
+    "french",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: fries. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "spaghetti",
+   "file": "food/spaghetti.svg",
+   "category": "food",
+   "tags": [
+    "spaghetti",
+    "pasta",
+    "noodles",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: spaghetti. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chocolate",
+   "file": "food/chocolate.svg",
+   "category": "food",
+   "tags": [
+    "chocolate",
+    "chocolates",
+    "food"
+   ],
+   "description": "Filled tactile silhouette of: chocolate. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "honey",
+   "file": "food/honey.svg",
+   "category": "food",
+   "tags": [
+    "honey",
+    "food",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: honey. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cup",
+   "file": "objects/cup.svg",
+   "category": "objects",
+   "tags": [
+    "cup",
+    "cups",
+    "mug",
+    "coffee",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: cup. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "glass",
+   "file": "objects/glass.svg",
+   "category": "objects",
+   "tags": [
+    "glass",
+    "glasses",
+    "water",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: glass. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bottle",
+   "file": "objects/bottle.svg",
+   "category": "objects",
+   "tags": [
+    "bottle",
+    "bottles",
+    "wine",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bottle. Flat view, drawn by hand.",
+   "natural_width_mm": 24,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "teapot",
+   "file": "objects/teapot.svg",
+   "category": "objects",
+   "tags": [
+    "teapot",
+    "teapots",
+    "tea",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: teapot. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pot",
+   "file": "objects/pot.svg",
+   "category": "objects",
+   "tags": [
+    "pot",
+    "pots",
+    "saucepan",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: pot. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 35,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "pan",
+   "file": "objects/pan.svg",
+   "category": "objects",
+   "tags": [
+    "pan",
+    "frying",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: pan. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 34,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fork",
+   "file": "objects/fork.svg",
+   "category": "objects",
+   "tags": [
+    "fork",
+    "forks",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: fork. Flat view, drawn by hand.",
+   "natural_width_mm": 20,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "spoon",
+   "file": "objects/spoon.svg",
+   "category": "objects",
+   "tags": [
+    "spoon",
+    "spoons",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: spoon. Flat view, drawn by hand.",
+   "natural_width_mm": 18,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "knife",
+   "file": "objects/knife.svg",
+   "category": "objects",
+   "tags": [
+    "knife",
+    "knives",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: knife. Flat view, drawn by hand.",
+   "natural_width_mm": 10,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "plate",
+   "file": "objects/plate.svg",
+   "category": "objects",
+   "tags": [
+    "plate",
+    "plates",
+    "dish",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: plate. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 39,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chair",
+   "file": "objects/chair.svg",
+   "category": "objects",
+   "tags": [
+    "chair",
+    "chairs",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: chair. Flat view, drawn by hand.",
+   "natural_width_mm": 33,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "table",
+   "file": "objects/table.svg",
+   "category": "objects",
+   "tags": [
+    "table",
+    "tables",
+    "desk",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: table. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bed",
+   "file": "objects/bed.svg",
+   "category": "objects",
+   "tags": [
+    "bed",
+    "beds",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bed. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 37,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sofa",
+   "file": "objects/sofa.svg",
+   "category": "objects",
+   "tags": [
+    "sofa",
+    "couch",
+    "armchair",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: sofa. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 35,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "lamp",
+   "file": "objects/lamp.svg",
+   "category": "objects",
+   "tags": [
+    "lamp",
+    "lamps",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: lamp. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "light_bulb",
+   "file": "objects/light_bulb.svg",
+   "category": "objects",
+   "tags": [
+    "light",
+    "bulb",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: light bulb. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "phone",
+   "file": "objects/phone.svg",
+   "category": "objects",
+   "tags": [
+    "phone",
+    "phones",
+    "telephone",
+    "smartphone",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: phone. Flat view, drawn by hand.",
+   "natural_width_mm": 26,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "television",
+   "file": "objects/television.svg",
+   "category": "objects",
+   "tags": [
+    "television",
+    "tv",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: television. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "computer",
+   "file": "objects/computer.svg",
+   "category": "objects",
+   "tags": [
+    "computer",
+    "computers",
+    "laptop",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: computer. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 37,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "camera",
+   "file": "objects/camera.svg",
+   "category": "objects",
+   "tags": [
+    "camera",
+    "cameras",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: camera. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 39,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "radio",
+   "file": "objects/radio.svg",
+   "category": "objects",
+   "tags": [
+    "radio",
+    "radios",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: radio. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "headphones",
+   "file": "objects/headphones.svg",
+   "category": "objects",
+   "tags": [
+    "headphones",
+    "earphones",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: headphones. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "glasses",
+   "file": "objects/glasses.svg",
+   "category": "objects",
+   "tags": [
+    "eyeglasses",
+    "spectacles",
+    "sunglasses",
+    "glasses",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: eyeglasses. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 27,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "top_hat",
+   "file": "objects/top_hat.svg",
+   "category": "objects",
+   "tags": [
+    "top",
+    "hat",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: top hat. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 41,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "cap",
+   "file": "objects/cap.svg",
+   "category": "objects",
+   "tags": [
+    "cap",
+    "baseball",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: cap. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 34,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "trousers",
+   "file": "objects/trousers.svg",
+   "category": "objects",
+   "tags": [
+    "trousers",
+    "pants",
+    "jeans",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: trousers. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "dress",
+   "file": "objects/dress.svg",
+   "category": "objects",
+   "tags": [
+    "dress",
+    "dresses",
+    "gown",
+    "skirt",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: dress. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sock",
+   "file": "objects/sock.svg",
+   "category": "objects",
+   "tags": [
+    "sock",
+    "socks",
+    "stocking",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: sock. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "boot",
+   "file": "objects/boot.svg",
+   "category": "objects",
+   "tags": [
+    "boot",
+    "boots",
+    "wellington",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: boot. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "glove",
+   "file": "objects/glove.svg",
+   "category": "objects",
+   "tags": [
+    "glove",
+    "gloves",
+    "mitten",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: glove. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "scarf",
+   "file": "objects/scarf.svg",
+   "category": "objects",
+   "tags": [
+    "scarf",
+    "scarves",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: scarf. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "handbag",
+   "file": "objects/handbag.svg",
+   "category": "objects",
+   "tags": [
+    "bag",
+    "bags",
+    "handbag",
+    "purse",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bag. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 48,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "suitcase",
+   "file": "objects/suitcase.svg",
+   "category": "objects",
+   "tags": [
+    "suitcase",
+    "suitcases",
+    "luggage",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: suitcase. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 43,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ring",
+   "file": "objects/ring.svg",
+   "category": "objects",
+   "tags": [
+    "ring",
+    "rings",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: ring. Flat view, drawn by hand.",
+   "natural_width_mm": 32,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "necklace",
+   "file": "objects/necklace.svg",
+   "category": "objects",
+   "tags": [
+    "necklace",
+    "necklaces",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: necklace. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "watch",
+   "file": "objects/watch.svg",
+   "category": "objects",
+   "tags": [
+    "wristwatch",
+    "watch",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: wristwatch. Flat view, drawn by hand.",
+   "natural_width_mm": 28,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "toothbrush",
+   "file": "objects/toothbrush.svg",
+   "category": "objects",
+   "tags": [
+    "toothbrush",
+    "toothpaste",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: toothbrush. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 17,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hairbrush",
+   "file": "objects/hairbrush.svg",
+   "category": "objects",
+   "tags": [
+    "hairbrush",
+    "brush",
+    "comb",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: hairbrush. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 21,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "soap",
+   "file": "objects/soap.svg",
+   "category": "objects",
+   "tags": [
+    "soap",
+    "bubble",
+    "bubbles",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: soap. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bathtub",
+   "file": "objects/bathtub.svg",
+   "category": "objects",
+   "tags": [
+    "bathtub",
+    "bath",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bathtub. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 44,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "broom",
+   "file": "objects/broom.svg",
+   "category": "objects",
+   "tags": [
+    "broom",
+    "brooms",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: broom. Flat view, drawn by hand.",
+   "natural_width_mm": 29,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bucket",
+   "file": "objects/bucket.svg",
+   "category": "objects",
+   "tags": [
+    "bucket",
+    "buckets",
+    "pail",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bucket. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hammer",
+   "file": "objects/hammer.svg",
+   "category": "objects",
+   "tags": [
+    "hammer",
+    "hammers",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: hammer. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "saw",
+   "file": "objects/saw.svg",
+   "category": "objects",
+   "tags": [
+    "saw",
+    "saws",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: saw. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 24,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "screwdriver",
+   "file": "objects/screwdriver.svg",
+   "category": "objects",
+   "tags": [
+    "screwdriver",
+    "screwdrivers",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: screwdriver. Flat view, drawn by hand.",
+   "natural_width_mm": 12,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "wrench",
+   "file": "objects/wrench.svg",
+   "category": "objects",
+   "tags": [
+    "wrench",
+    "spanner",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: wrench. Flat view, drawn by hand.",
+   "natural_width_mm": 27,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "axe",
+   "file": "objects/axe.svg",
+   "category": "objects",
+   "tags": [
+    "axe",
+    "axes",
+    "hatchet",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: axe. Flat view, drawn by hand.",
+   "natural_width_mm": 33,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "shovel",
+   "file": "objects/shovel.svg",
+   "category": "objects",
+   "tags": [
+    "shovel",
+    "shovels",
+    "spade",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: shovel. Flat view, drawn by hand.",
+   "natural_width_mm": 22,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ladder",
+   "file": "objects/ladder.svg",
+   "category": "objects",
+   "tags": [
+    "ladder",
+    "ladders",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: ladder. Flat view, drawn by hand.",
+   "natural_width_mm": 29,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rope",
+   "file": "objects/rope.svg",
+   "category": "objects",
+   "tags": [
+    "rope",
+    "ropes",
+    "knot",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: rope. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 36,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "anchor",
+   "file": "objects/anchor.svg",
+   "category": "objects",
+   "tags": [
+    "anchor",
+    "anchors",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: anchor. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "compass",
+   "file": "objects/compass.svg",
+   "category": "objects",
+   "tags": [
+    "compass",
+    "objects",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: compass. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "flag",
+   "file": "objects/flag.svg",
+   "category": "objects",
+   "tags": [
+    "flag",
+    "flags",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: flag. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "letter",
+   "file": "objects/letter.svg",
+   "category": "objects",
+   "tags": [
+    "letter",
+    "letters",
+    "envelope",
+    "mail",
+    "postcard",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: letter. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 32,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "map",
+   "file": "objects/map.svg",
+   "category": "objects",
+   "tags": [
+    "map",
+    "maps",
+    "treasure",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: map. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 43,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "box",
+   "file": "objects/box.svg",
+   "category": "objects",
+   "tags": [
+    "box",
+    "boxes",
+    "parcel",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: box. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 38,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "basket",
+   "file": "objects/basket.svg",
+   "category": "objects",
+   "tags": [
+    "basket",
+    "baskets",
+    "picnic",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: basket. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "vase",
+   "file": "objects/vase.svg",
+   "category": "objects",
+   "tags": [
+    "vase",
+    "vases",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: vase. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "flower_pot",
+   "file": "objects/flower_pot.svg",
+   "category": "objects",
+   "tags": [
+    "flower",
+    "pot",
+    "plant",
+    "plants",
+    "houseplant",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: flower pot. Flat view, drawn by hand.",
+   "natural_width_mm": 33,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "picture_frame",
+   "file": "objects/picture_frame.svg",
+   "category": "objects",
+   "tags": [
+    "picture",
+    "frame",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: picture frame. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "dice",
+   "file": "objects/dice.svg",
+   "category": "objects",
+   "tags": [
+    "dice",
+    "die",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: dice. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "puzzle",
+   "file": "objects/puzzle.svg",
+   "category": "objects",
+   "tags": [
+    "puzzle",
+    "jigsaw",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: puzzle. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "chess",
+   "file": "objects/chess.svg",
+   "category": "objects",
+   "tags": [
+    "chess",
+    "pawn",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: chess. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "doll",
+   "file": "objects/doll.svg",
+   "category": "objects",
+   "tags": [
+    "doll",
+    "dolls",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: doll. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "spinning_top",
+   "file": "objects/spinning_top.svg",
+   "category": "objects",
+   "tags": [
+    "spinning",
+    "top",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: spinning top. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "rocking_horse",
+   "file": "objects/rocking_horse.svg",
+   "category": "objects",
+   "tags": [
+    "rocking",
+    "horse",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: rocking horse. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "train_toy",
+   "file": "objects/train_toy.svg",
+   "category": "objects",
+   "tags": [
+    "toy",
+    "train",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: toy train. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 39,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bow_and_arrow",
+   "file": "objects/bow_and_arrow.svg",
+   "category": "objects",
+   "tags": [
+    "bow",
+    "arrow",
+    "arrows",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bow and arrow. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "shield",
+   "file": "objects/shield.svg",
+   "category": "objects",
+   "tags": [
+    "shield",
+    "shields",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: shield. Flat view, drawn by hand.",
+   "natural_width_mm": 42,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "helmet",
+   "file": "objects/helmet.svg",
+   "category": "objects",
+   "tags": [
+    "helmet",
+    "helmets",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: helmet. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "crystal",
+   "file": "objects/crystal.svg",
+   "category": "objects",
+   "tags": [
+    "diamond",
+    "diamonds",
+    "crystal",
+    "gem",
+    "jewel",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: diamond. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 42,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "coin",
+   "file": "objects/coin.svg",
+   "category": "objects",
+   "tags": [
+    "coin",
+    "coins",
+    "money",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: coin. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hourglass",
+   "file": "objects/hourglass.svg",
+   "category": "objects",
+   "tags": [
+    "hourglass",
+    "sand",
+    "timer",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: hourglass. Flat view, drawn by hand.",
+   "natural_width_mm": 35,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "alarm_clock",
+   "file": "objects/alarm_clock.svg",
+   "category": "objects",
+   "tags": [
+    "alarm",
+    "clock",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: alarm clock. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "magnifying_glass",
+   "file": "objects/magnifying_glass.svg",
+   "category": "objects",
+   "tags": [
+    "magnifying",
+    "glass",
+    "magnifier",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: magnifying glass. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "telescope",
+   "file": "objects/telescope.svg",
+   "category": "objects",
+   "tags": [
+    "telescope",
+    "telescopes",
+    "spyglass",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: telescope. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "microscope",
+   "file": "objects/microscope.svg",
+   "category": "objects",
+   "tags": [
+    "microscope",
+    "microscopes",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: microscope. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "magnet",
+   "file": "objects/magnet.svg",
+   "category": "objects",
+   "tags": [
+    "magnet",
+    "magnets",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: magnet. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "gear",
+   "file": "objects/gear.svg",
+   "category": "objects",
+   "tags": [
+    "gear",
+    "gears",
+    "cog",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: gear. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "battery",
+   "file": "objects/battery.svg",
+   "category": "objects",
+   "tags": [
+    "battery",
+    "batteries",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: battery. Flat view, drawn by hand.",
+   "natural_width_mm": 27,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "white_cane",
+   "file": "objects/white_cane.svg",
+   "category": "objects",
+   "tags": [
+    "white",
+    "cane",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: white cane. Flat view, drawn by hand.",
+   "natural_width_mm": 29,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "thermometer",
+   "file": "objects/thermometer.svg",
+   "category": "objects",
+   "tags": [
+    "thermometer",
+    "objects",
+    "tactile"
+   ],
+   "description": "Filled tactile silhouette of: thermometer. Flat view, drawn by hand.",
+   "natural_width_mm": 27,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "syringe",
+   "file": "objects/syringe.svg",
+   "category": "objects",
+   "tags": [
+    "syringe",
+    "injection",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: syringe. Flat view, drawn by hand.",
+   "natural_width_mm": 20,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "tooth",
+   "file": "people/tooth.svg",
+   "category": "people",
+   "tags": [
+    "tooth",
+    "teeth",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: tooth. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hand",
+   "file": "people/hand.svg",
+   "category": "people",
+   "tags": [
+    "hand",
+    "hands",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: hand. Flat view, drawn by hand.",
+   "natural_width_mm": 44,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "foot",
+   "file": "people/foot.svg",
+   "category": "people",
+   "tags": [
+    "foot",
+    "feet",
+    "footprint",
+    "footprints",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: foot. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "eye",
+   "file": "people/eye.svg",
+   "category": "people",
+   "tags": [
+    "eye",
+    "eyes",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: eye. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 33,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "ear",
+   "file": "people/ear.svg",
+   "category": "people",
+   "tags": [
+    "ear",
+    "ears",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: ear. Flat view, drawn by hand.",
+   "natural_width_mm": 34,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "mouth",
+   "file": "people/mouth.svg",
+   "category": "people",
+   "tags": [
+    "mouth",
+    "lips",
+    "smile",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: mouth. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 30,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "feather",
+   "file": "nature/feather.svg",
+   "category": "nature",
+   "tags": [
+    "feather",
+    "feathers",
+    "quill",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: feather. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "bone",
+   "file": "objects/bone.svg",
+   "category": "objects",
+   "tags": [
+    "bone",
+    "bones",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: bone. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 25,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "paw",
+   "file": "animals/paw.svg",
+   "category": "animals",
+   "tags": [
+    "paw",
+    "paws",
+    "print",
+    "animals"
+   ],
+   "description": "Filled tactile silhouette of: paw. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "skull",
+   "file": "people/skull.svg",
+   "category": "people",
+   "tags": [
+    "skull",
+    "skulls",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: skull. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "smiley",
+   "file": "objects/smiley.svg",
+   "category": "objects",
+   "tags": [
+    "smiley",
+    "face",
+    "faces",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: smiley. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "mask",
+   "file": "objects/mask.svg",
+   "category": "objects",
+   "tags": [
+    "mask",
+    "masks",
+    "carnival",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: mask. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 26,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "party_hat",
+   "file": "objects/party_hat.svg",
+   "category": "objects",
+   "tags": [
+    "party",
+    "hat",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: party hat. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fireworks",
+   "file": "nature/fireworks.svg",
+   "category": "nature",
+   "tags": [
+    "fireworks",
+    "firework",
+    "nature"
+   ],
+   "description": "Filled tactile silhouette of: fireworks. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "easter_egg",
+   "file": "objects/easter_egg.svg",
+   "category": "objects",
+   "tags": [
+    "easter",
+    "egg",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: easter egg. Flat view, drawn by hand.",
+   "natural_width_mm": 36,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sandals",
+   "file": "objects/sandals.svg",
+   "category": "objects",
+   "tags": [
+    "flip-flops",
+    "sandals",
+    "slippers",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: flip-flops. Flat view, drawn by hand.",
+   "natural_width_mm": 41,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "beach_umbrella",
+   "file": "objects/beach_umbrella.svg",
+   "category": "objects",
+   "tags": [
+    "beach",
+    "umbrella",
+    "parasol",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: beach umbrella. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fishing_rod",
+   "file": "objects/fishing_rod.svg",
+   "category": "objects",
+   "tags": [
+    "fishing",
+    "rod",
+    "hook",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: fishing rod. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "faucet",
+   "file": "objects/faucet.svg",
+   "category": "objects",
+   "tags": [
+    "faucet",
+    "tap",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: faucet. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "washing_machine",
+   "file": "objects/washing_machine.svg",
+   "category": "objects",
+   "tags": [
+    "washing",
+    "machine",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: washing machine. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fridge",
+   "file": "objects/fridge.svg",
+   "category": "objects",
+   "tags": [
+    "fridge",
+    "refrigerator",
+    "objects"
+   ],
+   "description": "Filled tactile silhouette of: fridge. Flat view, drawn by hand.",
+   "natural_width_mm": 31,
+   "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"

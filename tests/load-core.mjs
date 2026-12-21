@@ -39,7 +39,7 @@ export function loadCore(names) {
   // Top-level const/function declarations of plain scripts are shared between
   // scripts but are not properties of window; expose what the tests read.
   vm.runInContext(`this.core = {
-    ${names.includes('pictures') ? 'SHAPE_PATHS, SHAPE_KEYWORDS, pickShapeFromText, shapeLabel,' : ''}
+    ${names.includes('pictures') ? 'SHAPE_PATHS, SHAPE_KEYWORDS, MORE_PICTURES, PICTURE_WORDS, pickShapeFromText, shapeLabel,' : ''}
     ${names.includes('pages') ? 'textToBrailleCells, paginateStory, storyToBRF, buildPages, storyDoc, measureFit, wordTargetFrom, pageIsIllustrated,' : ''}
   };`, context);
   return context;

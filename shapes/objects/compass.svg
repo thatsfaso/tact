@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: compass | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="100" r="92" fill="#000000"/>
+<circle cx="100" cy="100" r="74" fill="#ffffff"/>
+<path d="M 100,34 L 120,100 L 100,166 L 80,100 Z" fill="#000000"/>
+<circle cx="100" cy="100" r="7" fill="#ffffff"/>
+<rect x="94" y="0" width="12" height="14" rx="0" fill="#000000"/>
+<circle cx="48" cy="100" r="7" fill="#000000"/>
+<circle cx="152" cy="100" r="7" fill="#000000"/>
+</svg>

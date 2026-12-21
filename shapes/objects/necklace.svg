@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: necklace | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 30,10 Q 24,120 100,126 Q 176,120 170,10" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,116 L 132,150 L 100,196 L 68,150 Z" fill="#000000"/>
+<circle cx="48" cy="90" r="13" fill="#000000"/>
+<circle cx="152" cy="90" r="13" fill="#000000"/>
+</svg>

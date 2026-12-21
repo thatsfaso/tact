@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: thermometer | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="76" y="4" width="48" height="138" rx="24" fill="#000000"/>
+<circle cx="100" cy="158" r="38" fill="#000000"/>
+<rect x="93" y="24" width="14" height="74" rx="7" fill="#ffffff"/>
+<rect x="134" y="34" width="32" height="13" rx="4" fill="#000000"/>
+<rect x="134" y="64" width="32" height="13" rx="4" fill="#000000"/>
+<rect x="134" y="94" width="32" height="13" rx="4" fill="#000000"/>
+</svg>

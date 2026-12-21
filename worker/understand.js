@@ -11,7 +11,7 @@
 //
 // No imports and no Cloudflare API: tests/understand runs it in Node.
 
-export const LIMITS = { text: 400, pictures: 150, labels: 40, label: 60, memory: 22, cards: 20, name: 24, fact: 40, things: 6, steps: 8 };
+export const LIMITS = { text: 400, pictures: 600, labels: 40, label: 60, memory: 22, cards: 20, name: 24, fact: 40, things: 6, steps: 8 };
 const KINDS = ['story', 'memory', 'labels', 'cards', 'unclear'];
 // Tactile art (core/art.js): where a thing goes and how large it is, in words.
 const PLACES = ['top left', 'top', 'top right', 'left', 'center', 'right', 'bottom left', 'bottom', 'bottom right'];
@@ -20,7 +20,7 @@ const BY = ['much_smaller', 'smaller', 'bit_smaller', 'bit_bigger', 'bigger', 'm
 const WAYS = ['left', 'right', 'up', 'down'];
 
 // Places and hours are asked for like things ("sotto un cielo", "in mare").
-const SCENERY = 'Places and hours are made of pictures and are never "lacking": the sea, a lake, a river or a beach is "wave" with "row": true; a sky or the night is "moon" and "star", by day "sun" and "cloud"; a wood is "tree_simple" twice; a meadow or a garden is "flower_simple" with "row": true; a town is "house_simple" twice. When the sentence says what is in the sky, only that.\n';
+const SCENERY = 'Places and hours are made of pictures and are never "lacking": the sea, a lake, a river or a beach is "wave" with "row": true; a sky or the night is "moon" and "star", by day "sun" and "cloud"; a wood is "tree_simple" twice; a meadow is "grass" and a garden "flower_simple", with "row": true; a town is "house_simple" twice. When the sentence says what is in the sky, only that.\n';
 
 // art: the page that asks can make tactile art (older pages cannot).
 export function systemPrompt(pictures, art) {

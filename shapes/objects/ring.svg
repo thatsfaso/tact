@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ring | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="134" r="60" fill="#000000"/>
+<circle cx="100" cy="134" r="43" fill="#ffffff"/>
+<path d="M 66,8 L 134,8 L 156,38 L 100,84 L 44,38 Z" fill="#000000"/>
+<path d="M 58,38 L 142,38" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

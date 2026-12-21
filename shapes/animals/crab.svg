@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: crab | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="100" cy="116" rx="54" ry="34" fill="#000000"/>
+<circle cx="82" cy="106" r="8" fill="#ffffff"/>
+<circle cx="118" cy="106" r="8" fill="#ffffff"/>
+<path d="M 56,96 L 30,76" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 144,96 L 170,76" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40,78 Q 6,82 8,42 Q 14,22 30,20 L 28,50 L 52,34 Q 60,64 40,78 Z" fill="#000000"/>
+<path d="M 160,78 Q 194,82 192,42 Q 186,22 170,20 L 172,50 L 148,34 Q 140,64 160,78 Z" fill="#000000"/>
+<path d="M 52,122 L 20,122 L 8,142" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 56,136 L 34,146 L 28,170" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 148,122 L 180,122 L 192,142" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 144,136 L 166,146 L 172,170" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

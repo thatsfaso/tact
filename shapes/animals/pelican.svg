@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: pelican | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="74" cy="122" rx="54" ry="34" fill="#000000" transform="rotate(-8 74 122)"/>
+<path d="M 114,112 Q 138,86 118,62 Q 106,40 124,32" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="126" cy="32" r="17" fill="#000000"/>
+<path d="M 134,20 L 198,56 Q 172,104 130,46 Z" fill="#000000"/>
+<path d="M 28,112 L 2,100 L 30,140 Z" fill="#000000"/>
+<path d="M 74,152 L 72,186 L 92,186" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,148 L 102,186 L 122,186" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

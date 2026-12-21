@@ -54,6 +54,7 @@
     hat_pirate: ['cappello', 'hat'], pumpkin: ['zucca', 'pumpkin'], swan: ['cigno', 'swan'], mirror: ['specchio', 'mirror'],
     bridge: ['ponte', 'bridge']
   };
+  Object.keys(PICTURE_WORDS.it).forEach(function (id) { WORDS[id] = [PICTURE_WORDS.it[id][0], PICTURE_WORDS.en[id][0]]; });
 
   // Themes, most specific first: "animali del bosco" is the forest, not every
   // animal. stems: the start of the words that call the theme, without accents.
@@ -61,9 +62,9 @@
     { id: 'fruit', name: ['frutta', 'fruit'], stems: ['frutt', 'fruit'],
       shapes: ['apple', 'pear', 'banana', 'cherries', 'grapes', 'strawberry', 'lemon', 'watermelon', 'pineapple'] },
     { id: 'farm', name: ['fattoria', 'farm'], stems: ['fattori', 'farm', 'campagn', 'stall', 'barn'],
-      shapes: ['cow', 'pig', 'sheep', 'horse', 'duck', 'dog_standing', 'cat_sitting', 'rabbit', 'mouse'] },
+      shapes: ['cow', 'pig', 'sheep', 'horse', 'duck', 'dog_standing', 'cat_sitting', 'rabbit', 'mouse', 'hen', 'rooster', 'donkey', 'goat', 'chick', 'turkey', 'bull', 'tractor'] },
     { id: 'sea', name: ['mare', 'sea'], stems: ['mare', 'marin', 'ocean', 'spiagg', 'sea', 'beach'],
-      shapes: ['fish', 'whale', 'turtle', 'boat_sailboat', 'lighthouse', 'wave', 'umbrella', 'sun'] },
+      shapes: ['fish', 'whale', 'turtle', 'boat_sailboat', 'lighthouse', 'wave', 'umbrella', 'sun', 'dolphin', 'octopus', 'crab', 'starfish', 'shark', 'seal', 'jellyfish', 'shell'] },
     { id: 'forest', name: ['bosco', 'forest'], stems: ['bosc', 'forest', 'selv', 'wood'],
       shapes: ['fox', 'owl', 'deer', 'squirrel', 'hedgehog', 'bear', 'wolf', 'mushroom', 'tree_simple', 'snail'] },
     { id: 'garden', name: ['giardino', 'garden'], stems: ['giardin', 'insett', 'prat', 'garden', 'insect', 'bug', 'meadow'],
@@ -73,7 +74,7 @@
     { id: 'sky', name: ['cielo', 'sky'], stems: ['ciel', 'spazi', 'stell', 'pianet', 'sky', 'space', 'star', 'planet'],
       shapes: ['sun', 'moon', 'star', 'cloud', 'rocket', 'rainbow', 'airplane', 'kite', 'snowflake', 'bird_flying'] },
     { id: 'vehicles', name: ['mezzi di trasporto', 'vehicles'], stems: ['mezz', 'trasport', 'veicol', 'viagg', 'vehicle', 'transport', 'travel'],
-      shapes: ['car_simple', 'bicycle', 'airplane', 'train_simple', 'rocket', 'boat_sailboat'] },
+      shapes: ['car_simple', 'bicycle', 'airplane', 'train_simple', 'rocket', 'boat_sailboat', 'bus', 'truck', 'helicopter', 'tractor', 'ship', 'motorcycle', 'submarine'] },
     { id: 'sport', name: ['sport', 'sport'], stems: ['sport', 'calci', 'tennis', 'basket', 'palestr', 'atlet', 'olimpi', 'football', 'soccer', 'gym'],
       shapes: ['ball', 'racket', 'whistle', 'jersey', 'goal', 'trophy', 'sneaker', 'hoop', 'medal', 'bowling_pin', 'roller_skate', 'bicycle'] },
     { id: 'school', name: ['scuola', 'school'], stems: ['scuol', 'scolast', 'cancelleri', 'school', 'classroom', 'stationer'],
@@ -86,7 +87,7 @@
       shapes: ['gift', 'bell', 'star', 'candle', 'snowflake', 'tree_simple', 'lantern', 'heart'] },
     { id: 'animals', name: ['animali', 'animals'], stems: ['animal', 'besti', 'zoo'],
       shapes: ['cat_sitting', 'dog_standing', 'horse', 'elephant', 'lion', 'bear', 'rabbit', 'fish', 'bird_flying', 'turtle',
-        'frog', 'duck', 'owl', 'monkey', 'snake', 'whale', 'penguin', 'fox', 'cow', 'pig', 'sheep', 'dinosaur'] },
+        'frog', 'duck', 'owl', 'monkey', 'snake', 'whale', 'penguin', 'fox', 'cow', 'pig', 'sheep', 'dinosaur', 'giraffe', 'zebra', 'tiger', 'crocodile', 'kangaroo', 'panda', 'camel', 'rhino', 'hippo', 'dolphin', 'parrot'] },
     { id: 'nature', name: ['natura', 'nature'], stems: ['natur'],
       shapes: ['tree_simple', 'flower_simple', 'leaf', 'sun', 'moon', 'cloud', 'mountain', 'rainbow', 'mushroom', 'wave'] }
   ];

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: cheese | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 8,96 L 158,36 Q 194,58 194,96 Z" fill="#000000"/>
+<path d="M 8,108 L 194,108 L 194,170 L 8,170 Z" fill="#000000"/>
+<circle cx="52" cy="140" r="13" fill="#ffffff"/>
+<circle cx="104" cy="130" r="9" fill="#ffffff"/>
+<circle cx="150" cy="146" r="14" fill="#ffffff"/>
+<circle cx="138" cy="74" r="10" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: leaning_tower | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="74" y="12" width="56" height="24" rx="4" fill="#000000" transform="rotate(8 102 24)"/>
+<rect x="58" y="32" width="72" height="146" rx="4" fill="#000000" transform="rotate(8 94 105)"/>
+<path d="M 72,58 L 126,66" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 68,84 L 122,92" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64,110 L 118,118" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,136 L 114,144" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="178" width="130" height="14" rx="5" fill="#000000"/>
+</svg>

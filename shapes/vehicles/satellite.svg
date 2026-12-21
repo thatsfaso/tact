@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: satellite | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="76" y="64" width="48" height="72" rx="6" fill="#000000"/>
+<rect x="4" y="78" width="58" height="44" rx="4" fill="#000000"/>
+<rect x="138" y="78" width="58" height="44" rx="4" fill="#000000"/>
+<rect x="58" y="94" width="84" height="12" rx="2" fill="#000000"/>
+<path d="M 33,82 L 33,118" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 167,82 L 167,118" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,66 L 100,44" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,10 L 140,10 Q 134,48 100,48 Q 66,48 60,10 Z" fill="#000000"/>
+<rect x="88" y="84" width="24" height="28" rx="3" fill="#ffffff"/>
+</svg>

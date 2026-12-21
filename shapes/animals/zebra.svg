@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: zebra | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="40" y="74" width="112" height="48" rx="20" fill="#000000"/>
+<path d="M 124,88 L 146,34 L 172,46 L 156,100 Z" fill="#000000"/>
+<ellipse cx="176" cy="54" rx="22" ry="13" fill="#000000" transform="rotate(30 176 54)"/>
+<path d="M 146,38 L 150,16 L 164,38 Z" fill="#000000"/>
+<path d="M 44,84 Q 20,100 24,140" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="108" width="14" height="64" rx="5" fill="#000000"/>
+<rect x="74" y="108" width="14" height="64" rx="5" fill="#000000"/>
+<rect x="110" y="108" width="14" height="64" rx="5" fill="#000000"/>
+<rect x="140" y="100" width="14" height="72" rx="5" fill="#000000"/>
+<path d="M 66,70 L 60,102" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 94,68 L 90,104" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122,68 L 118,104" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="146" cy="70" r="7" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: chess | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="44" r="36" fill="#000000"/>
+<rect x="62" y="80" width="76" height="16" rx="7" fill="#000000"/>
+<path d="M 82,94 L 118,94 Q 122,140 146,160 L 54,160 Q 78,140 82,94 Z" fill="#000000"/>
+<rect x="36" y="168" width="128" height="26" rx="8" fill="#000000"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bat | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,70 Q 124,38 196,44 Q 180,72 186,112 Q 164,96 148,122 Q 130,104 116,134 L 100,156 L 84,134 Q 70,104 52,122 Q 36,96 14,112 Q 20,72 4,44 Q 76,38 100,70 Z" fill="#000000"/>
+<ellipse cx="100" cy="82" rx="19" ry="30" fill="#000000"/>
+<path d="M 82,62 L 80,30 L 98,54 Z" fill="#000000"/>
+<path d="M 118,62 L 120,30 L 102,54 Z" fill="#000000"/>
+</svg>

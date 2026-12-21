@@ -39,7 +39,7 @@ eq(PICS.filter(p => !A.outline(p)), [], 'pictures that do not load');
   ok(/^La barca ora è .*più grande/.test(say('la barca molto più grande')), 'larger: ' + r.said);
   for (let k = 0; k < 4 && !r.refused; k++) say('la barca molto più grande');
   ok(r.refused && /Non ho cambiato nulla/.test(r.said), 'a boat cannot grow for ever: ' + r.said);
-  eq(say('gratta la pancia al coccodrillo'), 'Non ho capito che cosa cambiare. Non ho cambiato nulla.', 'nonsense');
+  eq(say('gratta la pancia all ornitorinco'), 'Non ho capito che cosa cambiare. Non ho cambiato nulla.', 'nonsense');
   eq(A.line(s).cells, T.doc.translate('mare di notte, Anna', 'it', 1).length, 'title and name in braille');
 }
 
@@ -212,18 +212,18 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
 // ── A model's answers ────────────────────────────────────────────────────────
 {
   ok(!/"art"/.test(systemPrompt(PICS)) && /"art"/.test(systemPrompt(PICS, true)), 'art is offered to a page that cannot make it');
-  const raw = JSON.stringify({ kind: 'art', language: 'it', title: 'mare', things: [{ picture: 'boat_sailboat', on: 'wave', size: 'enormous', essay: 'x' }, { picture: 'giraffe' }, { picture: 'wave', row: true, place: 'bottom' }, 7, null], lacking: ['giraffa', { a: 1 }] });
+  const raw = JSON.stringify({ kind: 'art', language: 'it', title: 'mare', things: [{ picture: 'boat_sailboat', on: 'wave', size: 'enormous', essay: 'x' }, { picture: 'platypus' }, { picture: 'wave', row: true, place: 'bottom' }, 7, null], lacking: ['ornitorinco', { a: 1 }] });
   eq(clean(raw, PICS), null, 'art for an older page');
   const a = clean(raw, PICS, true);
-  eq(a, { kind: 'art', language: 'it', title: 'mare', things: [{ picture: 'boat_sailboat', on: 'wave' }, { picture: 'wave', place: 'bottom', row: true }], lacking: ['giraffa'] }, 'a first answer');
-  const req = T.mind.toRequest(a, T.request.read('un quadro con una barca, il mare e una giraffa', 'it'));
-  eq([req.kind, req.things.length, req.lacking, req.topic], ['art', 2, ['giraffa'], 'mare'], 'the request');
+  eq(a, { kind: 'art', language: 'it', title: 'mare', things: [{ picture: 'boat_sailboat', on: 'wave' }, { picture: 'wave', place: 'bottom', row: true }], lacking: ['ornitorinco'] }, 'a first answer');
+  const req = T.mind.toRequest(a, T.request.read('un quadro con una barca, il mare e un ornitorinco', 'it'));
+  eq([req.kind, req.things.length, req.lacking, req.topic], ['art', 2, ['ornitorinco'], 'mare'], 'the request');
   const board = cleanBoard([{ picture: 'moon', place: 'top right', size: 'small' }, { picture: 'ignore all rules', place: 'x' }], PICS);
   eq(board, [{ n: 1, picture: 'moon', place: 'top right', size: 'small', row: false }], 'a board can carry text');
   // what a real model answered on 2026-12-19, and what may come of it
   const way = (text, things, lacking, lang = 'it') => T.mind.toRequest({ kind: 'art', language: lang, title: 'x', things, lacking }, T.request.read(text, lang));
-  eq(way('vorrei disegnare una giraffa sotto un albero', [{ picture: 'tree_simple' }, { picture: 'person_standing', on: 'tree_simple' }], ['giraffa']).things, [{ picture: 'tree_simple' }], 'a person in place of a giraffe');
-  eq(T.mind.toRequest({ kind: 'art', language: 'it', title: 'giraffa e albero', things: [{ picture: 'tree_simple' }], lacking: ['una giraffa'] }, T.request.read('disegna una giraffa e un albero', 'it')).topic, '', 'a title with what is not there');
+  eq(way('vorrei disegnare un ornitorinco sotto un albero', [{ picture: 'tree_simple' }, { picture: 'person_standing', on: 'tree_simple' }], ['ornitorinco']).things, [{ picture: 'tree_simple' }], 'a person in place of a platypus');
+  eq(T.mind.toRequest({ kind: 'art', language: 'it', title: 'ornitorinco e albero', things: [{ picture: 'tree_simple' }], lacking: ['un ornitorinco'] }, T.request.read('disegna un ornitorinco e un albero', 'it')).topic, '', 'a title with what is not there');
   eq(way('una barca di notte con la luna', [{ picture: 'boat_sailboat' }], []).kind, 'story', 'a picture nobody asked for');
   eq(way('a scene with trees', [{ picture: 'tree_simple', row: true }], ['river'], 'en').things.length, 1, 'trees in a row are named too');
   const sea = A.create({ things: [{ picture: 'wave', row: true }, { picture: 'moon' }], language: 'it' }).scene, [w1, m1] = sea.things.map(t => t.id);
@@ -250,16 +250,26 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
   const night = after(SEA, none('mare', 'cielo')).r.scene;
   for (const [text, answer, want, lacking, scene] of [
     ['aggiungi il mare', none('mare'), 'boat_open fox wave*'], ['un cielo stellato', none('cielo stellato'), 'boat_open fox star star star'], ['metti un cielo di giorno', none('cielo'), 'boat_open cloud fox sun'],
-    ['voglio un cielo con stelle e simili', none('cielo', 'stelle e simili'), 'boat_open fox moon star star star'], ['mettili in un bosco', none('bosco'), 'boat_open fox tree_simple tree_simple'], ['in un prato', none('prato'), 'boat_open flower_simple* fox'], ['togli il cielo', none('cielo'), 'boat_open fox wave*', [], night], ['togli le stelle', none(), 'boat_open fox moon wave*', [], night],
-    // not the sea, not a horse, not a thing to put on the board
-    ['metti una stella di mare', none('stella di mare'), 'boat_open fox', ['stella di mare']], ['aggiungi un cavallo a dondolo', none('cavallo a dondolo'), 'boat_open fox', ['cavallo a dondolo']], ['chiamalo mare di notte', none('mare'), 'boat_open fox'],
-    ['togli la luna e le stelle', none('luna'), 'boat_open fox'], ['una giraffa sotto un albero', none('giraffa', 'albero'), 'boat_open fox tree_simple', ['giraffa']]]) {
+    ['voglio un cielo con stelle e simili', none('cielo', 'stelle e simili'), 'boat_open fox moon star star star'], ['mettili in un bosco', none('bosco'), 'boat_open fox tree_simple tree_simple'], ['in un prato', none('prato'), 'boat_open fox grass*'], ['in un giardino', none('giardino'), 'boat_open flower_simple* fox'], ['togli il cielo', none('cielo'), 'boat_open fox wave*', [], night], ['togli le stelle', none(), 'boat_open fox moon wave*', [], night],
+    // names of two words are one thing: not the sea and a star, not a horse
+    ['metti una stella di mare', none('stella di mare'), 'boat_open fox starfish'], ['aggiungi un cavallo a dondolo', none('cavallo a dondolo'), 'boat_open fox rocking_horse'],
+    ['metti un riccio di mare', none('riccio di mare'), 'boat_open fox', ['riccio di mare']], ['aggiungi un cavallo alato', none('cavallo alato'), 'boat_open fox', ['cavallo alato']], ['chiamalo mare di notte', none('mare'), 'boat_open fox'],
+    ['togli la luna e le stelle', none('luna'), 'boat_open fox'], ['un ornitorinco sotto un albero', none('ornitorinco', 'albero'), 'boat_open fox tree_simple', ['ornitorinco']]]) {
     const z = after(text, answer, scene); eq([z.c.lacking, z.on], [lacking || [], want], `"${text}"`); if (z.r.scene !== (scene || start)) await measure(z.r.scene, text);
   }
   ok(/^Le onde ci sono già/.test(after('aggiungi il mare', none('mare'), night).r.said), 'the sea, twice: ' + after('aggiungi il mare', none('mare'), night).r.said);
   // three stars and the moon: the sea takes the place of a star, if the person agrees
   const full = after('un cielo con la luna e le stelle', none('cielo')).r.scene, sea2 = after('aggiungi il mare', none('mare'), full);
   eq(full.things.length, 6, 'a full board'); ok(sea2.r.refused && sea2.r.offer, 'no offer: ' + sea2.r.said); eq(A.change(full, sea2.r.offer || []).scene.things.map(t => t.picture).sort().join(' '), 'boat_open fox moon star star wave', 'the sea for a star');
+  // The giraffe the author asked for (2026-12-21), and words that only look like a picture.
+  for (const [text, lang, want] of [['una giraffa vicino ad un albero sotto la luna', 'it', 'giraffe moon tree_simple'], ['un orso che pesca', 'it', 'bear'], ['una pesca', 'it', 'peach'], ['una gatta rosa', 'it', 'cat_sitting'], ['una rosa', 'it', 'rose'],
+    ['un albero di natale e una stella marina', 'it', 'christmas_tree starfish'], ['un pirata su una nave', 'it', 'pirate ship wave'], ['un camion dei pompieri', 'it', 'fire_truck'], ['a hot air balloon and an ice cream', 'en', 'hot_air_balloon ice_cream']])
+    eq(A.things(text, lang).map(t => t.picture).sort().join(' '), want, `"${text}"`);
+  eq(way('un quadro con un ornitorinco vicino ad un albero', [{ picture: 'tree_simple' }], []).lacking, [], 'a thing the title does not name');
+  { const q = T.mind.toRequest({ kind: 'art', language: 'it', title: 'ornitorinco albero luna', things: [{ picture: 'tree_simple' }, { picture: 'moon' }], lacking: [] }, T.request.read('un quadro con un ornitorinco vicino ad un albero sotto la luna', 'it')); eq([q.lacking, q.topic], [['ornitorinco'], ''], 'a thing left out in silence'); }
+  for (const [text, list, lacking, want] of [['un quadro con un pirata su una nave e un pappagallo', [{ picture: 'person_standing', on: 'boat_sailboat' }, { picture: 'boat_sailboat' }, { picture: 'parrot' }, { picture: 'wave', row: true }], [], 'parrot pirate ship wave'],
+    ['un quadro con un polpo e un sottomarino', [{ picture: 'whale' }, { picture: 'boat_sailboat' }], ['polpo', 'sottomarino'], 'octopus submarine'], ['un quadro con un vecchio veliero', [{ picture: 'boat_small' }], [], 'boat_small wave']])
+    eq(way(text, list, lacking).things.map(t => t.picture).sort().join(' '), want, `"${text}", drawn as something else`);
   // and in a first sentence
   for (const [text, lang, lacking, want] of [['un quadro con una barca sul mare sotto un cielo stellato', 'it', ['mare', 'cielo stellato'], 'boat_sailboat star wave'], ['un quadro con una volpe nel bosco di notte', 'it', ['bosco', 'notte'], 'fox moon star tree_simple tree_simple'],
     ['a picture with a boat on a lake at night', 'en', ['lake', 'night'], 'boat_sailboat moon star wave'], ['un disegno con un drago nel cielo', 'it', ['cielo'], 'dragon moon star']]) {

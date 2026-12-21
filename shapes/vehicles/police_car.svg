@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: police_car | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 4,104 L 40,96 L 66,60 L 134,60 L 164,96 L 196,106 L 196,140 L 4,140 Z" fill="#000000"/>
+<rect x="82" y="38" width="36" height="22" rx="6" fill="#000000"/>
+<path d="M 72,74 L 92,74 L 92,96 L 56,96 Z" fill="#ffffff"/>
+<path d="M 108,74 L 128,74 L 144,96 L 108,96 Z" fill="#ffffff"/>
+<circle cx="48" cy="142" r="22" fill="#000000"/>
+<circle cx="152" cy="142" r="22" fill="#000000"/>
+<circle cx="48" cy="142" r="8" fill="#ffffff"/>
+<circle cx="152" cy="142" r="8" fill="#ffffff"/>
+<path d="M 84,116 L 118,116" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

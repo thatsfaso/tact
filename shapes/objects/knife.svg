@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: knife | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 88,110 L 88,4 Q 132,30 122,110 Z" fill="#000000"/>
+<rect x="86" y="118" width="24" height="78" rx="9" fill="#000000"/>
+</svg>

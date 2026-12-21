@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: paw | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,92 Q 134,94 150,134 Q 160,176 130,182 Q 100,172 70,182 Q 40,176 50,134 Q 66,94 100,92 Z" fill="#000000"/>
+<ellipse cx="38" cy="92" rx="18" ry="25" fill="#000000" transform="rotate(-24 38 92)"/>
+<ellipse cx="78" cy="46" rx="19" ry="28" fill="#000000" transform="rotate(-6 78 46)"/>
+<ellipse cx="122" cy="46" rx="19" ry="28" fill="#000000" transform="rotate(6 122 46)"/>
+<ellipse cx="162" cy="92" rx="18" ry="25" fill="#000000" transform="rotate(24 162 92)"/>
+</svg>

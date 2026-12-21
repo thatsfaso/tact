@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: hourglass | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="32" y="4" width="136" height="20" rx="6" fill="#000000"/>
+<rect x="32" y="176" width="136" height="20" rx="6" fill="#000000"/>
+<path d="M 46,32 L 154,32 Q 152,78 110,100 Q 152,122 154,168 L 46,168 Q 48,122 90,100 Q 48,78 46,32 Z" fill="#000000"/>
+<path d="M 62,40 L 138,40 L 130,58 L 70,58 Z" fill="#ffffff"/>
+<path d="M 100,114 L 122,140 L 78,140 Z" fill="#ffffff"/>
+</svg>

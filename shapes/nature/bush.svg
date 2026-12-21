@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bush | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="44" cy="128" r="34" fill="#000000"/>
+<circle cx="82" cy="96" r="38" fill="#000000"/>
+<circle cx="128" cy="100" r="38" fill="#000000"/>
+<circle cx="162" cy="132" r="30" fill="#000000"/>
+<rect x="14" y="126" width="176" height="40" rx="18" fill="#000000"/>
+<circle cx="70" cy="116" r="8" fill="#ffffff"/>
+<circle cx="112" cy="92" r="8" fill="#ffffff"/>
+<circle cx="140" cy="126" r="8" fill="#ffffff"/>
+<circle cx="98" cy="136" r="8" fill="#ffffff"/>
+</svg>

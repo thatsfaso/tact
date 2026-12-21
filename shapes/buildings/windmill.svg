@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: windmill | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 76,70 L 124,70 L 144,194 L 56,194 Z" fill="#000000"/>
+<path d="M 88,194 L 88,164 Q 100,150 112,164 L 112,194 Z" fill="#ffffff"/>
+<path d="M 100,64 L 168,18" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,64 L 32,18" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,64 L 158,120" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,64 L 42,120" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="100" cy="64" r="8" fill="#ffffff"/>
+</svg>

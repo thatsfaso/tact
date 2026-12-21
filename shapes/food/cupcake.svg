@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: cupcake | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="22" r="15" fill="#000000"/>
+<path d="M 100,26 Q 142,36 138,60 Q 178,66 170,102 L 30,102 Q 22,66 62,60 Q 58,36 100,26 Z" fill="#000000"/>
+<path d="M 34,112 L 166,112 L 146,192 L 54,192 Z" fill="#000000"/>
+<path d="M 74,124 L 82,182" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 126,124 L 118,182" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

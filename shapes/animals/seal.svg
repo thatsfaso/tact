@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: seal | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 4,160 Q 40,150 70,116 Q 104,80 112,50 Q 122,18 152,26 L 184,46 Q 188,58 164,62 Q 158,92 148,120 L 172,162 L 128,158 Q 84,172 40,168 L 14,184 Z" fill="#000000"/>
+<circle cx="142" cy="44" r="7" fill="#ffffff"/>
+</svg>

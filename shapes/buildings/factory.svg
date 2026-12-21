@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: factory | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 8,186 L 8,100 L 56,72 L 56,100 L 104,72 L 104,100 L 140,78 L 146,14 L 176,14 L 192,186 Z" fill="#000000"/>
+<rect x="26" y="126" width="26" height="24" rx="0" fill="#ffffff"/>
+<rect x="70" y="126" width="26" height="24" rx="0" fill="#ffffff"/>
+<rect x="114" y="126" width="26" height="24" rx="0" fill="#ffffff"/>
+<rect x="150" y="126" width="22" height="60" rx="0" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: parrot | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 78,34 Q 104,4 134,28 Q 152,46 140,96 Q 130,132 100,140 L 74,194 L 54,190 L 66,118 Q 58,64 78,34 Z" fill="#000000"/>
+<path d="M 132,30 Q 168,34 158,70 Q 146,54 128,58 Z" fill="#000000"/>
+<circle cx="114" cy="40" r="8" fill="#ffffff"/>
+<path d="M 90,72 Q 78,108 92,126" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="136" width="140" height="14" rx="7" fill="#000000"/>
+</svg>

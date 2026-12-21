@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: shell | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,184 L 74,164 Q 8,132 8,82 Q 24,60 40,62 Q 52,30 76,38 Q 100,8 124,38 Q 148,30 160,62 Q 176,60 192,82 Q 192,132 126,164 Z" fill="#000000"/>
+<path d="M 96,150 L 46,92" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,146 L 100,62" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 104,150 L 154,92" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="70" y="170" width="60" height="18" rx="8" fill="#000000"/>
+</svg>

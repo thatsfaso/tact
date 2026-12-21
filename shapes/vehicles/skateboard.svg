@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: skateboard | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 12,66 L 38,92 L 162,92 L 188,66" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="44" y="98" width="24" height="14" rx="0" fill="#000000"/>
+<rect x="132" y="98" width="24" height="14" rx="0" fill="#000000"/>
+<circle cx="56" cy="126" r="20" fill="#000000"/>
+<circle cx="144" cy="126" r="20" fill="#000000"/>
+<circle cx="56" cy="126" r="7" fill="#ffffff"/>
+<circle cx="144" cy="126" r="7" fill="#ffffff"/>
+</svg>

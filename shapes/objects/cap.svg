@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: cap | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 20,132 Q 14,44 88,42 Q 146,44 150,120 L 150,132 Z" fill="#000000"/>
+<path d="M 60,132 L 150,118 Q 194,122 198,146 Q 180,154 150,146 L 20,146 L 20,132 Z" fill="#000000"/>
+<circle cx="88" cy="38" r="10" fill="#000000"/>
+<path d="M 88,52 Q 116,84 112,120" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: party_hat | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,28 L 164,180 L 36,180 Z" fill="#000000"/>
+<circle cx="100" cy="20" r="18" fill="#000000"/>
+<circle cx="100" cy="92" r="9" fill="#ffffff"/>
+<circle cx="78" cy="138" r="9" fill="#ffffff"/>
+<circle cx="122" cy="138" r="9" fill="#ffffff"/>
+<rect x="24" y="172" width="152" height="18" rx="8" fill="#000000"/>
+</svg>

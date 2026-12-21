@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: avocado | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,6 Q 134,22 144,72 Q 172,108 162,146 Q 142,194 100,194 Q 58,194 38,146 Q 28,108 56,72 Q 66,22 100,6 Z" fill="#000000"/>
+<circle cx="100" cy="132" r="40" fill="#ffffff"/>
+<circle cx="100" cy="132" r="25" fill="#000000"/>
+</svg>

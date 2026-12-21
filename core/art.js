@@ -36,8 +36,11 @@
     person_standing: ['persona', 'person'], person_child: ['bambino', 'child'], person_waving: ['persona', 'person'], snowflake: ['fiocco di neve', 'snowflake'] };
   // Things that make sense in a row from side to side.
   var ROWS = { wave: ['onde', 'waves', 'f'], tree_simple: ['alberi', 'trees', 'm'], flower_simple: ['fiori', 'flowers', 'm'], mountain: ['montagne', 'mountains', 'f'],
-    cloud: ['nuvole', 'clouds', 'f'], star: ['stelle', 'stars', 'f'], house_simple: ['case', 'houses', 'f'], snowflake: ['fiocchi di neve', 'snowflakes', 'm'], heart: ['cuori', 'hearts', 'm'] };
-  var FEMALE = /^(?:volpe|chiave|ape|auto|forbici|maracas|ciliegie)$/, MALE = /^(?:fantasma|ananas)$/, MANY = /^(?:forbici|maracas|ciliegie|scissors|cherries|grapes)$/;
+    cloud: ['nuvole', 'clouds', 'f'], star: ['stelle', 'stars', 'f'], house_simple: ['case', 'houses', 'f'], snowflake: ['fiocchi di neve', 'snowflakes', 'm'], heart: ['cuori', 'hearts', 'm'],
+    grass: ['erba', 'grass', 'f'], pine_tree: ['pini', 'pines', 'm'], palm_tree: ['palme', 'palms', 'f'], tulip: ['tulipani', 'tulips', 'm'], rose: ['rose', 'roses', 'f'], sunflower: ['girasoli', 'sunflowers', 'm'] };
+  var FEMALE = /^(?:volpe|chiave|ape|auto|forbici|maracas|ciliegie|tigre|moto|nave|torre|televisione|lente|mano|lavatrice|cornice|piramide|patatine|cuffie)$/;
+  var MALE = /^(?:fantasma|ananas|koala|panda|lama|astronauta|pirata|pianeta)$/;
+  var MANY = /^(?:forbici|maracas|ciliegie|patatine|cuffie|occhiali|pantaloni|spaghetti|scacchi|ballerini|fuochi|scissors|cherries|grapes|trousers|headphones|eyeglasses|fries|stairs|flip-flops|fireworks|dancers)$/;
 
   function word(t, it) {
     if (t.row) return ROWS[t.picture][it ? 0 : 1];
@@ -45,12 +48,13 @@
   }
   function gender(t) {                         // { f, many }
     var w = word(t, true).split(' ')[0];
-    if (t.row) return { f: ROWS[t.picture][2] === 'f', many: true };
+    if (t.row) return { f: ROWS[t.picture][2] === 'f', many: t.picture !== 'grass' };
     return { f: FEMALE.test(w) || (/a$/.test(w) && !MALE.test(w)), many: MANY.test(w) };
   }
   // "la luna", "lo zaino", "l'albero", "le onde"; kind 'a': "una luna", "un altro albero"
   function named(t, it, kind) {
-    var w = word(t, it), many = t.row || MANY.test(w);
+    var w = word(t, it), many = (t.row && t.picture !== 'grass') || MANY.test(w.split(' ')[0]);
+    if (!it && w === 'grass') return kind === 'a' ? 'grass' : 'the grass';
     if (!it) return (kind === 'other' ? (many ? 'more ' : 'another ') : kind === 'a' ? (many ? '' : /^[aeiou]/.test(w) && !/^uni/.test(w) ? 'an ' : 'a ') : 'the ') + w;
     var g = gender(t), vowel = /^[aeiouàèéìòù]/.test(w), hard = /^(?:s[^aeiou]|z|gn|ps|x|y)/.test(w);
     if (kind === 'other') return (g.many ? (g.f ? 'altre ' : 'altri ') : g.f ? "un'altra " : 'un altro ') + w;
@@ -226,7 +230,7 @@
   // side to side; the moon, the stars and the clouds at the top; the rest in
   // between, standing on the same line, each with a size that makes sense next
   // to the others; who is on a boat, in the boat.
-  var SKY = /^(?:moon|sun|star|cloud|bird_flying|airplane|rainbow|kite|snowflake|balloon|rocket|butterfly|bee)$/;
+  var SKY = /^(?:moon|sun|star|cloud|bird_flying|airplane|rainbow|kite|snowflake|balloon|rocket|butterfly|bee|comet|lightning|rain|raindrop|planet|earth|ufo|satellite|helicopter|hot_air_balloon|parachute|bat|eagle|dragonfly|fireworks)$/;
   // Sizes next to each other, 1 for an animal or a person.
   var NATURAL = {};
   [[1.5, 'castle_tower lighthouse mountain bridge whale'], [1.3, 'house_simple tree_simple boat_sailboat boat_small boat_open train_simple airplane dinosaur elephant dragon rainbow rocket'],
@@ -234,6 +238,7 @@
     [0.8, 'cat_sitting cat_standing rabbit owl penguin swan monkey balloon kite person_child fish turtle'], [0.65, 'star flower_simple bird_flying bird_perched duck hedgehog squirrel frog pumpkin teddy_bear mushroom snowflake treasure_chest lantern backpack'],
     [0.55, 'bee ladybug butterfly snail mouse apple pear banana cherries grapes strawberry lemon key heart ball book bell candle crown gift music_note leaf']]
     .forEach(function (g) { g[1].split(' ').forEach(function (p) { NATURAL[p] = g[0]; }); });
+  Object.keys(MORE_PICTURES).forEach(function (p) { NATURAL[p] = MORE_PICTURES[p][3]; });
   function natural(t) { return (NATURAL[t.picture] || 1) * (t.k || 1); }
   function clampSize(v) { return Math.max(SMALLEST, Math.min(LARGEST, v)); }
   function inSky(t) { return t.band === 'top' || (SKY.test(t.picture) && !t.on && t.band !== 'bottom'); }
@@ -367,7 +372,7 @@
     while (list.length && !(made = compose(list))) { var gone = list.pop(); out.unshift(gone); list.forEach(function (t) { if (t.on === gone.id) t.on = null; }); }
     scene.things = made || [];
     var said = describe(scene);
-    if (asked.some(function (x) { return x.a.own && scene.things.some(function (t) { return t.id === x.t.id; }); })) said += ' ' + ownSea(it);
+    if (asked.some(function (x) { return x.a.own && scene.things.some(function (t) { return t.id === x.t.id; }); })) said += ' ' + ownSea(it, scene.things);
     if (out.length) said += ' ' + (it ? 'Non c\'era posto per ' : 'There was no room for ') + out.map(function (t) { return named(t, it, 'a'); }).join(', ') + '.';
     return { scene: scene, said: said, left_out: out.map(function (t) { return t.picture; }) };
   }
@@ -550,7 +555,7 @@
       if (fresh.length) says.unshift((it ? 'Ho aggiunto ' : 'I added ') + list(fresh) + '.');
       var old = s.things.filter(function (t) { return scene.things.some(function (o) { return o.id === t.id; }); });
       if (old.length) says.push(it ? (fresh.length ? 'Per farci stare tutto bene ho ricomposto il quadro.' : 'Ho ricomposto il quadro.') : (fresh.length ? 'To fit it all in I laid the picture out again.' : 'I laid the picture out again.'));
-      return { scene: s, said: says.concat(describe(s), steps.some(function (x) { return x.own; }) ? ownSea(it) : []).join(' '), refused: false, offer: null };
+      return { scene: s, said: says.concat(describe(s), steps.some(function (x) { return x.own; }) ? ownSea(it, s.things) : []).join(' '), refused: false, offer: null };
     }
     fresh.map(function (t) { return find(t.id); }).sort(function (a, b) { return a.x - b.x; }).forEach(function (t, i, all) { says.push((it ? 'Ho aggiunto ' : 'I added ') + named(t, it, all.slice(0, i).concat(scene.things).some(function (o) { return o.picture === t.picture; }) ? 'other' : 'a') + ', ' + whereSays(t, it) + (sizeSays(t, it) ? ', ' + sizeSays(t, it) : '') + '.'); });
     // One sentence for each thing that was already there and is now different.
@@ -624,9 +629,9 @@
   // ── Plain rules, for when no model answers ─────────────────────────────────
   // Words for a place or an hour are asked for like things, and are drawn with
   // the pictures there are: the sea is the waves, a sky the moon and some stars
-  // (or the sun and a cloud, by day), a wood two trees.
+  // (or the sun and a cloud, by day), a wood two trees, a meadow the grass.
   var SCENIC = { water: /\b(?:mare|oceano|lago|laghetto|fiume|acqua|spiaggia|stagno|laguna|sea|ocean|lake|river|water|seaside|beach|pond|lagoon|harbou?r)\b/, wood: /\b(?:bosco|boschetto|foresta|woods?|forest)\b/,
-    meadow: /\b(?:prato|prati|giardino|meadow|garden)\b/, town: /\b(?:citta|cittadina|villaggio|city|town|village)\b/, starry: /\b(?:stellat[oaie]|starry|starlit)\b/,
+    meadow: /\b(?:prato|prati|meadow|lawn)\b/, garden: /\b(?:giardino|garden)\b/, space: /\b(?:nello spazio|spazio profondo|in (?:outer )?space)\b/, town: /\b(?:citta|cittadina|villaggio|city|town|village)\b/, starry: /\b(?:stellat[oaie]|starry|starlit)\b/,
     night: /\b(?:nott[ei]|notturn[oaie]|di sera|night|nighttime)\b/, sky: /\b(?:cielo|cieli|sky|skies)\b/, day: /\b(?:di giorno|diurn[oa]|azzurr[oa]|seren[oa]|soleggiat[oa]|tramonto|alba|by day|daytime|blue|clear|sunset|sunrise)\b/, cloudy: /\b(?:nuvolos[oa]|cloudy)\b/ };
   // Names that hold one of those words and mean something else.
   var NOT_SCENIC = /\b(?:stell[ae]|ricci?o?|leon[ei]|cavall[oi]|cavallucci?o?|lup[oi]|mostr[oi]|frutt[oi]|conchigli[ae]) (?:di mare|marin[oaie])\b|\bsea (?:stars?|lions?|horses?|urchins?|monsters?|shells?|gulls?)\b|\b(?:buona notte|good night)\b/g;
@@ -639,7 +644,10 @@
     var lights = named(/^(?:moon|sun|star|cloud|rainbow)$/), some = { some: true };
     if (says('water')) put('water', 'wave');
     if (says('wood')) put('wood', 'tree_simple', { count: 2 });
-    if (says('meadow')) put('meadow', 'flower_simple', { row: true });
+    if (says('meadow')) put('meadow', 'grass', { row: true });
+    if (says('garden')) put('garden', 'flower_simple', { row: true });
+    if (says('space') && !named(/^(?:planet|earth)$/)) put('space', 'planet');
+    if (says('space') && !named(/^star$/)) put('space', 'star', some);
     if (says('town')) put('town', 'house_simple', { count: 2 });
     if (says('starry')) put('starry', 'star', some);
     if (says('cloudy')) put('cloudy', 'cloud', some);
@@ -654,31 +662,55 @@
   // Pictures named in a text, in order: [{ picture, at, count, many, word }], and
   // what its places and hours are drawn with (scene: true, with row or some).
   var COUNT = { un: 1, uno: 1, una: 1, a: 1, an: 1, one: 1, due: 2, two: 2, tre: 3, three: 3, quattro: 4, four: 4 };
-  function pictures(text, lang, day) {
-    var li = lang === 'it' ? 0 : 1, p = hide(T.request.plain(text)), found = [], KEYS = SHAPE_KEYWORDS[li ? 'en' : 'it'], map = {};
+  // Every word that names a picture, once for each language.
+  var NAMES = [];
+  function namesIn(li) {
+    if (NAMES[li]) return NAMES[li];
+    var lang = li ? 'en' : 'it', one = {}, many = [];
     // a second drawing of the same thing comes after the first
-    Object.keys(SHAPE_PATHS).sort(function (a, b) { return (EXTRA[a] ? 1 : 0) - (EXTRA[b] ? 1 : 0); }).forEach(function (id) {
-      (KEYS[id] || []).concat([word({ picture: id }, !li)]).forEach(function (w) { w = T.request.plain(w); if (!map[w]) map[w] = id; });
+    var turn = function (id) { return MORE_PICTURES[id] ? 0 : EXTRA[id] ? 2 : 1; };   // "rosa" is the rose before any flower
+    Object.keys(SHAPE_PATHS).sort(function (a, b) { return turn(a) - turn(b); }).forEach(function (id) {
+      (PICTURE_WORDS[lang][id] || []).concat(SHAPE_KEYWORDS[lang][id] || [], [word({ picture: id }, !li)]).forEach(function (w) {
+        w = T.request.plain(w);
+        if (/[^a-z0-9]/.test(w)) many.push({ id: id, words: w, re: new RegExp('\\b' + w.replace(/[^a-z0-9 ]/g, '.?') + '\\b', 'g') });
+        else if (!one[w]) one[w] = id;
+      });
     });
-    Object.keys(ROWS).forEach(function (id) { map[T.request.plain(ROWS[id][li])] = id; });
+    Object.keys(ROWS).forEach(function (id) { one[T.request.plain(ROWS[id][li])] = id; });
+    many.sort(function (a, b) { return b.words.length - a.words.length; });
+    return (NAMES[li] = { one: one, many: many });
+  }
+  function pictures(text, lang, day) {
+    var li = lang === 'it' ? 0 : 1, p = T.request.plain(text), found = [], names = namesIn(li), map = names.one;
+    // "stella marina", "albero di natale": taken out first, so they are not a star or a tree
+    names.many.forEach(function (n) {
+      var at = p.search(n.re); if (at < 0) return;
+      var one = p.slice(0, at).split(/[^a-z0-9]+/).filter(Boolean).pop();
+      p = p.replace(n.re, function (m) { return m.replace(/./g, ' '); });
+      if (!found.some(function (f) { return f.picture === n.id; })) found.push({ picture: n.id, at: at, count: COUNT[one] || 1, many: false, word: n.words });
+    });
+    p = hide(p);
     var re = /[a-z0-9]+/g, m, prev = '';
     while ((m = re.exec(p))) {
       var id = map[m[0]];
+      // "un orso che pesca" is not a peach, "una gatta rosa" is not a rose
+      if (id && (/^(?:che|mentre|who|that|while)$/.test(prev) || (/^(?:rosa|orange)$/.test(m[0]) && prev && !/^(?:un|una|la|le|della|delle|di|due|tre|con|e|sulla|nella|a|an|the|one|with|and|of|on)$/.test(prev)))) id = null;
       if (id && !found.some(function (f) { return f.picture === id; })) found.push({ picture: id, at: m.index, count: COUNT[prev] || 1, many: !!ROWS[id] && T.request.plain(ROWS[id][li]).split(' ')[0] === m[0], word: m[0] });
       prev = m[0];
     }
     // "bosco" and "giardino" are also words for one tree, one flower
-    found = found.filter(function (f) { return f.picture === 'wave' ? !SCENIC.water.test(f.word) : !SCENIC.wood.test(f.word) && !SCENIC.meadow.test(f.word); });
+    found = found.filter(function (f) { return f.picture === 'wave' ? !SCENIC.water.test(f.word) : !SCENIC.wood.test(f.word) && !SCENIC.garden.test(f.word); });
     scenery(p, found, day).forEach(function (f) { if (!found.some(function (o) { return o.picture === f.picture; })) found.push(f); });
     return found.sort(function (a, b) { return a.at - b.at; });
   }
   // Can Tact draw what these words ask for? For when a model says it cannot.
   // Every word that counts must have a picture: a rocking horse is not a horse.
   function known(words, lang) {
-    var p = hide(T.request.plain(words)), key;
+    var all = T.request.plain(words), p = hide(all), key;
     for (key in SCENIC) if (key !== 'day' && SCENIC[key].test(p)) return true;
-    var found = pictures(p, lang).map(function (f) { return f.word; });
-    return found.length > 0 && p.split(/[^a-z0-9]+/).every(function (w) { return !w || found.indexOf(w) >= 0 || COUNT[w] || /^(?:il|lo|la|l|i|gli|le|dei|delle|degli|del|della|con|e|ed|simil[ei]|cose|altro|the|some|with|and|of|similar|such|like|things)$/.test(w); });
+    var found = [];
+    pictures(all, lang).forEach(function (f) { found = found.concat(String(f.word || '').split(/[^a-z0-9]+/)); });
+    return found.length > 0 && all.split(/[^a-z0-9]+/).every(function (w) { return !w || found.indexOf(w) >= 0 || COUNT[w] || /^(?:il|lo|la|l|i|gli|le|dei|delle|degli|del|della|con|e|ed|simil[ei]|cose|altro|the|some|with|and|of|similar|such|like|things)$/.test(w); });
   }
   // The pictures a change asks to have, without those it wants away: "togli la
   // luna e le stelle | e metti il mare al posto del prato" wants the sea.
@@ -694,19 +726,24 @@
   // A boat comes with the sea, unless it is somewhere else: on something, or
   // among things that stand on land. The only thing Tact adds unasked, so it
   // says so (own: true). list: things or steps; here: what is on the board.
-  var LAND = /^(?:tree_simple|flower_simple|house_simple|castle_tower|mountain|car_simple|bicycle|train_simple)$/;
+  var LAND = /^(?:tree_simple|flower_simple|mountain|car_simple|bicycle|train_simple|grass|(?:pine|palm|christmas)_tree|cactus|volcano|bus|truck|tractor|motorcycle|scooter|ambulance|fire_truck|police_car|excavator|carriage)$/;
+  function onLand(p) { return LAND.test(p) || (/^buildings\//.test(SHAPE_PATHS[p] || '') && !/^(?:lighthouse|bridge)$/.test(p)); }
+  var BOAT = /^(?:boat_\w+|ship|pirate_ship|canoe)$/;
   var NO_SEA = /\b(?:senza|niente|without|no)\s+(?:(?:il|le|l|the|any)\s+)?(?:mare|onde|acqua|sea|waves?|water)\b/;
   function withSea(list, text, here) {
     var adds = function (o) { return !o.do || o.do === 'add'; }, wave = function (o) { return o.picture === 'wave'; };
     if (NO_SEA.test(T.request.plain(text))) return list.filter(function (o) { return !(adds(o) && wave(o)); });
     var all = list.filter(adds).concat(here || []), room = MAX - (here || []).length - list.filter(adds).reduce(function (a, o) { return a + (o.count || 1); }, 0);
-    if (room < 1 || all.some(function (o) { return wave(o) || LAND.test(o.picture); }) || !list.some(function (o) { return adds(o) && /^boat_/.test(o.picture) && (!o.on || o.on === 'wave'); })) return list;
+    if (room < 1 || all.some(function (o) { return wave(o) || onLand(o.picture); }) || !list.some(function (o) { return adds(o) && BOAT.test(o.picture) && (!o.on || o.on === 'wave'); })) return list;
     return list.concat([Object.assign(list[0].do ? { do: 'add', count: 1 } : {}, { picture: 'wave', row: true, own: true })]);
   }
-  function ownSea(it) { return it ? 'Con la barca ho messo il mare: se non lo vuoi, di\' «togli il mare».' : 'I put the sea under the boat: if you do not want it, say “remove the sea”.'; }
+  function ownSea(it, things) {
+    var boat = things.filter(function (t) { return BOAT.test(t.picture); })[0], w = boat ? named(boat, it) : it ? 'la barca' : 'the boat';
+    return it ? 'Con ' + w + ' ho messo il mare: se non lo vuoi, di\' «togli il mare».' : 'I put the sea under ' + w + ': if you do not want it, say “remove the sea”.';
+  }
   // What was named, as a thing to add.
   function asThing(f) {
-    return { picture: f.picture, count: f.count, row: !!f.row || f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: f.some || (f.many && f.count < 2 && f.picture === 'star') || undefined };
+    return { picture: f.picture, count: f.count, row: !!f.row || f.picture === 'wave' || f.picture === 'grass' || (f.many && f.count < 2 && f.picture !== 'star'), some: f.some || (f.many && f.count < 2 && f.picture === 'star') || undefined };
   }
   function placeIn(p) {
     var r = /\b(?:in alto|in cima|top)\b/.test(p) ? 'top' : /\b(?:in basso|in fondo|bottom)\b/.test(p) ? 'bottom' : '';

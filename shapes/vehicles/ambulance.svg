@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ambulance | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 6,52 L 136,52 L 168,60 L 194,102 L 194,142 L 6,142 Z" fill="#000000"/>
+<rect x="86" y="34" width="32" height="20" rx="6" fill="#000000"/>
+<path d="M 142,72 L 160,74 L 176,100 L 142,100 Z" fill="#ffffff"/>
+<rect x="56" y="68" width="16" height="52" rx="0" fill="#ffffff"/>
+<rect x="38" y="86" width="52" height="16" rx="0" fill="#ffffff"/>
+<circle cx="48" cy="146" r="22" fill="#000000"/>
+<circle cx="154" cy="146" r="22" fill="#000000"/>
+<circle cx="48" cy="146" r="8" fill="#ffffff"/>
+<circle cx="154" cy="146" r="8" fill="#ffffff"/>
+</svg>

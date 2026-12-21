@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bathtub | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="2" y="92" width="196" height="18" rx="9" fill="#000000"/>
+<path d="M 16,106 L 184,106 Q 178,166 142,168 L 58,168 Q 22,166 16,106 Z" fill="#000000"/>
+<rect x="44" y="164" width="18" height="24" rx="6" fill="#000000"/>
+<rect x="138" y="164" width="18" height="24" rx="6" fill="#000000"/>
+<path d="M 28,94 L 28,40 Q 32,18 58,22 L 66,40" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

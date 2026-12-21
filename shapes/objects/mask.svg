@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: mask | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 6,60 Q 58,34 100,64 Q 142,34 194,60 Q 200,142 146,146 Q 116,146 100,114 Q 84,146 54,146 Q 0,142 6,60 Z" fill="#000000"/>
+<ellipse cx="56" cy="94" rx="24" ry="14" fill="#ffffff" transform="rotate(12 56 94)"/>
+<ellipse cx="144" cy="94" rx="24" ry="14" fill="#ffffff" transform="rotate(-12 144 94)"/>
+</svg>

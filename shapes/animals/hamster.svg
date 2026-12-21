@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: hamster | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="88" cy="118" rx="72" ry="50" fill="#000000"/>
+<circle cx="146" cy="92" r="38" fill="#000000"/>
+<circle cx="132" cy="54" r="15" fill="#000000"/>
+<circle cx="168" cy="60" r="12" fill="#000000"/>
+<circle cx="156" cy="84" r="8" fill="#ffffff"/>
+<circle cx="184" cy="100" r="8" fill="#000000"/>
+<ellipse cx="60" cy="168" rx="22" ry="11" fill="#000000"/>
+<ellipse cx="132" cy="168" rx="22" ry="11" fill="#000000"/>
+<path d="M 76,86 Q 96,112 72,138" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

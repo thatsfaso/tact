@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: fence | category: buildings | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 16,60 L 30,40 L 44,60 L 44,170 L 16,170 Z" fill="#000000"/>
+<path d="M 63,60 L 77,40 L 91,60 L 91,170 L 63,170 Z" fill="#000000"/>
+<path d="M 110,60 L 124,40 L 138,60 L 138,170 L 110,170 Z" fill="#000000"/>
+<path d="M 157,60 L 171,40 L 185,60 L 185,170 L 157,170 Z" fill="#000000"/>
+<rect x="2" y="78" width="196" height="15" rx="3" fill="#000000"/>
+<rect x="2" y="126" width="196" height="15" rx="3" fill="#000000"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: fire | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 104,2 Q 116,42 146,70 Q 174,104 166,140 Q 152,194 100,196 Q 44,194 34,142 Q 30,104 58,78 Q 64,100 76,104 Q 70,48 104,2 Z" fill="#000000"/>
+<path d="M 102,108 Q 130,134 128,156 Q 122,178 100,180 Q 76,176 74,156 Q 76,138 90,130 Q 102,122 102,108 Z" fill="#ffffff"/>
+</svg>

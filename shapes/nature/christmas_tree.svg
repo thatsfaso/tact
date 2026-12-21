@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: christmas_tree | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,28 L 142,82 L 122,82 L 160,130 L 134,130 L 174,170 L 26,170 L 66,130 L 40,130 L 78,82 L 58,82 Z" fill="#000000"/>
+<path d="M 100,0 L 108,16 L 126,18 L 112,30 L 116,46 L 100,38 L 84,46 L 88,30 L 74,18 L 92,16 Z" fill="#000000"/>
+<circle cx="100" cy="72" r="8" fill="#ffffff"/>
+<circle cx="82" cy="112" r="8" fill="#ffffff"/>
+<circle cx="116" cy="116" r="8" fill="#ffffff"/>
+<circle cx="66" cy="150" r="8" fill="#ffffff"/>
+<circle cx="100" cy="150" r="8" fill="#ffffff"/>
+<circle cx="134" cy="150" r="8" fill="#ffffff"/>
+<rect x="84" y="166" width="32" height="28" rx="3" fill="#000000"/>
+</svg>

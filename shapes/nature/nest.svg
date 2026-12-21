@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: nest | category: nature | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="58" cy="76" rx="22" ry="32" fill="#000000" transform="rotate(-14 58 76)"/>
+<ellipse cx="142" cy="76" rx="22" ry="32" fill="#000000" transform="rotate(14 142 76)"/>
+<ellipse cx="100" cy="64" rx="23" ry="34" fill="#000000"/>
+<rect x="0" y="82" width="200" height="60" rx="0" fill="#ffffff"/>
+<path d="M 8,96 L 192,96 Q 176,168 100,170 Q 24,168 8,96 Z" fill="#000000"/>
+<path d="M 44,122 L 92,134" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 112,118 L 156,128" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

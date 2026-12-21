@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ship | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 2,112 L 198,112 L 172,170 L 30,170 Z" fill="#000000"/>
+<rect x="38" y="82" width="128" height="32" rx="4" fill="#000000"/>
+<rect x="64" y="54" width="80" height="30" rx="4" fill="#000000"/>
+<rect x="78" y="14" width="18" height="42" rx="3" fill="#000000"/>
+<rect x="112" y="14" width="18" height="42" rx="3" fill="#000000"/>
+<circle cx="60" cy="98" r="7" fill="#ffffff"/>
+<circle cx="88" cy="98" r="7" fill="#ffffff"/>
+<circle cx="116" cy="98" r="7" fill="#ffffff"/>
+<circle cx="144" cy="98" r="7" fill="#ffffff"/>
+</svg>

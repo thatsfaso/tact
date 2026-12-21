@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: fridge | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="40" y="4" width="120" height="184" rx="10" fill="#000000"/>
+<rect x="48" y="62" width="104" height="14" rx="2" fill="#ffffff"/>
+<rect x="58" y="24" width="12" height="28" rx="5" fill="#ffffff"/>
+<rect x="58" y="90" width="12" height="44" rx="5" fill="#ffffff"/>
+<rect x="52" y="184" width="18" height="12" rx="3" fill="#000000"/>
+<rect x="130" y="184" width="18" height="12" rx="3" fill="#000000"/>
+</svg>

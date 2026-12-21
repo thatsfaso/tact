@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: panda | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="54" cy="28" r="20" fill="#000000"/>
+<circle cx="146" cy="28" r="20" fill="#000000"/>
+<circle cx="100" cy="66" r="50" fill="#000000"/>
+<ellipse cx="100" cy="142" rx="60" ry="46" fill="#000000"/>
+<ellipse cx="78" cy="62" rx="11" ry="15" fill="#ffffff" transform="rotate(24 78 62)"/>
+<ellipse cx="122" cy="62" rx="11" ry="15" fill="#ffffff" transform="rotate(-24 122 62)"/>
+<ellipse cx="100" cy="148" rx="32" ry="26" fill="#ffffff"/>
+<path d="M 48,122 L 28,152" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 152,122 L 172,152" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="62" cy="184" rx="26" ry="15" fill="#000000"/>
+<ellipse cx="138" cy="184" rx="26" ry="15" fill="#000000"/>
+</svg>

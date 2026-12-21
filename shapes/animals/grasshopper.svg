@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: grasshopper | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 4,120 Q 60,84 140,92 L 146,128 Q 70,142 4,120 Z" fill="#000000"/>
+<circle cx="152" cy="104" r="24" fill="#000000"/>
+<path d="M 160,84 Q 172,54 196,50" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88,122 L 58,54 L 30,166" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118,126 L 112,166" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142,126 L 150,166" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="160" cy="98" r="7" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: broom | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="93" y="2" width="14" height="112" rx="6" fill="#000000"/>
+<path d="M 76,108 L 124,108 L 128,130 L 72,130 Z" fill="#000000"/>
+<path d="M 68,142 L 132,142 L 156,196 L 44,196 Z" fill="#000000"/>
+<path d="M 88,154 L 80,190" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 112,154 L 120,190" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

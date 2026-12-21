@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: wrench | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 74,4 L 84,48 L 116,48 L 126,4 Q 160,24 150,62 Q 142,84 120,92 L 120,178 Q 118,196 100,196 Q 82,196 80,178 L 80,92 Q 58,84 50,62 Q 40,24 74,4 Z" fill="#000000"/>
+<circle cx="100" cy="172" r="8" fill="#ffffff"/>
+</svg>

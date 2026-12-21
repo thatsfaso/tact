@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: crocodile | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 2,132 Q 34,90 78,90 L 128,90 Q 140,78 150,88 L 194,64 L 198,78 L 150,106 L 198,112 L 196,126 L 140,130 L 70,134 Q 34,134 2,132 Z" fill="#000000"/>
+<rect x="58" y="124" width="18" height="34" rx="6" fill="#000000"/>
+<rect x="116" y="124" width="18" height="34" rx="6" fill="#000000"/>
+<path d="M 34,106 L 46,82 L 56,98 Z" fill="#000000"/>
+<path d="M 60,96 L 72,72 L 82,94 Z" fill="#000000"/>
+<path d="M 88,94 L 100,72 L 110,94 Z" fill="#000000"/>
+</svg>

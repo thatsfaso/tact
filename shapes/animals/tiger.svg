@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: tiger | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<ellipse cx="86" cy="104" rx="58" ry="32" fill="#000000"/>
+<circle cx="152" cy="82" r="32" fill="#000000"/>
+<circle cx="132" cy="54" r="12" fill="#000000"/>
+<circle cx="170" cy="54" r="12" fill="#000000"/>
+<ellipse cx="178" cy="94" rx="18" ry="14" fill="#000000"/>
+<path d="M 32,100 Q 4,96 10,64 Q 14,46 30,48" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="38" y="110" width="20" height="58" rx="7" fill="#000000"/>
+<rect x="70" y="116" width="20" height="52" rx="7" fill="#000000"/>
+<rect x="104" y="116" width="20" height="52" rx="7" fill="#000000"/>
+<rect x="130" y="106" width="20" height="62" rx="7" fill="#000000"/>
+<path d="M 44,64 L 62,64 L 56,98 Z" fill="#ffffff"/>
+<path d="M 74,64 L 92,64 L 84,98 Z" fill="#ffffff"/>
+<path d="M 104,64 L 121,64 L 114,96 Z" fill="#ffffff"/>
+<circle cx="158" cy="76" r="7" fill="#ffffff"/>
+</svg>

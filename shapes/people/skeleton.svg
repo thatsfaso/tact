@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: skeleton | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 64,34 Q 64,2 100,2 Q 136,2 136,34 L 126,48 L 122,64 L 78,64 L 74,48 Z" fill="#000000"/>
+<circle cx="85" cy="34" r="9" fill="#ffffff"/>
+<circle cx="115" cy="34" r="9" fill="#ffffff"/>
+<rect x="94" y="62" width="12" height="82" rx="5" fill="#000000"/>
+<path d="M 62,82 L 138,82" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 68,104 L 132,104" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 74,126 L 126,126" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="76" y="138" width="48" height="16" rx="7" fill="#000000"/>
+<path d="M 62,82 L 40,110 L 46,146" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138,82 L 160,110 L 154,146" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 84,152 L 80,192 L 66,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 116,152 L 120,192 L 134,192" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

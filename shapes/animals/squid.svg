@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: squid | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,2 Q 142,40 134,112 L 66,112 Q 58,40 100,2 Z" fill="#000000"/>
+<path d="M 78,30 L 38,62 L 74,72 Z" fill="#000000"/>
+<path d="M 122,30 L 162,62 L 126,72 Z" fill="#000000"/>
+<circle cx="86" cy="94" r="7" fill="#ffffff"/>
+<circle cx="114" cy="94" r="7" fill="#ffffff"/>
+<path d="M 74,108 Q 58,140 44,170" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 92,108 Q 90,150 78,192" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 108,108 Q 110,150 122,192" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 126,108 Q 142,140 156,170" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

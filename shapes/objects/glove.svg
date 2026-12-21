@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: glove | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 60,150 L 56,70 Q 56,14 106,12 Q 152,14 150,72 L 148,104 L 164,78 Q 182,62 190,82 Q 192,106 146,150 Z" fill="#000000"/>
+<rect x="54" y="160" width="92" height="32" rx="8" fill="#000000"/>
+</svg>

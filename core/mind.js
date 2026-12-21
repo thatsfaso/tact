@@ -50,7 +50,7 @@
     if (!/\b(?:grand\w*|piccol\w*|enorm\w*|medi[ao]|minuscol\w*|big\w*|small\w*|large\w*|huge|tiny|little|medium)\b/.test(p)) o.size = undefined;
     var many = T.art.pictures(p, lang).filter(function (f) { return f.picture === o.picture && (f.many || f.some) && f.count < 2; })[0];
     if (many && !o.row) { o.some = true; o.count = 1; }
-    if (o.picture === 'wave') o.row = true;
+    if (o.picture === 'wave' || o.picture === 'grass') o.row = true;
     return o;
   }
   // "Un cielo" is the moon and some stars, or what the sentence says is in it:
@@ -133,8 +133,19 @@
       if (!/\b(?:quadr\w*|disegn\w*|dipin\w*|pittur\w*|immagin[ei]|figur[ae]|scen[ae]|tavol[ae]|oper[ae]|arte|artistic\w*|ritratt\w*|paesaggi\w*|draw\w*|paint\w*|pictures?|images?|scenes?|art|artworks?|sketch\w*|portraits?|landscapes?|boards?)\b/.test(T.request.plain(rules.text))) { req.kind = 'story'; req.topic = ''; return req; }
       req.things = (a.things || []).filter(function (c) { return SHAPE_PATHS[c.picture]; });
       req.lacking = (a.lacking || []).filter(function (w) { return !T.art.known(w, lang); });
+      // "Una giraffa", in the title and in no list: a model left it out in silence.
+      var talk = T.request.plain(rules.about || rules.text).split(/[^a-z0-9]+/);
+      T.request.plain(a.title || '').split(/[^a-z0-9]+/).forEach(function (w) {
+        var at = talk.indexOf(w);
+        if (w.length > 3 && at > 0 && /^(?:un|uno|una|il|lo|la|l|due|tre|a|an|the|two|three)$/.test(talk[at - 1]) && !T.art.known(w, lang) && !/^(?:piccol|grand|bell|vecchi|nuov|giovan|felic|magic|little|small|big|large|happy|old|young|beautiful)/.test(w)
+          && !(a.lacking || []).some(function (x) { return T.request.plain(x).indexOf(w) >= 0; }) && !T.art.pictures(rules.text, lang).some(function (f) { return String(f.word || '').split(' ').indexOf(w) >= 0; })) req.lacking.push(w);
+      });
       // what the model says it cannot draw, and Tact can
-      if (req.lacking.length < (a.lacking || []).length) T.art.things(rules.about || rules.text, lang).forEach(function (f, i, all) {
+      // or drew as something else: "un pirata su una nave", a person on a boat
+      var calls = T.art.pictures(rules.about || rules.text, lang).filter(function (f) { return !f.scene; }).map(function (f) { return T.art.name({ picture: f.picture }, lang); });
+      var drawn = req.things.map(function (c) { return T.art.name({ picture: c.picture }, lang); });
+      var other = calls.some(function (n) { return drawn.indexOf(n) < 0; }) && drawn.some(function (n) { return calls.indexOf(n) < 0; });
+      if (other || (a.lacking || []).some(function (w) { return T.art.known(w, lang); })) T.art.things(rules.about || rules.text, lang).forEach(function (f, i, all) {
         var name = T.art.name({ picture: f.picture }, lang), again = all.slice(0, i).some(function (o) { return o.picture === f.picture; });
         if (again ? req.things.indexOf(all[i - 1]) >= 0 : !req.things.some(function (c) { return T.art.name({ picture: c.picture }, lang) === name; })) req.things.push(f);
       });
@@ -145,14 +156,14 @@
       missing(req.things, sky).forEach(function (f) { var t = T.art.asThing(f); delete t.count; req.things.push(t); });
       // and a sea or a sun nobody named: only a boat brings the sea with it
       req.things = req.things.filter(function (c) { return !(c.picture === 'wave' || LIGHT.test(c.picture)) || c.own || sky.some(function (f) { return f.picture === c.picture; }); });
-      req.things = T.art.withSea(req.things, rules.about || rules.text);
       // Something has no picture: what nobody named is the model's stand-in for it.
-      if (req.lacking.length) {
+      if (other || req.lacking.length || (a.lacking || []).length) {
         var gone = req.lacking.map(T.request.plain).join(' ').split(' '), name = T.request.plain(req.topic).split(/[^a-z0-9]+/);
         if (name.some(function (w) { return w.length > 2 && gone.indexOf(w) >= 0; })) req.topic = '';   // no title for what is not there
         var said = T.art.pictures(rules.text, lang).map(function (f) { return T.art.name(f, lang); });
         req.things = req.things.filter(function (c) { return c.own || said.indexOf(T.art.name(c, lang)) >= 0 || said.indexOf(T.art.name({ picture: c.picture }, lang)) >= 0; });
       }
+      req.things = T.art.withSea(req.things, rules.about || rules.text);
       return req;
     }
     if (a.kind === 'labels') {

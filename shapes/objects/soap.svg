@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: soap | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="10" y="108" width="160" height="72" rx="26" fill="#000000"/>
+<rect x="44" y="130" width="92" height="26" rx="12" fill="#ffffff"/>
+<circle cx="52" cy="74" r="20" fill="#000000"/>
+<circle cx="98" cy="48" r="26" fill="#000000"/>
+<circle cx="98" cy="48" r="12" fill="#ffffff"/>
+<circle cx="144" cy="76" r="16" fill="#000000"/>
+<circle cx="160" cy="30" r="14" fill="#000000"/>
+</svg>

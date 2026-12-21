@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: ear | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 100,6 Q 164,8 166,72 Q 162,110 136,130 Q 124,150 112,176 Q 96,200 68,190 Q 44,176 52,150 L 60,120 Q 34,92 38,62 Q 46,8 100,6 Z" fill="#000000"/>
+<path d="M 72,72 Q 72,38 102,38 Q 134,42 130,78 Q 124,104 96,108 L 90,132" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

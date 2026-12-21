@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: orange | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="100" cy="100" r="86" fill="#000000"/>
+<circle cx="100" cy="100" r="68" fill="#ffffff"/>
+<path d="M 96,92 L 78,42 Q 100,34 122,42 L 104,92 Z" fill="#000000"/>
+<path d="M 96,108 L 78,158 Q 100,166 122,158 L 104,108 Z" fill="#000000"/>
+<path d="M 90,94 L 40,70 Q 48,52 64,46 L 92,92 Z" fill="#000000"/>
+<path d="M 110,94 L 160,70 Q 152,52 136,46 L 108,92 Z" fill="#000000"/>
+<path d="M 90,106 L 40,130 Q 48,148 64,154 L 92,108 Z" fill="#000000"/>
+<path d="M 110,106 L 160,130 Q 152,148 136,154 L 108,108 Z" fill="#000000"/>
+</svg>

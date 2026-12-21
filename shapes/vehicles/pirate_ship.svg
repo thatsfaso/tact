@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: pirate_ship | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 2,112 L 34,126 L 150,126 L 196,98 L 172,178 L 32,178 Z" fill="#000000"/>
+<rect x="93" y="4" width="13" height="124" rx="2" fill="#000000"/>
+<path d="M 36,38 Q 60,54 36,74 L 160,74 Q 180,54 160,38 Z" fill="#000000"/>
+<path d="M 28,82 Q 54,98 30,116 L 164,116 Q 184,98 166,82 Z" fill="#000000"/>
+<path d="M 104,2 L 146,14 L 104,28 Z" fill="#000000"/>
+<circle cx="60" cy="148" r="8" fill="#ffffff"/>
+<circle cx="94" cy="148" r="8" fill="#ffffff"/>
+<circle cx="128" cy="148" r="8" fill="#ffffff"/>
+</svg>

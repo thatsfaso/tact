@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: phone | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="50" y="4" width="100" height="192" rx="16" fill="#000000"/>
+<rect x="64" y="26" width="72" height="128" rx="4" fill="#ffffff"/>
+<circle cx="100" cy="174" r="9" fill="#ffffff"/>
+</svg>

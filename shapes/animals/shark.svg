@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: shark | category: animals | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 20,106 Q 70,62 134,72 Q 180,78 198,104 Q 178,132 130,134 Q 70,138 20,106 Z" fill="#000000"/>
+<path d="M 82,80 L 94,24 L 130,76 Z" fill="#000000"/>
+<path d="M 32,106 L 2,56 L 14,104 L 2,150 Z" fill="#000000"/>
+<path d="M 98,128 L 86,174 L 130,130 Z" fill="#000000"/>
+<circle cx="168" cy="94" r="7" fill="#ffffff"/>
+<path d="M 188,116 L 160,114" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 140,92 L 136,116" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

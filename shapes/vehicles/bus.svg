@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: bus | category: vehicles | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="4" y="44" width="192" height="104" rx="16" fill="#000000"/>
+<rect x="20" y="62" width="30" height="32" rx="4" fill="#ffffff"/>
+<rect x="66" y="62" width="30" height="32" rx="4" fill="#ffffff"/>
+<rect x="112" y="62" width="30" height="32" rx="4" fill="#ffffff"/>
+<rect x="158" y="62" width="26" height="58" rx="4" fill="#ffffff"/>
+<circle cx="52" cy="150" r="22" fill="#000000"/>
+<circle cx="146" cy="150" r="22" fill="#000000"/>
+<circle cx="52" cy="150" r="8" fill="#ffffff"/>
+<circle cx="146" cy="150" r="8" fill="#ffffff"/>
+</svg>

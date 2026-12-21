@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: honey | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<rect x="44" y="18" width="112" height="26" rx="8" fill="#000000"/>
+<path d="M 52,52 L 148,52 Q 178,74 172,140 Q 168,190 138,192 L 62,192 Q 32,190 28,140 Q 22,74 52,52 Z" fill="#000000"/>
+<path d="M 100,86 L 130,103 L 130,137 L 100,154 L 70,137 L 70,103 Z" fill="#ffffff"/>
+<path d="M 100,102 L 116,111 L 116,129 L 100,138 L 84,129 L 84,111 Z" fill="#000000"/>
+</svg>
