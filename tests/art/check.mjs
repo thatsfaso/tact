@@ -238,6 +238,13 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
     [SEA + ' con luna e stelle', none()], [SEA, none('mare', 'cielo')], [SEA, none()], ['mettila in mare di notte', none('mare di notte')]]) {
     const z = after(text, answer); eq([z.c.lacking, z.on], [[], NIGHT], `"${text}" answered ${JSON.stringify(answer)}`); await measure(z.r.scene, text);
   }
+  // The day after, told what a sky is, the same model moved the boat by itself and chose the sun.
+  const add = (...l) => l.map(picture => ({ do: 'add', picture, place: 'top', count: 1, row: picture === 'wave' || undefined }));
+  for (const [text, list, want] of [[SEA + ' con luna e stelle', [...add('wave'), { do: 'move', n: 2, to: 'bottom' }, ...add('moon', 'star')], NIGHT], [SEA, add('wave', 'sun', 'cloud'), NIGHT], ['metti il mare e il cielo', add('wave', 'sun', 'cloud'), NIGHT],
+    ['metti il mare e il cielo di giorno', add('wave', 'sun', 'cloud'), 'boat_open cloud fox sun wave*'], ['un cielo con il sole', add('sun'), 'boat_open fox sun'], ['metti il sole', add('sun'), 'boat_open fox sun']]) eq(after(text, { steps: list, lacking: [] }).on, want, `"${text}" answered ${JSON.stringify(list)}`);
+  { const z = after('metti la volpe più piccola sotto il cielo', { steps: [{ do: 'size', n: 1, by: 'smaller' }, { do: 'move', n: 1, to: 'bottom' }], lacking: ['cielo'] }); ok(!z.r.refused && /La volpe ora è più piccola\..*luna/.test(z.r.said), 'smaller, under a sky: ' + z.r.said); }
+  eq(after('la barca più a destra', { steps: [{ do: 'move', n: 2, by: 'right' }] }).c.steps.length, 1, 'a move that was asked for');
+  { const sunny = after('metti il sole', { steps: add('sun') }).r.scene; eq(after('metti un cielo', none('cielo'), sunny).on, 'boat_open cloud fox sun', 'a sky where the sun is'); }
   const night = after(SEA, none('mare', 'cielo')).r.scene;
   for (const [text, answer, want, lacking, scene] of [
     ['aggiungi il mare', none('mare'), 'boat_open fox wave*'], ['un cielo stellato', none('cielo stellato'), 'boat_open fox star star star'], ['metti un cielo di giorno', none('cielo'), 'boat_open cloud fox sun'],
@@ -257,6 +264,8 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
     const q = way(text, [], lacking, lang); eq([q.lacking, q.things.map(t => t.picture).sort().join(' ')], [[], want], `"${text}"`);
     eq(A.things(T.request.read(text, lang).about, lang).map(t => t.picture).sort().join(' '), want, `"${text}", plain rules`);
   }
+  eq(way('un quadro con un drago nel cielo', [{ picture: 'dragon' }, { picture: 'sun' }, { picture: 'cloud' }], []).things.map(t => t.picture).join(' '), 'dragon moon star', 'a sky in a first sentence');
+  eq(way('un quadro con una barca sotto un cielo stellato', [{ picture: 'boat_sailboat' }, { picture: 'star' }], []).things[1].some, true, 'a starry sky with one star');
   for (const art of [systemPrompt(PICS, true), changePrompt(PICS, board)]) ok(/never "lacking": the sea/.test(art), 'the model is not told what the sea is');
   ok(changePrompt(PICS, board).includes('1: moon, top right, small'), 'the model does not see the board');
   eq(cleanChange('{"steps":[{"do":"size","n":1,"by":"bigger"},{"do":"size","n":4,"by":"bigger"},{"do":"move","n":"1","to":"left"},{"do":"move","n":1,"to":"mars"},{"do":"add","picture":"star","count":99},{"do":"explode"}],"lacking":["drago viola"]}', PICS, board),

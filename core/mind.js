@@ -48,16 +48,27 @@
     if (!side) place = place.replace(/left|right|center/, ''); if (!level) place = place.replace(/top|bottom/, '');
     o.place = place.trim() || undefined;
     if (!/\b(?:grand\w*|piccol\w*|enorm\w*|medi[ao]|minuscol\w*|big\w*|small\w*|large\w*|huge|tiny|little|medium)\b/.test(p)) o.size = undefined;
-    var many = T.art.pictures(p, lang).filter(function (f) { return f.picture === o.picture && f.many && f.count < 2; })[0];
+    var many = T.art.pictures(p, lang).filter(function (f) { return f.picture === o.picture && (f.many || f.some) && f.count < 2; })[0];
     if (many && !o.row) { o.some = true; o.count = 1; }
     if (o.picture === 'wave') o.row = true;
     return o;
   }
+  // "Un cielo" is the moon and some stars, or what the sentence says is in it:
+  // a sun the model chose by itself goes. said: the pictures of the sentence.
+  var LIGHT = /^(?:moon|sun|star|cloud)$/;
+  function lit(list, said) {
+    if (!said.some(function (f) { return f.scene && LIGHT.test(f.picture); })) return list;
+    return list.filter(function (o) { return !LIGHT.test(o.picture) || (o.do && o.do !== 'add') || said.some(function (f) { return f.picture === o.picture; }); });
+  }
+  function missing(list, said) { return said.filter(function (f) { return f.scene && LIGHT.test(f.picture) && !list.some(function (o) { return o.picture === f.picture; }); }); }
+  // Words that move something. "Sotto un cielo" does not.
+  var MOVES = /\b(?:sinistra|destra|alto|basso|cent(?:ro|er|re)|mezzo|cima|fondo|su|giu|sotto|sopra|vicin\w*|avvicin\w*|lontan\w*|allontan\w*|accanto|fianco|lato|parte|angolo|dove|sposta\w*|muov\w*|alza\w*|abbassa\w*|left|right|top|bottom|middle|up|down|under|below|above|over|near\w*|close\w*|far|away|beside|next|side|corner|where|move\w*|lift|raise|lower)\b/;
   // The model's steps, held to the words that were said: models also take "a
   // sinistra" for "più a sinistra".
   function toSteps(a, scene, text) {
     var p = T.request.plain(text).replace(/\|/g, ','), TO = { left: 'left', right: 'right', up: 'top', down: 'bottom' }, lacking = a.lacking || [], seen = {};
     var sized = /\b(?:piu|meno|grand\w*|piccol\w*|enorm\w*|ingrandi\w*|rimpicciol\w*|big\w*|small\w*|large\w*|huge|tiny|shrink|enlarge|grow|size|doppio|meta|half|double|twice)\b/.test(p);
+    var moved = MOVES.test(p.replace(/\b(?:sotto|under|below)\s+(?:\w+\s+){0,2}(?:cielo|sky|luna|moon|stelle|stars|sole|sun)\b/g, ' ').replace(/\bsu\s+(?:un|una|uno)\b/g, ' '));
     var steps = a.steps.map(function (s) {
       var t = s.n && scene.things[s.n - 1], b = s.base && scene.things[s.base - 1], o = Object.assign({}, s);
       delete o.n; if (t) o.id = t.id; if (b) o.base = b.id;
@@ -66,6 +77,7 @@
       return o;
     }).filter(function (o) {
       if (o.do === 'size' && !sized) return false;
+      if (o.do === 'move' && !moved) return false;
       // "le stelle" answered as three stars one by one
       if (o.do === 'add' && o.some) { if (seen[o.picture]) return false; seen[o.picture] = true; }
       return true;
@@ -84,17 +96,20 @@
         return true;
       });
     }
+    var wants = T.art.wanted(text, it, scene);
+    steps = lit(steps, wants);
+    if (steps.some(function (o) { return o.do === 'add'; }) || a.steps.length > steps.length) missing(steps.concat(scene.things), wants).forEach(function (f) { steps.push(Object.assign({ do: 'add' }, T.art.asThing(f))); });
     // "Mi manca il mare", with the waves in the library: what a model says it
     // cannot draw is looked up, and with it whatever else it left out.
     var had = lacking.length, same = function (x, y) { return x.picture === y.picture || called(x) === called(y) || called({ picture: x.picture }) === called({ picture: y.picture }); };
     lacking = lacking.filter(function (w) { return !T.art.known(w, it); });
-    if (lacking.length < had) T.art.wanted(text, it).forEach(function (f) {
+    if (lacking.length < had) wants.forEach(function (f) {
       if (!scene.things.some(function (t) { return same(t, f); }) && !steps.some(function (o) { return o.do === 'add' && same(o, f); })) steps.push(Object.assign({ do: 'add' }, T.art.asThing(f)));
     });
     if (!steps.length && !lacking.length) {
       steps = T.art.read(text, scene, it);
       // asked for, and on the board already
-      var there = !steps.length && had && scene.things.filter(function (t) { return T.art.wanted(text, it).some(function (f) { return same(t, f); }); }).pop();
+      var there = !steps.length && had && scene.things.filter(function (t) { return wants.some(function (f) { return same(t, f); }); }).pop();
       if (there) steps = [{ do: 'there', id: there.id }];
     }
     return { lacking: lacking, steps: steps };
@@ -123,6 +138,9 @@
       });
       var plain = T.request.plain(rules.text).replace(/\|/g, ','), seen = {};
       req.things = req.things.map(function (c) { return heldTo(Object.assign({}, c), plain, lang); }).filter(function (c) { if (!c.some) return true; if (seen[c.picture]) return false; return (seen[c.picture] = true); });
+      var sky = T.art.pictures(rules.about || rules.text, lang);
+      req.things = lit(req.things, sky);
+      missing(req.things, sky).forEach(function (f) { var t = T.art.asThing(f); delete t.count; req.things.push(t); });
       // Something has no picture: what nobody named is the model's stand-in for it.
       if (req.lacking.length) {
         var gone = req.lacking.map(T.request.plain).join(' ').split(' '), name = T.request.plain(req.topic).split(/[^a-z0-9]+/);

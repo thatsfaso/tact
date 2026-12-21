@@ -219,7 +219,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 
 **Rationale:** A person who cannot see the preview has only two ways to know what the board looks like, touching it and being told. So what is told must be true, and a change nobody asked for would be found out only after hours of printing.
 **Changed on 2026-12-20:** the first version looked for the nearest free spot, and asked before adding anything that did not fit. The author asked for a fox on a boat, then for the sea, the moon and the stars, and got waves beside the boat and a star as large as the fox.
-**Changed on 2026-12-21:** the same model, given the same sentence, once drew the sea and the sky and once answered that it had no picture for them. What a model says it lacks is now looked up.
+**Changed on 2026-12-21:** the same model, given the same sentence, once drew the sea and the sky and once answered that it had no picture for them. What a model says it lacks is now looked up. Told what a sky is, it then moved the boat by itself and chose the sun: a move with no word for it in the sentence is ignored, and "a sky" with nothing else is the moon and some stars, unless the sun is on the board.
 **Rejected:** Pictures drawn by a model from text: they would need the same checks as the library, one by one. Shrinking things in silence to make them fit.
 **Still open:** Whether 4 mm and six things are right under the fingers; nobody has touched a board yet. Boards in more than one height.
 

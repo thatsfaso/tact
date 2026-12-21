@@ -540,6 +540,12 @@
       }
     }
     if (moved) {
+      // a new size asked for in the same breath is said, measured as it came out
+      s.things.forEach(function (t) {
+        var was = scene.things.filter(function (o) { return o.id === t.id; })[0], k = was && t.size / was.size, g = gender(t);
+        if (!was || !steps.some(function (x) { return x.do === 'size' && x.id === t.id; }) || says.some(function (x) { return x.indexOf(cap(call(s, t, it))) === 0; }) || Math.abs(k - 1) < 0.05) return;
+        says.push(cap(call(s, t, it)) + (it ? (g.many ? ' ora sono più ' : ' ora è più ') + (k > 1 ? (g.many ? 'grandi' : 'grande') : end(t, it, 'piccol')) : (t.row || MANY.test(word(t, false)) ? ' are now ' : ' is now ') + (k > 1 ? 'larger' : 'smaller')) + '.');
+      });
       if (fresh.length) says.unshift((it ? 'Ho aggiunto ' : 'I added ') + list(fresh) + '.');
       var old = s.things.filter(function (t) { return scene.things.some(function (o) { return o.id === t.id; }); });
       if (old.length) says.push(it ? (fresh.length ? 'Per farci stare tutto bene ho ricomposto il quadro.' : 'Ho ricomposto il quadro.') : (fresh.length ? 'To fit it all in I laid the picture out again.' : 'I laid the picture out again.'));
@@ -624,8 +630,9 @@
   // Names that hold one of those words and mean something else.
   var NOT_SCENIC = /\b(?:stell[ae]|ricci?o?|leon[ei]|cavall[oi]|cavallucci?o?|lup[oi]|mostr[oi]|frutt[oi]|conchigli[ae]) (?:di mare|marin[oaie])\b|\bsea (?:stars?|lions?|horses?|urchins?|monsters?|shells?|gulls?)\b|\b(?:buona notte|good night)\b/g;
   function hide(p) { return p.replace(NOT_SCENIC, function (m) { return m.replace(/./g, ' '); }); }
-  // plain: the pictures already found in the whole sentence.
-  function scenery(p, plain) {
+  // plain: the pictures already found in the whole sentence. day: the sun is
+  // on the board already.
+  function scenery(p, plain, day) {
     var out = [], put = function (key, picture, more) { out.push(Object.assign({ picture: picture, at: p.search(SCENIC[key]), count: 1, many: false, scene: true }, more)); };
     var says = function (key) { return SCENIC[key].test(p); }, named = function (re) { return plain.some(function (f) { return re.test(f.picture); }); };
     var lights = named(/^(?:moon|sun|star|cloud|rainbow)$/), some = { some: true };
@@ -637,7 +644,7 @@
     if (says('cloudy')) put('cloudy', 'cloud', some);
     if (says('night')) { if (!lights) { put('night', 'moon'); if (!says('starry')) put('night', 'star', some); } }
     else if (says('sky') && !says('starry') && !says('cloudy') && !named(SKY)) {
-      if (says('day')) { put('sky', 'sun'); put('sky', 'cloud'); } else { put('sky', 'moon'); put('sky', 'star', some); }
+      if (day || says('day')) { put('sky', 'sun'); put('sky', 'cloud'); } else { put('sky', 'moon'); put('sky', 'star', some); }
     // "un cielo con stelle e simili"
     } else if (says('sky') && !named(/^(?:moon|sun)$/) && (says('starry') || named(/^star$/)) && /\b(?:simili|e altro|and so on|and such|things like)\b/.test(p)) put('sky', 'moon');
     else if (/\b(?:di giorno|by day|daytime|tramonto|alba|sunset|sunrise)\b/.test(p) && !lights) put('day', 'sun');
@@ -646,7 +653,7 @@
   // Pictures named in a text, in order: [{ picture, at, count, many, word }], and
   // what its places and hours are drawn with (scene: true, with row or some).
   var COUNT = { un: 1, uno: 1, una: 1, a: 1, an: 1, one: 1, due: 2, two: 2, tre: 3, three: 3, quattro: 4, four: 4 };
-  function pictures(text, lang) {
+  function pictures(text, lang, day) {
     var li = lang === 'it' ? 0 : 1, p = hide(T.request.plain(text)), found = [], KEYS = SHAPE_KEYWORDS[li ? 'en' : 'it'], map = {};
     // a second drawing of the same thing comes after the first
     Object.keys(SHAPE_PATHS).sort(function (a, b) { return (EXTRA[a] ? 1 : 0) - (EXTRA[b] ? 1 : 0); }).forEach(function (id) {
@@ -661,7 +668,7 @@
     }
     // "bosco" and "giardino" are also words for one tree, one flower
     found = found.filter(function (f) { return f.picture === 'wave' ? !SCENIC.water.test(f.word) : !SCENIC.wood.test(f.word) && !SCENIC.meadow.test(f.word); });
-    scenery(p, found).forEach(function (f) { if (!found.some(function (o) { return o.picture === f.picture; })) found.push(f); });
+    scenery(p, found, day).forEach(function (f) { if (!found.some(function (o) { return o.picture === f.picture; })) found.push(f); });
     return found.sort(function (a, b) { return a.at - b.at; });
   }
   // Can Tact draw what these words ask for? For when a model says it cannot.
@@ -675,13 +682,13 @@
   // The pictures a change asks to have, without those it wants away: "togli la
   // luna e le stelle | e metti il mare al posto del prato" wants the sea.
   var AWAY = /\b(?:togli\w*|leva\w*|rimuovi\w*|cancella\w*|elimina\w*|remove|delete|take (?:away|off|out))\b/, HAVE = /\b(?:aggiung\w*|mett\w*|vogli\w*|vorrei|deve|devono|fai|fa|ci (?:vuole|vogliono)|add|put|want|should|must|with)\b/;
-  function wanted(text, lang) {
-    var away = false;
+  function wanted(text, lang, scene) {
+    var away = false, day = !!scene && scene.things.some(function (t) { return /^(?:sun|cloud)$/.test(t.picture); });
     if (/\b(?:chiamal[oa]|intitola\w*|titolo|call it|title)\b/.test(T.request.plain(text))) return [];
     return pictures(T.request.plain(text).replace(/\|/g, ',').split(/([,.;]+|\s(?:e|ed|and|then|poi)\s)/).map(function (part) {
       if (AWAY.test(part)) away = true; else if (HAVE.test(part)) away = false;
       return away ? ' ' : part.replace(/\b(?:al posto|invece|senza|instead|without|rather than)\b.*$/, ' ');
-    }).join(''), lang);
+    }).join(''), lang, day);
   }
   // What was named, as a thing to add.
   function asThing(f) {
@@ -743,7 +750,7 @@
     });
     // Nothing understood, but things that are not there yet are named: "un
     // pinguino", "il tutto sotto un cielo con la luna e le stelle".
-    if (!steps.length) wanted(text, lang).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
+    if (!steps.length) wanted(text, lang, scene).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
       steps.push(Object.assign({ do: 'add', place: '' }, asThing(f)));
     });
     return steps;
