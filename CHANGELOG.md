@@ -16,6 +16,7 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 
 ### Fixed
 - **Tact Art composes a scene**: the sea at the bottom, the sky at the top, things on one line in between, who is on a boat in the boat. Before, new things went to the nearest free spot.
+- **"The sea" and "a sky" always work in Tact Art.** Sometimes it answered that it had no picture for them. Places and hours are now drawn with the pictures there are: waves, moon and stars, trees, flowers. When the board is full, Tact offers to take away a star to make room.
 - Tact Art: "Hear it again" reads the words on the screen, and while you speak the box shows what is heard.
 - The pages open in the language of the browser, or in the last one chosen. The microphone listens in that language: an address without a language used to open, and to listen, in English.
 - **Signs are written in braille.** `%`, `+`, `=`, `&`, `@`, `€`, `°`, `×` and others were left as blank spaces, so a label "cocoa 70%" read "cocoa 70". Italian follows the published Italian code, English follows UEB.

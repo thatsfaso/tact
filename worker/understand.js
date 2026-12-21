@@ -19,6 +19,9 @@ const SIZES = ['small', 'medium', 'large', 'huge'];
 const BY = ['much_smaller', 'smaller', 'bit_smaller', 'bit_bigger', 'bigger', 'much_bigger'];
 const WAYS = ['left', 'right', 'up', 'down'];
 
+// Places and hours are asked for like things ("sotto un cielo", "in mare").
+const SCENERY = 'Places and hours are made of pictures and are never "lacking": the sea, a lake, a river or a beach is "wave" with "row": true; a sky or the night is "moon" and "star", by day "sun" and "cloud"; a wood is "tree_simple" twice; a meadow or a garden is "flower_simple" with "row": true; a town is "house_simple" twice. When the sentence says what is in the sky, only that.\n';
+
 // art: the page that asks can make tactile art (older pages cannot).
 export function systemPrompt(pictures, art) {
   return (
@@ -43,7 +46,7 @@ export function systemPrompt(pictures, art) {
     '"cards": [{"picture": id, "name": word, "fits": true or false, "facts": [three facts]}], up to 10 unless a number is asked for.\n\n' +
     (art ? 'For "art" add\n' +
       '"things": what is in the picture, the most important first, at most 6: [{"picture": id, "place": one of ' + PLACES.map(function (p) { return '"' + p + '"'; }).join(', ') + ', "size": "small", "medium" or "large", "on": id of another thing it stands on or floats on, "row": true for something that runs from side to side, like the sea or a line of trees}]. The same id may be used more than once ("two stars"). Leave out "place", "size", "on" and "row" when the sentence does not say and it does not matter; the sun, the moon, clouds and birds go at the top. Put in only what was asked for, do not add things.\n' +
-      '"lacking": the things asked for that no picture in the list shows, in the words of the sentence. Never replace them with something else.\n\n' : '') +
+      '"lacking": the things asked for that no picture in the list shows, in the words of the sentence. Never replace them with something else.\n' + SCENERY + '\n' : '') +
     'Pictures: use only ids from this list, each at most once' + (art ? ' (except in "art")' : '') + ', and only those that truly belong to the theme. Never two pictures of the same thing. If few belong, give few; if none does, give an empty list. Do not stretch the theme to fill the number: a wrong picture is worse than a missing one. For footballers "ball" belongs; a bell, a heart, a crown or a gift do not.\n' +
     pictures.join(' ') + '\n' +
     '"name": what the picture shows, one everyday word in the language of the sentence, lower case, no article.\n' +
@@ -134,7 +137,7 @@ export function changePrompt(pictures, board) {
     '{"do":"undo"}: back to the picture before ("torna a quella di prima", "annulla").\n\n' +
     'Places: ' + PLACES.join(', ') + '.\n' +
     'Only what was asked: never tidy up, never move or resize anything else. A change with no name is about the thing named just before it. To replace a thing, remove it and add the new one in the same place. If the sentence asks for nothing you can report, give no steps.\n' +
-    '"lacking": things asked for that no picture in the list shows, in the words of the sentence. Never replace them with something else.\n' +
+    '"lacking": things asked for that no picture in the list shows, in the words of the sentence. Never replace them with something else.\n' + SCENERY +
     'Pictures: ' + pictures.join(' ')
   );
 }

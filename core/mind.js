@@ -84,7 +84,19 @@
         return true;
       });
     }
-    if (!steps.length && !lacking.length) steps = T.art.read(text, scene, scene.language);
+    // "Mi manca il mare", with the waves in the library: what a model says it
+    // cannot draw is looked up, and with it whatever else it left out.
+    var had = lacking.length, same = function (x, y) { return x.picture === y.picture || called(x) === called(y) || called({ picture: x.picture }) === called({ picture: y.picture }); };
+    lacking = lacking.filter(function (w) { return !T.art.known(w, it); });
+    if (lacking.length < had) T.art.wanted(text, it).forEach(function (f) {
+      if (!scene.things.some(function (t) { return same(t, f); }) && !steps.some(function (o) { return o.do === 'add' && same(o, f); })) steps.push(Object.assign({ do: 'add' }, T.art.asThing(f)));
+    });
+    if (!steps.length && !lacking.length) {
+      steps = T.art.read(text, scene, it);
+      // asked for, and on the board already
+      var there = !steps.length && had && scene.things.filter(function (t) { return T.art.wanted(text, it).some(function (f) { return same(t, f); }); }).pop();
+      if (there) steps = [{ do: 'there', id: there.id }];
+    }
     return { lacking: lacking, steps: steps };
   }
 
@@ -103,7 +115,12 @@
       // "una barca di notte" asks for no picture: without a word for one, a story.
       if (!/\b(?:quadr\w*|disegn\w*|dipin\w*|pittur\w*|immagin[ei]|figur[ae]|scen[ae]|tavol[ae]|oper[ae]|arte|artistic\w*|ritratt\w*|paesaggi\w*|draw\w*|paint\w*|pictures?|images?|scenes?|art|artworks?|sketch\w*|portraits?|landscapes?|boards?)\b/.test(T.request.plain(rules.text))) { req.kind = 'story'; req.topic = ''; return req; }
       req.things = (a.things || []).filter(function (c) { return SHAPE_PATHS[c.picture]; });
-      req.lacking = a.lacking || [];
+      req.lacking = (a.lacking || []).filter(function (w) { return !T.art.known(w, lang); });
+      // what the model says it cannot draw, and Tact can
+      if (req.lacking.length < (a.lacking || []).length) T.art.things(rules.about || rules.text, lang).forEach(function (f, i, all) {
+        var name = T.art.name({ picture: f.picture }, lang), again = all.slice(0, i).some(function (o) { return o.picture === f.picture; });
+        if (again ? req.things.indexOf(all[i - 1]) >= 0 : !req.things.some(function (c) { return T.art.name({ picture: c.picture }, lang) === name; })) req.things.push(f);
+      });
       var plain = T.request.plain(rules.text).replace(/\|/g, ','), seen = {};
       req.things = req.things.map(function (c) { return heldTo(Object.assign({}, c), plain, lang); }).filter(function (c) { if (!c.some) return true; if (seen[c.picture]) return false; return (seen[c.picture] = true); });
       // Something has no picture: what nobody named is the model's stand-in for it.

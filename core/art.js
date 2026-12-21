@@ -417,6 +417,7 @@
     var find = function (id) { return s.things.filter(function (t) { return t.id === id; })[0]; };
     var update = function (list) { s.things = s.things.map(function (o) { return list.filter(function (n) { return n.id === o.id; })[0] || o; }); };
     var unclear = it ? 'Non ho capito che cosa cambiare.' : 'I did not understand what to change.';
+    var already = function (t) { return cap(call(s, t, it)) + (it ? (gender(t).many ? ' ci sono già.' : ' c\'è già.') : t.row || MANY.test(word(t, false)) ? ' are already there.' : ' is already there.'); };
     // "le onde, la luna e due stelle"
     var list = function (l) {
       var names = [];
@@ -434,11 +435,19 @@
       if (st.do === 'title') { s.title = String(st.text || '').trim(); says.push(it ? 'Il titolo ora è «' + s.title + '».' : 'The title is now “' + s.title + '”.'); continue; }
       if (st.do === 'add') {
         if (!OUT[st.picture]) return stop(it ? 'Non ho questa figura.' : 'I do not have this picture.');
+        // one sea is enough
+        var lies = st.row && s.things.filter(function (o) { return o.row && o.picture === st.picture; })[0];
+        if (lies) { if (steps.length === 1) return stop(already(lies)); says.push(already(lies)); continue; }
         // removals asked for in the same breath make room first
         var going = rest.filter(function (r) { return r.do === 'remove'; }).length, space = MAX - s.things.length + going;
-        var want = Math.max(1, Math.min(MAX, st.some ? Math.min(3, Math.max(1, space)) : st.count || 1));
+        // "some" leaves room for what else was asked for
+        var later = rest.reduce(function (a, r) { return a + (r.do === 'add' ? (r.some ? 1 : r.count || 1) : 0); }, 0);
+        var want = Math.max(1, Math.min(MAX, st.some ? Math.min(3, Math.max(1, space - later)) : st.count || 1));
         if (want > space) {
           var one = thing(st), six = it ? 'Sulla tavola stanno al massimo sei cose, di più si confondono sotto le dita.' : 'The board holds six things at most, more get confused under the fingers.';
+          // one of several stars can make room for the sea
+          var spare = space < 1 && want === 1 && !fresh.length && s.things.filter(function (o) { return !o.row && !o.on && o.picture !== st.picture && inSky(o) && twin(s, o); }).pop();
+          if (spare) return stop(six + (it ? ' Posso togliere ' + call(s, spare, it) + ' e aggiungere ' : ' I can take away ' + call(s, spare, it) + ' and add ') + named(one, it, one.row ? '' : 'a') + '.', done.concat([{ do: 'remove', id: spare.id }], steps.slice(i)));
           if (space < 1) return stop(six + (it ? ' Togline una, poi aggiungi ' : ' Take one away, then add ') + named(one, it, 'a') + '.');
           var can = []; while (can.length < space) can.push(one);
           return stop(six + (it ? ' Posso aggiungere ' : ' I can add ') + list(fresh.concat(can)) + '.' + (it ? ' Resterebbe fuori ' : ' Left out would be ') + named(one, it, 'a') + (want - space > 1 ? (it ? ' e altro' : ' and more') : '') + '.', done.concat([Object.assign({}, st, { count: space, some: false })], rest.filter(function (r) { return r.do !== 'add'; })));
@@ -448,6 +457,7 @@
       }
       if (!t) return stop(it ? 'Non trovo sulla tavola quello che dici.' : 'I cannot find that on the board.');
       var name = call(s, t, it);
+      if (st.do === 'there') return stop(already(t));
       if (st.do === 'remove') {
         s.things = s.things.filter(function (o) { return o !== t; });
         // who stood on it comes down
@@ -605,10 +615,39 @@
   }
 
   // ── Plain rules, for when no model answers ─────────────────────────────────
-  // Pictures named in a text, in order: [{ picture, at, count, many }].
+  // Words for a place or an hour are asked for like things, and are drawn with
+  // the pictures there are: the sea is the waves, a sky the moon and some stars
+  // (or the sun and a cloud, by day), a wood two trees.
+  var SCENIC = { water: /\b(?:mare|oceano|lago|laghetto|fiume|acqua|spiaggia|sea|ocean|lake|river|water|seaside|beach)\b/, wood: /\b(?:bosco|boschetto|foresta|woods?|forest)\b/,
+    meadow: /\b(?:prato|prati|giardino|meadow|garden)\b/, town: /\b(?:citta|cittadina|villaggio|city|town|village)\b/, starry: /\b(?:stellat[oaie]|starry|starlit)\b/,
+    night: /\b(?:nott[ei]|notturn[oaie]|di sera|night|nighttime)\b/, sky: /\b(?:cielo|cieli|sky|skies)\b/, day: /\b(?:di giorno|diurn[oa]|azzurr[oa]|seren[oa]|soleggiat[oa]|tramonto|alba|by day|daytime|blue|clear|sunset|sunrise)\b/, cloudy: /\b(?:nuvolos[oa]|cloudy)\b/ };
+  // Names that hold one of those words and mean something else.
+  var NOT_SCENIC = /\b(?:stell[ae]|ricci?o?|leon[ei]|cavall[oi]|cavallucci?o?|lup[oi]|mostr[oi]|frutt[oi]|conchigli[ae]) (?:di mare|marin[oaie])\b|\bsea (?:stars?|lions?|horses?|urchins?|monsters?|shells?|gulls?)\b|\b(?:buona notte|good night)\b/g;
+  function hide(p) { return p.replace(NOT_SCENIC, function (m) { return m.replace(/./g, ' '); }); }
+  // plain: the pictures already found in the whole sentence.
+  function scenery(p, plain) {
+    var out = [], put = function (key, picture, more) { out.push(Object.assign({ picture: picture, at: p.search(SCENIC[key]), count: 1, many: false, scene: true }, more)); };
+    var says = function (key) { return SCENIC[key].test(p); }, named = function (re) { return plain.some(function (f) { return re.test(f.picture); }); };
+    var lights = named(/^(?:moon|sun|star|cloud|rainbow)$/), some = { some: true };
+    if (says('water')) put('water', 'wave');
+    if (says('wood')) put('wood', 'tree_simple', { count: 2 });
+    if (says('meadow')) put('meadow', 'flower_simple', { row: true });
+    if (says('town')) put('town', 'house_simple', { count: 2 });
+    if (says('starry')) put('starry', 'star', some);
+    if (says('cloudy')) put('cloudy', 'cloud', some);
+    if (says('night')) { if (!lights) { put('night', 'moon'); if (!says('starry')) put('night', 'star', some); } }
+    else if (says('sky') && !says('starry') && !says('cloudy') && !named(SKY)) {
+      if (says('day')) { put('sky', 'sun'); put('sky', 'cloud'); } else { put('sky', 'moon'); put('sky', 'star', some); }
+    // "un cielo con stelle e simili"
+    } else if (says('sky') && !named(/^(?:moon|sun)$/) && (says('starry') || named(/^star$/)) && /\b(?:simili|e altro|and so on|and such|things like)\b/.test(p)) put('sky', 'moon');
+    else if (/\b(?:di giorno|by day|daytime|tramonto|alba|sunset|sunrise)\b/.test(p) && !lights) put('day', 'sun');
+    return out;
+  }
+  // Pictures named in a text, in order: [{ picture, at, count, many, word }], and
+  // what its places and hours are drawn with (scene: true, with row or some).
   var COUNT = { un: 1, uno: 1, una: 1, a: 1, an: 1, one: 1, due: 2, two: 2, tre: 3, three: 3, quattro: 4, four: 4 };
   function pictures(text, lang) {
-    var li = lang === 'it' ? 0 : 1, p = T.request.plain(text), found = [], KEYS = SHAPE_KEYWORDS[li ? 'en' : 'it'], map = {};
+    var li = lang === 'it' ? 0 : 1, p = hide(T.request.plain(text)), found = [], KEYS = SHAPE_KEYWORDS[li ? 'en' : 'it'], map = {};
     // a second drawing of the same thing comes after the first
     Object.keys(SHAPE_PATHS).sort(function (a, b) { return (EXTRA[a] ? 1 : 0) - (EXTRA[b] ? 1 : 0); }).forEach(function (id) {
       (KEYS[id] || []).concat([word({ picture: id }, !li)]).forEach(function (w) { w = T.request.plain(w); if (!map[w]) map[w] = id; });
@@ -617,10 +656,36 @@
     var re = /[a-z0-9]+/g, m, prev = '';
     while ((m = re.exec(p))) {
       var id = map[m[0]];
-      if (id && !found.some(function (f) { return f.picture === id; })) found.push({ picture: id, at: m.index, count: COUNT[prev] || 1, many: !!ROWS[id] && T.request.plain(ROWS[id][li]).split(' ')[0] === m[0] });
+      if (id && !found.some(function (f) { return f.picture === id; })) found.push({ picture: id, at: m.index, count: COUNT[prev] || 1, many: !!ROWS[id] && T.request.plain(ROWS[id][li]).split(' ')[0] === m[0], word: m[0] });
       prev = m[0];
     }
-    return found;
+    // "bosco" and "giardino" are also words for one tree, one flower
+    found = found.filter(function (f) { return f.picture === 'wave' ? !SCENIC.water.test(f.word) : !SCENIC.wood.test(f.word) && !SCENIC.meadow.test(f.word); });
+    scenery(p, found).forEach(function (f) { if (!found.some(function (o) { return o.picture === f.picture; })) found.push(f); });
+    return found.sort(function (a, b) { return a.at - b.at; });
+  }
+  // Can Tact draw what these words ask for? For when a model says it cannot.
+  // Every word that counts must have a picture: a rocking horse is not a horse.
+  function known(words, lang) {
+    var p = hide(T.request.plain(words)), key;
+    for (key in SCENIC) if (key !== 'day' && SCENIC[key].test(p)) return true;
+    var found = pictures(p, lang).map(function (f) { return f.word; });
+    return found.length > 0 && p.split(/[^a-z0-9]+/).every(function (w) { return !w || found.indexOf(w) >= 0 || COUNT[w] || /^(?:il|lo|la|l|i|gli|le|dei|delle|degli|del|della|con|e|ed|simil[ei]|cose|altro|the|some|with|and|of|similar|such|like|things)$/.test(w); });
+  }
+  // The pictures a change asks to have, without those it wants away: "togli la
+  // luna e le stelle | e metti il mare al posto del prato" wants the sea.
+  var AWAY = /\b(?:togli\w*|leva\w*|rimuovi\w*|cancella\w*|elimina\w*|remove|delete|take (?:away|off|out))\b/, HAVE = /\b(?:aggiung\w*|mett\w*|vogli\w*|vorrei|deve|devono|fai|fa|ci (?:vuole|vogliono)|add|put|want|should|must|with)\b/;
+  function wanted(text, lang) {
+    var away = false;
+    if (/\b(?:chiamal[oa]|intitola\w*|titolo|call it|title)\b/.test(T.request.plain(text))) return [];
+    return pictures(T.request.plain(text).replace(/\|/g, ',').split(/([,.;]+|\s(?:e|ed|and|then|poi)\s)/).map(function (part) {
+      if (AWAY.test(part)) away = true; else if (HAVE.test(part)) away = false;
+      return away ? ' ' : part.replace(/\b(?:al posto|invece|senza|instead|without|rather than)\b.*$/, ' ');
+    }).join(''), lang);
+  }
+  // What was named, as a thing to add.
+  function asThing(f) {
+    return { picture: f.picture, count: f.count, row: !!f.row || f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: f.some || (f.many && f.count < 2 && f.picture === 'star') || undefined };
   }
   function placeIn(p) {
     var r = /\b(?:in alto|in cima|top)\b/.test(p) ? 'top' : /\b(?:in basso|in fondo|bottom)\b/.test(p) ? 'bottom' : '';
@@ -635,8 +700,8 @@
     var p = T.request.plain(text), found = pictures(text, lang), out = [];
     found.forEach(function (f, i) {
       var next = found[i + 1], between = next ? p.slice(f.at, next.at) : '', tail = p.slice(f.at, next ? next.at : p.length);
-      var x = { picture: f.picture, place: placeIn(tail), row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined };
-      if (next && ONTO.test(between)) x.on = next.picture;
+      var a = asThing(f), x = { picture: f.picture, place: f.scene ? '' : placeIn(tail), row: a.row, some: a.some };
+      if (next && !next.scene && ONTO.test(between)) x.on = next.picture;
       for (var k = 0; k < (x.row ? 1 : f.count); k++) out.push(Object.assign({}, x));
     });
     return out;
@@ -646,13 +711,19 @@
   function read(text, scene, lang) {
     var p = T.request.plain(text).replace(/\|/g, ',');
     if (/\b(?:torna\w*\s+(?:a\s+)?(?:quell[ao]|com'?e?|indietro|alla)|annulla|come prima|undo|go back|put it back|as it was|previous)\b/.test(p)) return [{ do: 'undo' }];
-    var steps = [], cur = scene.things.length === 1 ? scene.things[0].id : null;
+    var steps = [], cur = scene.things.length === 1 ? scene.things[0].id : null, adding = false;
     p.split(/[,.;]+|\s+(?:e|ed|and|then|poi)\s+/).forEach(function (part) {
       if (!part.trim()) return;
       var here = pictures(part, lang), add = /\b(?:aggiung\w*|mettici|metti (?:un|uno|una|due|tre|anche)\b|add|put (?:a|an|two|three|some)\b)/.test(part);
       var old = here.map(function (f) { return scene.things.filter(function (t) { return t.picture === f.picture || word(t, true) === word({ picture: f.picture }, true); }).pop(); }).filter(Boolean)[0];
-      if (add && here.length) {
-        here.forEach(function (f) { steps.push({ do: 'add', picture: f.picture, place: placeIn(part), count: f.count, row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined, size: /\b(?:grand\w+|big|large)\b/.test(part) ? 'large' : undefined }); });
+      // "aggiungi una stella e un gatto", "togli il cielo", "togli le stelle"
+      add = here.length > 0 && (add || (adding && !old && !AWAY.test(part))); adding = add;
+      if (AWAY.test(part) && here.some(function (f) { return f.scene || f.many; })) {
+        scene.things.forEach(function (t) { if (here.some(function (f) { return f.picture === t.picture || word(t, true) === word({ picture: f.picture }, true); })) steps.push({ do: 'remove', id: t.id }); });
+        cur = null; return;
+      }
+      if (add) {
+        here.forEach(function (f) { steps.push(Object.assign({ do: 'add' }, asThing(f), { place: f.scene ? '' : placeIn(part), size: /\b(?:grand\w+|big|large)\b/.test(part) ? 'large' : undefined })); });
         cur = null; return;
       }
       // "metti la volpe sulla barca", both on the board
@@ -672,12 +743,12 @@
     });
     // Nothing understood, but things that are not there yet are named: "un
     // pinguino", "il tutto sotto un cielo con la luna e le stelle".
-    if (!steps.length) pictures(p, lang).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
-      steps.push({ do: 'add', picture: f.picture, place: '', count: f.count, row: f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: (f.many && f.count < 2 && f.picture === 'star') || undefined });
+    if (!steps.length) wanted(text, lang).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
+      steps.push(Object.assign({ do: 'add', place: '' }, asThing(f)));
     });
     return steps;
   }
 
-  T.art = { load: load, restore: restore, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
+  T.art = { load: load, restore: restore, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, known: known, wanted: wanted, asThing: asThing, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
     MAX: MAX, GAP: GAP, PLACES: Object.keys(PLACES), SIZES: Object.keys(SIZES), BY: Object.keys(BY), ROWS: Object.keys(ROWS), where: function (p, lang) { return WHERE[placeOf(p)][lang === 'it' ? 0 : 1]; }, name: function (t, lang) { return word(t, lang === 'it'); }, outline: function (p) { return OUT[p]; } };
 })();

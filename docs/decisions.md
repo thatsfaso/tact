@@ -215,9 +215,11 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 - A request that does not fit changes nothing. Tact says so and offers what would fit; the person says yes or asks for something else.
 - A model reads the sentence and answers with steps ("size, thing 2, bigger"). It never places anything and never describes the board: the words are written from the measured geometry.
 - Something with no picture in the library is named as missing, never replaced.
+- Whether a picture is missing is decided by the library, not by the model. Words for a place or an hour are drawn with the pictures there are: the sea is the waves, a sky the moon and some stars (by day the sun and a cloud), a wood two trees, a meadow a row of flowers.
 
 **Rationale:** A person who cannot see the preview has only two ways to know what the board looks like, touching it and being told. So what is told must be true, and a change nobody asked for would be found out only after hours of printing.
 **Changed on 2026-12-20:** the first version looked for the nearest free spot, and asked before adding anything that did not fit. The author asked for a fox on a boat, then for the sea, the moon and the stars, and got waves beside the boat and a star as large as the fox.
+**Changed on 2026-12-21:** the same model, given the same sentence, once drew the sea and the sky and once answered that it had no picture for them. What a model says it lacks is now looked up.
 **Rejected:** Pictures drawn by a model from text: they would need the same checks as the library, one by one. Shrinking things in silence to make them fit.
 **Still open:** Whether 4 mm and six things are right under the fingers; nobody has touched a board yet. Boards in more than one height.
 
