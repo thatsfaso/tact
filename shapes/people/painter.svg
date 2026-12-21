@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: painter | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 44,34 Q 40,8 84,8 Q 124,12 120,34 Z" fill="#000000"/>
+<circle cx="96" cy="6" r="6" fill="#000000"/>
+<circle cx="82" cy="50" r="24" fill="#000000"/>
+<rect x="50" y="78" width="64" height="70" rx="12" fill="#000000"/>
+<rect x="52" y="140" width="25" height="54" rx="6" fill="#000000"/>
+<rect x="87" y="140" width="25" height="54" rx="6" fill="#000000"/>
+<path d="M 108,88 L 146,72" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 142,88 L 162,34" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 152,36 L 176,42 L 178,4 Q 156,14 152,36 Z" fill="#000000"/>
+<path d="M 56,88 L 34,112" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 4,112 Q 8,82 40,90 Q 66,100 60,130 Q 52,160 26,154 Q 0,146 4,112 Z" fill="#000000"/>
+<circle cx="22" cy="112" r="7" fill="#ffffff"/>
+<circle cx="40" cy="108" r="7" fill="#ffffff"/>
+<circle cx="24" cy="136" r="7" fill="#ffffff"/>
+</svg>

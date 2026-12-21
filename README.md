@@ -175,7 +175,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 | Story generation | Several hosted models raced behind a key-holding proxy, then an in-browser model over WebGPU, then the reader's own words | a second or two on any device, and still works when the cloud does not |
 | braille | Grade 1 rules for IT + EN, signs included, checked against liblouis and the published Italian code | offline, matches the reference cell for cell |
 | Games, labels, cards | One [tactile document format](docs/tactile-document.md) for all | a new product only describes its pieces and gets every output |
-| Illustration | 431 hand-drawn filled silhouettes, whole-word bilingual matching | tactile-legible, not decorative clip art |
+| Illustration | 452 hand-drawn filled silhouettes, whole-word bilingual matching | tactile-legible, not decorative clip art |
 | Page geometry | One shared coordinate system (mm) for preview and export | preview matches print, exactly |
 | 3D export | Hand-rolled binary STL writer, closed solids checked by tests | no dependency, full control over dot and picture geometry |
 | Other outputs | PDF for swell paper, BRF for embossers | a home without a 3D printer is not left out |
@@ -190,7 +190,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 - [x] In-browser story generation with adaptive model selection and a real (non-demo) offline fallback
 - [x] Grade 1 braille translation, Italian and English
 - [x] True-to-scale page preview and matching binary STL export
-- [x] 431-shape hand-drawn tactile illustration library (filled silhouettes)
+- [x] 452-shape hand-drawn tactile illustration library (filled silhouettes)
 - [x] Optional contracted English (UEB Grade 2), braille page numbers, BRF files
 - [x] Memory games, labels and collectible cards from one sentence, with STL, swell-paper PDF and BRF
 - [ ] Test prints of the 2 mm page, the games, the labels and the cards

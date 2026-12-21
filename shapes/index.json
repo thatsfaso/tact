@@ -3526,7 +3526,6 @@
    "tags": [
     "doctor",
     "doctors",
-    "nurse",
     "people"
    ],
    "description": "Filled tactile silhouette of: doctor. Flat view, drawn by hand.",
@@ -3543,6 +3542,7 @@
    "tags": [
     "cook",
     "chef",
+    "cooks",
     "baker",
     "people"
    ],
@@ -7347,6 +7347,356 @@
    ],
    "description": "Filled tactile silhouette of: fridge. Flat view, drawn by hand.",
    "natural_width_mm": 31,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "teacher",
+   "file": "people/teacher.svg",
+   "category": "people",
+   "tags": [
+    "teacher",
+    "teachers",
+    "professor",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: teacher. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "farmer",
+   "file": "people/farmer.svg",
+   "category": "people",
+   "tags": [
+    "farmer",
+    "farmers",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: farmer. Flat view, drawn by hand.",
+   "natural_width_mm": 43,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "mail_carrier",
+   "file": "people/mail_carrier.svg",
+   "category": "people",
+   "tags": [
+    "mail",
+    "carrier",
+    "postman",
+    "mailman",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: mail carrier. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "police_officer",
+   "file": "people/police_officer.svg",
+   "category": "people",
+   "tags": [
+    "police",
+    "officer",
+    "policeman",
+    "policewoman",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: police officer. Flat view, drawn by hand.",
+   "natural_width_mm": 38,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "hairdresser",
+   "file": "people/hairdresser.svg",
+   "category": "people",
+   "tags": [
+    "hairdresser",
+    "barber",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: hairdresser. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 49,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "builder",
+   "file": "people/builder.svg",
+   "category": "people",
+   "tags": [
+    "builder",
+    "builders",
+    "bricklayer",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: builder. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "painter",
+   "file": "people/painter.svg",
+   "category": "people",
+   "tags": [
+    "painter",
+    "painters",
+    "artist",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: painter. Flat view, drawn by hand.",
+   "natural_width_mm": 45,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "singer",
+   "file": "people/singer.svg",
+   "category": "people",
+   "tags": [
+    "singer",
+    "singers",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: singer. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "guitarist",
+   "file": "people/guitarist.svg",
+   "category": "people",
+   "tags": [
+    "guitarist",
+    "musician",
+    "musicians",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: guitarist. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "gardener",
+   "file": "people/gardener.svg",
+   "category": "people",
+   "tags": [
+    "gardener",
+    "gardeners",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: gardener. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "fisherman",
+   "file": "people/fisherman.svg",
+   "category": "people",
+   "tags": [
+    "fisherman",
+    "angler",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: fisherman. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "photographer",
+   "file": "people/photographer.svg",
+   "category": "people",
+   "tags": [
+    "photographer",
+    "photographers",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: photographer. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "waiter",
+   "file": "people/waiter.svg",
+   "category": "people",
+   "tags": [
+    "waiter",
+    "waiters",
+    "waitress",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: waiter. Flat view, drawn by hand.",
+   "natural_width_mm": 48,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "mechanic",
+   "file": "people/mechanic.svg",
+   "category": "people",
+   "tags": [
+    "mechanic",
+    "mechanics",
+    "plumber",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: mechanic. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "scientist",
+   "file": "people/scientist.svg",
+   "category": "people",
+   "tags": [
+    "scientist",
+    "scientists",
+    "chemist",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: scientist. Flat view, drawn by hand.",
+   "natural_width_mm": 47,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "sailor",
+   "file": "people/sailor.svg",
+   "category": "people",
+   "tags": [
+    "sailor",
+    "sailors",
+    "captain",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: sailor. Flat view, drawn by hand.",
+   "natural_width_mm": 40,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "diver",
+   "file": "people/diver.svg",
+   "category": "people",
+   "tags": [
+    "diver",
+    "divers",
+    "scuba",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: diver. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 46,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "miner",
+   "file": "people/miner.svg",
+   "category": "people",
+   "tags": [
+    "miner",
+    "miners",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: miner. Flat view, drawn by hand.",
+   "natural_width_mm": 49,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "judge",
+   "file": "people/judge.svg",
+   "category": "people",
+   "tags": [
+    "judge",
+    "judges",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: judge. Flat view, drawn by hand.",
+   "natural_width_mm": 46,
+   "natural_height_mm": 50,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "carpenter",
+   "file": "people/carpenter.svg",
+   "category": "people",
+   "tags": [
+    "carpenter",
+    "carpenters",
+    "woodworker",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: carpenter. Flat view, drawn by hand.",
+   "natural_width_mm": 50,
+   "natural_height_mm": 47,
+   "has_fill": true,
+   "source_url": "",
+   "license": "CC0"
+  },
+  {
+   "name": "nurse",
+   "file": "people/nurse.svg",
+   "category": "people",
+   "tags": [
+    "nurse",
+    "nurses",
+    "people"
+   ],
+   "description": "Filled tactile silhouette of: nurse. Flat view, drawn by hand.",
+   "natural_width_mm": 39,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",

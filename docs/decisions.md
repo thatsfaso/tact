@@ -240,8 +240,8 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Rejected:** Letting a model turn photos and paintings into line drawings, or describe the work: both are decisions for a person, and would send the drawing to a service.
 **Still open:** Whether 2.5 and 3 mm are right for a drawing explored for the first time; no one has touched one yet. Works larger than one board.
 
-### D037 - 431 pictures
-**Decision:** The library grows from 132 to 431 pictures, drawn by hand in the same style: animals, people and trades, parts of the body, nature, buildings, vehicles, food, everyday objects. Each brings its own words, its plurals and its natural size (`MORE_PICTURES` in `core/pictures.js`).
+### D037 - 452 pictures
+**Decision:** The library grows from 132 to 452 pictures, drawn by hand in the same style: animals, people and trades, parts of the body, nature, buildings, vehicles, food, everyday objects. Each brings its own words, its plurals and its natural size (`MORE_PICTURES` in `core/pictures.js`).
 **Rationale:** On a page where anything can be asked for, a library is felt through what it lacks. The author asked for a giraffe near a tree under the moon and got the tree and the moon.
 - Names of two words are one thing ("stella marina", "cavallo a dondolo").
 - When a model draws something else in place of a picture the library has (a person for a pirate), the picture that was named is used. A thing the model leaves out without saying so is named as missing.
@@ -256,7 +256,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 
 ## Resolved (were pending)
 
-- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (431 shapes, D030 and D037).
+- **P001 — Shape library format:** DONE. `docs/shape-library-format.md` + `shapes/index.json` (452 shapes, D030 and D037).
 - **P002 — Page format specification:** DONE. `docs/page-format-spec.md` v4.1 (picture in the top-right corner, see D023).
 - **P003 — STL geometry specification:** DONE. `docs/stl-geometry-spec.md`; implemented in `core/print.js`.
 
@@ -267,7 +267,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 The whole pipeline (STT → generate → Braille → layout → STL) is implemented **in the browser** (`index.html` and `core/`), not as Python modules. The original Python-CLI order below is now optional/secondary future scope.
 
 1. ✅ `docs/shape-library-format.md`, `docs/page-format-spec.md`, `docs/stl-geometry-spec.md`
-2. ✅ `shapes/index.json` + shape library (431 SVGs)
+2. ✅ `shapes/index.json` + shape library (452 SVGs)
 3. ✅ Braille translation (Grade 1 in the page, D026; optional Grade 2, D025)
 4. ✅ STL generator (browser JS, binary)
 5. ✅ Layout engine (browser JS, `window.TACT_LAYOUT`, D023)

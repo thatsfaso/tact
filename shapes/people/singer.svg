@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: singer | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="78" cy="40" r="26" fill="#000000"/>
+<path d="M 60,72 L 96,72 L 118,156 L 38,156 Z" fill="#000000"/>
+<rect x="50" y="150" width="17" height="44" rx="5" fill="#000000"/>
+<rect x="88" y="150" width="17" height="44" rx="5" fill="#000000"/>
+<path d="M 62,82 L 24,56 L 18,20" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96,84 L 132,100" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="136" cy="52" r="17" fill="#000000"/>
+<path d="M 142,66 L 150,190" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 126,190 L 178,190" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

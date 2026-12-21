@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: judge | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="74" cy="42" r="24" fill="#000000"/>
+<circle cx="46" cy="40" r="13" fill="#000000"/>
+<circle cx="102" cy="40" r="13" fill="#000000"/>
+<circle cx="48" cy="60" r="12" fill="#000000"/>
+<circle cx="100" cy="60" r="12" fill="#000000"/>
+<circle cx="74" cy="18" r="16" fill="#000000"/>
+<path d="M 46,76 L 102,76 Q 126,118 128,194 L 20,194 Q 22,118 46,76 Z" fill="#000000"/>
+<path d="M 62,78 L 86,78 L 78,122 L 70,122 Z" fill="#ffffff"/>
+<path d="M 104,88 L 126,104" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 126,104 L 164,136" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142" y="122" width="54" height="30" rx="6" fill="#000000" transform="rotate(-50 169 137)"/>
+<rect x="136" y="182" width="62" height="12" rx="5" fill="#000000"/>
+</svg>

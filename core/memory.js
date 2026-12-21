@@ -75,6 +75,8 @@
       shapes: ['sun', 'moon', 'star', 'cloud', 'rocket', 'rainbow', 'airplane', 'kite', 'snowflake', 'bird_flying'] },
     { id: 'vehicles', name: ['mezzi di trasporto', 'vehicles'], stems: ['mezz', 'trasport', 'veicol', 'viagg', 'vehicle', 'transport', 'travel'],
       shapes: ['car_simple', 'bicycle', 'airplane', 'train_simple', 'rocket', 'boat_sailboat', 'bus', 'truck', 'helicopter', 'tractor', 'ship', 'motorcycle', 'submarine'] },
+    { id: 'jobs', name: ['mestieri', 'jobs'], stems: ['mestier', 'profession', 'job', 'occupation'],
+      shapes: ['teacher', 'doctor', 'chef', 'firefighter', 'farmer', 'mail_carrier', 'police_officer', 'hairdresser', 'builder', 'painter', 'gardener', 'waiter', 'mechanic', 'scientist'] },
     { id: 'sport', name: ['sport', 'sport'], stems: ['sport', 'calci', 'tennis', 'basket', 'palestr', 'atlet', 'olimpi', 'football', 'soccer', 'gym'],
       shapes: ['ball', 'racket', 'whistle', 'jersey', 'goal', 'trophy', 'sneaker', 'hoop', 'medal', 'bowling_pin', 'roller_skate', 'bicycle'] },
     { id: 'school', name: ['scuola', 'school'], stems: ['scuol', 'scolast', 'cancelleri', 'school', 'classroom', 'stationer'],

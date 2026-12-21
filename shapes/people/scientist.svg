@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: scientist | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="72" cy="38" r="26" fill="#000000"/>
+<circle cx="50" cy="24" r="13" fill="#000000"/>
+<circle cx="72" cy="14" r="14" fill="#000000"/>
+<circle cx="94" cy="24" r="13" fill="#000000"/>
+<path d="M 46,70 L 98,70 L 112,156 L 32,156 Z" fill="#000000"/>
+<path d="M 72,88 L 72,152" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="46" y="150" width="20" height="44" rx="5" fill="#000000"/>
+<rect x="80" y="150" width="20" height="44" rx="5" fill="#000000"/>
+<path d="M 50,82 L 18,124" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 96,82 L 134,102" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142" y="44" width="22" height="50" rx="3" fill="#000000"/>
+<rect x="134" y="36" width="38" height="13" rx="5" fill="#000000"/>
+<path d="M 142,84 L 164,84 L 194,148 Q 196,162 182,162 L 124,162 Q 110,162 112,148 Z" fill="#000000"/>
+<circle cx="142" cy="134" r="8" fill="#ffffff"/>
+<circle cx="166" cy="140" r="7" fill="#ffffff"/>
+<circle cx="154" cy="112" r="6" fill="#ffffff"/>
+</svg>

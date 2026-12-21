@@ -199,6 +199,17 @@
       return { shape: c.picture, name: word ? word[lang === 'it' ? 0 : 1] : c.name,
         facts: known ? known[lang] : T.cards.fitFacts(c.facts || [], lang), written: !known && (c.facts || []).length > 0 };
     }).filter(function (c) { return T.cards.fitName(c.name, lang); });
+    // A thin answer on a theme Tact has a list for ("mestieri": a doctor and two
+    // cars) keeps what belongs and is filled up from the list. Cards keep what
+    // the model gives: their facts are written with them.
+    var theme = a.kind === 'memory' && !rules.count && req.cards.length < 8 && T.memory.THEMES.filter(function (th) {
+      var topic = T.request.plain(rules.topic || a.title || '').replace(/^(?:(?:il|lo|la|i|gli|le|the|sui|sugli|sulle|sul|sulla)\s+|l')/, '').trim();
+      return th.name.some(function (x) { return T.request.plain(x) === topic; });   // the theme itself, not "calciatori" for sport
+    })[0];
+    if (theme) {
+      req.cards = req.cards.filter(function (c) { return theme.shapes.indexOf(c.shape) >= 0; });
+      theme.shapes.forEach(function (s) { if (req.cards.length < Math.min(8, theme.shapes.length) && !req.cards.some(function (c) { return c.shape === s; })) req.cards.push({ shape: s, name: T.memory.WORDS[s][lang === 'it' ? 0 : 1], facts: [] }); });
+    }
     // One or two pairs are not a game, unless that is what was asked for.
     var n = req.cards.length, asked = rules.count && (rules.count.unit === 'cards' ? Math.ceil(rules.count.n / 2) : rules.count.n);
     if (a.kind === 'memory' && n && n < 3 && !(asked && asked <= n)) { req.few = n; req.cards = []; }

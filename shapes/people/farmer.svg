@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: farmer | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<path d="M 58,30 Q 60,4 86,4 Q 112,4 114,30 Z" fill="#000000"/>
+<ellipse cx="86" cy="32" rx="56" ry="9" fill="#000000"/>
+<circle cx="86" cy="50" r="24" fill="#000000"/>
+<rect x="54" y="78" width="64" height="70" rx="12" fill="#000000"/>
+<rect x="74" y="78" width="24" height="26" rx="3" fill="#ffffff"/>
+<rect x="56" y="140" width="25" height="54" rx="6" fill="#000000"/>
+<rect x="91" y="140" width="25" height="54" rx="6" fill="#000000"/>
+<path d="M 60,88 L 30,134" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 112,88 L 152,104" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160,60 L 160,194" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 136,14 L 136,58 L 184,58 L 184,14" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160,14 L 160,60" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -72,6 +72,8 @@ r = way('un memory con 2 coppie di frutta', { kind: 'memory', language: 'it', ti
 eq([r.made.ok, r.made.pairs], [true, 2], 'two pairs, asked for');
 r = way('un memory con gli animali che parlano', { kind: 'memory', language: 'it', title: 'animali che parlano', cards: [] });
 eq(r.made.ok, false, 'the model finds no picture but the rules make something else');
+r = way('fammi un memory sui mestieri', { kind: 'memory', language: 'it', title: 'mestieri', cards: [{ picture: 'doctor', name: 'dottore' }, { picture: 'fire_truck', name: 'camion' }, { picture: 'police_car', name: 'auto' }] });
+eq([r.made.ok, r.made.pairs, r.req.cards.slice(0, 3).map(c => c.shape)], [true, 8, ['doctor', 'teacher', 'chef']], 'a thin answer on a theme Tact knows');
 r = way('fammi un memory', { kind: 'memory', language: 'it', title: '', cards: [] });
 eq([r.made.ok, r.made.reason], [false, 'no_topic'], 'a game with no theme');
 // Every picture of the library can be on a card, also with a long name.

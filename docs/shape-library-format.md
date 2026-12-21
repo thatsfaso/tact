@@ -136,7 +136,7 @@ Every SVG must include this comment block as the second line (after `<svg ...>`)
 | `music` | Instruments, microphone, note |
 | `objects` | Hats, books, crowns, food, tools, toys, magic wand, sword, lantern, gift… |
 
-### Current catalogue (431 shapes)
+### Current catalogue (452 shapes)
 
 The library shipped with TACT is **hand-crafted filled silhouettes** (quality bar: the cat). It was expanded from a study of the most-cited subjects in children's fairy/bedtime stories. `shapes/index.json` is authoritative; `shapes/{category}/{name}.svg` are the files.
 

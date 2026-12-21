@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<!-- TACT shape: teacher | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
+<circle cx="40" cy="40" r="23" fill="#000000"/>
+<path d="M 20,68 L 60,68 L 74,144 L 6,144 Z" fill="#000000"/>
+<rect x="20" y="138" width="16" height="54" rx="5" fill="#000000"/>
+<rect x="46" y="138" width="16" height="54" rx="5" fill="#000000"/>
+<path d="M 56,78 L 104,84" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="100" y="24" width="96" height="88" rx="5" fill="#000000"/>
+<path d="M 118,48 L 178,48" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 118,70 L 160,70" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="112" y="108" width="13" height="84" rx="4" fill="#000000"/>
+<rect x="171" y="108" width="13" height="84" rx="4" fill="#000000"/>
+</svg>
