@@ -246,6 +246,7 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 - Names of two words are one thing ("stella marina", "cavallo a dondolo").
 - When a model draws something else in place of a picture the library has (a person for a pirate), the picture that was named is used. A thing the model leaves out without saying so is named as missing.
 - Only pictures that can be the subject of a story choose the picture of a story page.
+- A model gets the whole list, sorted by kind, only when it has to choose for a theme (games and cards). Otherwise it gets the common pictures and those the sentence names: with the whole list every time, the free allowance ran out after three requests and the answers were slower.
 
 **Rejected:** Icon sets with a free licence: their lines and gaps are made for the eye, and each would need redrawing. Pictures drawn on the spot by a model (D034).
 **Still open:** The check by someone who does not know the names (D030) has not been done on the new pictures, nor has anyone touched them.

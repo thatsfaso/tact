@@ -16,12 +16,23 @@
   var T = window.TACT;
   var WAIT = 15000;
 
-  function ask(body) {
+  // The pictures a model gets to choose from. All of them, animals with animals
+  // and food with food, only when it has to choose for a theme: the list is long
+  // and the free allowance is counted in words. Otherwise the common ones and
+  // those the sentence names, which Tact finds by itself.
+  function choices(text, lang, scene) {
+    var all = Object.keys(SHAPE_PATHS), kind = function (p) { return SHAPE_PATHS[p].split('/')[0]; };
+    var plain = T.request.plain(text), theme = !scene && (/^(?:memory|cards)$/.test(T.request.read(text, lang).kind) || /\b(?:gioc\w*|copp?i\w*|cart[ae]|figurin\w*|games?|pairs?|match\w*|cards?)\b/.test(plain));
+    if (theme) return all.map(function (p, i) { return [kind(p), i, p]; }).sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]; }).map(function (x) { return x[2]; });
+    var named = T.art.pictures(text, lang).map(function (f) { return f.picture; }).concat((scene ? scene.things : []).map(function (t) { return t.picture; }));
+    return all.filter(function (p) { return !MORE_PICTURES[p] || named.indexOf(p) >= 0; });
+  }
+  function ask(body, scene) {
     if (!T.cloudEndpoint) return Promise.reject(new Error('cloud-disabled'));
     var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, WAIT);
     return fetch(T.cloudEndpoint + '/understand', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-      body: JSON.stringify(Object.assign({ pictures: Object.keys(SHAPE_PATHS) }, body))
+      body: JSON.stringify(Object.assign({ pictures: choices(body.text, body.lang, scene) }, body))
     }).then(function (r) {
       if (!r.ok) throw new Error('understand-http-' + r.status);
       return r.json();
@@ -35,7 +46,7 @@
   }
   function change(text, scene) {
     var board = scene.things.map(function (t) { return { picture: SHAPE_PATHS[t.picture] ? t.picture : 'boat_small', place: T.art.placeOf(t), size: t.size < 34 ? 'small' : t.size < 58 ? 'medium' : 'large', row: t.row, on: t.on ? scene.things.findIndex(function (o) { return o.id === t.on; }) + 1 : undefined }; });
-    return ask({ text: text, lang: scene.language, board: board }).then(function (a) {
+    return ask({ text: text, lang: scene.language, board: board }, scene).then(function (a) {
       if (!Array.isArray(a.steps)) throw new Error('change-empty');       // a service that does not know boards yet
       return toSteps(a, scene, text);
     });
@@ -141,11 +152,13 @@
           && !(a.lacking || []).some(function (x) { return T.request.plain(x).indexOf(w) >= 0; }) && !T.art.pictures(rules.text, lang).some(function (f) { return String(f.word || '').split(' ').indexOf(w) >= 0; })) req.lacking.push(w);
       });
       // what the model says it cannot draw, and Tact can
-      // or drew as something else: "un pirata su una nave", a person on a boat
-      var calls = T.art.pictures(rules.about || rules.text, lang).filter(function (f) { return !f.scene; }).map(function (f) { return T.art.name({ picture: f.picture }, lang); });
-      var drawn = req.things.map(function (c) { return T.art.name({ picture: c.picture }, lang); });
-      var other = calls.some(function (n) { return drawn.indexOf(n) < 0; }) && drawn.some(function (n) { return calls.indexOf(n) < 0; });
-      if (other || (a.lacking || []).some(function (w) { return T.art.known(w, lang); })) T.art.things(rules.about || rules.text, lang).forEach(function (f, i, all) {
+      // or left out, or drew as something else: "un pirata su una nave", a
+      // person on a boat
+      var calls = T.art.wanted(rules.about || rules.text, lang).filter(function (f) { return !f.scene; }).map(function (f) { return T.art.name({ picture: f.picture }, lang); });
+      var want = T.art.wanted(rules.about || rules.text, lang), drawn = req.things.map(function (c) { return T.art.name({ picture: c.picture }, lang); });
+      var lost = calls.some(function (n) { return drawn.indexOf(n) < 0; }), other = lost && drawn.some(function (n) { return calls.indexOf(n) < 0; });
+      if (lost || (a.lacking || []).some(function (w) { return T.art.known(w, lang); })) T.art.things(rules.about || rules.text, lang).forEach(function (f, i, all) {
+        if (!f.own && !want.some(function (x) { return x.picture === f.picture; })) return;   // "senza la luna"
         var name = T.art.name({ picture: f.picture }, lang), again = all.slice(0, i).some(function (o) { return o.picture === f.picture; });
         if (again ? req.things.indexOf(all[i - 1]) >= 0 : !req.things.some(function (c) { return T.art.name({ picture: c.picture }, lang) === name; })) req.things.push(f);
       });
@@ -187,5 +200,5 @@
     return req;
   }
 
-  T.mind = { understand: understand, change: change, toSteps: toSteps, toRequest: toRequest };
+  T.mind = { understand: understand, change: change, choices: choices, toSteps: toSteps, toRequest: toRequest };
 })();

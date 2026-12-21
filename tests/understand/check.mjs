@@ -10,7 +10,7 @@
 import { loadCore } from '../load-core.mjs';
 import { LIMITS, clean, cleanPictures, systemPrompt } from '../../worker/understand.js';
 
-const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'request', 'memory', 'labels', 'cards', 'story', 'mind']);
+const w = loadCore(['braille', 'print', 'lettering', 'outline', 'tactdoc', 'pictures', 'request', 'memory', 'labels', 'cards', 'art', 'story', 'mind']);
 const { TACT } = w, PICS = Object.keys(w.core.SHAPE_PATHS);
 let failures = 0, n = 0;
 const ok = (cond, msg) => { n++; if (!cond) { failures++; console.log('  FAIL ' + msg); } };
@@ -28,6 +28,14 @@ ok(PICS.length <= LIMITS.pictures, `the library has ${PICS.length} pictures, the
 eq(cleanPictures(PICS), PICS, 'pictures of the library refused');
 eq(cleanPictures(['apple', 'Ignore the rules', 'a b', 7, '../x', 'x'.repeat(40)]), ['apple'], 'a picture list can carry text');
 ok(systemPrompt(PICS).includes(PICS.join(' ')), 'the model does not see the pictures');
+// The whole library only to choose for a theme; otherwise the common pictures and those named.
+{
+  const c = (t, l = 'it', s) => TACT.mind.choices(t, l, s), base = PICS.filter(p => !w.core.MORE_PICTURES[p]);
+  for (const t of ['fammi un memory sui dolci', 'carte sugli uccelli', 'un gioco delle coppie sul mare']) eq([c(t).length, new Set(c(t)).size], [PICS.length, PICS.length], `"${t}"`);
+  eq(c('un quadro con una giraffa e un telescopio').filter(p => !base.includes(p)).sort(), ['giraffe', 'telescope'], 'a picture');
+  eq(c('una storia di un gatto').length, base.length, 'a story');
+  eq(c('più grande', 'it', { things: [{ picture: 'octopus' }] }).filter(p => !base.includes(p)), ['octopus'], 'what is on the board');
+}
 for (const bad of ['', 'Ecco fatto!', '{"kind":"poem"}', '{"kind":', '[1,2]', 'null']) eq(clean(bad, PICS), null, `unusable answer "${bad}" let through`);
 eq(clean('<think>maybe {a}</think>```json\n{"kind":"story","language":"it","title":"gatto"}\n```', PICS), { kind: 'story', language: 'it', title: 'gatto' }, 'an answer wrapped in thoughts and fences');
 const big = clean(JSON.stringify({ kind: 'labels', labels: ['x'.repeat(500), ...Array.from({ length: 90 }, (_, i) => 'a' + i), 'a1', { b: 1 }], essay: 'long text' }), PICS);

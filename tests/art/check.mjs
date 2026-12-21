@@ -268,6 +268,7 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
   eq(way('un quadro con un ornitorinco vicino ad un albero', [{ picture: 'tree_simple' }], []).lacking, [], 'a thing the title does not name');
   { const q = T.mind.toRequest({ kind: 'art', language: 'it', title: 'ornitorinco albero luna', things: [{ picture: 'tree_simple' }, { picture: 'moon' }], lacking: [] }, T.request.read('un quadro con un ornitorinco vicino ad un albero sotto la luna', 'it')); eq([q.lacking, q.topic], [['ornitorinco'], ''], 'a thing left out in silence'); }
   for (const [text, list, lacking, want] of [['un quadro con un pirata su una nave e un pappagallo', [{ picture: 'person_standing', on: 'boat_sailboat' }, { picture: 'boat_sailboat' }, { picture: 'parrot' }, { picture: 'wave', row: true }], [], 'parrot pirate ship wave'],
+    ['un quadro con un pirata su una nave e un pappagallo', [{ picture: 'pirate' }, { picture: 'parrot' }], [], 'parrot pirate ship wave'], ['un quadro con un gatto senza la luna', [{ picture: 'cat_sitting' }], [], 'cat_sitting'],
     ['un quadro con un polpo e un sottomarino', [{ picture: 'whale' }, { picture: 'boat_sailboat' }], ['polpo', 'sottomarino'], 'octopus submarine'], ['un quadro con un vecchio veliero', [{ picture: 'boat_small' }], [], 'boat_small wave']])
     eq(way(text, list, lacking).things.map(t => t.picture).sort().join(' '), want, `"${text}", drawn as something else`);
   // and in a first sentence
