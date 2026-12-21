@@ -98,6 +98,8 @@
     }
     var wants = T.art.wanted(text, it, scene);
     steps = lit(steps, wants);
+    // a sea or a sun nobody named ("aggiungine un'altra" names nothing: it stays)
+    if (wants.length) steps = steps.filter(function (o) { return o.do !== 'add' || !(o.picture === 'wave' || LIGHT.test(o.picture)) || wants.some(function (f) { return f.picture === o.picture; }) || scene.things.some(function (t) { return t.picture === o.picture; }); });
     if (steps.some(function (o) { return o.do === 'add'; }) || a.steps.length > steps.length) missing(steps.concat(scene.things), wants).forEach(function (f) { steps.push(Object.assign({ do: 'add' }, T.art.asThing(f))); });
     // "Mi manca il mare", with the waves in the library: what a model says it
     // cannot draw is looked up, and with it whatever else it left out.
@@ -112,7 +114,7 @@
       var there = !steps.length && had && scene.things.filter(function (t) { return wants.some(function (f) { return same(t, f); }); }).pop();
       if (there) steps = [{ do: 'there', id: there.id }];
     }
-    return { lacking: lacking, steps: steps };
+    return { lacking: lacking, steps: T.art.withSea(steps, text, scene.things) };
   }
 
   // rules: what core/request.js read in the same sentence.
@@ -141,12 +143,15 @@
       var sky = T.art.pictures(rules.about || rules.text, lang);
       req.things = lit(req.things, sky);
       missing(req.things, sky).forEach(function (f) { var t = T.art.asThing(f); delete t.count; req.things.push(t); });
+      // and a sea or a sun nobody named: only a boat brings the sea with it
+      req.things = req.things.filter(function (c) { return !(c.picture === 'wave' || LIGHT.test(c.picture)) || c.own || sky.some(function (f) { return f.picture === c.picture; }); });
+      req.things = T.art.withSea(req.things, rules.about || rules.text);
       // Something has no picture: what nobody named is the model's stand-in for it.
       if (req.lacking.length) {
         var gone = req.lacking.map(T.request.plain).join(' ').split(' '), name = T.request.plain(req.topic).split(/[^a-z0-9]+/);
         if (name.some(function (w) { return w.length > 2 && gone.indexOf(w) >= 0; })) req.topic = '';   // no title for what is not there
         var said = T.art.pictures(rules.text, lang).map(function (f) { return T.art.name(f, lang); });
-        req.things = req.things.filter(function (c) { return said.indexOf(T.art.name(c, lang)) >= 0 || said.indexOf(T.art.name({ picture: c.picture }, lang)) >= 0; });
+        req.things = req.things.filter(function (c) { return c.own || said.indexOf(T.art.name(c, lang)) >= 0 || said.indexOf(T.art.name({ picture: c.picture }, lang)) >= 0; });
       }
       return req;
     }

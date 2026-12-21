@@ -367,6 +367,7 @@
     while (list.length && !(made = compose(list))) { var gone = list.pop(); out.unshift(gone); list.forEach(function (t) { if (t.on === gone.id) t.on = null; }); }
     scene.things = made || [];
     var said = describe(scene);
+    if (asked.some(function (x) { return x.a.own && scene.things.some(function (t) { return t.id === x.t.id; }); })) said += ' ' + ownSea(it);
     if (out.length) said += ' ' + (it ? 'Non c\'era posto per ' : 'There was no room for ') + out.map(function (t) { return named(t, it, 'a'); }).join(', ') + '.';
     return { scene: scene, said: said, left_out: out.map(function (t) { return t.picture; }) };
   }
@@ -549,7 +550,7 @@
       if (fresh.length) says.unshift((it ? 'Ho aggiunto ' : 'I added ') + list(fresh) + '.');
       var old = s.things.filter(function (t) { return scene.things.some(function (o) { return o.id === t.id; }); });
       if (old.length) says.push(it ? (fresh.length ? 'Per farci stare tutto bene ho ricomposto il quadro.' : 'Ho ricomposto il quadro.') : (fresh.length ? 'To fit it all in I laid the picture out again.' : 'I laid the picture out again.'));
-      return { scene: s, said: says.concat(describe(s)).join(' '), refused: false, offer: null };
+      return { scene: s, said: says.concat(describe(s), steps.some(function (x) { return x.own; }) ? ownSea(it) : []).join(' '), refused: false, offer: null };
     }
     fresh.map(function (t) { return find(t.id); }).sort(function (a, b) { return a.x - b.x; }).forEach(function (t, i, all) { says.push((it ? 'Ho aggiunto ' : 'I added ') + named(t, it, all.slice(0, i).concat(scene.things).some(function (o) { return o.picture === t.picture; }) ? 'other' : 'a') + ', ' + whereSays(t, it) + (sizeSays(t, it) ? ', ' + sizeSays(t, it) : '') + '.'); });
     // One sentence for each thing that was already there and is now different.
@@ -624,7 +625,7 @@
   // Words for a place or an hour are asked for like things, and are drawn with
   // the pictures there are: the sea is the waves, a sky the moon and some stars
   // (or the sun and a cloud, by day), a wood two trees.
-  var SCENIC = { water: /\b(?:mare|oceano|lago|laghetto|fiume|acqua|spiaggia|sea|ocean|lake|river|water|seaside|beach)\b/, wood: /\b(?:bosco|boschetto|foresta|woods?|forest)\b/,
+  var SCENIC = { water: /\b(?:mare|oceano|lago|laghetto|fiume|acqua|spiaggia|stagno|laguna|sea|ocean|lake|river|water|seaside|beach|pond|lagoon|harbou?r)\b/, wood: /\b(?:bosco|boschetto|foresta|woods?|forest)\b/,
     meadow: /\b(?:prato|prati|giardino|meadow|garden)\b/, town: /\b(?:citta|cittadina|villaggio|city|town|village)\b/, starry: /\b(?:stellat[oaie]|starry|starlit)\b/,
     night: /\b(?:nott[ei]|notturn[oaie]|di sera|night|nighttime)\b/, sky: /\b(?:cielo|cieli|sky|skies)\b/, day: /\b(?:di giorno|diurn[oa]|azzurr[oa]|seren[oa]|soleggiat[oa]|tramonto|alba|by day|daytime|blue|clear|sunset|sunrise)\b/, cloudy: /\b(?:nuvolos[oa]|cloudy)\b/ };
   // Names that hold one of those words and mean something else.
@@ -690,6 +691,19 @@
       return away ? ' ' : part.replace(/\b(?:al posto|invece|senza|instead|without|rather than)\b.*$/, ' ');
     }).join(''), lang, day);
   }
+  // A boat comes with the sea, unless it is somewhere else: on something, or
+  // among things that stand on land. The only thing Tact adds unasked, so it
+  // says so (own: true). list: things or steps; here: what is on the board.
+  var LAND = /^(?:tree_simple|flower_simple|house_simple|castle_tower|mountain|car_simple|bicycle|train_simple)$/;
+  var NO_SEA = /\b(?:senza|niente|without|no)\s+(?:(?:il|le|l|the|any)\s+)?(?:mare|onde|acqua|sea|waves?|water)\b/;
+  function withSea(list, text, here) {
+    var adds = function (o) { return !o.do || o.do === 'add'; }, wave = function (o) { return o.picture === 'wave'; };
+    if (NO_SEA.test(T.request.plain(text))) return list.filter(function (o) { return !(adds(o) && wave(o)); });
+    var all = list.filter(adds).concat(here || []), room = MAX - (here || []).length - list.filter(adds).reduce(function (a, o) { return a + (o.count || 1); }, 0);
+    if (room < 1 || all.some(function (o) { return wave(o) || LAND.test(o.picture); }) || !list.some(function (o) { return adds(o) && /^boat_/.test(o.picture) && (!o.on || o.on === 'wave'); })) return list;
+    return list.concat([Object.assign(list[0].do ? { do: 'add', count: 1 } : {}, { picture: 'wave', row: true, own: true })]);
+  }
+  function ownSea(it) { return it ? 'Con la barca ho messo il mare: se non lo vuoi, di\' «togli il mare».' : 'I put the sea under the boat: if you do not want it, say “remove the sea”.'; }
   // What was named, as a thing to add.
   function asThing(f) {
     return { picture: f.picture, count: f.count, row: !!f.row || f.picture === 'wave' || (f.many && f.count < 2 && f.picture !== 'star'), some: f.some || (f.many && f.count < 2 && f.picture === 'star') || undefined };
@@ -711,7 +725,7 @@
       if (next && !next.scene && ONTO.test(between)) x.on = next.picture;
       for (var k = 0; k < (x.row ? 1 : f.count); k++) out.push(Object.assign({}, x));
     });
-    return out;
+    return withSea(out, text);
   }
   // A change: the steps it asks for. [] when nothing is understood, and
   // [{ do: 'undo' }] for "go back to the one before".
@@ -753,9 +767,9 @@
     if (!steps.length) wanted(text, lang, scene).filter(function (f) { return !scene.things.some(function (t) { return word(t, true) === word({ picture: f.picture }, true) || t.picture === f.picture; }); }).forEach(function (f) {
       steps.push(Object.assign({ do: 'add', place: '' }, asThing(f)));
     });
-    return steps;
+    return withSea(steps, text, scene.things);
   }
 
-  T.art = { load: load, restore: restore, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, known: known, wanted: wanted, asThing: asThing, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
+  T.art = { load: load, restore: restore, create: create, change: change, describe: describe, doc: doc, line: line, caption: caption, things: things, pictures: pictures, known: known, wanted: wanted, withSea: withSea, asThing: asThing, placeIn: placeIn, nudge: nudge, read: read, placeOf: placeOf,
     MAX: MAX, GAP: GAP, PLACES: Object.keys(PLACES), SIZES: Object.keys(SIZES), BY: Object.keys(BY), ROWS: Object.keys(ROWS), where: function (p, lang) { return WHERE[placeOf(p)][lang === 'it' ? 0 : 1]; }, name: function (t, lang) { return word(t, lang === 'it'); }, outline: function (p) { return OUT[p]; } };
 })();

@@ -101,8 +101,10 @@ function sensible(scene, what) {
   // what the author of Tact asked for on 2026-12-20, and what the model answered
   const ask = (text, a) => T.mind.toRequest(a, T.request.read(text, 'it'));
   const req = ask('un quadro con una volpe su una barca', { kind: 'art', language: 'it', title: 'volpe in barca', things: [{ picture: 'fox', place: 'center', size: 'medium', on: 'boat_small' }, { picture: 'boat_small', place: 'bottom', size: 'medium' }], lacking: [] });
-  const one = A.create({ things: req.things, language: 'it', title: req.topic }), s = one.scene;
-  eq(one.said, 'Due cose. In basso al centro la barca, grande, con sopra la volpe.', 'a fox on a boat');
+  const one = A.create({ things: req.things, language: 'it', title: req.topic }), dry = A.create({ things: req.things.filter(t => t.picture !== 'wave'), language: 'it', title: req.topic }), s = dry.scene;
+  eq(one.said, 'Tre cose. Al centro la barca, grande, con sopra la volpe. In basso le onde, da un lato all\'altro. Con la barca ho messo il mare: se non lo vuoi, di\' «togli il mare».', 'a fox on a boat');
+  sensible(one.scene, 'a fox on a boat, at sea');
+  eq(dry.said, 'Due cose. In basso al centro la barca, grande, con sopra la volpe.', 'a fox on a boat, no sea');
   sensible(s, 'a fox on a boat');
   const said = 'la barca deve stare a mare e il tutto sotto un cielo con luna e stelle';
   const steps = T.mind.toSteps({ steps: [{ do: 'add', picture: 'wave', place: 'bottom', size: 'medium', row: true, count: 1 }, { do: 'add', picture: 'moon', place: 'top', size: 'medium', count: 1 }, { do: 'add', picture: 'star', place: 'top', size: 'small', count: 3 }], lacking: [] }, s, said).steps;
@@ -266,6 +268,17 @@ for (const [t, l, k] of KINDS) eq(T.request.read(t, l).kind, k, `"${t}"`);
   }
   eq(way('un quadro con un drago nel cielo', [{ picture: 'dragon' }, { picture: 'sun' }, { picture: 'cloud' }], []).things.map(t => t.picture).join(' '), 'dragon moon star', 'a sky in a first sentence');
   eq(way('un quadro con una barca sotto un cielo stellato', [{ picture: 'boat_sailboat' }, { picture: 'star' }], []).things[1].some, true, 'a starry sky with one star');
+  // The author's rule (2026-12-21): a boat comes with the sea, anything else only if asked for.
+  for (const [text, list, want] of [['un quadro con una volpe su una barca', [{ picture: 'fox', on: 'boat_small' }, { picture: 'boat_small' }], 'boat_small fox wave'], ['un quadro con una volpe su una barca', [{ picture: 'fox', on: 'boat_small' }, { picture: 'boat_small', on: 'wave' }, { picture: 'wave', row: true }], 'boat_small fox wave'],
+    ['un quadro con una barca senza il mare', [{ picture: 'boat_small' }, { picture: 'wave', row: true }], 'boat_small'], ['un quadro con una barca nel bosco', [{ picture: 'boat_small' }, { picture: 'tree_simple' }, { picture: 'tree_simple' }], 'boat_small tree_simple tree_simple'],
+    ['un quadro con una barca sulla luna', [{ picture: 'boat_small', on: 'moon' }, { picture: 'moon' }], 'boat_small moon'], ['un quadro con un pesce', [{ picture: 'fish' }, { picture: 'wave', row: true }], 'fish'], ['un quadro con una volpe', [{ picture: 'fox' }, { picture: 'sun' }, { picture: 'cloud' }], 'fox']])
+    eq(way(text, list, []).things.map(t => t.picture).sort().join(' '), want, `"${text}"`);
+  { const q = way('un quadro con una volpe su una barca', [{ picture: 'fox', on: 'boat_small' }, { picture: 'boat_small' }], []), r = A.create({ things: q.things, language: 'it' }); await measure(r.scene, 'a fox on a boat');
+    ok(/togli il mare/.test(r.said), 'the sea is not announced: ' + r.said);
+    const off = after('togli il mare', none('mare'), r.scene); eq(off.on, 'boat_open fox', 'the sea away'); eq(after('aggiungi una stella', { steps: add('star'), lacking: [] }, off.r.scene).on, 'boat_open fox star', 'the sea stays away');
+    const fox = A.create({ things: [{ picture: 'fox' }], language: 'it' }).scene, cat = A.create({ things: [{ picture: 'castle_tower' }], language: 'it' }).scene, boat = { steps: add('boat_small'), lacking: [] };
+    const z = after('aggiungi una barca', boat, fox); eq(z.on, 'boat_small fox wave*', 'a boat added'); ok(/togli il mare/.test(z.r.said), z.r.said); eq(after('aggiungi una barca', boat, cat).on, 'boat_small castle_tower', 'a boat by a castle');
+    ok(!/togli il mare/.test(A.create({ things: A.things('una barca sul mare', 'it'), language: 'it' }).said), 'the sea that was asked for is announced as added'); }
   for (const art of [systemPrompt(PICS, true), changePrompt(PICS, board)]) ok(/never "lacking": the sea/.test(art), 'the model is not told what the sea is');
   ok(changePrompt(PICS, board).includes('1: moon, top right, small'), 'the model does not see the board');
   eq(cleanChange('{"steps":[{"do":"size","n":1,"by":"bigger"},{"do":"size","n":4,"by":"bigger"},{"do":"move","n":"1","to":"left"},{"do":"move","n":1,"to":"mars"},{"do":"add","picture":"star","count":99},{"do":"explode"}],"lacking":["drago viola"]}', PICS, board),
