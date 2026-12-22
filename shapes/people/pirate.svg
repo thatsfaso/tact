@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: pirate | category: people | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<path d="M 40,48 Q 60,2 100,8 Q 140,2 160,48 Q 100,34 40,48 Z" fill="#000000"/>
-<circle cx="100" cy="58" r="32" fill="#000000"/>
-<circle cx="114" cy="62" r="8" fill="#ffffff"/>
-<path d="M 64,92 L 136,92 L 146,146 L 54,146 Z" fill="#000000"/>
-<path d="M 66,100 L 36,132" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 134,100 L 166,82" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 166,92 L 182,30" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="66" y="140" width="24" height="48" rx="6" fill="#000000"/>
-<rect x="114" y="140" width="14" height="54" rx="5" fill="#000000"/>
+<path d="M 30,50 Q 36,14 64,22 Q 100,-6 136,22 Q 164,14 170,50 Q 100,36 30,50 Z" fill="#000000"/>
+<circle cx="100" cy="26" r="8" fill="#ffffff"/>
+<circle cx="100" cy="72" r="28" fill="#000000"/>
+<path d="M 30,54 Q 100,40 170,54" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="74" r="7" fill="#ffffff"/>
+<path d="M 64,104 L 136,104 L 146,150 L 54,150 Z" fill="#000000"/>
+<path d="M 66,110 L 38,134" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 36,134 Q 22,146 30,158 Q 40,164 46,154" fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 134,110 L 162,94" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150,100 L 178,108" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 166,100 L 186,34" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="144" width="24" height="44" rx="6" fill="#000000"/>
+<rect x="114" y="144" width="14" height="50" rx="5" fill="#000000"/>
 <rect x="60" y="180" width="30" height="14" rx="6" fill="#000000"/>
 </svg>

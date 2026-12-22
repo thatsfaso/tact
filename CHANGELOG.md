@@ -8,7 +8,7 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - **Tact Art** ([tactbraille.com/art](https://tactbraille.com/art)), a page for tactile pictures. The first page leads there with one line, "Feeling artsy? Try Tact Art".
 - **Exhibition pieces.** A line drawing, also as a photo of the sheet, becomes a relief with a caption in raised letters and braille. Tact measures the lines and says which are too thin or too close for the fingers; it makes them thicker only if you ask. The drawing stays on your computer.
 - **Tactile pictures made by speaking.** "A picture with a boat on the sea and the moon" becomes a raised board of up to six things. Then you change it in your own words, "the moon larger, on the left", until you decide it is finished. Tact says what is on the board and where, measured on the board itself.
-- **320 new pictures, 452 in all**: giraffe, octopus, pirate, teacher, tractor, church, pizza, telescope and many more, for tactile pictures, games, cards and stories.
+- **320 new pictures, 452 in all**: giraffe, octopus, pirate, teacher, tractor, church, pizza, telescope and many more, for tactile pictures, games, cards and stories. Each was shown without its name; the fourteen that were taken for something else were redrawn.
 - Stories also come as a PDF for swell paper.
 - Tact from the command line and as tools for a model, in `tools/`.
 

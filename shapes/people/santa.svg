@@ -4,8 +4,9 @@
 <circle cx="150" cy="34" r="11" fill="#000000"/>
 <rect x="54" y="44" width="92" height="15" rx="7" fill="#000000"/>
 <path d="M 66,56 L 134,56 Q 136,102 100,118 Q 64,102 66,56 Z" fill="#000000"/>
-<circle cx="85" cy="78" r="8" fill="#ffffff"/>
-<circle cx="115" cy="78" r="8" fill="#ffffff"/>
+<circle cx="85" cy="72" r="7" fill="#ffffff"/>
+<circle cx="115" cy="72" r="7" fill="#ffffff"/>
+<path d="M 74,86 Q 100,98 126,86 Q 124,104 100,108 Q 76,104 74,86 Z" fill="#ffffff"/>
 <path d="M 62,96 Q 26,120 36,176 L 164,176 Q 174,120 138,96 L 100,128 Z" fill="#000000"/>
 <rect x="30" y="140" width="140" height="12" rx="0" fill="#ffffff"/>
 <rect x="48" y="172" width="38" height="20" rx="6" fill="#000000"/>

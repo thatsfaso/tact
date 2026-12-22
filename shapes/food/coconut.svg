@@ -1,8 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: coconut | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<path d="M 8,104 Q 10,16 100,14 Q 190,16 192,104 L 176,96 L 160,110 L 142,96 L 124,112 L 104,96 L 84,112 L 64,96 L 46,110 L 28,96 Z" fill="#000000"/>
-<circle cx="78" cy="46" r="8" fill="#ffffff"/>
-<circle cx="122" cy="46" r="8" fill="#ffffff"/>
-<circle cx="100" cy="70" r="8" fill="#ffffff"/>
-<path d="M 12,126 L 28,114 L 46,128 L 64,114 L 84,130 L 104,114 L 124,130 L 142,114 L 160,128 L 176,114 L 188,126 Q 176,188 100,190 Q 24,188 12,126 Z" fill="#000000"/>
+<circle cx="64" cy="66" r="56" fill="#000000"/>
+<path d="M 34,42 L 48,54" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,28 L 72,44" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 28,76 L 44,80" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88,40 L 96,54" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="130" cy="146" rx="74" ry="52" fill="#ffffff"/>
+<path d="M 60,138 Q 62,196 130,196 Q 198,196 200,138 Z" fill="#000000"/>
+<ellipse cx="130" cy="136" rx="70" ry="30" fill="#000000"/>
+<ellipse cx="130" cy="136" rx="56" ry="20" fill="#ffffff"/>
+<ellipse cx="130" cy="138" rx="40" ry="10" fill="#000000"/>
 </svg>

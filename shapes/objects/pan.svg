@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: pan | category: objects | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<circle cx="70" cy="104" r="66" fill="#000000"/>
-<circle cx="70" cy="104" r="48" fill="#ffffff"/>
-<rect x="128" y="94" width="70" height="20" rx="9" fill="#000000"/>
+<ellipse cx="76" cy="112" rx="72" ry="46" fill="#000000"/>
+<ellipse cx="76" cy="102" rx="58" ry="30" fill="#ffffff"/>
+<rect x="136" y="98" width="62" height="20" rx="10" fill="#000000"/>
+<circle cx="186" cy="108" r="6" fill="#ffffff"/>
 </svg>

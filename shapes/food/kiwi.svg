@@ -1,13 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
 <!-- TACT shape: kiwi | category: food | license: CC0 | source: handcrafted, tactile silhouette (filled, flat view, strokes >= 2.5 mm, gaps >= 3 mm at print size) -->
-<ellipse cx="100" cy="100" rx="90" ry="76" fill="#000000"/>
-<ellipse cx="100" cy="100" rx="26" ry="16" fill="#ffffff"/>
-<circle cx="58" cy="78" r="6" fill="#ffffff"/>
-<circle cx="142" cy="78" r="6" fill="#ffffff"/>
-<circle cx="58" cy="122" r="6" fill="#ffffff"/>
-<circle cx="142" cy="122" r="6" fill="#ffffff"/>
-<circle cx="100" cy="58" r="6" fill="#ffffff"/>
-<circle cx="100" cy="142" r="6" fill="#ffffff"/>
-<circle cx="44" cy="100" r="6" fill="#ffffff"/>
-<circle cx="156" cy="100" r="6" fill="#ffffff"/>
+<ellipse cx="56" cy="58" rx="48" ry="40" fill="#000000" transform="rotate(-20 56 58)"/>
+<ellipse cx="124" cy="124" rx="84" ry="70" fill="#ffffff"/>
+<ellipse cx="124" cy="124" rx="76" ry="62" fill="#000000"/>
+<ellipse cx="124" cy="124" rx="64" ry="50" fill="#ffffff"/>
+<ellipse cx="124" cy="124" rx="56" ry="42" fill="#000000"/>
+<ellipse cx="124" cy="124" rx="20" ry="14" fill="#ffffff"/>
+<circle cx="124" cy="96" r="5" fill="#ffffff"/>
+<circle cx="152" cy="104" r="5" fill="#ffffff"/>
+<circle cx="162" cy="124" r="5" fill="#ffffff"/>
+<circle cx="152" cy="144" r="5" fill="#ffffff"/>
+<circle cx="124" cy="152" r="5" fill="#ffffff"/>
+<circle cx="96" cy="144" r="5" fill="#ffffff"/>
+<circle cx="86" cy="124" r="5" fill="#ffffff"/>
+<circle cx="96" cy="104" r="5" fill="#ffffff"/>
 </svg>

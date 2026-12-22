@@ -1,6 +1,6 @@
 {
  "version": "2.0",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "notes": "Shape SVGs live at shapes/{category}/{name}.svg. Since v2 every shape is a filled tactile silhouette in a flat view; see docs/shape-library-format.md, 'Tactile rules'.",
  "shapes": [
   {
@@ -3226,7 +3226,7 @@
    ],
    "description": "Filled tactile silhouette of: mammoth. Flat view, drawn by hand.",
    "natural_width_mm": 50,
-   "natural_height_mm": 38,
+   "natural_height_mm": 45,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"
@@ -3257,7 +3257,7 @@
     "people"
    ],
    "description": "Filled tactile silhouette of: pirate. Flat view, drawn by hand.",
-   "natural_width_mm": 43,
+   "natural_width_mm": 45,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -4216,7 +4216,7 @@
     "nature"
    ],
    "description": "Filled tactile silhouette of: sunflower. Flat view, drawn by hand.",
-   "natural_width_mm": 35,
+   "natural_width_mm": 38,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -4621,7 +4621,7 @@
    ],
    "description": "Filled tactile silhouette of: tent. Flat view, drawn by hand.",
    "natural_width_mm": 50,
-   "natural_height_mm": 46,
+   "natural_height_mm": 41,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"
@@ -4980,7 +4980,7 @@
     "buildings"
    ],
    "description": "Filled tactile silhouette of: door. Flat view, drawn by hand.",
-   "natural_width_mm": 30,
+   "natural_width_mm": 37,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -5294,7 +5294,7 @@
     "food"
    ],
    "description": "Filled tactile silhouette of: corn. Flat view, drawn by hand.",
-   "natural_width_mm": 39,
+   "natural_width_mm": 40,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -5460,7 +5460,7 @@
    ],
    "description": "Filled tactile silhouette of: kiwi. Flat view, drawn by hand.",
    "natural_width_mm": 50,
-   "natural_height_mm": 42,
+   "natural_height_mm": 44,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"
@@ -5609,7 +5609,7 @@
     "food"
    ],
    "description": "Filled tactile silhouette of: chocolate. Flat view, drawn by hand.",
-   "natural_width_mm": 35,
+   "natural_width_mm": 33,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -5728,7 +5728,7 @@
    ],
    "description": "Filled tactile silhouette of: pan. Flat view, drawn by hand.",
    "natural_width_mm": 50,
-   "natural_height_mm": 34,
+   "natural_height_mm": 24,
    "has_fill": true,
    "source_url": "",
    "license": "CC0"
@@ -6141,7 +6141,7 @@
     "objects"
    ],
    "description": "Filled tactile silhouette of: scarf. Flat view, drawn by hand.",
-   "natural_width_mm": 43,
+   "natural_width_mm": 41,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",
@@ -6968,7 +6968,7 @@
     "objects"
    ],
    "description": "Filled tactile silhouette of: white cane. Flat view, drawn by hand.",
-   "natural_width_mm": 29,
+   "natural_width_mm": 34,
    "natural_height_mm": 50,
    "has_fill": true,
    "source_url": "",

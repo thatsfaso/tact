@@ -596,14 +596,17 @@
 <circle cx="138" cy="32" r="7" fill="#fafaf7"/>
 <path d="M 130,88 L 152,96 L 154,110" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 82,126 L 72,154 L 80,184 L 98,184" fill="none" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 114,120 L 122,154 L 118,184 L 138,184" fill="none" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1205" y="838" font-size="12" fill="#444" text-anchor="middle">t-rex</text><g transform="translate(1268 748) scale(0.37)"><ellipse cx="80" cy="98" rx="66" ry="46" fill="#000000"/>
-<circle cx="144" cy="74" r="38" fill="#000000"/>
-<path d="M 172,84 Q 188,120 170,154 Q 164,168 150,164" fill="none" stroke="#000000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 148,104 Q 152,146 194,138" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="26" y="118" width="26" height="58" rx="8" fill="#000000"/>
-<rect x="62" y="126" width="26" height="50" rx="8" fill="#000000"/>
-<rect x="104" y="118" width="26" height="58" rx="8" fill="#000000"/>
-<path d="M 122,64 Q 112,84 126,98" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1305" y="838" font-size="12" fill="#444" text-anchor="middle">mammut</text><g transform="translate(1368 748) scale(0.37)"><path d="M 100,92 Q 134,94 150,134 Q 160,176 130,182 Q 100,172 70,182 Q 40,176 50,134 Q 66,94 100,92 Z" fill="#000000"/>
+<path d="M 114,120 L 122,154 L 118,184 L 138,184" fill="none" stroke="#000000" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1205" y="838" font-size="12" fill="#444" text-anchor="middle">t-rex</text><g transform="translate(1268 748) scale(0.37)"><ellipse cx="82" cy="100" rx="66" ry="44" fill="#000000" transform="rotate(-8 82 100)"/>
+<circle cx="118" cy="64" r="32" fill="#000000"/>
+<circle cx="148" cy="64" r="36" fill="#000000"/>
+<path d="M 22,112 L 140,112 L 140,146 L 130,136 L 120,150 L 110,136 L 100,150 L 90,136 L 80,150 L 70,136 L 60,150 L 50,136 L 40,150 L 30,136 L 22,146 Z" fill="#000000"/>
+<path d="M 170,80 Q 186,120 172,166" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="118" width="26" height="66" rx="8" fill="#000000"/>
+<rect x="62" y="126" width="26" height="58" rx="8" fill="#000000"/>
+<rect x="104" y="118" width="26" height="66" rx="8" fill="#000000"/>
+<path d="M 146,104 Q 150,158 184,134" fill="none" stroke="#fafaf7" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 146,104 Q 150,158 182,132" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 134,48 Q 124,70 138,86" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1305" y="838" font-size="12" fill="#444" text-anchor="middle">mammut</text><g transform="translate(1368 748) scale(0.37)"><path d="M 100,92 Q 134,94 150,134 Q 160,176 130,182 Q 100,172 70,182 Q 40,176 50,134 Q 66,94 100,92 Z" fill="#000000"/>
 <ellipse cx="38" cy="92" rx="18" ry="25" fill="#000000" transform="rotate(-24 38 92)"/>
 <ellipse cx="78" cy="46" rx="19" ry="28" fill="#000000" transform="rotate(-6 78 46)"/>
 <ellipse cx="122" cy="46" rx="19" ry="28" fill="#000000" transform="rotate(6 122 46)"/>
@@ -685,15 +688,19 @@
 <rect x="138" y="88" width="22" height="58" rx="11" fill="#000000" transform="rotate(-14 149 117)"/>
 <rect x="64" y="136" width="30" height="58" rx="10" fill="#000000"/>
 <rect x="106" y="136" width="30" height="58" rx="10" fill="#000000"/>
-<rect x="84" y="104" width="32" height="22" rx="4" fill="#fafaf7"/></g><text x="1305" y="1016" font-size="12" fill="#444" text-anchor="middle">astronauta</text><g transform="translate(1368 926) scale(0.37)"><path d="M 40,48 Q 60,2 100,8 Q 140,2 160,48 Q 100,34 40,48 Z" fill="#000000"/>
-<circle cx="100" cy="58" r="32" fill="#000000"/>
-<circle cx="114" cy="62" r="8" fill="#fafaf7"/>
-<path d="M 64,92 L 136,92 L 146,146 L 54,146 Z" fill="#000000"/>
-<path d="M 66,100 L 36,132" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 134,100 L 166,82" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 166,92 L 182,30" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="66" y="140" width="24" height="48" rx="6" fill="#000000"/>
-<rect x="114" y="140" width="14" height="54" rx="5" fill="#000000"/>
+<rect x="84" y="104" width="32" height="22" rx="4" fill="#fafaf7"/></g><text x="1305" y="1016" font-size="12" fill="#444" text-anchor="middle">astronauta</text><g transform="translate(1368 926) scale(0.37)"><path d="M 30,50 Q 36,14 64,22 Q 100,-6 136,22 Q 164,14 170,50 Q 100,36 30,50 Z" fill="#000000"/>
+<circle cx="100" cy="26" r="8" fill="#fafaf7"/>
+<circle cx="100" cy="72" r="28" fill="#000000"/>
+<path d="M 30,54 Q 100,40 170,54" fill="none" stroke="#fafaf7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="74" r="7" fill="#fafaf7"/>
+<path d="M 64,104 L 136,104 L 146,150 L 54,150 Z" fill="#000000"/>
+<path d="M 66,110 L 38,134" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 36,134 Q 22,146 30,158 Q 40,164 46,154" fill="none" stroke="#000000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 134,110 L 162,94" fill="none" stroke="#000000" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150,100 L 178,108" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 166,100 L 186,34" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="144" width="24" height="44" rx="6" fill="#000000"/>
+<rect x="114" y="144" width="14" height="50" rx="5" fill="#000000"/>
 <rect x="60" y="180" width="30" height="14" rx="6" fill="#000000"/></g><text x="1405" y="1016" font-size="12" fill="#444" text-anchor="middle">pirata</text><g transform="translate(1468 926) scale(0.37)"><path d="M 100,0 L 122,38 L 78,38 Z" fill="#000000"/>
 <circle cx="100" cy="62" r="30" fill="#000000"/>
 <circle cx="62" cy="58" r="16" fill="#000000"/>
@@ -761,8 +768,9 @@
 <circle cx="150" cy="34" r="11" fill="#000000"/>
 <rect x="54" y="44" width="92" height="15" rx="7" fill="#000000"/>
 <path d="M 66,56 L 134,56 Q 136,102 100,118 Q 64,102 66,56 Z" fill="#000000"/>
-<circle cx="85" cy="78" r="8" fill="#fafaf7"/>
-<circle cx="115" cy="78" r="8" fill="#fafaf7"/>
+<circle cx="85" cy="72" r="7" fill="#fafaf7"/>
+<circle cx="115" cy="72" r="7" fill="#fafaf7"/>
+<path d="M 74,86 Q 100,98 126,86 Q 124,104 100,108 Q 76,104 74,86 Z" fill="#fafaf7"/>
 <path d="M 62,96 Q 26,120 36,176 L 164,176 Q 174,120 138,96 L 100,128 Z" fill="#000000"/>
 <rect x="30" y="140" width="140" height="12" rx="0" fill="#fafaf7"/>
 <rect x="48" y="172" width="38" height="20" rx="6" fill="#000000"/>
@@ -966,14 +974,13 @@
 <circle cx="100" cy="104" r="8" fill="#fafaf7"/>
 <path d="M 72,92 L 42,130 L 56,140" fill="none" stroke="#000000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 128,92 L 164,84 L 164,52" fill="none" stroke="#000000" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 164,44 L 164,28" fill="none" stroke="#000000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></g><text x="605" y="1358" font-size="12" fill="#444" text-anchor="middle">poliziotto</text><g transform="translate(668 1268) scale(0.37)"><circle cx="66" cy="38" r="26" fill="#000000"/>
-<circle cx="44" cy="26" r="14" fill="#000000"/>
-<circle cx="88" cy="26" r="14" fill="#000000"/>
-<path d="M 48,70 L 84,70 L 104,146 L 28,146 Z" fill="#000000"/>
+<path d="M 164,44 L 164,28" fill="none" stroke="#000000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></g><text x="605" y="1358" font-size="12" fill="#444" text-anchor="middle">poliziotto</text><g transform="translate(668 1268) scale(0.37)"><circle cx="66" cy="40" r="26" fill="#000000"/>
+<ellipse cx="36" cy="52" rx="12" ry="22" fill="#000000" transform="rotate(25 36 52)"/>
+<path d="M 48,72 L 84,72 L 104,146 L 28,146 Z" fill="#000000"/>
 <rect x="40" y="140" width="17" height="54" rx="5" fill="#000000"/>
 <rect x="75" y="140" width="17" height="54" rx="5" fill="#000000"/>
-<path d="M 50,80 L 20,120" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 82,80 L 128,112" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 50,82 L 20,120" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 82,82 L 128,112" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="136" cy="136" r="19" fill="#000000"/>
 <circle cx="136" cy="136" r="8" fill="#fafaf7"/>
 <circle cx="178" cy="130" r="19" fill="#000000"/>
@@ -1249,19 +1256,32 @@
 <path d="M 100,166 Q 70,130 32,144 Q 50,178 100,176 Z" fill="#000000"/></g><text x="105" y="1764" font-size="12" fill="#444" text-anchor="middle">rosa</text><g transform="translate(168 1674) scale(0.37)"><path d="M 58,20 L 80,44 L 100,8 L 120,44 L 142,20 Q 154,98 100,102 Q 46,98 58,20 Z" fill="#000000"/>
 <path d="M 100,98 L 100,192" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 100,184 Q 44,170 40,100 Q 82,124 100,172 Z" fill="#000000"/>
-<path d="M 100,184 Q 156,170 160,100 Q 118,124 100,172 Z" fill="#000000"/></g><text x="205" y="1764" font-size="12" fill="#444" text-anchor="middle">tulipano</text><g transform="translate(268 1674) scale(0.37)"><path d="M 100,16 L 100,112" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 52,64 L 148,64" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 66,30 L 134,98" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 134,30 L 66,98" fill="none" stroke="#000000" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 82,20 L 118,108" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 118,20 L 82,108" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 56,46 L 144,82" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 56,82 L 144,46" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="100" cy="64" r="34" fill="#000000"/>
-<circle cx="100" cy="64" r="17" fill="#fafaf7"/>
-<path d="M 100,110 L 100,192" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 100,154 Q 132,118 168,134 Q 148,166 100,164 Z" fill="#000000"/>
-<path d="M 100,176 Q 70,142 34,158 Q 54,188 100,186 Z" fill="#000000"/></g><text x="305" y="1764" font-size="12" fill="#444" text-anchor="middle">girasole</text><g transform="translate(368 1674) scale(0.37)"><circle cx="78" cy="34" r="24" fill="#000000"/>
+<path d="M 100,184 Q 156,170 160,100 Q 118,124 100,172 Z" fill="#000000"/></g><text x="205" y="1764" font-size="12" fill="#444" text-anchor="middle">tulipano</text><g transform="translate(268 1674) scale(0.37)"><path d="M 100,110 L 100,196" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,156 Q 136,112 176,130 Q 152,168 100,166 Z" fill="#000000"/>
+<path d="M 100,180 Q 66,138 26,156 Q 48,190 100,190 Z" fill="#000000"/>
+<ellipse cx="100" cy="14" rx="11" ry="16" fill="#000000"/>
+<ellipse cx="100" cy="118" rx="11" ry="16" fill="#000000"/>
+<ellipse cx="46" cy="66" rx="16" ry="11" fill="#000000"/>
+<ellipse cx="154" cy="66" rx="16" ry="11" fill="#000000"/>
+<ellipse cx="62" cy="28" rx="11" ry="16" fill="#000000" transform="rotate(-45 62 28)"/>
+<ellipse cx="138" cy="28" rx="11" ry="16" fill="#000000" transform="rotate(45 138 28)"/>
+<ellipse cx="62" cy="104" rx="11" ry="16" fill="#000000" transform="rotate(45 62 104)"/>
+<ellipse cx="138" cy="104" rx="11" ry="16" fill="#000000" transform="rotate(-45 138 104)"/>
+<ellipse cx="79" cy="18" rx="10" ry="15" fill="#000000" transform="rotate(-22 79 18)"/>
+<ellipse cx="121" cy="18" rx="10" ry="15" fill="#000000" transform="rotate(22 121 18)"/>
+<ellipse cx="79" cy="114" rx="10" ry="15" fill="#000000" transform="rotate(22 79 114)"/>
+<ellipse cx="121" cy="114" rx="10" ry="15" fill="#000000" transform="rotate(-22 121 114)"/>
+<ellipse cx="50" cy="45" rx="15" ry="10" fill="#000000" transform="rotate(22 50 45)"/>
+<ellipse cx="150" cy="45" rx="15" ry="10" fill="#000000" transform="rotate(-22 150 45)"/>
+<ellipse cx="50" cy="87" rx="15" ry="10" fill="#000000" transform="rotate(-22 50 87)"/>
+<ellipse cx="150" cy="87" rx="15" ry="10" fill="#000000" transform="rotate(22 150 87)"/>
+<circle cx="100" cy="66" r="40" fill="#fafaf7"/>
+<circle cx="100" cy="66" r="34" fill="#000000"/>
+<circle cx="88" cy="54" r="4" fill="#fafaf7"/>
+<circle cx="112" cy="54" r="4" fill="#fafaf7"/>
+<circle cx="100" cy="66" r="4" fill="#fafaf7"/>
+<circle cx="88" cy="78" r="4" fill="#fafaf7"/>
+<circle cx="112" cy="78" r="4" fill="#fafaf7"/></g><text x="305" y="1764" font-size="12" fill="#444" text-anchor="middle">girasole</text><g transform="translate(368 1674) scale(0.37)"><circle cx="78" cy="34" r="24" fill="#000000"/>
 <circle cx="122" cy="34" r="24" fill="#000000"/>
 <circle cx="78" cy="126" r="24" fill="#000000"/>
 <circle cx="122" cy="126" r="24" fill="#000000"/>
@@ -1407,10 +1427,13 @@
 <rect x="140" y="90" width="20" height="14" rx="0" fill="#fafaf7"/>
 <rect x="140" y="120" width="20" height="14" rx="0" fill="#fafaf7"/>
 <rect x="140" y="150" width="20" height="14" rx="0" fill="#fafaf7"/>
-<rect x="88" y="162" width="24" height="30" rx="0" fill="#fafaf7"/></g><text x="605" y="2056" font-size="12" fill="#444" text-anchor="middle">grattacielo</text><g transform="translate(668 1966) scale(0.37)"><path d="M 100,34 L 190,178 L 10,178 Z" fill="#000000"/>
-<path d="M 100,86 L 134,178 L 66,178 Z" fill="#fafaf7"/>
-<path d="M 92,20 L 108,44" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 108,20 L 92,44" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="705" y="2056" font-size="12" fill="#444" text-anchor="middle">tenda</text><g transform="translate(768 1966) scale(0.37)"><path d="M 100,40 L 168,190 L 32,190 Z" fill="#000000"/>
+<rect x="88" y="162" width="24" height="30" rx="0" fill="#fafaf7"/></g><text x="605" y="2056" font-size="12" fill="#444" text-anchor="middle">grattacielo</text><g transform="translate(668 1966) scale(0.37)"><path d="M 60,40 L 160,40 L 200,170 L 122,170 Z" fill="#000000"/>
+<path d="M 60,40 L 122,170 L 0,170 Z" fill="#000000"/>
+<path d="M 60,40 L 122,170" fill="none" stroke="#fafaf7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,92 L 86,170 L 34,170 Z" fill="#fafaf7"/>
+<path d="M 60,40 L 60,22" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 160,40 L 160,22" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="168" width="200" height="14" rx="4" fill="#000000"/></g><text x="705" y="2056" font-size="12" fill="#444" text-anchor="middle">tenda</text><g transform="translate(768 1966) scale(0.37)"><path d="M 100,40 L 168,190 L 32,190 Z" fill="#000000"/>
 <path d="M 100,118 L 122,190 L 78,190 Z" fill="#fafaf7"/>
 <path d="M 100,44 L 78,6" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 100,44 L 122,6" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1535,12 +1558,11 @@
 <path d="M 172,16 L 192,190" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 72,16 L 72,128" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 128,16 L 128,128" fill="none" stroke="#000000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="58" y="124" width="84" height="20" rx="6" fill="#000000"/></g><text x="1305" y="2170" font-size="12" fill="#444" text-anchor="middle">altalena</text><g transform="translate(1368 2080) scale(0.37)"><rect x="44" y="8" width="112" height="184" rx="6" fill="#000000"/>
-<rect x="62" y="28" width="30" height="58" rx="3" fill="#fafaf7"/>
-<rect x="108" y="28" width="30" height="58" rx="3" fill="#fafaf7"/>
-<rect x="62" y="104" width="30" height="66" rx="3" fill="#fafaf7"/>
-<rect x="108" y="104" width="30" height="66" rx="3" fill="#fafaf7"/>
-<rect x="92" y="86" width="32" height="14" rx="0" fill="#000000"/></g><text x="1405" y="2170" font-size="12" fill="#444" text-anchor="middle">porta di casa</text><g transform="translate(1468 2080) scale(0.37)"><rect x="26" y="14" width="148" height="152" rx="5" fill="#000000"/>
+<rect x="58" y="124" width="84" height="20" rx="6" fill="#000000"/></g><text x="1305" y="2170" font-size="12" fill="#444" text-anchor="middle">altalena</text><g transform="translate(1368 2080) scale(0.37)"><rect x="48" y="8" width="104" height="178" rx="6" fill="#000000"/>
+<rect x="62" y="24" width="58" height="62" rx="4" fill="#fafaf7"/>
+<rect x="62" y="104" width="58" height="66" rx="4" fill="#fafaf7"/>
+<circle cx="138" cy="100" r="8" fill="#fafaf7"/>
+<rect x="30" y="182" width="140" height="14" rx="4" fill="#000000"/></g><text x="1405" y="2170" font-size="12" fill="#444" text-anchor="middle">porta di casa</text><g transform="translate(1468 2080) scale(0.37)"><rect x="26" y="14" width="148" height="152" rx="5" fill="#000000"/>
 <rect x="44" y="32" width="48" height="50" rx="2" fill="#fafaf7"/>
 <rect x="108" y="32" width="48" height="50" rx="2" fill="#fafaf7"/>
 <rect x="44" y="98" width="48" height="50" rx="2" fill="#fafaf7"/>
@@ -1837,11 +1859,18 @@
 <path d="M 100,54 L 64,76" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 100,54 L 136,76" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 100,54 L 100,86" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 100,50 Q 98,26 112,12" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g><text x="805" y="2982" font-size="12" fill="#444" text-anchor="middle">pomodoro</text><g transform="translate(868 2892) scale(0.37)"><path d="M 100,4 Q 132,28 134,100 L 128,168 L 72,168 L 66,100 Q 68,28 100,4 Z" fill="#000000"/>
-<path d="M 90,30 L 90,96" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 110,30 L 110,96" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 100,196 Q 44,176 26,84 Q 80,112 100,168 Z" fill="#000000"/>
-<path d="M 100,196 Q 156,176 174,84 Q 120,112 100,168 Z" fill="#000000"/></g><text x="905" y="2982" font-size="12" fill="#444" text-anchor="middle">mais</text><g transform="translate(968 2892) scale(0.37)"><path d="M 100,54 Q 124,32 152,46 Q 182,66 166,128 Q 156,192 126,190 Q 112,180 100,188 Q 88,180 74,190 Q 44,192 34,128 Q 18,66 48,46 Q 76,32 100,54 Z" fill="#000000"/>
+<path d="M 100,50 Q 98,26 112,12" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g><text x="805" y="2982" font-size="12" fill="#444" text-anchor="middle">pomodoro</text><g transform="translate(868 2892) scale(0.37)"><path d="M 100,4 Q 136,24 138,100 L 132,170 L 68,170 L 62,100 Q 64,24 100,4 Z" fill="#000000"/>
+<path d="M 89,24 L 87,162" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 111,24 L 113,162" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 66,52 L 134,52" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64,76 L 136,76" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 63,100 L 137,100" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 64,124 L 136,124" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 66,148 L 134,148" fill="none" stroke="#fafaf7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 30,90 Q 52,140 100,186" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 170,90 Q 148,140 100,186" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,198 Q 40,180 22,80 Q 76,112 100,170 Z" fill="#000000"/>
+<path d="M 100,198 Q 160,180 178,80 Q 124,112 100,170 Z" fill="#000000"/></g><text x="905" y="2982" font-size="12" fill="#444" text-anchor="middle">mais</text><g transform="translate(968 2892) scale(0.37)"><path d="M 100,54 Q 124,32 152,46 Q 182,66 166,128 Q 156,192 126,190 Q 112,180 100,188 Q 88,180 74,190 Q 44,192 34,128 Q 18,66 48,46 Q 76,32 100,54 Z" fill="#000000"/>
 <path d="M 100,54 Q 98,24 122,12" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 78,74 Q 68,116 82,160" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 122,74 Q 132,116 118,160" fill="none" stroke="#fafaf7" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1005" y="2982" font-size="12" fill="#444" text-anchor="middle">peperone</text><g transform="translate(1068 2892) scale(0.37)"><path d="M 128,42 Q 166,50 162,96 Q 144,182 24,186 Q 100,152 102,82 Q 102,46 128,42 Z" fill="#000000"/>
@@ -1879,22 +1908,31 @@
 <path d="M 90,94 L 40,70 Q 48,52 64,46 L 92,92 Z" fill="#000000"/>
 <path d="M 110,94 L 160,70 Q 152,52 136,46 L 108,92 Z" fill="#000000"/>
 <path d="M 90,106 L 40,130 Q 48,148 64,154 L 92,108 Z" fill="#000000"/>
-<path d="M 110,106 L 160,130 Q 152,148 136,154 L 108,108 Z" fill="#000000"/></g><text x="305" y="3096" font-size="12" fill="#444" text-anchor="middle">arancia</text><g transform="translate(368 3006) scale(0.37)"><ellipse cx="100" cy="100" rx="90" ry="76" fill="#000000"/>
-<ellipse cx="100" cy="100" rx="26" ry="16" fill="#fafaf7"/>
-<circle cx="58" cy="78" r="6" fill="#fafaf7"/>
-<circle cx="142" cy="78" r="6" fill="#fafaf7"/>
-<circle cx="58" cy="122" r="6" fill="#fafaf7"/>
-<circle cx="142" cy="122" r="6" fill="#fafaf7"/>
-<circle cx="100" cy="58" r="6" fill="#fafaf7"/>
-<circle cx="100" cy="142" r="6" fill="#fafaf7"/>
-<circle cx="44" cy="100" r="6" fill="#fafaf7"/>
-<circle cx="156" cy="100" r="6" fill="#fafaf7"/></g><text x="405" y="3096" font-size="12" fill="#444" text-anchor="middle">kiwi</text><g transform="translate(468 3006) scale(0.37)"><path d="M 100,6 Q 134,22 144,72 Q 172,108 162,146 Q 142,194 100,194 Q 58,194 38,146 Q 28,108 56,72 Q 66,22 100,6 Z" fill="#000000"/>
+<path d="M 110,106 L 160,130 Q 152,148 136,154 L 108,108 Z" fill="#000000"/></g><text x="305" y="3096" font-size="12" fill="#444" text-anchor="middle">arancia</text><g transform="translate(368 3006) scale(0.37)"><ellipse cx="56" cy="58" rx="48" ry="40" fill="#000000" transform="rotate(-20 56 58)"/>
+<ellipse cx="124" cy="124" rx="84" ry="70" fill="#fafaf7"/>
+<ellipse cx="124" cy="124" rx="76" ry="62" fill="#000000"/>
+<ellipse cx="124" cy="124" rx="64" ry="50" fill="#fafaf7"/>
+<ellipse cx="124" cy="124" rx="56" ry="42" fill="#000000"/>
+<ellipse cx="124" cy="124" rx="20" ry="14" fill="#fafaf7"/>
+<circle cx="124" cy="96" r="5" fill="#fafaf7"/>
+<circle cx="152" cy="104" r="5" fill="#fafaf7"/>
+<circle cx="162" cy="124" r="5" fill="#fafaf7"/>
+<circle cx="152" cy="144" r="5" fill="#fafaf7"/>
+<circle cx="124" cy="152" r="5" fill="#fafaf7"/>
+<circle cx="96" cy="144" r="5" fill="#fafaf7"/>
+<circle cx="86" cy="124" r="5" fill="#fafaf7"/>
+<circle cx="96" cy="104" r="5" fill="#fafaf7"/></g><text x="405" y="3096" font-size="12" fill="#444" text-anchor="middle">kiwi</text><g transform="translate(468 3006) scale(0.37)"><path d="M 100,6 Q 134,22 144,72 Q 172,108 162,146 Q 142,194 100,194 Q 58,194 38,146 Q 28,108 56,72 Q 66,22 100,6 Z" fill="#000000"/>
 <circle cx="100" cy="132" r="40" fill="#fafaf7"/>
-<circle cx="100" cy="132" r="25" fill="#000000"/></g><text x="505" y="3096" font-size="12" fill="#444" text-anchor="middle">avocado</text><g transform="translate(568 3006) scale(0.37)"><path d="M 8,104 Q 10,16 100,14 Q 190,16 192,104 L 176,96 L 160,110 L 142,96 L 124,112 L 104,96 L 84,112 L 64,96 L 46,110 L 28,96 Z" fill="#000000"/>
-<circle cx="78" cy="46" r="8" fill="#fafaf7"/>
-<circle cx="122" cy="46" r="8" fill="#fafaf7"/>
-<circle cx="100" cy="70" r="8" fill="#fafaf7"/>
-<path d="M 12,126 L 28,114 L 46,128 L 64,114 L 84,130 L 104,114 L 124,130 L 142,114 L 160,128 L 176,114 L 188,126 Q 176,188 100,190 Q 24,188 12,126 Z" fill="#000000"/></g><text x="605" y="3096" font-size="12" fill="#444" text-anchor="middle">cocco</text><g transform="translate(668 3006) scale(0.37)"><path d="M 100,18 Q 118,44 158,66 Q 194,96 180,136 Q 158,172 100,172 Q 42,172 20,136 Q 6,96 42,66 Q 82,44 100,18 Z" fill="#000000"/>
+<circle cx="100" cy="132" r="25" fill="#000000"/></g><text x="505" y="3096" font-size="12" fill="#444" text-anchor="middle">avocado</text><g transform="translate(568 3006) scale(0.37)"><circle cx="64" cy="66" r="56" fill="#000000"/>
+<path d="M 34,42 L 48,54" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 60,28 L 72,44" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 28,76 L 44,80" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 88,40 L 96,54" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="130" cy="146" rx="74" ry="52" fill="#fafaf7"/>
+<path d="M 60,138 Q 62,196 130,196 Q 198,196 200,138 Z" fill="#000000"/>
+<ellipse cx="130" cy="136" rx="70" ry="30" fill="#000000"/>
+<ellipse cx="130" cy="136" rx="56" ry="20" fill="#fafaf7"/>
+<ellipse cx="130" cy="138" rx="40" ry="10" fill="#000000"/></g><text x="605" y="3096" font-size="12" fill="#444" text-anchor="middle">cocco</text><g transform="translate(668 3006) scale(0.37)"><path d="M 100,18 Q 118,44 158,66 Q 194,96 180,136 Q 158,172 100,172 Q 42,172 20,136 Q 6,96 42,66 Q 82,44 100,18 Z" fill="#000000"/>
 <path d="M 30,128 Q 100,160 170,128" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="705" y="3096" font-size="12" fill="#444" text-anchor="middle">castagna</text><g transform="translate(768 3006) scale(0.37)"><path d="M 12,74 Q 14,30 100,28 Q 186,30 188,74 Z" fill="#000000"/>
 <path d="M 16,96 Q 38,80 58,96 Q 80,112 100,96 Q 122,80 142,96 Q 164,112 184,96" fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="14" y="116" width="172" height="14" rx="5" fill="#000000"/>
@@ -1918,10 +1956,14 @@
 <path d="M 52,94 Q 74,66 98,92" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 104,92 Q 128,66 150,94" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 84,72 Q 100,62 118,72" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="116" y="0" width="13" height="62" rx="4" fill="#000000" transform="rotate(22 122.5 31)"/></g><text x="1205" y="3096" font-size="12" fill="#444" text-anchor="middle">spaghetti</text><g transform="translate(1268 3006) scale(0.37)"><rect x="36" y="8" width="128" height="184" rx="8" fill="#000000"/>
-<rect x="92" y="20" width="14" height="160" rx="3" fill="#fafaf7"/>
-<rect x="48" y="62" width="104" height="14" rx="3" fill="#fafaf7"/>
-<rect x="48" y="116" width="104" height="14" rx="3" fill="#fafaf7"/></g><text x="1305" y="3096" font-size="12" fill="#444" text-anchor="middle">cioccolato</text><g transform="translate(1368 3006) scale(0.37)"><rect x="44" y="18" width="112" height="26" rx="8" fill="#000000"/>
+<rect x="116" y="0" width="13" height="62" rx="4" fill="#000000" transform="rotate(22 122.5 31)"/></g><text x="1205" y="3096" font-size="12" fill="#444" text-anchor="middle">spaghetti</text><g transform="translate(1268 3006) scale(0.37)"><rect x="40" y="10" width="120" height="182" rx="10" fill="#000000"/>
+<circle cx="150" cy="14" r="20" fill="#fafaf7"/>
+<circle cx="162" cy="42" r="16" fill="#fafaf7"/>
+<path d="M 100,14 L 100,104" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 44,44 L 156,44" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 44,76 L 156,76" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 40,112 L 56,102 L 72,116 L 88,102 L 104,116 L 120,102 L 136,116 L 152,102 L 162,110" fill="none" stroke="#fafaf7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="64" y="140" width="72" height="24" rx="4" fill="#fafaf7"/></g><text x="1305" y="3096" font-size="12" fill="#444" text-anchor="middle">cioccolato</text><g transform="translate(1368 3006) scale(0.37)"><rect x="44" y="18" width="112" height="26" rx="8" fill="#000000"/>
 <path d="M 52,52 L 148,52 Q 178,74 172,140 Q 168,190 138,192 L 62,192 Q 32,190 28,140 Q 22,74 52,52 Z" fill="#000000"/>
 <path d="M 100,86 L 130,103 L 130,137 L 100,154 L 70,137 L 70,103 Z" fill="#fafaf7"/>
 <path d="M 100,102 L 116,111 L 116,129 L 100,138 L 84,129 L 84,111 Z" fill="#000000"/></g><text x="1405" y="3096" font-size="12" fill="#444" text-anchor="middle">miele</text><text x="60" y="3156" font-size="26" font-weight="600">Oggetti <tspan fill="#777" font-weight="400">116</tspan></text><g transform="translate(68 3184) scale(0.37)"><path d="M 100,58 Q 60,42 18,54 L 18,152 Q 60,140 100,158 Z" fill="#000000"/>
@@ -2010,9 +2052,10 @@
 <rect x="14" y="58" width="172" height="16" rx="7" fill="#000000"/>
 <rect x="0" y="100" width="34" height="16" rx="7" fill="#000000"/>
 <rect x="166" y="100" width="34" height="16" rx="7" fill="#000000"/>
-<rect x="88" y="34" width="24" height="28" rx="7" fill="#000000"/></g><text x="1205" y="3388" font-size="12" fill="#444" text-anchor="middle">pentola</text><g transform="translate(1268 3298) scale(0.37)"><circle cx="70" cy="104" r="66" fill="#000000"/>
-<circle cx="70" cy="104" r="48" fill="#fafaf7"/>
-<rect x="128" y="94" width="70" height="20" rx="9" fill="#000000"/></g><text x="1305" y="3388" font-size="12" fill="#444" text-anchor="middle">padella</text><g transform="translate(1368 3298) scale(0.37)"><rect x="92" y="92" width="16" height="104" rx="8" fill="#000000"/>
+<rect x="88" y="34" width="24" height="28" rx="7" fill="#000000"/></g><text x="1205" y="3388" font-size="12" fill="#444" text-anchor="middle">pentola</text><g transform="translate(1268 3298) scale(0.37)"><ellipse cx="76" cy="112" rx="72" ry="46" fill="#000000"/>
+<ellipse cx="76" cy="102" rx="58" ry="30" fill="#fafaf7"/>
+<rect x="136" y="98" width="62" height="20" rx="10" fill="#000000"/>
+<circle cx="186" cy="108" r="6" fill="#fafaf7"/></g><text x="1305" y="3388" font-size="12" fill="#444" text-anchor="middle">padella</text><g transform="translate(1368 3298) scale(0.37)"><rect x="92" y="92" width="16" height="104" rx="8" fill="#000000"/>
 <path d="M 62,64 L 138,64 Q 138,108 100,112 Q 62,108 62,64 Z" fill="#000000"/>
 <rect x="62" y="6" width="14" height="66" rx="6" fill="#000000"/>
 <rect x="93" y="6" width="14" height="66" rx="6" fill="#000000"/>
@@ -2087,12 +2130,19 @@
 <path d="M 100,132 Q 118,144 122,146" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="505" y="3616" font-size="12" fill="#444" text-anchor="middle">calza</text><g transform="translate(568 3526) scale(0.37)"><path d="M 48,6 L 118,6 L 118,104 Q 178,110 184,152 L 184,166 L 48,166 Z" fill="#000000"/>
 <rect x="44" y="174" width="144" height="18" rx="5" fill="#000000"/>
 <path d="M 48,36 L 118,36" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="605" y="3616" font-size="12" fill="#444" text-anchor="middle">stivale</text><g transform="translate(668 3526) scale(0.37)"><path d="M 60,150 L 56,70 Q 56,14 106,12 Q 152,14 150,72 L 148,104 L 164,78 Q 182,62 190,82 Q 192,106 146,150 Z" fill="#000000"/>
-<rect x="54" y="160" width="92" height="32" rx="8" fill="#000000"/></g><text x="705" y="3616" font-size="12" fill="#444" text-anchor="middle">guanto</text><g transform="translate(768 3526) scale(0.37)"><rect x="22" y="14" width="156" height="42" rx="20" fill="#000000"/>
-<path d="M 104,46 L 158,46 L 170,162 L 116,162 Z" fill="#000000"/>
-<path d="M 124,164 L 124,190" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 162,164 L 164,190" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 143,164 L 144,190" fill="none" stroke="#000000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 116,118 L 168,118" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g><text x="805" y="3616" font-size="12" fill="#444" text-anchor="middle">sciarpa</text><g transform="translate(868 3526) scale(0.37)"><path d="M 22,82 L 178,82 L 192,184 L 8,184 Z" fill="#000000"/>
+<rect x="54" y="160" width="92" height="32" rx="8" fill="#000000"/></g><text x="705" y="3616" font-size="12" fill="#444" text-anchor="middle">guanto</text><g transform="translate(768 3526) scale(0.37)"><ellipse cx="100" cy="46" rx="76" ry="34" fill="#000000"/>
+<ellipse cx="100" cy="40" rx="52" ry="16" fill="#fafaf7"/>
+<path d="M 76,66 L 112,66 L 108,170 L 72,170 Z" fill="#000000"/>
+<path d="M 116,64 L 120,160" fill="none" stroke="#fafaf7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 122,66 L 152,60 L 166,150 L 132,156 Z" fill="#000000"/>
+<path d="M 74,112 L 110,112" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 128,104 L 160,100" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 78,176 L 78,194" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 90,176 L 90,194" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 102,176 L 102,194" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 138,162 L 140,182" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 150,160 L 152,180" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 162,158 L 164,178" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="805" y="3616" font-size="12" fill="#444" text-anchor="middle">sciarpa</text><g transform="translate(868 3526) scale(0.37)"><path d="M 22,82 L 178,82 L 192,184 L 8,184 Z" fill="#000000"/>
 <path d="M 62,90 Q 60,18 100,16 Q 140,18 138,90" fill="none" stroke="#000000" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 22,116 L 84,116" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M 116,116 L 178,116" fill="none" stroke="#fafaf7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2282,10 +2332,10 @@
 <rect x="78" y="4" width="44" height="24" rx="4" fill="#000000"/>
 <rect x="90" y="48" width="20" height="52" rx="2" fill="#fafaf7"/>
 <rect x="74" y="64" width="52" height="20" rx="2" fill="#fafaf7"/>
-<rect x="74" y="146" width="52" height="18" rx="2" fill="#fafaf7"/></g><text x="1205" y="3958" font-size="12" fill="#444" text-anchor="middle">pila</text><g transform="translate(1268 3868) scale(0.37)"><path d="M 60,16 L 142,178" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 56,8 L 74,44" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="146" cy="184" r="14" fill="#000000"/>
-<path d="M 116,116 L 100,124" fill="none" stroke="#fafaf7" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1305" y="3958" font-size="12" fill="#444" text-anchor="middle">bastone bianco</text><g transform="translate(1368 3868) scale(0.37)"><rect x="76" y="4" width="48" height="138" rx="24" fill="#000000"/>
+<rect x="74" y="146" width="52" height="18" rx="2" fill="#fafaf7"/></g><text x="1205" y="3958" font-size="12" fill="#444" text-anchor="middle">pila</text><g transform="translate(1268 3868) scale(0.37)"><path d="M 62,22 Q 34,4 34,26 Q 36,46 62,40" fill="none" stroke="#000000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 58,12 L 76,46" fill="none" stroke="#000000" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 74,42 L 146,174" fill="none" stroke="#000000" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="150" cy="184" r="14" fill="#000000"/></g><text x="1305" y="3958" font-size="12" fill="#444" text-anchor="middle">bastone bianco</text><g transform="translate(1368 3868) scale(0.37)"><rect x="76" y="4" width="48" height="138" rx="24" fill="#000000"/>
 <circle cx="100" cy="158" r="38" fill="#000000"/>
 <rect x="93" y="24" width="14" height="74" rx="7" fill="#fafaf7"/>
 <rect x="134" y="34" width="32" height="13" rx="4" fill="#000000"/>

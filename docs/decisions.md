@@ -250,7 +250,8 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 - A model gets the whole list, sorted by kind, only when it has to choose for a theme (games and cards). Otherwise it gets the common pictures and those the sentence names: with the whole list every time, the free allowance ran out after three requests and the answers were slower.
 
 **Rejected:** Icon sets with a free licence: their lines and gaps are made for the eye, and each would need redrawing. Pictures drawn on the spot by a model (D034).
-**Still open:** The check by someone who does not know the names (D030) has not been done on the new pictures, nor has anyone touched them.
+**Checked on 2026-12-22**, by sight, as in D030: the 320 new pictures were shown numbered and without names to a model (Gemini). It named 287 at the first guess and 15 more at the second. Fourteen were redrawn because they were taken for something else or were hard to name: the coconut for a mask, the chocolate for a window, the pan for a magnifying glass, the kiwi for a doughnut, the sunflower for a daisy, the door for a window, the tent for a teepee, the mammoth for an elephant, Santa Claus for a gnome, and the corn, the pirate, the hairdresser, the scarf and the white cane. Shown again without names, twelve were named at the first guess; the hairdresser and the sunflower at the second ("girl with scissors", "flower").
+**Still open:** Nobody has touched them yet.
 
 ---
 
