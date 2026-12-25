@@ -24,9 +24,15 @@ A sheet is braille to look things up in: one thing a line, the first line is the
 
 ```bash
 node tools/tact.mjs video recipe.mp4 --lang en
+node tools/tact.mjs video "https://www.youtube.com/watch?v=..."
 ```
 
-This is a first version, tried on short videos made for the purpose. It needs the Antigravity command line (`agy`), signed in with your own Google account. **The video is sent to Google**, and it uses your weekly allowance: do not use videos of children, or of people who have not agreed. Links are not read yet, only files on your computer.
+This is a first version, tried on short videos made for the purpose and on three public YouTube videos (a recipe, a maths lesson, a history lesson). **The video is seen by Google**: do not use videos of children, or of people who have not agreed.
+
+- **A YouTube link, with a Gemini API key** (`GEMINI_API_KEY`, from [Google AI Studio](https://aistudio.google.com/apikey)): the link goes to Gemini as it is and Google reads the video itself. Nothing is downloaded, and a five-minute video takes under a minute. Only public videos can be read. The model is `gemini-3.5-flash` (`TACT_VIDEO_API_MODEL` to change it).
+- **Otherwise**, the Antigravity command line (`agy`), signed in with your own Google account, and your weekly allowance. A file on this computer is copied for it; a YouTube link needs [yt-dlp](https://github.com/yt-dlp/yt-dlp), which fetches the video small (360p, up to 30 minutes), and the video is deleted after. A five-minute video takes about twelve minutes.
+
+On [tactbraille.com](https://tactbraille.com) a link is not read yet: it says it is coming soon ([the screens it will have](../assets/mockups/video-link.svg), and why it waits in [D038](../docs/decisions.md)).
 
 1. Gemini watches the video and lists what is in it: things, amounts, steps, exact code, what is pointed at without being said, what is missing.
 2. It watches again and answers questions about each number, without being told its first answers.

@@ -118,6 +118,8 @@ No 3D printer? Every result also comes as a `.brf` braille file for an embosser 
 
 **Outside the page.** The same four things can be made from a terminal, or by a model on your own computer, with only [Node](https://nodejs.org) 22: see [`tools/`](tools/README.md).
 
+**Coming soon: a YouTube link.** Paste a link to a public video, a recipe or a lesson, and Tact will make a braille sheet with its steps and numbers, after a person has checked them. On the site a link only says it is coming. On your own computer it already works, from [`tools/`](tools/README.md#from-a-video). [What it will look like](assets/mockups/video-link.svg).
+
 No sign-up, and no single point of failure: the hosted model is an accelerator, not a dependency. Switch it off and the app writes stories in the browser; switch that off too and the reader's own words still become a real braille page. A family that has the file keeps a working tool.
 
 **If you cloned this repository, it works, with one difference worth knowing.** The hosted fast path belongs to this project's own deployment and answers only its own domain, so a clone is declined and the page falls back to generating the story in your browser. That takes a one-time model download, and every other part of Tact behaves identically. It is a deliberate boundary, not a missing feature: one project's free allowance cannot fund everybody's stories. To get sub-second generation on a fork, deploy the small proxy in [`worker/`](worker/) with your own free API key. The README there walks through it in four steps.
@@ -197,6 +199,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 - [ ] Independent testing with blind and low-vision readers
 - [ ] Partnership conversations with Italian accessibility organizations
 - [x] Command line, and tools for a model (MCP), in [`tools/`](tools/README.md)
+- [ ] A YouTube link on the site (coming soon; it already works from [`tools/`](tools/README.md#from-a-video))
 
 ---
 

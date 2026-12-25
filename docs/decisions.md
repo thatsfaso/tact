@@ -253,6 +253,16 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Checked on 2026-12-22**, by sight, as in D030: the 320 new pictures were shown numbered and without names to a model (Gemini). It named 287 at the first guess and 15 more at the second. Fourteen were redrawn because they were taken for something else or were hard to name: the coconut for a mask, the chocolate for a window, the pan for a magnifying glass, the kiwi for a doughnut, the sunflower for a daisy, the door for a window, the tent for a teepee, the mammoth for an elephant, Santa Claus for a gnome, and the corn, the pirate, the hairdresser, the scarf and the white cane. Shown again without names, twelve were named at the first guess; the hairdresser and the sunflower at the second ("girl with scissors", "flower").
 **Still open:** Nobody has touched them yet.
 
+### D038 - A YouTube link: Google reads the video, the site waits
+**Decision:** `tools/video.mjs` also takes a link to a public YouTube video.
+- With a Gemini API key, the plain link (`watch?v=` and the id, nothing else the person pasted) goes to the Gemini API, and Google reads the video itself. Nothing is downloaded. The two looks and the `??` stay as in D033.
+- Without a key, the video is fetched small with yt-dlp into the folder the model reads, and deleted with it.
+- On the site, a pasted YouTube link says that videos are coming soon. No model is called.
+
+**Rationale:** Tried on 2026-12-25 on three public videos (a recipe, a maths lesson, a history lesson), each read two or three times. With the key: 10 to 30 seconds each, against about twelve minutes through the command line, with the same amounts, numbers and facts. The sheets are a little shorter, and the model rarely lists what the video leaves out.
+**Why not on the site yet:** The Gemini API terms allow only paid use for a service open to people in the EU, Switzerland or the UK, and no use in a service likely to be used by people under 18. The limits belong to one project and would be shared by everyone on the site. Paying, a spend cap, limits per person, and what the second rule means for Tact are decisions still to take. The screens are drawn in `assets/mockups/video-link.svg`, with the texts of the trial.
+**Still open:** Everything in D033, and the site.
+
 ---
 
 ## Resolved (were pending)
@@ -276,5 +286,5 @@ The whole pipeline (STT → generate → Braille → layout → STL) is implemen
 7. ✅ LLM generator (hosted models, then WebLLM adaptive, D017) + fallback
 8. ✅ STT (Web Speech API)
 9. ✅ Memory games, labels, collectible cards (D028, D029)
-10. ✅ Command line and tools for a model, in Node (D031); sheets and a first version of video to braille (D033)
+10. ✅ Command line and tools for a model, in Node (D031); sheets and a first version of video to braille (D033), also from a YouTube link (D038; on the site: coming soon)
 11. ⏳ Contact Italian organizations with the working demo

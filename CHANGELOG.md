@@ -13,7 +13,8 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - Tact from the command line and as tools for a model, in `tools/`.
 
 - **Sheets**: braille to look things up in, on A4 paper or on a small plastic card (`tools/`).
-- **From a video to braille, on your own computer** (`tools/`, first version): a recipe becomes a full braille sheet and a card with the amounts, a programming tutorial becomes a file with the code and a braille sheet with the explanation. A person checks the texts before anything is made.
+- **From a video to braille, on your own computer** (`tools/`, first version): a recipe becomes a full braille sheet and a card with the amounts, a programming tutorial becomes a file with the code and a braille sheet with the explanation. A person checks the texts before anything is made. It also takes a public YouTube link: with a Gemini API key the link goes to Gemini as it is and nothing is downloaded (under a minute for a five-minute video); without one, the video is fetched small with yt-dlp, read and deleted. On the site a pasted YouTube link says it is coming soon ([the screens](assets/mockups/video-link.svg)), and the project page explains what is coming.
+- **Tact in 87 seconds**, a short video on the project page, with a voice and English captions.
 
 ### Fixed
 - **Tact Art composes a scene**: the sea at the bottom, the sky at the top, things on one line in between, who is on a boat in the boat. Before, new things went to the nearest free spot.

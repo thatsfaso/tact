@@ -135,6 +135,7 @@
   }
   figure.card { margin: 0 0 48px; padding: 28px; }
   figure svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 10px; background: #0a0a0c; }
   figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); text-align: center; margin-top: 18px; }
 
   ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
@@ -247,6 +248,23 @@
     </ol>
   </section>
 
+  <section aria-labelledby="film">
+    <h2 class="label" id="film" data-k="filmL">Tact in 87 seconds</h2>
+    <figure class="card film">
+      <video controls preload="none" playsinline poster="assets/video/tact-film-poster.jpg" src="assets/video/tact-film.mp4" aria-describedby="filmCap">
+        <track kind="captions" srclang="en" label="English" src="assets/video/tact-film.en.vtt" default>
+      </video>
+      <figcaption id="filmCap" data-k="filmCap">From the first page to what comes next. In English, with a voice and captions.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="soon">
+    <h2 class="label" id="soon" data-k="soonL">Coming soon</h2>
+    <p data-k="soon1">From a video to braille. Paste a link to a public YouTube video, a recipe or a lesson, in the box on the first page. Tact will watch it twice, write the steps and the numbers, and ask you about any number it is not sure of. Then it makes a braille sheet, or a small plastic card with only the amounts.</p>
+    <p data-k="soon2">On the site a link only says that it is coming. On a computer it already works, from the command line. The link is sent to Google, which watches the video: only public videos, never videos of children.</p>
+    <p><a href="https://github.com/thatsfaso/tact/tree/main/tools#from-a-video" data-k="soonLink">How to try it on a computer</a></p>
+  </section>
+
   <div class="stats">
     <div><p class="stat-value serif">452</p><p class="stat-label" data-k="st1">Tactile pictures</p></div>
     <div><p class="stat-value serif">2</p><p class="stat-label" data-k="st2">Languages, Italian and English</p></div>
@@ -312,6 +330,12 @@
       s1t: "Say or type an idea", s1: "One sentence is enough, in Italian or English: a fox who guards a castle.",
       s2t: "Tact builds the page", s2: "It writes a short story, translates it into braille (uncontracted, or contracted for English) and picks a matching tactile picture. Ask for a memory game, labels or collectible cards, and it makes those instead.",
       s3t: "Print it at home", s3: "Download the STL file and print it on any FDM 3D printer with a 180 mm bed. It is already standing the right way up. Each story fills two cards.",
+      filmL: "Tact in 87 seconds",
+      filmCap: "From the first page to what comes next. In English, with a voice and captions.",
+      soonL: "Coming soon",
+      soon1: "From a video to braille. Paste a link to a public YouTube video, a recipe or a lesson, in the box on the first page. Tact will watch it twice, write the steps and the numbers, and ask you about any number it is not sure of. Then it makes a braille sheet, or a small plastic card with only the amounts.",
+      soon2: "On the site a link only says that it is coming. On a computer it already works, from the command line. The link is sent to Google, which watches the video: only public videos, never videos of children.",
+      soonLink: "How to try it on a computer",
       st1: "Tactile pictures", st2: "Languages, Italian and English", st3: "Square page, about a postcard", st4: "No fee, no account",
       whoL: "Who it is for",
       w1t: "Blind and low-vision children", w1: "Who are learning braille and want stories about the things they love.",
@@ -346,6 +370,12 @@
       s1t: "Di' o scrivi un'idea", s1: "Basta una frase, in italiano o in inglese: una volpe che fa la guardia a un castello.",
       s2t: "Tact prepara la pagina", s2: "Scrive una breve storia, la traduce in braille (integrale, oppure contratto per l'inglese) e sceglie un disegno tattile adatto. Se chiedi un memory, delle etichette o delle carte da collezione, prepara quelli.",
       s3t: "Stampala a casa", s3: "Scarica il file STL e stampalo con qualsiasi stampante 3D FDM con piatto da 180 mm. È già girato nel verso giusto. Ogni storia riempie due schede.",
+      filmL: "Tact in 87 secondi",
+      filmCap: "Dalla prima pagina a quello che viene dopo. In inglese, con la voce e i sottotitoli.",
+      soonL: "In arrivo",
+      soon1: "Da un video al braille. Incolli nella casella della prima pagina il link di un video pubblico di YouTube, una ricetta o una lezione. Tact lo guarderà due volte, scriverà i passi e i numeri, e ti chiederà dei numeri di cui non è sicuro. Poi farà un foglio in braille, o una piccola scheda di plastica con le sole dosi.",
+      soon2: "Sul sito, per ora, un link dice soltanto che sta arrivando. Su un computer funziona già, dal terminale. Il link viene mandato a Google, che guarda il video: solo video pubblici, mai video di bambini.",
+      soonLink: "Come provarlo su un computer",
       st1: "Disegni tattili", st2: "Lingue, italiano e inglese", st3: "Pagina quadrata, circa una cartolina", st4: "Niente costi, niente account",
       whoL: "Per chi è",
       w1t: "Bambini ciechi e ipovedenti", w1: "Che stanno imparando il braille e vogliono storie su ciò che amano.",

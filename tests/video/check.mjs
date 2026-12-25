@@ -16,6 +16,7 @@ let failures = 0, n = 0;
 const ok = (t, what) => { n++; if (!t) { failures++; console.log('FAIL ' + what); } };
 const refused = async (f, re, what) => { try { await f(); ok(false, what + ' was accepted'); } catch (e) { ok(e instanceof M.Refused && re.test(e.message), `${what}: ${e.message}`); } };
 const DOC = M.TACT.doc;
+delete process.env.GEMINI_API_KEY; delete process.env.TACT_GEMINI_KEY;   // never the real Gemini here
 
 // ── The sheet ────────────────────────────────────────────────────────────────
 const card = await M.makeSheet({ on: 'card', language: 'it', title: 'pane', text: 'pane\nfarina 500 g\nacqua 350 ml\n\nforno 220 °C 25 minuti' });
@@ -110,7 +111,35 @@ try {
   const en = await go({ ...recipe, title: 'Test cake' }, look, 'en');
   ok(readdirSync(en.dir).sort().join() === 'card.txt,check.txt,sheet.txt' && /you need/.test(en.text('sheet.txt')) && /Write in English/.test(asked()[0].p), 'English');
 
-  await refused(() => V.fromVideo('https://youtu.be/x', { out: dir }), /links are not read yet/, 'a link');
+  await refused(() => V.fromVideo('https://example.com/video.mp4', { out: dir }), /only YouTube links/, 'a link that is not YouTube');
+await refused(() => V.fromVideo('https://youtu.be/x', { out: dir }), /only YouTube links/, 'a YouTube link without a video');
+ok(V.youtubeId('https://www.youtube.com/watch?v=Rl7T_N3_L7A&t=3') === 'Rl7T_N3_L7A' && V.youtubeId('https://youtu.be/Rl7T_N3_L7A') === 'Rl7T_N3_L7A' && V.youtubeId('https://youtube.com/shorts/Rl7T_N3_L7A') === 'Rl7T_N3_L7A', 'YouTube links of every shape give the video');
+ok(V.youtubeId('https://youtube.com.evil.example/watch?v=Rl7T_N3_L7A') === null && V.youtubeId('https://www.youtube.com/watch?v=--help') === null, 'other sites and odd ids are refused');
+
+  // A link with a key goes to Gemini as it is: nothing is fetched.
+  const realFetch = globalThis.fetch, sent = [];
+  let replies = [];
+  globalThis.fetch = async (url, o) => { sent.push({ url, o, body: JSON.parse(o.body) }); const [status, d] = replies.shift(); return new Response(JSON.stringify(d), { status }); };
+  const said = (x) => ({ candidates: [{ content: { parts: [{ text: 'thinking', thought: true }, { text: JSON.stringify(x) }] } }] });
+  try {
+    ok(!V.byKey('https://youtu.be/Rl7T_N3_L7A'), 'a key that is not there');
+    process.env.TACT_GEMINI_KEY = 'test-key';
+    ok(V.byKey('https://youtu.be/Rl7T_N3_L7A') && !V.byKey(film) && !V.byKey('https://example.com/a.mp4'), 'what goes by key');
+    replies = [[200, said(recipe)], [200, said(look)]];
+    const steps = [];
+    const r = await V.fromVideo('https://youtu.be/Rl7T_N3_L7A?si=abc&list=PLx', { out: path.join(dir, 'key'), say: (x) => steps.push(x) });
+    const parts = sent.map(x => x.body.contents[0].parts);
+    ok(sent.length === 2 && sent.every(x => !x.url.includes('test-key') && x.o.headers['x-goog-api-key'] === 'test-key') && parts.every(p => p[0].file_data.file_uri === 'https://www.youtube.com/watch?v=Rl7T_N3_L7A' && /^Watch the video you are given/.test(p[1].text)) && /Questions:/.test(parts[1][1].text), 'the key in a header, the plain link, the two looks');
+    ok(steps.join() === 'watch,recheck' && /Farina: 500 g/.test(readFileSync(path.join(r.dir, 'controllo.txt'), 'utf8')), 'nothing fetched, the same texts: ' + steps);
+    replies = [[429, { error: { message: 'Resource has been exhausted' } }], [429, {}]];
+    await refused(() => V.fromVideo('https://youtu.be/Rl7T_N3_L7A', { out: dir }), /allowance of this key is used up/, 'a key without allowance');
+    replies = [[402, { error: { code: 402, message: 'Your prepayment credits are depleted.', status: 'RESOURCE_EXHAUSTED' } }]];
+    await refused(() => V.fromVideo('https://youtu.be/Rl7T_N3_L7A', { out: dir }), /no credit left/, 'a key without credit');
+    replies = [[403, { error: { code: 403, message: 'The caller does not have permission', status: 'PERMISSION_DENIED' } }]];
+    await refused(() => V.fromVideo('https://youtu.be/Rl7T_N3_L7A', { out: dir }), /only public YouTube videos/, 'a private video');
+    replies = [[400, { error: { code: 400, message: 'API key not valid. Please pass a valid API key.', status: 'INVALID_ARGUMENT', details: [{ reason: 'API_KEY_INVALID' }] } }]];
+    await refused(() => V.fromVideo('https://youtu.be/Rl7T_N3_L7A', { out: dir }), /key was not accepted/, 'a wrong key');
+  } finally { globalThis.fetch = realFetch; delete process.env.TACT_GEMINI_KEY; }
   await refused(() => V.fromVideo(fake, { out: dir }), /is not a video/, 'a file that is not a video');
   await refused(() => V.fromVideo(path.join(dir, 'no.mp4'), { out: dir }), /there is no file/, 'a missing file');
 

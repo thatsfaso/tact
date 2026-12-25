@@ -1,6 +1,6 @@
-// From a video to braille. A model watches the video (Gemini, through the
-// Antigravity command line and the person's own Google login) and says what is
-// in it; this file decides nothing about the content, and trusts nothing it
+// From a video to braille. A model watches the video (Gemini: through the
+// Antigravity command line and the person's own Google login, or, for a
+// YouTube link, through the Gemini API with a key) and says what is in it; this file decides nothing about the content, and trusts nothing it
 // cannot check:
 //
 //   1. watch    the facts: things, amounts, steps, exact text on screen;
@@ -45,14 +45,40 @@ function run(prompt, dir, minutes) {
     p.on('close', () => { clearTimeout(stop); done({ out, err }); });
   });
 }
-async function askJSON(prompt, dir, minutes) {
+// With a Gemini API key a YouTube link goes to Gemini as it is, and Google reads
+// the video itself: nothing is downloaded. Only public videos can be read.
+const API_MODEL = process.env.TACT_VIDEO_API_MODEL || 'gemini-3.5-flash';
+const apiKey = () => process.env.TACT_GEMINI_KEY || process.env.GEMINI_API_KEY || '';
+async function runAPI(prompt, url, minutes) {
+  let r;
+  try {
+    r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${API_MODEL}:generateContent`, {
+      method: 'POST', signal: AbortSignal.timeout(minutes * 60000),
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': apiKey() },
+      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: url } }, { text: prompt }] }], generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'high' } } }),
+    });
+  } catch (e) {
+    return refuse(e.name === 'TimeoutError' ? `the model did not answer in ${minutes} minutes. Try again later.` : 'Gemini could not be reached: ' + e.message);
+  }
+  let d = null; try { d = JSON.parse(await r.text()); } catch { /* said below */ }
+  const said = S(d?.error?.message, 300);
+  if (r.status === 429) return { out: '', err: 'RESOURCE_EXHAUSTED ' + said };
+  if (!r.ok) {                                         // as Gemini answered when tried, December 2026
+    if (r.status === 402) { const e = new Refused('the Gemini key has no credit left: add some in AI Studio, under Billing'); e.quota = true; throw e; }
+    if (/API key/i.test(said) || JSON.stringify(d?.error?.details || '').includes('API_KEY_INVALID')) refuse('the Gemini key was not accepted');
+    if (r.status === 403 && /caller does not have permission/i.test(said)) refuse('this video cannot be read: only public YouTube videos are, not private, unlisted or removed ones');
+    refuse(`Gemini said no (${r.status}${said ? ': ' + said : ''})`);
+  }
+  return { out: (d?.candidates?.[0]?.content?.parts || []).filter(x => typeof x.text === 'string' && !x.thought).map(x => x.text).join(''), err: '' };
+}
+async function askJSON(prompt, where, minutes) {
   let last;
   for (let i = 0; i < 2; i++) {                        // once more if the answer is not what was asked
-    last = await run(prompt, dir, minutes);
+    last = where.url ? await runAPI(prompt, where.url, minutes) : await run(prompt, where.dir, minutes);
     const said = last.out + last.err;
     if (/RESOURCE_EXHAUSTED|quota reached/i.test(said)) {          // asking again would not help
       const when = /Resets in ([\dhms]+)/i.exec(said);
-      const e = new Refused('your weekly Gemini allowance is used up' + (when ? `; it renews in ${when[1].replace(/\d+s$/, '') || when[1]}` : '') + '.');
+      const e = new Refused(where.url ? 'the Gemini allowance of this key is used up for now; try again later.' : 'your weekly Gemini allowance is used up' + (when ? `; it renews in ${when[1].replace(/\d+s$/, '') || when[1]}` : '') + '.');
       e.quota = true; throw e;
     }
     const o = firstObject(last.out);
@@ -229,26 +255,74 @@ export async function write(f, lang, dir) {
   return { dir, files: out, choices };
 }
 
+// ── A link ───────────────────────────────────────────────────────────────────
+// A YouTube link is fetched with yt-dlp into the same folder the model reads,
+// small enough to read the screen, and goes away with it.
+const LONGEST = 30;                                    // minutes
+export function youtubeId(link) {
+  let u; try { u = new URL(link); } catch { return null; }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  const host = u.hostname.replace(/^(www|m|music)\./, '');
+  const id = host === 'youtu.be' ? u.pathname.slice(1).split('/')[0]
+    : host === 'youtube.com' ? (u.pathname === '/watch' ? u.searchParams.get('v') : (/^\/(shorts|live|embed)\/([^/]+)/.exec(u.pathname) || [])[2]) : null;
+  return /^[\w-]{11}$/.test(id || '') ? id : null;
+}
+function ytdlp() {
+  const places = [process.env.TACT_YTDLP, ...(process.env.PATH || '').split(path.delimiter).map(d => d && path.join(d, 'yt-dlp')), '/opt/homebrew/bin/yt-dlp', '/usr/local/bin/yt-dlp'];
+  return places.find(p => p && existsSync(p)) || refuse('to read a link Tact needs yt-dlp (on a Mac: brew install yt-dlp). Or give a video file that is on this computer.');
+}
+function fetchVideo(id, dir) {
+  const args = ['--ignore-config', '--no-playlist', '--no-progress', '--quiet', '--no-warnings',
+    '--match-filter', `duration <= ${LONGEST * 60}`, '--max-filesize', '300M',
+    '-f', '18/b[ext=mp4][height<=480]/b[height<=480]', '-o', path.join(dir, 'video.%(ext)s'), '--', id];
+  return new Promise((done, no) => {
+    const p = spawn(ytdlp(), args, { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'] });
+    let err = '';
+    p.stderr.on('data', d => { err += d; });
+    const stop = setTimeout(() => p.kill(), 10 * 60000);
+    p.on('error', e => { clearTimeout(stop); no(new Refused('yt-dlp could not start: ' + e.message)); });
+    p.on('close', () => {
+      clearTimeout(stop);
+      const ext = VIDEO.find(x => existsSync(path.join(dir, 'video' + x)));
+      if (ext) return done(path.join(dir, 'video' + ext));
+      no(new Refused(/private|sign in|members|unavailable/i.test(err) ? 'this video cannot be opened without an account, or is no longer there'
+        : `the video could not be fetched: it may be longer than ${LONGEST} minutes, or too large`));
+    });
+  });
+}
+
+// True when a link would go to Gemini as it is, with a key, and not be fetched.
+export const byKey = (file) => /^https?:/i.test(file) && !!youtubeId(file) && !!apiKey();
+
 // ── All together ─────────────────────────────────────────────────────────────
-// file: a video on this computer. → { facts, dir, files, choices }
-export async function fromVideo(file, { language = 'it', out, say = () => {}, minutes = 10 } = {}) {
+// file: a video on this computer, or a YouTube link. → { facts, dir, files, choices }
+export async function fromVideo(file, { language = 'it', out, say = () => {}, minutes = 15 } = {}) {
   const lang = W[language] ? language : refuse('language must be "it" or "en"');
-  if (/^https?:/i.test(file)) refuse('links are not read yet: give a video file that is on this computer');
-  if (!existsSync(file) || !statSync(file).isFile()) refuse(`there is no file "${file}"`);
-  const ext = path.extname(file).toLowerCase();
-  if (!VIDEO.includes(ext)) refuse(`"${path.basename(file)}" is not a video Tact knows (${VIDEO.join(' ')})`);
+  const link = /^https?:/i.test(file);
+  const id = link ? youtubeId(file) || refuse('only YouTube links are read; for other videos give a file that is on this computer') : null;
+  let ext;
+  if (!link) {
+    if (!existsSync(file) || !statSync(file).isFile()) refuse(`there is no file "${file}"`);
+    ext = path.extname(file).toLowerCase();
+    if (!VIDEO.includes(ext)) refuse(`"${path.basename(file)}" is not a video Tact knows (${VIDEO.join(' ')})`);
+  }
   // The model sees a copy with a plain name, alone in its folder.
-  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'tact-video-'))), copy = path.join(dir, 'video' + ext), real = realpathSync(file);
+  const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'tact-video-')));
+  let copy;
   try {
-    try { linkSync(real, copy); } catch { copyFileSync(real, copy); }
+    // The model is given the plain link, never what else the person pasted.
+    const where = link && apiKey() ? { url: `https://www.youtube.com/watch?v=${id}` } : { dir };
+    if (where.url) copy = 'you are given';
+    else if (link) { say('fetch'); copy = await fetchVideo(id, dir); }
+    else { copy = path.join(dir, 'video' + ext); const real = realpathSync(file); try { linkSync(real, copy); } catch { copyFileSync(real, copy); } }
     say('watch');
-    const facts = tidy(await askJSON(watchPrompt(copy, lang), dir, minutes)), q = questions(facts);
+    const facts = tidy(await askJSON(watchPrompt(copy, lang), where, minutes)), q = questions(facts);
     let second = {};
     if (q.length || facts.code.length) {
       say('recheck');
       // Without it the first look is still worth keeping, said for what it is.
-      try { second = await askJSON(recheckPrompt(copy, facts, q), dir, minutes); }
-      catch (e) { if (!(e instanceof Refused)) throw e; second = null; facts.why = lang === 'it' ? (e.quota ? 'la quota settimanale di Gemini è finita' : 'la seconda lettura non è riuscita') : e.message.replace(/\.$/, ''); }
+      try { second = await askJSON(recheckPrompt(copy, facts, q), where, minutes); }
+      catch (e) { if (!(e instanceof Refused)) throw e; second = null; facts.why = lang === 'it' ? (e.quota ? (where.url ? 'la quota della chiave Gemini è finita' : 'la quota settimanale di Gemini è finita') : 'la seconda lettura non è riuscita') : e.message.replace(/\.$/, ''); }
     }
     compare(facts, q, second);
     return { facts, ...(await write(facts, lang, path.join(out, TACT.files.slug(facts.title)))) };

@@ -121,7 +121,7 @@
 
 
 <!-- ─── React app ────────────────────────────────────────────────────────── -->
-<script src="ui/copy.js?v=b305d8ae"></script>
+<script src="ui/copy.js?v=3e4032d3"></script>
 <script type="text/babel" src="ui/parts.jsx?v=7505d24d"></script>
 <script type="text/babel">
 // ─── Demo pages (shown when WebGPU/LLM unavailable) ──────────────────────────
@@ -890,6 +890,8 @@ function App() {
   const submit = async (q, spoken) => {
     q = (q || "").trim();
     if (!q) return;
+    // A YouTube link: coming soon (tools/video.mjs already reads one on a computer).
+    if (/^https?:\/\/((www|m|music)\.)?(youtube\.com|youtu\.be)\//i.test(q)) { setText(q); setVoiceNote(t.videoSoon); setPhase("idle"); return; }
     const rules = window.TACT.request.read(spoken || q, lang);
     setText(q); setVoiceNote("");
     // "Una storia su...": nothing to understand, the story starts at once.
