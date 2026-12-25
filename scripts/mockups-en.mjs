@@ -169,7 +169,7 @@ writeFileSync(path.join(OUT, 'index.html'), `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;700&family=Geist+Mono&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#fafaf7}section{max-width:1200px;margin:0 auto 48px}section svg{width:100%;height:auto;display:block}</style>
 </head><body>
-${['memory', 'labels', 'cards', 'art', 'exhibit'].map(n => `<section id="${n}"></section>`).join('')}
+${['memory', 'labels', 'cards', 'art', 'exhibit', 'library', 'video-link', 'lesson', 'agent'].map(n => `<section id="${n}"></section>`).join('')}
 <script>
 for (const s of document.querySelectorAll('section')) fetch(s.id + '.svg').then(r => r.text()).then(t => { s.innerHTML = t; });
 </script>

@@ -138,7 +138,8 @@ ${q.map((x, i) => `${i + 1}. ${x.ask}${x.at ? ` (around ${x.at})` : ''}`).join('
 Answer with one JSON object and nothing else:
 {"answers": [{"n": question number, "screen": the value written on the screen, or "", "voice": the value spoken, or ""}],
 "others": [{"what": "", "value": "", "at": "mm:ss"}]   amounts, times and temperatures that belong to what this video makes and that no question above asks about; not those of other recipes or projects it only mentions${f.code.length ? `,
-"code": [{"file": one of ${JSON.stringify(f.code.map(c => c.file))}, "text": its final version as the screen shows it, complete, copied character by character, with line breaks and indentation}]` : ''}}`;
+"code": [{"n": the number of the code below, "text": that code as the screen shows it once it is complete, copied character by character, with line breaks and indentation}]
+Code to copy (a file changed for a new example counts as a new code): ${f.code.map((c, i) => `${i + 1}. ${c.file}${c.at ? ` (around ${c.at})` : ''}`).join('; ')}` : ''}}`;
 
 // ── 3. Comparing ─────────────────────────────────────────────────────────────
 const UNITS = [['kg', /^(kg|chil\w*|kilo\w*)$/], ['g', /^(g|gr|grammi|grammo|grams?)$/], ['ml', /^(ml|millilitr\w*|milliliters?)$/], ['cl', /^cl$/], ['l', /^(l|lt|litr\w+|liters?)$/],
@@ -175,7 +176,9 @@ export function compare(f, q, second) {
   f.others = list(second.others, 12).map(o => ({ what: S(o.what, 80), value: S(o.value, 40), at: AT(o.at) }))
     .filter(o => /\d/.test(o.value) && !known.some(k => k.numbers === amount(o.value).numbers && k.units === amount(o.value).units));
   const again = list(second.code, 10);
-  f.code.forEach(c => { const b = again.find(x => S(x.file, 60) === c.file); c.agreed = !!b && sameCode(c.text, String(b.text || '')); c.second = b && !c.agreed ? String(b.text).slice(0, 20000) : ''; });
+  // By number: a video can change one file into several examples. By name only when the name is unique.
+  const once = (c) => f.code.filter(x => x.file === c.file).length === 1;
+  f.code.forEach((c, i) => { const b = again.find(x => Number(x.n) === i + 1) || (once(c) ? again.find(x => x.n == null && S(x.file, 60) === c.file) : undefined); c.agreed = !!b && sameCode(c.text, String(b.text || '')); c.second = b && !c.agreed ? String(b.text).slice(0, 20000) : ''; });
   return f;
 }
 
@@ -185,11 +188,13 @@ const W = {
   en: { need: 'you need', steps: 'steps', points: 'to remember', done: 'done when', sight: 'can only be told by looking', missing: 'the video does not say', code: 'the code is in the file', for: 'for', sheet: 'sheet', card: 'card', check: 'check' },
 };
 const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+// A title in English title case ("Garlic Chili Oil Spaghetti") reads as plain words; acronyms stay.
+const lowTitle = (s) => { const w = s.split(/\s+/).filter(x => /^\p{L}/u.test(x)); return w.length > 1 && w.every(x => /^\p{Lu}/u.test(x)) ? s.split(/(\s+)/).map(x => (/^\p{Lu}[\p{Ll}'’-]*$/u.test(x) ? x.toLowerCase() : x)).join('') : low(s); };
 const join = (...a) => a.filter(Boolean).join(' ');
 const plainName = (s) => low(s).replace(/\s*\([^)]*\)/g, '');
 // The whole thing, one block a line, ready to become braille on paper.
 export function sheetText(f, lang, files = []) {
-  const t = W[lang], out = [low(f.title)];
+  const t = W[lang], out = [lowTitle(f.title)];
   if (f.makes) out.push(`${t.for} ${low(f.makes).replace(/^(per|for)\s+/, '')}`);
   if (f.things.length) out.push('', t.need, ...f.things.map(x => join(plainName(x.name), x.amount)));
   if (f.steps.length) out.push('', t.steps, ...f.steps.map((s, i) => {
@@ -231,6 +236,7 @@ function checkText(f, lang, files) {
 }
 // Code is saved as text: a name of ours, an ending we know, never executable.
 const CODE = ['py', 'js', 'mjs', 'ts', 'tsx', 'jsx', 'html', 'css', 'json', 'java', 'c', 'h', 'cpp', 'cs', 'go', 'rs', 'rb', 'php', 'swift', 'kt', 'sql', 'r', 'ino', 'scad', 'yml', 'yaml', 'xml', 'md'];
+export const titleLine = lowTitle;
 export function codeName(file, taken) {
   const m = /^(.*?)(?:\.([a-z0-9]+))?$/i.exec(path.basename(file.replace(/\\/g, '/'))), ext = CODE.includes((m[2] || '').toLowerCase()) ? m[2].toLowerCase() : 'txt';
   const base = m[1].normalize('NFD').replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'code';
@@ -246,7 +252,7 @@ export async function write(f, lang, dir) {
   const choices = [], weigh = async (text, on) => cost(await makeSheet({ text: text.replace(/\?\?/g, ''), on, language: lang, title: f.title }));
   const sheet = sheetText(f, lang, names);
   choices.push({ file: put(`${t.sheet}.txt`, sheet), on: 'paper', cost: await weigh(sheet, 'paper') });
-  const parts = cardText(f), title = low(f.title) + '\n', tooTall = async (text) => { try { return { cost: await weigh(text, 'card') }; } catch (e) { if (!(e instanceof Refused)) throw e; return { problem: e.message }; } };
+  const parts = cardText(f), title = lowTitle(f.title) + '\n', tooTall = async (text) => { try { return { cost: await weigh(text, 'card') }; } catch (e) { if (!(e instanceof Refused)) throw e; return { problem: e.message }; } };
   if (parts.length) {
     const one = title + parts.join('\n') + '\n', r = await tooTall(one);
     if (!r.problem || parts.length < 2) choices.push({ file: put(`${t.card}.txt`, one), on: 'card', ...r });

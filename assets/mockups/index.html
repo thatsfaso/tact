@@ -3,9 +3,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;700&family=Geist+Mono&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#fafaf7}section{max-width:1100px;margin:0 auto 40px}section svg{width:100%;height:auto;display:block}</style>
 </head><body>
-<section id="memory"></section><section id="labels"></section><section id="collectible"></section><section id="art"></section><section id="exhibit"></section><section id="art-page"></section><section id="library"></section><section id="video-link"></section>
+<section id="memory"></section><section id="labels"></section><section id="collectible"></section><section id="art"></section><section id="exhibit"></section><section id="art-page"></section><section id="library"></section><section id="video-link"></section><section id="lesson"></section><section id="agent"></section>
 <script>
-for (const id of ['memory','labels','collectible','art','exhibit','art-page','library','video-link'])
+for (const id of ['memory','labels','collectible','art','exhibit','art-page','library','video-link','lesson','agent'])
   fetch(id + '.svg').then(r => r.text()).then(t => document.getElementById(id).innerHTML = t);
 </script>
 </body></html>

@@ -45,6 +45,7 @@ const eq = (a, b) => JSON.stringify(V.amount(a)) === JSON.stringify(V.amount(b))
 for (const [a, b] of [['1,5 kg', '1.5 chili'], ['2 ore', '2 h'], ['500 grammi', '500g'], ['½ cucchiaino', '1/2 tsp'], ['220 °C', '220 gradi'], ['1.200 g', '1200 g'], ['25 minuti', '25 min'], ['2 cucchiai', '2 tbsp']]) ok(eq(a, b), `"${a}" and "${b}" are the same amount`);
 for (const [a, b] of [['180 °C', '200 °C'], ['7 g', '7 kg'], ['1 cucchiaio', '1 cucchiaino'], ['350 ml', '35 ml']]) ok(!eq(a, b), `"${a}" and "${b}" are not the same amount`);
 ok(V.sameCode('a:\n    b\n\n', 'a:  \r\n    b') && !V.sameCode('a:\n    b', 'a:\n  b'), 'code: indentation counts, blank ends do not');
+ok(V.titleLine('Garlic Chili Oil Spaghetti') === 'garlic chili oil spaghetti' && V.titleLine('Teorema di Pitagora') === 'teorema di Pitagora' && V.titleLine('How To Use NASA Data') === 'how to use NASA data' && V.titleLine('Pane') === 'pane', 'titles in title case');
 const taken = new Set();
 ok(V.codeName('../../.zshrc', taken) === 'code.txt' && V.codeName('src/media.py', taken) === 'media.py' && V.codeName('media.py', taken) === 'media-2.py' && V.codeName('run.command', taken) === 'run.txt' && V.codeName('', taken) === 'code-2.txt', 'code names: ' + [...taken]);
 const odd = V.tidy({ kind: 'rm', title: 'a\u0007b'.repeat(99), things: [null, 'x', { name: '' }, { name: 'sale', amount: 10, at: 'now' }], steps: 'no', code: [{ text: 'x\u001b[31m' }], missing: [1, {}, 'a.'] });
@@ -99,6 +100,12 @@ try {
   rmSync(same.dir, { recursive: true });
   const diff = await go(prog, { answers: [], code: [{ file: 'f.py', text: 'def f(x):\n    return x + 2' }] });
   ok(/f\.py: le due letture sono DIVERSE/.test(diff.text('controllo.txt')) && /x \+ 2/.test(diff.text('seconda-lettura-f.py')), 'code: different');
+  // One file changed into two examples, as a lesson does: asked by number, compared by number.
+  const ex2 = 'def g():\n    print("ciao")', pair = { ...prog, code: [{ file: 'f.py', text: py, at: '01:00' }, { file: 'f.py', text: ex2, at: '04:10' }] };
+  const both = await go(pair, { answers: [], code: [{ n: 2, text: ex2 }, { n: 1, text: py }] });
+  ok(/1\. f\.py \(around 01:00\); 2\. f\.py \(around 04:10\)/.test(asked()[1].p) && /f\.py: le due letture sono identiche/.test(both.text('controllo.txt')) && /f-2\.py: le due letture sono identiche/.test(both.text('controllo.txt')), 'code: one file, two examples\n' + both.text('controllo.txt'));
+  const byName = await go(pair, { answers: [], code: [{ file: 'f.py', text: ex2 }] });
+  ok(!/identiche/.test(byName.text('controllo.txt')), 'code: a name used twice is not matched by name');
 
   // No second look: the first is kept, and says what it is.
   const quota = 'error: Individual quota reached. Resets in 52h44m22s. RESOURCE_EXHAUSTED (code 429)';
