@@ -13,7 +13,9 @@ name: Braille
 # outside the page make the same things (tests/tools), that what is read in a
 # video is checked before it becomes braille (tests/video), that a tactile
 # picture keeps its things apart and changes only as asked (tests/art), that a
-# drawing is read and measured as it is (tests/exhibit), and that the interface
+# drawing is read and measured as it is (tests/exhibit), that the conversation
+# after something is made says what it measured and asks before a long print
+# (tests/agent), and that the interface
 # keeps the design rules (tests/design, docs/design-rules.md).
 on:
   push:
@@ -46,4 +48,5 @@ jobs:
       - run: node tests/video/check.mjs
       - run: node tests/art/check.mjs
       - run: node tests/exhibit/check.mjs
+      - run: node tests/agent/check.mjs
       - run: node tests/design/check.mjs

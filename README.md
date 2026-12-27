@@ -195,6 +195,7 @@ Built around **budget FDM printers** (roughly €50-100: an Ender 3 clone, a Kin
 - [x] 452-shape hand-drawn tactile illustration library (filled silhouettes)
 - [x] Optional contracted English (UEB Grade 2), braille page numbers, BRF files
 - [x] Memory games, labels and collectible cards from one sentence, with STL, swell-paper PDF and BRF
+- [x] Sheets to read (recipes, lists, instructions), and a conversation after the first thing is made: add, take away, put it on a card, send it to the display ([D039](docs/decisions.md))
 - [ ] Test prints of the 2 mm page, the games, the labels and the cards
 - [ ] Independent testing with blind and low-vision readers
 - [ ] Partnership conversations with Italian accessibility organizations

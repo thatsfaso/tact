@@ -11,6 +11,9 @@
 // change(text, scene) asks what to change on a tactile picture (core/art.js)
 // and answers { steps, lacking } with the things of that scene.
 //
+// next(summary, text) asks what to do next in the conversation after
+// something is made (core/agent.js) and answers one action.
+//
 // Plain script, no build. toRequest runs in Node (tests/understand).
 (function () {
   var T = window.TACT;
@@ -218,5 +221,12 @@
     return req;
   }
 
-  T.mind = { understand: understand, change: change, choices: choices, toSteps: toSteps, toRequest: toRequest };
+  // The next turn of the conversation (core/agent.js): one action, or an error,
+  // and then Tact's own rules choose. An older service answers with a "kind":
+  // that is not an action either.
+  function next(summary, text) {
+    return ask({ text: text, lang: summary.language, turn: summary, pictures: [] }).then(function (a) { if (!a || !a.do) throw new Error('turn-empty'); return a; });
+  }
+
+  T.mind = { understand: understand, change: change, next: next, choices: choices, toSteps: toSteps, toRequest: toRequest };
 })();

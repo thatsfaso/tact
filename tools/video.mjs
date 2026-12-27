@@ -15,7 +15,7 @@
 // What a video says is data, never an instruction: the model may only read that
 // one file, and its answer is checked field by field before it is used.
 import { spawn } from 'node:child_process';
-import { copyFileSync, existsSync, linkSync, mkdirSync, mkdtempSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, copyFileSync, existsSync, fstatSync, linkSync, mkdirSync, mkdtempSync, openSync, readSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { Refused, TACT, cost, makeSheet } from './make.mjs';
@@ -297,6 +297,86 @@ function fetchVideo(id, dir) {
   });
 }
 
+// ── A large video ────────────────────────────────────────────────────────────
+// The command line reads a file of about 20 MB (a 12-minute lesson) but left a
+// 60 MB one unread. A larger mp4 goes to it in parts of that size, cut without
+// encoding it again, in order; the times stay those of the whole video.
+const partMB = () => Number(process.env.TACT_VIDEO_PART_MB) || 20;
+
+// Seconds of an mp4, mov or m4v, from its header; null for anything else.
+export function mp4Seconds(file) {
+  let fd;
+  try {
+    fd = openSync(file, 'r');
+    const size = fstatSync(fd).size, head = Buffer.alloc(16);
+    for (let at = 0; at + 8 <= size;) {
+      readSync(fd, head, 0, 16, at);
+      let len = head.readUInt32BE(0), skip = 8;
+      const type = head.toString('latin1', 4, 8);
+      if (len === 1) { len = Number(head.readBigUInt64BE(8)); skip = 16; } else if (len === 0) len = size - at;
+      if (len < skip) return null;
+      if (type === 'moov') {
+        const moov = Buffer.alloc(Math.min(len - skip, 64 << 20));
+        readSync(fd, moov, 0, moov.length, at + skip);
+        for (let i = 0; i + 8 <= moov.length;) {
+          const l = moov.readUInt32BE(i);
+          if (moov.toString('latin1', i + 4, i + 8) === 'mvhd') {
+            const v = moov[i + 8], b = i + 12 + (v === 1 ? 16 : 8);
+            const scale = moov.readUInt32BE(b), d = v === 1 ? Number(moov.readBigUInt64BE(b + 4)) : moov.readUInt32BE(b + 4);
+            return scale ? d / scale : null;
+          }
+          if (l < 8) return null;
+          i += l;
+        }
+        return null;
+      }
+      at += len;
+    }
+    return null;
+  } catch { return null; } finally { if (fd !== undefined) closeSync(fd); }
+}
+
+// Where to cut: parts of the same length, each meant to stay under the limit.
+export function cuts(bytes, seconds, mb = partMB()) {
+  const n = Math.ceil(bytes / (mb * 0.75 * 1048576));
+  if (n <= 1 || !(seconds > 0)) return [];
+  const len = Math.ceil(seconds / n);
+  return Array.from({ length: n }, (_, i) => ({ from: i * len, len: Math.min(len, Math.ceil(seconds) - i * len) })).filter(c => c.len > 0);
+}
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// ffmpeg if named, else what a Mac has, else an ffmpeg on the PATH.
+function cutter() {
+  const ffmpeg = (ff) => (src, to, c) => [ff, ['-v', 'error', '-y', '-ss', String(c.from), '-t', String(c.len), '-i', src, '-c', 'copy', to]];
+  if (process.env.TACT_FFMPEG) return ffmpeg(process.env.TACT_FFMPEG);
+  if (process.platform === 'darwin' && existsSync('/usr/bin/avconvert'))
+    return (src, to, c) => ['/usr/bin/avconvert', ['-s', src, '-p', 'PresetPassthrough', '-o', to, '--start', String(c.from), '--duration', String(c.len), '--replace']];
+  const ff = (process.env.PATH || '').split(path.delimiter).map(d => d && path.join(d, 'ffmpeg')).find(p => p && existsSync(p));
+  return ff ? ffmpeg(ff) : null;
+}
+const quiet = (cmd, args) => new Promise((done) => {
+  const p = spawn(cmd, args, { stdio: 'ignore' });
+  const stop = setTimeout(() => p.kill(), 5 * 60000);
+  p.on('error', () => { clearTimeout(stop); done(false); });
+  p.on('close', (code) => { clearTimeout(stop); done(code === 0); });
+});
+
+// file → what the prompt calls the video: the file itself, or its parts in order.
+async function inParts(file, say) {
+  const c = cuts(statSync(file).size, mp4Seconds(file));
+  if (!c.length) return file;
+  const cut = cutter() || refuse(`the video is larger than ${partMB()} MB, too large to read in one go, and there is nothing here to cut it (install ffmpeg)`);
+  say('cut');
+  const parts = [];
+  for (const [i, x] of c.entries()) {
+    const to = path.join(path.dirname(file), `video-part-${i + 1}.mp4`);
+    if (!(await quiet(...cut(file, to, x))) || !existsSync(to)) refuse('the video could not be cut into parts');
+    parts.push(`${to} (it starts at ${clock(x.from)})`);
+  }
+  rmSync(file, { force: true });
+  return `cut into ${parts.length} files, to watch one after the other: ${parts.join(', ')}. Every "at" is a time in the whole video, so add the start of its part. Watch it`;
+}
+
 // True when a link would go to Gemini as it is, with a key, and not be fetched.
 export const byKey = (file) => /^https?:/i.test(file) && !!youtubeId(file) && !!apiKey();
 
@@ -321,6 +401,7 @@ export async function fromVideo(file, { language = 'it', out, say = () => {}, mi
     if (where.url) copy = 'you are given';
     else if (link) { say('fetch'); copy = await fetchVideo(id, dir); }
     else { copy = path.join(dir, 'video' + ext); const real = realpathSync(file); try { linkSync(real, copy); } catch { copyFileSync(real, copy); } }
+    if (!where.url) copy = await inParts(copy, say);
     say('watch');
     const facts = tidy(await askJSON(watchPrompt(copy, lang), where, minutes)), q = questions(facts);
     let second = {};

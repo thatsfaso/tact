@@ -12,7 +12,7 @@
 //   → { kind: 'memory', confidence: 'sure', topic: 'frutta', items: [],
 //       count: { n: 6, unit: 'pairs' }, language: 'it', missing: [] }
 //
-// kind: story | memory | labels | cards. confidence: 'sure' (a clear word such
+// kind: story | memory | labels | cards | sheet | art. confidence: 'sure' (a clear word such
 // as "memory" or "etichette"), 'guess' (a loose one, such as "cards") or
 // 'default' (nothing matched: a story). missing: what the module still needs
 // ('topic' for memory and cards, 'items' for labels, 'idea' when nothing but
@@ -45,6 +45,8 @@
     { kind: 'memory', sure: true, lang: 'it', re: /(?:\b(?:un|il)\s+)?\bmemory\b/ },
     { kind: 'memory', sure: true, lang: 'en', re: /^\s*(?:(?:a|the)\s+)?memory\b|\bplay\s+(?:a\s+)?memory\b/ },
     { kind: 'labels', sure: true, re: /(?:\b(?:delle|le|some|the|my)\s+)?\b(?:un'|una\s+|an?\s+)?(?:etichett[ae]|cartellin[io]|targhett[ae]|etichettare|etichettarmi|labels?)\b/ },
+    // Braille to look things up in: a recipe, a list, instructions (core/sheet.js).
+    { kind: 'sheet', sure: true, re: /(?:\b(?:una|la|le|delle|a|the)\s+)?\b(?:sched[ae]|scheda\s+braille|foglio\s+braille|fogli\s+braille|lista\s+della\s+spesa|promemoria|ricett[ae]|braille\s+sheets?|cheat\s+sheets?|recipe\s+cards?|sheets?|recipes?|shopping\s+list)\b/ },
     { kind: 'cards', sure: true, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\b(?:carte|cartine)\s+(?:da\s+)?collezion\w*|\bfigurin[ae]\b|\b(?:collectible|collector|collectable|trading)\s+cards?\b)/ },
     { kind: 'cards', sure: false, re: /(?:\b(?:delle|le|some|the)\s+)?(?:\bcarte\s+(?:da\s+gioco\s+)?(?=(?:dei|degli|delle|del|della|dello|di|sui|sugli|sulle|sul|sullo|sulla|con|stile|tipo|a\s+tema|riguardo|riguardanti)\b)|\bcards(?=\s+(?:of|about|with|on)\b|\s*[.!]?\s*$))/ },
     // A picture to touch, when it is said what is in it.
@@ -167,6 +169,7 @@
     return String(s).replace(/(^|[^\d,])(\d+),(\d+)(?![\d,])/g, '$1$2\u0004$3').split(/[\n,;]+/)
       .map(function (w) { return w.replace(/\u0004/g, ',').trim(); }).filter(Boolean);
   }
+  var listOf = list;   // read() has a variable of its own called list
   // "da cucina per il sale, pepe e limoni" → topic "cucina", the rest is the
   // list. Returns null when the words do not start with a place.
   function leadingPlace(s) {
@@ -265,6 +268,16 @@
       if (!out.items.length && preTopic && !out.topic.replace(preTopic, '') && /\s(?:e|ed|and)\s|,/.test(preTopic)) { out.items = splitItems(preTopic, state); out.topic = ''; }
       out.unsure = state.unsure && out.items.length > 0;
       if (!out.items.length) out.missing.push('items');
+    } else if (out.kind === 'sheet') {
+      // "una scheda per il pane: farina 500 grammi, acqua 350 ml": the title,
+      // then one line for each piece; a pause is a new line.
+      var said = post.replace(/(^|\s)(?:in\s+plastica|su\s+(?:una\s+)?tessera|in\s+plastic|on\s+a\s+small\s+card)(?=\s|[,:|]|$)/gi, function (m) { return ' '.repeat(m.length); });
+      var at = said.replace(/(\d):(?=\d)/g, '$1.').indexOf(':'), pieces = at < 0 ? said.split('|').filter(function (x) { return trimJoins(trimAsks(x)); }) : [];
+      var head = at >= 0 ? said.slice(0, at) : pieces.length > 1 ? pieces[0] : said, body = at >= 0 ? said.slice(at + 1) : pieces.length > 1 ? pieces.slice(1).join(',') : '';
+      out.topic = trimJoins(trimAsks(head.replace(/\|/g, ' '))) || trimJoins(pre) || (/spesa|shopping/.test(best.m[0]) ? trimJoins(trimAsks(original.slice(start, end))) : '');
+      out.lines = listOf(body.replace(/\|/g, ',')).map(function (l) { return trimAsks(l); }).filter(Boolean);
+      if (/\b(?:in\s+plastica|tessera|plastic|small\s+card)\b/.test(plain(original))) out.on = 'card';
+      if (!out.lines.length) out.missing.push('lines');
     } else {
       out.topic = trimJoins(pre + ' ' + trimAsks(post.replace(/\|/g, ' ')));
       if (out.kind === 'art') { out.about = pre + ' ' + post; out.topic = ''; out.count = null; return out; }

@@ -110,18 +110,20 @@
 <script src="core/tactdoc.js?v=e4a9b172"></script>
 <script src="core/pictures.js?v=c67caed7"></script>
 <script src="core/pages.js?v=096f6d5e"></script>
-<script src="core/request.js?v=3e1fe424"></script>
+<script src="core/request.js?v=76ee22b1"></script>
 <script src="core/listen.js?v=b25b8282"></script>
 <script src="core/memory.js?v=00d3d59b"></script>
 <script src="core/labels.js?v=b109f7f8"></script>
 <script src="core/cards.js?v=b9fa12ba"></script>
 <script src="core/art.js?v=7a14f949"></script>
-<script src="core/mind.js?v=27736cdb"></script>
+<script src="core/mind.js?v=93763cab"></script>
 <script src="core/files.js?v=87ade073"></script>
+<script src="core/sheet.js?v=38f96083"></script>
+<script src="core/agent.js?v=40ef83bc"></script>
 
 
 <!-- ─── React app ────────────────────────────────────────────────────────── -->
-<script src="ui/copy.js?v=3e4032d3"></script>
+<script src="ui/copy.js?v=3f33d7a0"></script>
 <script type="text/babel" src="ui/parts.jsx?v=7505d24d"></script>
 <script type="text/babel">
 // ─── Demo pages (shown when WebGPU/LLM unavailable) ──────────────────────────
@@ -500,18 +502,20 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
 }
 
 // ─── Games, labels and cards ──────────────────────────────────────────────────
-function PiecesResult({ job, t, onAgain, onChange, onStory }) {
-  const { doc, req } = job, kind = doc.module, p = t.pieces;
+function PiecesResult({ job, t, onAgain, onChange, onStory, talk }) {
+  const { doc, req } = job, kind = doc.module, p = t.pieces, paper = kind === "sheet" && doc.on !== "card";
   const [at, setAt] = useState(0);
+  useEffect(() => { setAt(0); }, [job]);
   const headingRef = useRef(null);
   useEffect(() => { if (headingRef.current) headingRef.current.focus({ preventScroll: true }); }, []);
-  const plates = useMemo(() => window.TACT.doc.platePlan(doc).plates.length, [doc]);
+  const plates = useMemo(() => paper ? 0 : window.TACT.doc.platePlan(doc).plates.length, [doc]);
   // A memory game has every picture twice: one card of each pair is shown.
   const shown = doc.pages.map((_, i) => i).filter(i => kind !== "memory" || i % 2 === 0);
-  const words = shown.map(i => pieceName(doc.pages[i]));
-  const facts = kind === "cards" ? doc.pages[at].back.elements.filter(e => e.role === "fact").map(e => e.text) : [];
+  const words = kind === "sheet" ? (req.lines || []) : shown.map(i => pieceName(doc.pages[i]));
+  const facts = kind === "cards" && doc.pages[at] ? doc.pages[at].back.elements.filter(e => e.role === "fact").map(e => e.text) : [];
+  // What is made is said by the conversation (core/agent.js), measured.
   const [live, setLive] = useState("");
-  useEffect(() => { setLive(`${p.ready[kind]} ${p.count[kind](shown.length)}: ${words.join(", ")}. ${job.note || ""}`); }, [job]);
+  useEffect(() => { if (!talk) setLive(`${p.ready[kind]} ${p.count[kind](shown.length)}: ${words.join(", ")}. ${job.note || ""}`); }, [job]);
   const go = (i) => {
     window.SFX && window.SFX.play("pageTurn");
     setAt(i);
@@ -539,20 +543,30 @@ function PiecesResult({ job, t, onAgain, onChange, onStory }) {
               {shown.map(i => <Piece key={i} job={job} index={i} style={{ width: `min(100%, ${Math.round(doc.pages[i].size_mm[0] * 3)}px)` }} />)}
             </div>
           )}
-          {kind === "cards" && (
+          {kind === "cards" && doc.pages[at] && (
             <div className="mx-auto grid grid-cols-2 gap-5 max-md:gap-3" style={{ maxWidth: 540 }}>
               {["front", "back"].map(face => <Piece key={face} job={job} index={at} face={face} />)}
+            </div>
+          )}
+          {kind === "sheet" && (
+            <div className="mx-auto flex flex-wrap items-start justify-center" style={{ maxWidth: 560, gap: 16 }}>
+              {shown.slice(0, 2).map(i => <Piece key={i} job={job} index={i} style={{ width: paper ? "min(100%, 270px)" : `min(100%, ${Math.round(doc.pages[i].size_mm[0] * 3)}px)` }} />)}
             </div>
           )}
         </div>
 
         <div className="col-span-5 flex flex-col gap-5 rise-slow max-md:col-span-1">
           <h1 ref={headingRef} tabIndex={-1} className="mono text-[13px] tracking-[0.18em] uppercase outline-none" style={{ color: "var(--muted)", fontWeight: "inherit" }}>
-            {p.title[kind]} · {kind === "memory" ? p.count.memory(shown.length) : shown.length}
+            {p.title[kind]}{kind === "sheet" ? "" : " · "}{kind === "memory" ? p.count.memory(shown.length) : kind === "sheet" ? "" : shown.length}
           </h1>
           {job.note && <p className="text-[15px] px-4 py-3 rounded-xl" style={{ background: "rgba(10,10,12,0.06)", color: "var(--ink)" }}>{job.note}</p>}
 
-          {kind !== "cards" ? (
+          {kind === "sheet" ? (
+            <div lang={doc.language}>
+              <h2 className="serif text-[32px] leading-[1.15] max-md:text-[24px]" style={{ letterSpacing: "-0.01em" }}>{req.topic || doc.title}</h2>
+              <ul className="mt-3 text-[17px] leading-[1.6]" style={{ color: "var(--muted)" }}>{words.map((w, i) => <li key={i}>{w}</li>)}</ul>
+            </div>
+          ) : kind !== "cards" ? (
             <p lang={doc.language} className="serif text-[32px] leading-[1.2] max-md:text-[24px]" style={{ letterSpacing: "-0.01em" }}>{words.join(", ")}</p>
           ) : (
             <React.Fragment>
@@ -573,41 +587,87 @@ function PiecesResult({ job, t, onAgain, onChange, onStory }) {
           )}
 
           <div className="flex flex-col items-start gap-3 max-md:items-stretch">
-            <button className="btn focus-ring" onClick={() => save("stl")}>{DOWNLOAD_ICON}{p.stl}</button>
-            <button className="btn btn-ghost focus-ring" title={p.pdfHint} onClick={() => save("pdf")}>{DOWNLOAD_ICON}{p.pdf}</button>
-            <button className="btn btn-ghost focus-ring" title={t.downloadBrailleHint} onClick={() => save("brf")}>{DOWNLOAD_ICON}{p.brf}</button>
+            {paper ? (
+              <React.Fragment>
+                <button className="btn focus-ring" title={t.downloadBrailleHint} onClick={() => save("brf")}>{DOWNLOAD_ICON}{p.brf}</button>
+                <button className="btn btn-ghost focus-ring" title={p.pdfHint} onClick={() => save("pdf")}>{DOWNLOAD_ICON}{p.pdf}</button>
+              </React.Fragment>
+            ) : (
+              <React.Fragment>
+                <button className="btn focus-ring" onClick={() => save("stl")}>{DOWNLOAD_ICON}{p.stl}</button>
+                <button className="btn btn-ghost focus-ring" title={p.pdfHint} onClick={() => save("pdf")}>{DOWNLOAD_ICON}{p.pdf}</button>
+                <button className="btn btn-ghost focus-ring" title={t.downloadBrailleHint} onClick={() => save("brf")}>{DOWNLOAD_ICON}{p.brf}</button>
+              </React.Fragment>
+            )}
           </div>
-          <p className="text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>{p.print(doc.pages.length, plates)}</p>
+          <p className="text-[14px] leading-[1.5]" style={{ color: "var(--muted)" }}>{paper ? p.onPaper : p.print(doc.pages.length, plates)}</p>
 
           <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {[[p.change[kind], onChange], [p.again, onAgain], [p.asStory, onStory]].map(([label, act]) => (
+            {[[p.change[kind], onChange], [p.again, onAgain], kind !== "sheet" && [p.asStory, onStory]].filter(Boolean).map(([label, act]) => (
               <button key={label} onClick={act} className="focus-ring text-[15px] underline underline-offset-4" style={{ color: "var(--ink)", minHeight: 44 }}>{label}</button>
             ))}
           </div>
+          {talk && <Talk {...talk} t={t} lang={doc.language} />}
         </div>
       </div>
     </main>
   );
 }
 
+// The conversation after something is made (core/agent.js): the same box and
+// microphone as the first page, no new buttons. A voice is answered aloud, a
+// typed sentence in writing (screen readers read it from the live region).
+function Talk({ turns, busy, ear, reply, onSay, onEar, t, lang }) {
+  const k = t.talk, [text, setText] = useState(""), inputRef = useRef(null), logRef = useRef(null);
+  useEffect(() => { if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; }, [turns.length]);
+  const send = (e) => { e.preventDefault(); const q = text.trim(); if (!q || busy) return; setText(""); onSay(q, false); };
+  return (
+    <section aria-label={k.label} className="flex flex-col gap-3 pt-4" style={{ borderTop: "1px solid var(--hairline)" }}>
+      <div className="sr-only" role="status" aria-live="polite">{reply}</div>
+      {turns.length > 1 && (
+        <ol ref={logRef} className="flex flex-col gap-2 overflow-y-auto" style={{ maxHeight: 240 }}>
+          {turns.slice(1).map((x, i) => (
+            <li key={i} lang={lang} className="text-[15px] leading-[1.5] px-4 py-2 rounded-2xl" style={x.who === "you" ? { background: "var(--ink)", color: "var(--paper)", alignSelf: "flex-end", maxWidth: "85%" } : { background: "rgba(10,10,12,0.05)", color: "var(--ink)", maxWidth: "92%" }}>
+              <span className="sr-only">{x.who === "you" ? k.you : k.tact}: </span>{x.text}
+            </li>
+          ))}
+        </ol>
+      )}
+      <form onSubmit={send} className="flex items-center gap-2 px-2 py-2 rounded-full" style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset" }}>
+        <button type="button" onClick={onEar} aria-pressed={ear} aria-label={ear ? k.stop : k.listen} className="focus-ring shrink-0 w-11 h-11 rounded-full flex items-center justify-center"
+          style={{ background: "var(--ink)", color: "var(--paper)" }}>
+          {ear ? <span aria-hidden="true" className="w-3 h-3 rounded-sm" style={{ background: "var(--paper)" }} /> : (
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="3" width="6" height="12" rx="3" /><path d="M5 11a7 7 0 0 0 14 0" /><path d="M12 18v3" /></svg>
+          )}
+        </button>
+        <input ref={inputRef} type="text" value={text} onChange={(e) => setText(e.target.value)} aria-label={k.input} aria-describedby="talk-hint"
+          className="flex-1 min-w-0 bg-transparent outline-none px-2 py-2 text-[15px]" style={{ color: "var(--ink)" }} />
+        <button type="submit" disabled={!text.trim() || busy} className="btn shrink-0" style={{ padding: "10px 16px", opacity: text.trim() && !busy ? 1 : 0.4 }}>{busy ? k.thinking : k.send}</button>
+      </form>
+      <p id="talk-hint" className="text-[13px]" style={{ color: "var(--muted)" }}>{ear ? t.listening : k.hint}</p>
+    </section>
+  );
+}
+
 // One question, only when something is missing: the words of the labels, or a
 // theme there are pictures for. ask: { req, reason, options, words, suggested }.
 function AskMissing({ ask, t, onWords, onTopic, onAgain, onStory }) {
-  const kind = ask.req.kind, a = t.ask;
-  const [words, setWords] = useState((ask.words || []).join("\n"));
+  const kind = ask.req.kind, a = t.ask, sheet = kind === "sheet";
+  const [words, setWords] = useState((sheet && ask.req.topic ? [ask.req.topic] : []).concat(ask.words || []).join("\n"));
   const headingRef = useRef(null);
   useEffect(() => { if (headingRef.current) headingRef.current.focus(); }, []);
-  const list = window.TACT.request.list(words);
+  // A sheet keeps its lines whole: "farina, poi l'acqua" is one line.
+  const list = sheet ? words.split("\n").map(w => w.trim()).filter(Boolean) : window.TACT.request.list(words);
   return (
     <main className="absolute inset-0 flex flex-col items-center px-6 overflow-y-auto max-md:px-5 pt-24 pb-10 compact:pt-20" style={{ zIndex: 5 }}>
       <div className="w-full max-w-[620px] my-auto flex flex-col items-center gap-6 text-center rise">
         <h1 ref={headingRef} tabIndex={-1} className="serif outline-none" style={{ fontSize: "clamp(32px, 6vw, 52px)", lineHeight: 1.08, letterSpacing: "-0.02em" }}>{a[kind]}</h1>
-        {kind === "labels" ? (
+        {kind === "labels" || sheet ? (
           <form className="w-full flex flex-col items-center gap-5" onSubmit={(e) => { e.preventDefault(); if (list.length) onWords(list); }}>
-            <p id="ask-words" className="text-[16px] leading-[1.55]" style={{ color: "var(--muted)" }}>{ask.noModel ? t.pieces.noModel + " " : ""}{ask.reason === "unsure" ? a.check + " " : ask.suggested ? a.suggested + " " : ""}{a.words}</p>
-            <textarea value={words} onChange={(e) => setWords(e.target.value)} aria-label={a.wordsLabel} aria-describedby="ask-words" rows={Math.max(4, Math.min(9, words.split("\n").length + 1))}
+            <p id="ask-words" className="text-[16px] leading-[1.55]" style={{ color: "var(--muted)" }}>{ask.noModel ? t.pieces.noModel + " " : ""}{ask.reason === "unsure" ? a.check + " " : ask.suggested ? a.suggested + " " : ""}{sheet ? a.lines : a.words}</p>
+            <textarea value={words} onChange={(e) => setWords(e.target.value)} aria-label={sheet ? a.linesLabel : a.wordsLabel} aria-describedby="ask-words" rows={Math.max(4, Math.min(9, words.split("\n").length + 1))}
               className="card focus-ring w-full max-w-[420px] px-6 py-5 text-[18px] leading-[1.6] outline-none resize-none" style={{ color: "var(--ink)" }} />
-            <button type="submit" className="btn focus-ring" disabled={!list.length} style={{ opacity: list.length ? 1 : 0.4 }}>{t.make.labels}</button>
+            <button type="submit" className="btn focus-ring" disabled={!list.length} style={{ opacity: list.length ? 1 : 0.4 }}>{t.make[kind]}</button>
           </form>
         ) : (
           <React.Fragment>
@@ -650,8 +710,15 @@ function App() {
   const [phase, setPhase] = useState("idle");
   const [text,  setText]  = useState("");
   const [pages, setPages] = useState(null);
-  const [job, setJob] = useState(null);   // a game, labels or cards, made
+  const [job, setJob] = useState(null);   // a game, labels, cards or a sheet, made
   const [ask, setAsk] = useState(null);   // the same, with something missing
+  // The conversation after something is made (core/agent.js). Only the format
+  // chosen last is kept, on this device.
+  const agentRef = useRef(null), earRef = useRef(null), voicedRef = useRef(false);
+  const [talk, setTalk] = useState([]);
+  const [talkBusy, setTalkBusy] = useState(false);
+  const [ear, setEar] = useState(false);
+  const [reply, setReply] = useState("");
   const [helpOpen,        setHelpOpen]        = useState(false);
   const [loadingMsg,      setLoadingMsg]      = useState("");
   const [loadingProgress, setLoadingProgress] = useState(null);
@@ -700,7 +767,7 @@ function App() {
         onEnd: ({ text: said, spoken, reason }) => {
           closeMic();
           if (reason !== "stopped") window.SFX && window.SFX.play("listenEnd");
-          if (said) { submit(said, spoken); return; }
+          if (said) { voicedRef.current = true; submit(said, spoken); return; }
           setVoiceNote(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
           if (reason === "blocked" || reason === "failed") inputRef.current && inputRef.current.focus();
         },
@@ -896,6 +963,8 @@ function App() {
     setText(q); setVoiceNote("");
     // "Una storia su...": nothing to understand, the story starts at once.
     if (rules.kind === "story" && rules.confidence === "sure") { doSubmit(q); return; }
+    // A sheet is the person's own lines: no model reads them.
+    if (rules.kind === "sheet") { if (rules.missing.includes("lines")) askFor(rules, { reason: "no_lines" }, []); else makePieces(rules); return; }
     const run = ++runRef.current;
     setLoadingMsg(t.reading); setLoadingProgress(null); setPhase("loading");
     let req = rules;
@@ -927,7 +996,8 @@ function App() {
     pass.put("art", { language: req.language, things, lacking, topic: req.topic || "", noModel: !!req.noModel, from: req.text });
     location.href = pageHref("art", req.language);
   };
-  const makePieces = async (req) => {
+  // opts: { before, then } from the conversation, when this is a change.
+  const makePieces = async (req, opts = {}) => {
     const p = t.pieces, run = ++runRef.current, gone = () => run !== runRef.current;
     // The pictures take a moment only on a slow connection.
     const slow = setTimeout(() => { if (gone()) return; setLoadingMsg(p.preparing); setLoadingProgress(null); setPhase("loading"); }, 400);
@@ -962,6 +1032,10 @@ function App() {
       window.SFX && window.SFX.play("ready");
       setJob({ req, doc, reliefs, note: notes.join(" ") });
       setPhase("pieces");
+      const a = agentNow(req.language), told = window.TACT.agent.made(a, { req, doc, reliefs }, opts);
+      if (told.effect && told.effect.save) saveFile(told.effect.save, doc, reliefs);
+      remember(a); setTalk([...a.turns]);
+      answer(told.say + (opts.before == null && notes.length ? " " + notes.join(" ") : ""));
     } catch (err) {
       // Nothing to show: back to the sentence, still in its box, and say so.
       console.error('[TACT] pieces failed:', err);
@@ -979,8 +1053,57 @@ function App() {
     window.addEventListener("pageshow", shown);
     return () => window.removeEventListener("pageshow", shown);
   }, []);
+  // ── The conversation ──────────────────────────────────────────────────────
+  const agentNow = (language) => {
+    if (!agentRef.current) {
+      let format = null; try { format = localStorage.getItem("tact-format"); } catch (e) {}
+      agentRef.current = window.TACT.agent.create(language || lang, { format });
+    }
+    return agentRef.current;
+  };
+  const remember = (a) => { try { if (a.prefs.format) localStorage.setItem("tact-format", a.prefs.format); } catch (e) {} };
+  const saveFile = (format, doc, reliefs) => { window.SFX && window.SFX.play("download"); window.TACT.files.save(window.TACT.files[format](doc, reliefs)); };
+  // A voice is answered aloud; a typed sentence in writing, for the screen reader.
+  const answer = (said) => {
+    const s = window.speechSynthesis;
+    if (voicedRef.current && sound && s && window.SpeechSynthesisUtterance) {
+      s.cancel(); setReply("");
+      const u = new SpeechSynthesisUtterance(said); u.lang = (agentRef.current ? agentRef.current.language : lang) === "it" ? "it-IT" : "en-US"; s.speak(u);
+    } else { setReply(""); setTimeout(() => setReply(said), 60); }
+  };
+  const onSay = async (said, byVoice) => {
+    const a = agentNow();
+    voicedRef.current = !!byVoice;
+    setTalkBusy(true); setTalk([...a.turns, { who: "you", text: said }]);
+    try {
+      const r = await window.TACT.agent.turn(a, said, (summary, x) => window.TACT.mind.next(summary, x));
+      if (r.effect && r.effect.make) { await makePieces({ ...r.effect.make, noModel: false }, { before: r.before, then: r.then }); return; }
+      if (r.effect && r.effect.submit) { setText(r.effect.submit); submit(r.effect.submit); return; }
+      if (r.effect && r.effect.save && a.made) saveFile(r.effect.save, a.made.doc, a.made.reliefs);
+      remember(a); setTalk([...a.turns]); answer(r.say);
+    } catch (err) {
+      console.error("[TACT] the conversation failed:", err);
+      answer(t.pieces.failed);
+    } finally { setTalkBusy(false); }
+  };
+  const onEar = () => {
+    if (earRef.current) { earRef.current.stop(); return; }
+    if (!window.TACT.listen.available()) { setReply(t.noVoice); return; }
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    window.SFX && window.SFX.play("listenStart");
+    setEar(true);
+    try {
+      earRef.current = window.TACT.listen.start({ lang: (agentRef.current ? agentRef.current.language : lang) === "it" ? "it-IT" : "en-US", onEnd: ({ text: heard, reason }) => {
+        earRef.current = null; setEar(false); window.SFX && window.SFX.play("listenEnd");
+        if (heard) onSay(heard, true); else answer(reason === "blocked" ? t.micBlocked : reason === "failed" ? t.voiceFailed : t.notHeard);
+      } });
+    } catch (err) { earRef.current = null; setEar(false); setReply(t.voiceFailed); }
+  };
+  useEffect(() => () => { window.speechSynthesis && window.speechSynthesis.cancel(); }, []);
+
   const changePieces = () => {
-    if (job.req.kind === "labels") askFor(job.req, { reason: "change" }, job.doc.pages.map(pieceName));
+    if (job.req.kind === "sheet") askFor(job.req, { reason: "change" }, job.req.lines);
+    else if (job.req.kind === "labels") askFor(job.req, { reason: "change" }, job.doc.pages.map(pieceName));
     else askFor(job.req, window.TACT[job.req.kind].build({ topic: "", language: job.req.language }));
   };
 
@@ -988,6 +1111,9 @@ function App() {
     stopLoader();
     runRef.current++;
     if (srRef.current) { srRef.current.cancel(); srRef.current = null; }
+    if (earRef.current) { earRef.current.cancel(); earRef.current = null; setEar(false); }
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    agentRef.current = null; setTalk([]); setReply("");
     window.SFX && window.SFX.play("tap");
     setPages(null); setJob(null); setAsk(null); setText(""); setPhase("idle");
     setLoadingMsg(""); setLoadingProgress(null);
@@ -1035,7 +1161,7 @@ function App() {
               <div className="mono text-[10px] tracking-[0.24em] uppercase" style={{ color: "var(--muted-soft)" }}>— {t.or} —</div>
               <form className="w-full max-w-[520px] flex items-center gap-2 px-2 py-2 rounded-full"
                 style={{ background: "rgba(250,250,247,0.7)", boxShadow: "0 0 0 1px var(--hairline) inset", backdropFilter: "blur(10px)" }}
-                onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(text.trim()); }}>
+                onSubmit={(e) => { e.preventDefault(); voicedRef.current = false; if (text.trim()) submit(text.trim()); }}>
                 <div className="relative flex-1 min-w-0">
                   {!text && <IdeaTicker ideas={t.examples} paused={inputFocused} />}
                   <input ref={inputRef} type="text" value={text} onChange={(e) => setText(e.target.value)}
@@ -1083,9 +1209,10 @@ function App() {
 
       {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} onCancel={backToSentence} />}
       {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote} />}
-      {phase === "pieces" && job && <PiecesResult key={job.doc.title + job.doc.pages.length} job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)} />}
+      {phase === "pieces" && job && <PiecesResult key="pieces" job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)}
+        talk={{ turns: talk, busy: talkBusy, ear, reply, onSay, onEar }} />}
       {phase === "ask" && ask && <AskMissing key={ask.reason + ask.req.kind} ask={ask} t={t} onAgain={reset} onStory={() => doSubmit(text)}
-        onWords={(items) => makePieces({ ...ask.req, items, noModel: false })} onTopic={(topic) => makePieces({ ...ask.req, topic, cards: null, none: false, few: 0, noModel: false })} />}
+        onWords={(items) => makePieces(ask.req.kind === "sheet" ? { ...ask.req, topic: items.length > 1 ? items[0] : "", lines: items.length > 1 ? items.slice(1) : items, missing: [] } : { ...ask.req, items, noModel: false })} onTopic={(topic) => makePieces({ ...ask.req, topic, cards: null, none: false, few: 0, noModel: false })} />}
     </div>
   );
 }

@@ -40,7 +40,7 @@
  */
 
 import { DurableObject } from 'cloudflare:workers';
-import { LIMITS, systemPrompt, userPrompt, cleanPictures, clean, cleanBoard, changePrompt, cleanChange } from './understand.js';
+import { LIMITS, systemPrompt, userPrompt, cleanPictures, clean, cleanBoard, changePrompt, cleanChange, cleanTurn, turnPrompt, cleanAction } from './understand.js';
 
 // Exact request counting, one object per key (an IP, or 'all' for the global
 // ceiling). Cloudflare's own rate-limiting binding was tried first and failed
@@ -523,17 +523,18 @@ async function askProvider(p, language, idea, targetWords) {
 // One attempt to read a sentence. Throws when the answer is not the list that
 // was asked for, so the race moves on to the next provider.
 // board: what is on a tactile picture when the sentence asks to change it, else null.
-async function askUnderstand(p, text, lang, pictures, art, board) {
+// turn: the conversation after something was made (core/agent.js), else null.
+async function askUnderstand(p, text, lang, pictures, art, board, turn) {
   const raw = await complete(p, {
     messages: [
-      { role: 'system', content: board ? changePrompt(pictures, board) : systemPrompt(pictures, art) },
+      { role: 'system', content: turn ? turnPrompt(turn) : board ? changePrompt(pictures, board) : systemPrompt(pictures, art) },
       { role: 'user', content: userPrompt(text, lang) },
     ],
     temperature: 0.2,
     max_tokens: 2000,
     ...(p.extra || {}),
   });
-  const answer = board ? cleanChange(raw, pictures, board) : clean(raw, pictures, art);
+  const answer = turn ? cleanAction(raw) : board ? cleanChange(raw, pictures, board) : clean(raw, pictures, art);
   if (!answer) {
     const e = new Error(p.name + ' unreadable answer');
     e.kind = 'upstream';
@@ -724,9 +725,9 @@ export default {
       const text = String(body.text || '').trim().slice(0, LIMITS.text);
       if (!text) return reply({ error: 'empty-prompt' }, 400, origin, allowed);
       const lang = body.lang === 'it' ? 'it' : 'en', pictures = cleanPictures(body.pictures), log = [];
-      const board = body.board ? cleanBoard(body.board, pictures) : null, art = body.art === true;
+      const board = body.board ? cleanBoard(body.board, pictures) : null, art = body.art === true, turn = body.turn ? cleanTurn(body.turn) : null;
       try {
-        const won = await raceProviders(chain, function (p) { return askUnderstand(p, text, lang, pictures, art, board); }, log, understandCooldown);
+        const won = await raceProviders(chain, function (p) { return askUnderstand(p, text, lang, pictures, art, board, turn); }, log, understandCooldown);
         return reply({ answer: won.story, provider: won.provider, chain: log }, 200, origin, allowed);
       } catch (e) {
         return reply({ error: e.busy ? 'busy' : 'upstream', chain: log }, e.busy ? 429 : 502, origin, allowed);

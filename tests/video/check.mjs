@@ -150,6 +150,28 @@ ok(V.youtubeId('https://youtube.com.evil.example/watch?v=Rl7T_N3_L7A') === null 
   await refused(() => V.fromVideo(fake, { out: dir }), /is not a video/, 'a file that is not a video');
   await refused(() => V.fromVideo(path.join(dir, 'no.mp4'), { out: dir }), /there is no file/, 'a missing file');
 
+  // A large video goes in parts, cut in order, with the times of the whole.
+  const box = (type, body) => { const h = Buffer.alloc(8); h.writeUInt32BE(8 + body.length, 0); h.write(type, 4, 'latin1'); return Buffer.concat([h, body]); };
+  const mvhd = Buffer.alloc(100); mvhd.writeUInt32BE(600, 12); mvhd.writeUInt32BE(810 * 600, 16);
+  const long = path.join(dir, 'lungo.mp4'), cutLog = path.join(dir, 'cuts.txt'), cut = path.join(dir, 'ffmpeg');
+  writeFileSync(long, Buffer.concat([box('ftyp', Buffer.from('isom0000')), box('mdat', Buffer.alloc(3 << 20)), box('moov', box('mvhd', mvhd))]));
+  ok(V.mp4Seconds(long) === 810 && V.mp4Seconds(fake) === null && V.mp4Seconds(path.join(dir, 'no.mp4')) === null, 'the seconds of an mp4');
+  ok(JSON.stringify(V.cuts(60 << 20, 810, 20)) === '[{"from":0,"len":203},{"from":203,"len":203},{"from":406,"len":203},{"from":609,"len":201}]' && !V.cuts(10 << 20, 600, 20).length && !V.cuts(60 << 20, null, 20).length, 'where a video is cut');
+  writeFileSync(cut, `#!${process.execPath}\nconst a = process.argv.slice(2); require('fs').appendFileSync(${JSON.stringify(cutLog)}, a.join(' ') + '\\n'); if (process.env.CUT_FAILS) process.exit(1); require('fs').writeFileSync(a[a.length - 1], 'part');\n`);
+  chmodSync(cut, 0o755);
+  Object.assign(process.env, { TACT_FFMPEG: cut, TACT_VIDEO_PART_MB: '1' });
+  try {
+    rmSync(path.join(dir, 'asked.jsonl'), { force: true });
+    writeFileSync(path.join(dir, 'answers.json'), JSON.stringify([recipe, look].map(x => JSON.stringify(x))));
+    const steps = [];
+    await V.fromVideo(long, { out: path.join(dir, 'big'), say: (x) => steps.push(x) });
+    const a = asked(), cutArgs = readFileSync(cutLog, 'utf8').trim().split('\n');
+    ok(steps.join() === 'cut,watch,recheck' && cutArgs.length === 5 && cutArgs[1].includes('-ss 162 -t 162') && cutArgs[4].includes('-ss 648 -t 162'), 'cut in five: ' + steps + ' ' + cutArgs[1]);
+    ok(a.length === 2 && a.every(x => x.files.sort().join() === 'video-part-1.mp4,video-part-2.mp4,video-part-3.mp4,video-part-4.mp4,video-part-5.mp4' && /^Watch the video cut into 5 files, to watch one after the other: \S+video-part-1\.mp4 \(it starts at 0:00\), .*video-part-5\.mp4 \(it starts at 10:48\)\. Every "at" is a time in the whole video/.test(x.p)), 'the model sees the parts in order, never the whole: ' + a[0].files);
+    process.env.CUT_FAILS = '1';
+    await refused(() => V.fromVideo(long, { out: dir }), /could not be cut/, 'a video that cannot be cut');
+  } finally { for (const k of ['TACT_FFMPEG', 'TACT_VIDEO_PART_MB', 'CUT_FAILS']) delete process.env[k]; }
+
   // From the terminal.
   const tact = (...a) => spawnSync(process.execPath, [path.join(ROOT, 'tools/tact.mjs'), ...a], { encoding: 'utf8', env: process.env });
   writeFileSync(path.join(dir, 'answers.json'), JSON.stringify([recipe, look].map(x => JSON.stringify(x))));

@@ -5,6 +5,8 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 ## Unreleased
 
 ### Added
+- **Tact goes on talking.** After the first thing is made, the same box and the same microphone take the next sentence: "add salt", "take away the coffee", "put it on a card", "send it to my display", "yes". Tact does one thing at a time, says what it measured (names, millimetres, braille lines, hours of printing), asks before a print of more than two hours, and says what it cannot do. A voice is answered aloud, a typed sentence in writing. It never states a price or grams.
+- **Sheets on the site**: "a sheet for bread: flour 500 g, water 350 ml" becomes braille for a display, an embosser or swell paper, or a small plastic card.
 - **Tact Art** ([tactbraille.com/art](https://tactbraille.com/art)), a page for tactile pictures. The first page leads there with one line, "Feeling artsy? Try Tact Art".
 - **Exhibition pieces.** A line drawing, also as a photo of the sheet, becomes a relief with a caption in raised letters and braille. Tact measures the lines and says which are too thin or too close for the fingers; it makes them thicker only if you ask. The drawing stays on your computer.
 - **Tactile pictures made by speaking.** "A picture with a boat on the sea and the moon" becomes a raised board of up to six things. Then you change it in your own words, "the moon larger, on the left", until you decide it is finished. Tact says what is on the board and where, measured on the board itself.
@@ -17,6 +19,7 @@ The main changes to Tact. The reasons are in [docs/decisions.md](docs/decisions.
 - **Tact in 87 seconds**, a short video on the project page, with a voice and English captions.
 
 ### Fixed
+- **A large video goes in parts.** Without a Gemini key, a video over 20 MB, like a 13-minute recipe of 60 MB, went unread by the command line. Now it is cut into parts of that size, in order, without touching its quality.
 - **Tact Art composes a scene**: the sea at the bottom, the sky at the top, things on one line in between, who is on a boat in the boat. Before, new things went to the nearest free spot.
 - **"The sea" and "a sky" always work in Tact Art.** Sometimes it answered that it had no picture for them. Places and hours are now drawn with the pictures there are: waves, moon and stars, trees, flowers. When the board is full, Tact offers to take away a star to make room.
 - Tact Art: a boat comes with the sea under it, and Tact says how to take it away. Nothing else is added unless you ask for it.

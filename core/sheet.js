@@ -105,5 +105,15 @@
       review: { status: 'pending' }, print: { orientation: 'standing' }, pages: r.pages
     } };
   }
-  window.TACT.sheet = { build: build, blocksOf: blocksOf, CARD: CARD, PAPER: PAPER, HANG: HANG };
+  // req: what core/request.js read in the sentence ({ topic, lines, on, language }).
+  // The title is the first line, an empty line after it.
+  function fromRequest(req, opts) {
+    opts = opts || {};
+    var lines = (req.lines || []).map(function (l) { return String(l).trim(); }).filter(Boolean);
+    if (!lines.length) return { ok: false, reason: 'no_lines' };
+    var title = String(req.topic || '').trim();
+    return build({ text: (title ? [title, ''] : []).concat(lines).join('\n'), title: title || lines[0], on: req.on, language: req.language, grade: opts.grade,
+      source: { kind: opts.sourceKind || 'idea', text: req.text || '' } });
+  }
+  window.TACT.sheet = { build: build, fromRequest: fromRequest, blocksOf: blocksOf, CARD: CARD, PAPER: PAPER, HANG: HANG };
 })();

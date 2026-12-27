@@ -263,6 +263,20 @@ The new rules match liblouis cell for cell on all 60 stories and on 41 test sent
 **Why not on the site yet:** The Gemini API terms allow only paid use for a service open to people in the EU, Switzerland or the UK, and no use in a service likely to be used by people under 18. The limits belong to one project and would be shared by everyone on the site. Paying, a spend cap, limits per person, and what the second rule means for Tact are decisions still to take. The screens are drawn in `assets/mockups/video-link.svg`, with the texts of the trial.
 **Still open:** Everything in D033, and the site.
 
+### D039 - The agent, in the main page
+**Decision:** After the first thing is made, the main page becomes a conversation, in the same box and with the same microphone, without new buttons (`core/agent.js`, `Talk` in `index.html`). "Aggiungi il sale", "togli il caffè", "mettila su una tessera", "mandala al display", "sì".
+- Every turn ends in ONE action from a short list: add (also in place of something), remove, title, on (card or paper), save, yes, no, read, time (how long it takes), help, make, ask, cant. The hosted models choose it (`/understand` with a `turn`, `worker/understand.js`); when none answers, or the answer is not in the list, Tact's own word rules choose. Tact then does it and says what it measured on the pieces: names, millimetres, braille lines, hours of printing.
+- One question at a time. Before a print longer than two hours, the time and a yes. A yes or a no to a question is read from the person's own words, never from a model.
+- Never a price and never grams of plastic: who prints, and for how much, is not Tact's business (some have a teacher who prints for free). Only the time.
+- What Tact cannot do, it says, with what it can.
+- A voice is answered aloud, a typed sentence in writing, in a live region for screen readers, so the two never talk over each other.
+- The conversation lives as long as the page. Only the format chosen last is remembered, on the device (`localStorage`).
+- Sheets come to the site too: "una scheda per il pane: farina 500 grammi, acqua 350 ml" is read without a model (the lines are the person's own), on paper by default (braille display, embosser, swell paper), on a plastic card when asked and when it fits in 13 lines.
+- The first sentence is read as before (D034 and earlier): the agent starts after it.
+
+**Rationale:** Asked by the user on 2026-12-27: inside the main page, for blind adults and for those who prepare for others at once, starting with labels, sheets, games and stories. The free models answer the same sentence differently from one time to the next (D034): a short list of actions, checked and carried out by Tact, keeps the conversation reliable whoever answers.
+**Still open:** The worker must be deployed for the models to choose (until then the rules do). Live trials of the turn with the real models (`node tests/agent/live.mjs`, several times). The conversation does not continue after a story or in Tact Art, which has its own. What the providers' terms say about children (read on 2026-12-27, not legal advice): Groq allows an app that minors may use and makes the customer responsible for the laws that apply (Services Agreement, 6.3; the account holder must be 18, section 2). Mistral forbids letting minors use its models without consent from a parent or guardian, and the customer must pass that rule on to its users (Commercial Terms, 2.2(c) and 1.4). Agnes: by the user's own reading, like Groq. Unlike Gemini (D038), none forbids a service for children outright. The user decided (2026-12-27) to keep Mistral in the chain.
+
 ---
 
 ## Resolved (were pending)
@@ -287,4 +301,5 @@ The whole pipeline (STT → generate → Braille → layout → STL) is implemen
 8. ✅ STT (Web Speech API)
 9. ✅ Memory games, labels, collectible cards (D028, D029)
 10. ✅ Command line and tools for a model, in Node (D031); sheets and a first version of video to braille (D033), also from a YouTube link (D038; on the site: coming soon)
-11. ⏳ Contact Italian organizations with the working demo
+11. ✅ The agent in the main page: a conversation after the first thing is made (D039); sheets on the site
+12. ⏳ Contact Italian organizations with the working demo

@@ -40,7 +40,7 @@ async function video() {
   console.log(V.byKey(arg)
     ? (it ? 'Il link viene mandato a Google, con la tua chiave Gemini, e il video viene guardato due volte. Non si scarica niente.' : 'The link is sent to Google, with your Gemini key, and the video is watched twice. Nothing is downloaded.')
     : (it ? 'Il video viene mandato a Google, con il tuo accesso, per essere guardato due volte. Ci vuole qualche minuto.' : 'The video is sent to Google, with your own login, to be watched twice. It takes a few minutes.'));
-  const r = await V.fromVideo(arg, { language, out, say: (s) => console.log(s === 'fetch' ? (it ? 'Scarico il video (poi viene cancellato)...' : 'Fetching the video (it is deleted afterwards)...') : s === 'watch' ? (it ? 'Prima lettura...' : 'First look...') : (it ? 'Seconda lettura...' : 'Second look...')) });
+  const r = await V.fromVideo(arg, { language, out, say: (s) => console.log(s === 'fetch' ? (it ? 'Scarico il video (poi viene cancellato)...' : 'Fetching the video (it is deleted afterwards)...') : s === 'cut' ? (it ? 'Il video è grande: lo taglio in parti, senza toccarne la qualità...' : 'The video is large: cutting it into parts, without touching its quality...') : s === 'watch' ? (it ? 'Prima lettura...' : 'First look...') : (it ? 'Seconda lettura...' : 'Second look...')) });
   const here = (f) => { const r = path.relative('.', f); return r.startsWith('..') ? f : r; };
   console.log('\n' + readFileSync(r.files[0], 'utf8'));
   console.log((it ? 'Testi da leggere e correggere in ' : 'Texts to read and correct in ') + here(r.dir) + ':');
