@@ -50,7 +50,7 @@ const COPY = {
     },
     talk: {
       label: "Talk with Tact", you: "You", tact: "Tact", input: "Say or write what to change, or what to make next", send: "Send",
-      hint: "For example: add salt, honey instead of sugar, how long does it take, send it to my display.", listen: "Speak", stop: "Stop", thinking: "One moment…",
+      hint: "For example: add salt, honey instead of sugar, how long does it take, send it to my display.", storyHint: "For example: send it to my display, how long does it take, read it again, add a dragon, another story about a cat.", listen: "Speak", stop: "Stop", thinking: "One moment…",
     },
     artsy: "Feeling artsy?", tryArt: "Try Tact Art",
     exhibit: {
@@ -240,7 +240,7 @@ const COPY = {
     },
     talk: {
       label: "Parla con Tact", you: "Tu", tact: "Tact", input: "Di' o scrivi cosa cambiare, o cosa fare dopo", send: "Invia",
-      hint: "Per esempio: aggiungi il sale, il miele al posto dello zucchero, quanto ci vuole, mandala al display.", listen: "Parla", stop: "Basta", thinking: "Un momento…",
+      hint: "Per esempio: aggiungi il sale, il miele al posto dello zucchero, quanto ci vuole, mandala al display.", storyHint: "Per esempio: mandala al display, quanto ci vuole, rileggila, aggiungi un drago, un'altra storia su un gatto.", listen: "Parla", stop: "Basta", thinking: "Un momento…",
     },
     artsy: "Vena artistica?", tryArt: "Prova Tact Art",
     exhibit: {

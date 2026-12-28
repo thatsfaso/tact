@@ -21,8 +21,11 @@
 //   TACT.agent.turn(s, 'aggiungi il sale', decide) → Promise { say, effect, by }
 //
 // effect, for the page to carry out: { make: req } to make again with changed
-// words, { submit: text } for a new sentence, { save: 'brf'|'pdf'|'stl' }, or
-// null. decide(summary, text) → Promise of an action, or null to use the rules.
+// words, { submit: text } for a new sentence, { story: idea } to write a story
+// again with more in it, { save: 'brf'|'pdf'|'stl' }, or null. A story is
+// told and saved like the rest, never cut; a board of Tact Art changes with its
+// own words (core/art.js), and here only its files and hours are dealt with.
+// see(s, m) tells the agent what is made without saying it. decide(summary, text) → Promise of an action, or null to use the rules.
 //
 // Plain script, no build: needs window.TACT (request, doc, and the modules).
 (function () {
@@ -66,7 +69,11 @@
       help: 'Puoi dirmi di aggiungere o togliere qualcosa, di cambiare il titolo, di rileggerlo, o di prepararlo per il display, la carta a microcapsule o la stampante 3D. Oppure chiedimi un\'altra cosa da fare.',
       unclear: 'Non ho capito, o forse non lo so fare. Posso aggiungere o togliere qualcosa, rileggerlo, prepararlo per il display, la carta o la stampante 3D, oppure fare altro: etichette, schede, memory, carte, storie.',
       nothingYet: 'Non ho ancora fatto niente. Dimmi cosa ti serve.',
-      line: function (l) { return l.join('. ') + '.'; }
+      line: function (l) { return l.join('. ') + '.'; },
+      story: function (n, pics) { return 'Una storia di ' + (n === 1 ? 'una pagina' : n + ' pagine') + ' di 180 millimetri' + (pics.length ? ', con ' + (pics.length === 1 ? 'il disegno: ' : 'i disegni: ') + pics.join(', ') : '') + '.'; },
+      another: function (w) { return 'Ne scrivo un\'altra, con anche: ' + w.join(', ') + '.'; },
+      whole: 'Una storia non la cambio a pezzi. Posso scriverne un\'altra, rileggerla, o prepararla per il display, la carta a microcapsule o la stampante 3D.',
+      onBoard: 'Il quadro lo cambi con le parole: aggiungi, togli, sposta.'
     },
     en: {
       kinds: { labels: 'labels', memory: 'memory game', cards: 'cards', sheet: 'sheet', story: 'story' },
@@ -101,7 +108,11 @@
       help: 'You can tell me to add or take away something, to change the title, to read it again, or to prepare it for your display, swell paper or a 3D printer. Or ask me for something else to make.',
       unclear: 'I did not understand, or I cannot do it. I can add or take away something, read it again, prepare it for your display, swell paper or a 3D printer, or make something else: labels, sheets, memory games, cards, stories.',
       nothingYet: 'I have not made anything yet. Tell me what you need.',
-      line: function (l) { return l.join('. ') + '.'; }
+      line: function (l) { return l.join('. ') + '.'; },
+      story: function (n, pics) { return 'A story of ' + (n === 1 ? 'one page' : n + ' pages') + ' of 180 millimetres' + (pics.length ? ', with ' + (pics.length === 1 ? 'the picture: ' : 'the pictures: ') + pics.join(', ') : '') + '.'; },
+      another: function (w) { return 'I am writing another one, with this too: ' + w.join(', ') + '.'; },
+      whole: 'I do not change a story piece by piece. I can write another one, read it again, or prepare it for your display, swell paper or a 3D printer.',
+      onBoard: 'The board is changed with words: add, take away, move.'
     }
   };
   function list(xs, lang) {
@@ -126,7 +137,22 @@
   function names(m) {
     var d = m.doc;
     if (d.module === 'sheet') return (m.req.lines || []).slice();
+    if (d.module === 'story' || d.module === 'art') return pictures(m);
     return d.pages.filter(function (_, i) { return d.module !== 'memory' || i % 2 === 0; }).map(nameOf);
+  }
+  // The pictures in a story or on a board, by their names, each once.
+  function pictures(m) {
+    var seen = [];
+    m.doc.pages.forEach(function (p) { (p.elements || []).forEach(function (e) {
+      if (e.type !== 'shape' || !e.shape) return;
+      var n = typeof shapeLabel === 'function' ? shapeLabel(e.shape, m.doc.language) : e.shape.replace(/_/g, ' ');
+      if (seen.indexOf(n) < 0) seen.push(n);
+    }); });
+    return seen;
+  }
+  // The words of a story, as it was written.
+  function storyText(m) {
+    return m.doc.pages.map(function (p) { return ((p.elements || []).filter(function (e) { return e.role === 'body'; })[0] || {}).text || ''; }).join(' ').replace(/\s+/g, ' ').trim();
   }
   function shapes(m) {
     return m.doc.pages.filter(function (_, i) { return m.doc.module !== 'memory' || i % 2 === 0; })
@@ -156,6 +182,8 @@
       lines = brfLines(d) || lines;
       return d.on === 'card' ? S.card(d.title, lines, Math.round(d.pages[0].size_mm[0]), Math.round(d.pages[0].size_mm[1])) : S.paper(d.title, lines, d.pages.length);
     }
+    if (d.module === 'story') return S.story(d.pages.length, names(m));
+    if (d.module === 'art') return m.scene && T.art ? T.art.describe(m.scene) : '';
     return '';
   }
   function brfLines(d) { try { return T.doc.toBRF(d).split('\r\n').filter(function (l) { return l.trim(); }).length; } catch (e) { return 0; } }
@@ -165,12 +193,20 @@
   // a sheet was put on a card to be printed).
   function made(s, m, opts) {
     opts = opts || {};
-    s.made = { req: m.req, doc: m.doc, reliefs: m.reliefs };
+    s.made = { req: m.req, doc: m.doc, reliefs: m.reliefs, scene: m.scene };
     s.pending = null;
     var said = (opts.before || '') + describe(s.made, s.language), effect = null;
     if (opts.then) { var r = save(s, opts.then, false); said += ' ' + r.say; effect = r.effect || null; }
     s.turns.push({ who: 'tact', text: said });
     return { say: said, effect: effect };
+  }
+
+  // What is made changed elsewhere (a board changed by its own words): known,
+  // not said. A question asked about the old one is dropped.
+  function see(s, m) {
+    var old = s.made;
+    s.made = { req: m.req, doc: m.doc, reliefs: m.reliefs, scene: m.scene };
+    if (!old || old.doc !== m.doc) s.pending = s.pending && s.pending.do === 'ask' ? s.pending : null;
   }
 
   // ── The person's words, read without a model ───────────────────────────────
@@ -363,12 +399,14 @@
     if (!m) return { say: S.nothingYet };
     switch (a.do) {
       case 'read':
-        return { say: describe(m, s.language) + (m.doc.module === 'sheet' ? ' ' + S.line(names(m)) : '') };
+        return { say: describe(m, s.language) + (m.doc.module === 'sheet' ? ' ' + S.line(names(m)) : m.doc.module === 'story' ? ' ' + storyText(m) : '') };
       case 'save':
         if (was && was.do === 'save' && !a.format) { s.pending = was; return { say: S.which }; }
         s.pending = null;
         return save(s, a.format || (was && was.do === 'save' ? null : s.prefs.format) || null, false);
       case 'title': {
+        if (m.doc.module === 'story') return { say: S.whole };
+        if (m.doc.module === 'art') return { say: S.onBoard };
         var req = Object.assign({}, m.req, { topic: a.text });
         return { effect: { make: req }, before: S.titled(a.text) };
       }
@@ -378,7 +416,15 @@
         if (a.on === 'card' && lines(m) > 13) return { say: S.tooTall(lines(m)) };
         return { effect: { make: Object.assign({}, m.req, { on: a.on }), then: a.then || null }, before: a.on === 'card' ? S.onCard : S.onPaper };
       }
-      case 'add': case 'remove': return changed(s, a);
+      case 'add': case 'remove':
+        // a story is written again, with more in it; it is not cut
+        if (m.doc.module === 'story') {
+          if (a.do === 'remove' || a.instead) return { say: S.whole };
+          var idea = (m.req && m.req.idea) || (m.doc.source && m.doc.source.text) || '';
+          return { effect: { story: (idea ? idea + (s.language === 'it' ? ', con anche ' : ', with ') : '') + list(a.items, s.language) }, say: S.another(a.items) };
+        }
+        if (m.doc.module === 'art') return { say: S.onBoard };
+        return changed(s, a);
       case 'time':
         return { say: m.doc.module === 'sheet' && m.doc.on !== 'card' ? S.onPaperTime : S.plastic(printHours(m)) };
     }
@@ -414,6 +460,6 @@
     });
   }
 
-  window.TACT.agent = { create: create, turn: turn, made: made, describe: describe, rules: rules, check: check, act: act, summary: summary,
+  window.TACT.agent = { create: create, turn: turn, made: made, see: see, describe: describe, rules: rules, check: check, act: act, summary: summary,
     printHours: printHours, hours: hours, SAY: SAY, ACTIONS: ACTIONS, LONG: LONG };
 })();

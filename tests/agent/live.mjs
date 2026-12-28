@@ -12,15 +12,22 @@ const { TACT } = w, A = TACT.agent;
 
 // What is made, as the page would have it, and what was said last.
 async function state(lang, first, pending) {
-  const s = A.create(lang), req = TACT.request.read(first, lang), r = TACT[req.kind].fromRequest(req);
+  const s = A.create(lang);
+  if (first === STORY) {
+    const doc = TACT.doc.fromStory([{ text: 'Un gatto aveva paura del buio, finché un gufo gli mostrò la luna.', illustrated: true, shape: 'cat_sitting', src: null }], { language: 'it', grade: 1, idea: 'un gatto che ha paura del buio', title: 'tact' });
+    A.made(s, { req: { kind: 'story', language: 'it', idea: 'un gatto che ha paura del buio' }, doc, reliefs: {} });
+    return s;
+  }
+  const req = TACT.request.read(first, lang), r = TACT[req.kind].fromRequest(req);
   A.made(s, { req, doc: r.doc, reliefs: {} });
   if (pending) s.pending = pending;
   return s;
 }
+const STORY = 'story';
 const PANTRY = 'etichette per la dispensa: zucchero, farina, caffè', BREAD = 'una scheda per il pane: farina 500 grammi, acqua 350 ml, sale 10 grammi';
 // [first sentence, language, pending, sentence, what must be true of the action]
 const ASK = [
-  [PANTRY, 'it', null, 'mettimi pure quella roba per lavarsi i denti', a => a.do === 'add' && a.items.length <= 2 && /dentifricio/i.test(a.items.join())],
+  [PANTRY, 'it', null, 'mettimi pure quella roba per lavarsi i denti', a => a.do === 'add' && a.items.length <= 2 && /dentifricio|spazzolino/i.test(a.items.join())],
   [PANTRY, 'it', null, 'no aspetta, il caffè non serve', a => a.do === 'remove' && /caff/.test(a.items.join())],
   [PANTRY, 'it', null, 'le vorrei sulla barretta braille', a => a.do === 'save' && a.format === 'brf'],
   [PANTRY, 'it', null, 'chiamale cucina della nonna', a => a.do === 'title' && /nonna/.test(a.text)],
@@ -32,6 +39,8 @@ const ASK = [
   [BREAD, 'it', null, 'la vorrei piccola, in plastica', a => (a.do === 'on' && a.on === 'card') || (a.do === 'save' && a.format === 'stl')],
   ['a memory game with farm animals', 'en', null, 'swap the pig for a giraffe', a => a.do === 'add' && /giraffe/.test(a.items.join()) && /pig/.test((a.instead || []).join())],
   ['a memory game with farm animals', 'en', null, 'what did you make?', a => a.do === 'read'],
+  [STORY, 'it', null, 'aggiungi anche un drago', a => (a.do === 'add' && /drago/.test(a.items.join())) || (a.do === 'make' && /drago/.test(a.text))],
+  [STORY, 'it', null, 'la vorrei sulla barretta braille', a => a.do === 'save' && a.format === 'brf'],
 ];
 let bad = 0, modelBad = 0;
 for (const [first, lang, pending, text, right] of ASK) {

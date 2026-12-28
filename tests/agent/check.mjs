@@ -195,6 +195,61 @@ async function talk(lang, first, decide = null) {
   ok(JSON.stringify(cleanAction('Sure! {"do":"add","items":["sale"]}')) === '{"do":"add","items":["sale"]}' && cleanAction('{"do":"rm -rf"}') === null && cleanAction('{"do":"save","format":"exe"}') === null && cleanAction('{"do":"ask","question":"Quale? E poi?"}').question === 'Quale?' && cleanAction('nothing') === null, 'what the service keeps of a model');
 }
 
+// ── After a story ───────────────────────────────────────────────────────────
+{
+  const doc = TACT.doc.fromStory([
+    { text: 'C\'era una volta un gatto che aveva paura del buio e cercava la luna.', illustrated: true, shape: 'cat_sitting', src: null },
+    { text: 'Un gufo gli mostrò le stelle, e il gatto non ebbe più paura.', illustrated: true, shape: 'moon', src: null }],
+    { language: 'it', grade: 1, idea: 'un gatto che ha paura del buio', title: 'tact' });
+  const s = A.create('it'), first = A.made(s, { req: { kind: 'story', language: 'it', idea: 'un gatto che ha paura del buio' }, doc, reliefs: {} }).say;
+  said.push(first);
+  ok(/^Una storia di 2 pagine di 180 millimetri, con i disegni: gatto, luna\.$/.test(first), 'a story, measured: ' + first);
+  ok(JSON.stringify(A.summary(s).made.items) === '["gatto","luna"]' && !JSON.stringify(A.summary(s)).includes('paura'), 'a model is told the pictures, not the story');
+  let r = await A.turn(s, 'mandala al display');
+  ok(r.effect && r.effect.save === 'brf' && /display/.test(r.say), 'a story to the display: ' + r.say); said.push(r.say);
+  r = await A.turn(s, 'quanto ci vuole a stamparla?');
+  ok(r.action.do === 'time' && /ore|ora/.test(r.say), 'a story, in hours: ' + r.say); said.push(r.say);
+  r = await A.turn(s, 'rileggila');
+  ok(r.say.includes('paura del buio') && r.say.startsWith('Una storia di 2 pagine'), 'read again, the story itself: ' + r.say);
+  r = await A.turn(s, 'aggiungi un drago');
+  ok(r.effect && r.effect.story === 'un gatto che ha paura del buio, con anche drago' && /^Ne scrivo un'altra, con anche: drago\.$/.test(r.say), 'more in a story is another story: ' + JSON.stringify(r.effect) + ' ' + r.say); said.push(r.say);
+  r = await A.turn(s, 'togli il gufo');
+  ok(!r.effect && /non la cambio a pezzi/.test(r.say), 'a story is not cut: ' + r.say); said.push(r.say);
+  r = await A.turn(s, 'chiamala la notte del gatto');
+  ok(!r.effect && /non la cambio a pezzi/.test(r.say), 'nor retitled: ' + r.say);
+  r = await A.turn(s, 'ora delle etichette per la dispensa: sale, zucchero');
+  ok(r.effect && /etichette/.test(r.effect.submit), 'and then something else: ' + JSON.stringify(r.effect));
+  const e = A.create('en');
+  const doc2 = TACT.doc.fromStory([{ text: 'A fox found a boat.', illustrated: true, shape: 'fox', src: null }], { language: 'en', grade: 1, idea: 'a fox at sea', title: 'tact' });
+  said.push(A.made(e, { req: { kind: 'story', language: 'en', idea: 'a fox at sea' }, doc: doc2, reliefs: {} }).say);
+  r = await A.turn(e, 'add a whale');
+  ok(r.effect && r.effect.story === 'a fox at sea, with whale' && /^I am writing another one, with this too: whale\.$/.test(r.say), 'in English: ' + r.say); said.push(r.say);
+}
+
+// ── On a board of Tact Art ──────────────────────────────────────────────────
+{
+  const made = TACT.art.create({ language: 'it', things: TACT.art.things('una barca sul mare', 'it') });
+  const scene = made.scene || made, doc = TACT.art.doc(scene, 1), reliefs = await TACT.doc.resolveReliefs(doc);
+  const s = A.create('it');
+  A.see(s, { req: { kind: 'art', language: 'it' }, doc, reliefs, scene });
+  ok(s.turns.length === 0, 'a board is known, not said');
+  let r = await A.turn(s, 'stampala in 3D');
+  const h = A.printHours(s.made);
+  ok(h > A.LONG ? (s.pending && /ore di stampa\. Lo preparo\?$/.test(r.say)) : (r.effect && r.effect.save === 'stl'), 'a board for the 3D printer: ' + r.say); said.push(r.say);
+  if (h > A.LONG) { r = await A.turn(s, 'sì'); ok(r.effect && r.effect.save === 'stl', 'and a yes saves it'); said.push(r.say); }
+  A.see(s, { req: { kind: 'art', language: 'it' }, doc, reliefs, scene });
+  ok(s.made.doc === doc, 'the same board is the same');
+  r = await A.turn(s, 'quanto ci vuole?');
+  ok(r.action.do === 'time' && /stampante 3D/.test(r.say), 'its hours: ' + r.say); said.push(r.say);
+  r = await A.turn(s, 'mandala alla carta a microcapsule');
+  ok(r.effect && r.effect.save === 'pdf', 'and the swell paper: ' + r.say); said.push(r.say);
+  s.pending = { do: 'save', format: 'stl', sure: true };
+  const doc2 = TACT.art.doc({ ...scene, things: scene.things.slice(0, 1) }, 1);
+  A.see(s, { req: { kind: 'art', language: 'it' }, doc: doc2, reliefs, scene });
+  ok(s.pending === null, 'a question about a board that changed is dropped');
+  ok(A.act(s, { do: 'add', items: ['gatto'] }).say === A.SAY.it.onBoard, 'the board changes with its own words');
+}
+
 // ── Everything Tact said ─────────────────────────────────────────────────────
 for (const x of said) {
   ok(!/\b(?:grammi|grams?|euro|€|\$|prezzo|price|costa|costs?|cent)\b/i.test(x), 'never a price or grams: ' + x);

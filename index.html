@@ -119,11 +119,11 @@
 <script src="core/mind.js?v=93763cab"></script>
 <script src="core/files.js?v=87ade073"></script>
 <script src="core/sheet.js?v=38f96083"></script>
-<script src="core/agent.js?v=40ef83bc"></script>
+<script src="core/agent.js?v=75da8961"></script>
 
 
 <!-- ─── React app ────────────────────────────────────────────────────────── -->
-<script src="ui/copy.js?v=3f33d7a0"></script>
+<script src="ui/copy.js?v=08eb12ad"></script>
 <script type="text/babel" src="ui/parts.jsx?v=7505d24d"></script>
 <script type="text/babel">
 // ─── Demo pages (shown when WebGPU/LLM unavailable) ──────────────────────────
@@ -283,7 +283,7 @@ function HintMarquee({ hints, onPick, useIdeaLabel }) {
 
 // ─── Story result ─────────────────────────────────────────────────────────────
 // pages: Array<{ text, illustration, brailleCells: dots[][]|null, demo: bool }>
-function StoryResult({ pages, lang, t, onAgain, note }) {
+function StoryResult({ pages, lang, t, onAgain, note, talk }) {
   const [page, setPage] = useState(0);
   const p = pages[page];
 
@@ -495,6 +495,7 @@ function StoryResult({ pages, lang, t, onAgain, note }) {
             <span>● 180 × 180 mm</span>
             <span>● PLA / PETG</span>
           </div>
+          {talk && <Talk {...talk} t={t} lang={lang} hint={t.talk.storyHint} />}
         </div>
       </div>
     </main>
@@ -617,7 +618,7 @@ function PiecesResult({ job, t, onAgain, onChange, onStory, talk }) {
 // The conversation after something is made (core/agent.js): the same box and
 // microphone as the first page, no new buttons. A voice is answered aloud, a
 // typed sentence in writing (screen readers read it from the live region).
-function Talk({ turns, busy, ear, reply, onSay, onEar, t, lang }) {
+function Talk({ turns, busy, ear, reply, onSay, onEar, t, lang, hint }) {
   const k = t.talk, [text, setText] = useState(""), inputRef = useRef(null), logRef = useRef(null);
   useEffect(() => { if (logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight; }, [turns.length]);
   const send = (e) => { e.preventDefault(); const q = text.trim(); if (!q || busy) return; setText(""); onSay(q, false); };
@@ -644,7 +645,7 @@ function Talk({ turns, busy, ear, reply, onSay, onEar, t, lang }) {
           className="flex-1 min-w-0 bg-transparent outline-none px-2 py-2 text-[15px]" style={{ color: "var(--ink)" }} />
         <button type="submit" disabled={!text.trim() || busy} className="btn shrink-0" style={{ padding: "10px 16px", opacity: text.trim() && !busy ? 1 : 0.4 }}>{busy ? k.thinking : k.send}</button>
       </form>
-      <p id="talk-hint" className="text-[13px]" style={{ color: "var(--muted)" }}>{ear ? t.listening : k.hint}</p>
+      <p id="talk-hint" className="text-[13px]" style={{ color: "var(--muted)" }}>{ear ? t.listening : hint || k.hint}</p>
     </section>
   );
 }
@@ -936,6 +937,12 @@ function App() {
       if (noBraille.length) setGradeNote(n => [n, t.noBraille(noBraille.join(" "))].filter(Boolean).join(" "));
       setPages(storyPages);
       setPhase("result");
+      // The conversation goes on: the story as a document, its pictures drawn
+      // in the background for the 3D file. The page itself says the story.
+      const sdoc = storyDoc(storyPages, lang, { title: "tact", idea: q }), a = agentNow(lang);
+      window.TACT.agent.made(a, { req: { kind: "story", language: lang, idea: q }, doc: sdoc, reliefs: {} });
+      setTalk([...a.turns]);
+      window.TACT.doc.resolveReliefs(sdoc).then(r => { if (a.made && a.made.doc === sdoc) { a.made.reliefs = r; a.made.hours = null; } }).catch(() => {});
 
     } catch (err) {
       console.error('[TACT] submit failed:', err);
@@ -1079,6 +1086,7 @@ function App() {
       const r = await window.TACT.agent.turn(a, said, (summary, x) => window.TACT.mind.next(summary, x));
       if (r.effect && r.effect.make) { await makePieces({ ...r.effect.make, noModel: false }, { before: r.before, then: r.then }); return; }
       if (r.effect && r.effect.submit) { setText(r.effect.submit); submit(r.effect.submit); return; }
+      if (r.effect && r.effect.story) { setTalk([...a.turns]); answer(r.say); doSubmit(r.effect.story); return; }
       if (r.effect && r.effect.save && a.made) saveFile(r.effect.save, a.made.doc, a.made.reliefs);
       remember(a); setTalk([...a.turns]); answer(r.say);
     } catch (err) {
@@ -1208,7 +1216,8 @@ function App() {
       )}
 
       {phase === "loading" && <LoadingScreen msg={loadingMsg} progress={loadingProgress} t={t} onCancel={backToSentence} />}
-      {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote} />}
+      {phase === "result" && pages && <StoryResult pages={pages} lang={lang} t={t} onAgain={reset} note={gradeNote}
+        talk={talk.length ? { turns: talk, busy: talkBusy, ear, reply, onSay, onEar } : null} />}
       {phase === "pieces" && job && <PiecesResult key="pieces" job={job} t={t} onAgain={reset} onChange={changePieces} onStory={() => doSubmit(text)}
         talk={{ turns: talk, busy: talkBusy, ear, reply, onSay, onEar }} />}
       {phase === "ask" && ask && <AskMissing key={ask.reason + ask.req.kind} ask={ask} t={t} onAgain={reset} onStory={() => doSubmit(text)}

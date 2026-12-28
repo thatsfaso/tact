@@ -14,6 +14,10 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
   const [ear, setEar] = useState(null);
   const [heard, setHeard] = useState("");               // the words, as the browser hears them
   const earRef = useRef(null), headingRef = useRef(null), runRef = useRef(0), toldRules = useRef(first.noModel);
+  // The rest of the conversation (core/agent.js): the files, the hours, a yes
+  // to a long print, and something else to make. The board changes with its own words.
+  const agentRef = useRef(null);
+  if (!agentRef.current) { let format = null; try { format = localStorage.getItem("tact-format"); } catch (e) {} agentRef.current = window.TACT.agent.create(first.scene.language, { format }); }
   useEffect(() => {
     if (headingRef.current) headingRef.current.focus({ preventScroll: true });
     return () => { runRef.current++; if (earRef.current) earRef.current.cancel(); window.speechSynthesis && window.speechSynthesis.cancel(); };
@@ -24,6 +28,7 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
   const doc = useMemo(() => A.doc(scene, grade), [scene, grade]);
   const line = A.line(scene, grade), long = line.cells > line.max;
   const noBraille = window.TACT.doc.withoutBraille(doc);
+  window.TACT.agent.see(agentRef.current, { req: { kind: "art", language: lang }, doc, reliefs: now.reliefs, scene });
 
   const show = async (next, said, offer, step) => {
     const reliefs = next.things === scene.things ? now.reliefs : await window.TACT.doc.resolveReliefs(A.doc(next, grade));
@@ -52,6 +57,7 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
     if (now.offer && /^(?:si|si grazie|ok|okay|va bene|certo|fai cosi|yes|yes please|sure|do it|do it that way)$/.test(plain)) { setWords(""); apply(now.offer); return; }
     const rules = A.read(spoken || said, scene, lang);
     if (rules.length && rules[0].do === "undo") { setWords(""); undo(); return; }
+    if (await talked(said, spoken, rules)) { setWords(""); return; }
     setBusy(true);
     try {
       let steps = rules, before = "";
@@ -74,6 +80,25 @@ function ArtResult({ first, t, grade, onAgain, onStory }) {
       console.error("[TACT] change failed:", err);
       setNow(n => ({ ...n, said: a.failed, offer: null }));
     } finally { setBusy(false); }
+  };
+  // Words for the files, the hours or a yes are Tact's, not the board's: no model reads them.
+  const talked = async (said, spoken, rules) => {
+    const ag = agentRef.current, ruled = window.TACT.agent.rules(ag, said);
+    if (ruled.do === "make") {
+      const other = window.TACT.request.read(spoken || said, lang);
+      if (other.kind !== "art" && other.confidence === "sure") { pass.drop("board"); pass.put("say", { text: spoken || said }); location.href = pageHref("home", lang); return true; }
+      return false;
+    }
+    const answer = ag.pending && (ruled.do === "yes" || ruled.do === "no");
+    if (!answer && ruled.do !== "save" && ruled.do !== "time") return false;
+    // "mettila in plastica" may also be a change of the board: the board's words first
+    if (!answer && rules.length && ruled.do === "save" && !ruled.format) return false;
+    if (ruled.do === "save" && (long || !scene.things.length)) { setNow(n => ({ ...n, said: long ? a.tooLong(line.cells, line.max) : A.describe(scene), offer: null })); return true; }
+    const r = await window.TACT.agent.turn(ag, said, null);
+    if (r.effect && r.effect.save) save(r.effect.save);
+    try { if (ag.prefs.format) localStorage.setItem("tact-format", ag.prefs.format); } catch (e) {}
+    setNow(n => ({ ...n, said: r.say, offer: null }));
+    return true;
   };
   const listen = () => {
     if (earRef.current) { earRef.current.stop(); return; }
